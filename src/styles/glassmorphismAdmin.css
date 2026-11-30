@@ -166,6 +166,8 @@
 
 /* 5. Buttons & Actions */
 .glassmorphism-admin-root .glass-btn-primary,
+.glassmorphism-admin-root .glass-button-primary,
+.glass-button-primary,
 .glassmorphism-admin-root .bg-\[\#8B5CF6\],
 .glassmorphism-admin-root button.bg-\[\#8B5CF6\],
 .glassmorphism-admin-root a.bg-\[\#8B5CF6\],
@@ -179,6 +181,8 @@
 }
 
 .glassmorphism-admin-root .glass-btn-primary:hover,
+.glassmorphism-admin-root .glass-button-primary:hover,
+.glass-button-primary:hover,
 .glassmorphism-admin-root .bg-\[\#8B5CF6\]:hover,
 .glassmorphism-admin-root button.bg-\[\#8B5CF6\]:hover,
 .glassmorphism-admin-root a.bg-\[\#8B5CF6\]:hover,
@@ -427,7 +431,11 @@
 /* 11. Profile Dropdown, Popovers & Floating Glass Dialogs (Opaque surface to prevent underlying UI mixup) */
 .glassmorphism-admin-root .glass-modal-dialog,
 .glassmorphism-admin-root .glass-dropdown,
-.glassmorphism-admin-root .glass-profile-dropdown {
+.glassmorphism-admin-root .glass-profile-dropdown,
+.super-admin-glass-root .glass-modal-dialog,
+.super-admin-glass-root .glass-dropdown,
+.super-admin-glass-root .glass-profile-dropdown,
+.glass-profile-dropdown {
   background: linear-gradient(180deg, #FFFFFF 0%, #EDF5FD 100%) !important;
   backdrop-filter: blur(24px) !important;
   -webkit-backdrop-filter: blur(24px) !important;
@@ -437,7 +445,10 @@
 }
 
 .glassmorphism-admin-root .glass-profile-dropdown a:hover,
-.glassmorphism-admin-root .glass-modal-dialog a:hover {
+.glassmorphism-admin-root .glass-modal-dialog a:hover,
+.super-admin-glass-root .glass-profile-dropdown a:hover,
+.super-admin-glass-root .glass-modal-dialog a:hover,
+.glass-profile-dropdown a:hover {
   background: rgba(0, 133, 245, 0.08) !important;
   color: #0085F5 !important;
 }

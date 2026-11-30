@@ -629,10 +629,10 @@ const GoogleScraper = () => {
             </div>
 
             {/* Dependency Notice banner */}
-            <div className="bg-blue-500/10 border border-blue-500/20 rounded-2xl p-4 flex items-start gap-3 text-xs sm:text-sm text-blue-200">
-                <Info className="w-5 h-5 text-blue-400 shrink-0 mt-0.5" />
+            <div className="bg-sky-500/10 border border-sky-500/25 rounded-2xl p-4 flex items-start gap-3 text-xs sm:text-sm text-[#182B36] shadow-sm">
+                <Info className="w-5 h-5 text-[#0085F5] shrink-0 mt-0.5" />
                 <div>
-                    <span className="font-semibold text-blue-300">Client Integration Notice:</span>{' '}
+                    <span className="font-bold text-[#0085F5]">Client Integration Notice:</span>{' '}
                     This module is operating in simulated UI demonstration mode using realistic mock data, React state, and local persistence.
                     External Google OAuth credentials and the client-provided scraper worker repository remain subject to client verification.
                 </div>
@@ -1093,7 +1093,7 @@ const GoogleScraper = () => {
                             {selectedBusinessIds.size > 0 && (
                                 <button
                                     onClick={handleDeleteSelected}
-                                    className="p-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 transition"
+                                    className="p-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200/80 transition shadow-sm"
                                     title="Delete selected"
                                 >
                                     <Trash2 className="w-3.5 h-3.5" />
@@ -1211,14 +1211,14 @@ const GoogleScraper = () => {
                                                     <div className="flex items-center justify-end gap-1.5">
                                                         <button
                                                             onClick={() => setPreviewBusiness(biz)}
-                                                            className="p-1.5 rounded-lg bg-[#2D333B] hover:bg-[#383F4A] text-gray-300 hover:text-white transition"
+                                                            className="p-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-[#0085F5] border border-sky-200/80 transition shadow-sm"
                                                             title="View Details"
                                                         >
                                                             <Eye className="w-3.5 h-3.5" />
                                                         </button>
                                                         <button
                                                             onClick={() => deleteExtractedBusiness(activeCustomerId, biz.id)}
-                                                            className="p-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 transition"
+                                                            className="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200/80 transition shadow-sm"
                                                             title="Delete"
                                                         >
                                                             <Trash2 className="w-3.5 h-3.5" />

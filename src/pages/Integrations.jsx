@@ -16,7 +16,7 @@ const Integrations = () => {
                 {/* Facebook Page Card */}
                 <div className="bg-[#1C1F26] rounded-2xl p-6 border border-[#2D333B] text-white flex flex-col h-full shadow-sm">
                     <div className="flex items-start gap-4 mb-4">
-                        <div className="bg-[#2A303C] p-2 rounded-2xl shrink-0">
+                        <div className="bg-white/90 border border-slate-200/80 shadow-sm p-2 rounded-2xl shrink-0">
                             <div className="bg-[#1877F2] w-11 h-11 rounded-xl flex items-center justify-center">
                                 <Facebook size={26} className="text-white fill-white stroke-none mt-1" />
                             </div>
@@ -47,7 +47,7 @@ const Integrations = () => {
                 {/* Instagram Card */}
                 <div className="bg-[#1C1F26] rounded-2xl p-6 border border-[#2D333B] text-white flex flex-col h-full shadow-sm">
                     <div className="flex items-start gap-4 mb-4">
-                        <div className="bg-[#2A303C] p-2 rounded-2xl shrink-0">
+                        <div className="bg-white/90 border border-slate-200/80 shadow-sm p-2 rounded-2xl shrink-0">
                             <div className="w-11 h-11 rounded-xl flex items-center justify-center bg-gradient-to-tr from-[#FFCF00] via-[#F3006A] to-[#9B00E8]">
                                 <Instagram size={26} className="text-white" strokeWidth={2} />
                             </div>
@@ -70,7 +70,7 @@ const Integrations = () => {
                 <div className="bg-[#1C1F26] rounded-2xl p-6 border border-[#2D333B] text-white flex flex-col h-full shadow-sm">
                     <div className="flex items-start justify-between gap-3 mb-4">
                         <div className="flex items-start gap-4">
-                            <div className="bg-[#2A303C] p-2 rounded-2xl shrink-0">
+                            <div className="bg-white/90 border border-slate-200/80 shadow-sm p-2 rounded-2xl shrink-0">
                                 <div className="bg-[#25D366] w-11 h-11 rounded-full flex items-center justify-center">
                                     <svg viewBox="0 0 24 24" width="26" height="26" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" className="text-white">
                                         <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>

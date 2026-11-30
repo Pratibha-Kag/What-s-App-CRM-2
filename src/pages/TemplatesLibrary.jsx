@@ -186,7 +186,7 @@ const TemplatesLibrary = () => {
                             <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Total Templates</p>
                             <p className="text-2xl font-black text-white tracking-tight">{stats.total}</p>
                         </div>
-                        <div className="w-10 h-10 rounded-xl bg-slate-800 text-slate-300 flex items-center justify-center font-bold">
+                        <div className="w-10 h-10 rounded-xl bg-sky-50 text-[#0085F5] border border-sky-200 flex items-center justify-center font-bold">
                             <Layers size={18} />
                         </div>
                     </div>
@@ -230,7 +230,7 @@ const TemplatesLibrary = () => {
                             <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Drafts</p>
                             <p className="text-2xl font-black text-slate-300 tracking-tight">{stats.draft}</p>
                         </div>
-                        <div className="w-10 h-10 rounded-xl bg-slate-800/80 text-slate-400 flex items-center justify-center font-bold">
+                        <div className="w-10 h-10 rounded-xl bg-slate-100 text-[#486581] border border-slate-200 flex items-center justify-center font-bold">
                             <FileText size={18} />
                         </div>
                     </div>

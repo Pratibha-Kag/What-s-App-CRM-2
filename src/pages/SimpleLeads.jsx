@@ -722,7 +722,7 @@ const SimpleLeads = () => {
                                                 <ChevronDown size={14} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
                                             </div>
                                         ) : (
-                                            <div className="text-xs font-bold text-slate-200 flex items-center gap-2">
+                                            <div className="text-xs font-semibold text-[#182B36] flex items-center gap-2">
                                                 <div className="w-2 h-2 rounded-full bg-emerald-400" />
                                                 {lead.assigned_name || 'System Handled'}
                                             </div>

@@ -118,16 +118,22 @@
   box-shadow: 0 2px 16px rgba(35, 115, 185, 0.04) !important;
 }
 
-.glassmorphism-landing-root .glass-button-primary {
-  background: #0085F5 !important;
+.glassmorphism-landing-root .glass-button-primary,
+.super-admin-glass-root .glass-button-primary,
+.login-page-root .glass-button-primary,
+.glass-button-primary {
+  background: linear-gradient(135deg, #0085F5 0%, #0072D6 100%) !important;
   color: #ffffff !important;
   border: 1px solid rgba(255, 255, 255, 0.4) !important;
   box-shadow: 0 6px 20px rgba(0, 133, 245, 0.28) !important;
   transition: all 0.25s ease !important;
 }
 
-.glassmorphism-landing-root .glass-button-primary:hover {
-  background: #0072D6 !important;
+.glassmorphism-landing-root .glass-button-primary:hover,
+.super-admin-glass-root .glass-button-primary:hover,
+.login-page-root .glass-button-primary:hover,
+.glass-button-primary:hover {
+  background: linear-gradient(135deg, #0077DC 0%, #0060B6 100%) !important;
   box-shadow: 0 8px 25px rgba(0, 133, 245, 0.38) !important;
   transform: translateY(-1px) !important;
 }
@@ -381,6 +387,7 @@
 
 /* Primary Glass Button */
 .super-admin-glass-root .glass-btn-primary,
+.super-admin-glass-root .glass-button-primary,
 .super-admin-glass-root .bg-\[\#8B5CF6\] {
   background: linear-gradient(135deg, #0085F5 0%, #0072D6 100%) !important;
   color: #FFFFFF !important;
@@ -389,22 +396,44 @@
 }
 
 .super-admin-glass-root .glass-btn-primary:hover,
+.super-admin-glass-root .glass-button-primary:hover,
 .super-admin-glass-root .bg-\[\#8B5CF6\]:hover {
   background: linear-gradient(135deg, #0077DC 0%, #0060B6 100%) !important;
   box-shadow: 0 6px 18px rgba(0, 133, 245, 0.35) !important;
 }
 
 /* Secondary Frosted Button */
-.super-admin-glass-root .glass-btn-secondary {
+.super-admin-glass-root .glass-btn-secondary,
+.super-admin-glass-root .glass-button-secondary {
   background: rgba(255, 255, 255, 0.75) !important;
   border: 1px solid rgba(255, 255, 255, 0.85) !important;
   color: #182B36 !important;
   box-shadow: 0 2px 6px rgba(35, 115, 185, 0.05) !important;
 }
 
-.super-admin-glass-root .glass-btn-secondary:hover {
+.super-admin-glass-root .glass-btn-secondary:hover,
+.super-admin-glass-root .glass-button-secondary:hover {
   background: rgba(255, 255, 255, 0.95) !important;
   border-color: rgba(0, 133, 245, 0.4) !important;
+  color: #0085F5 !important;
+}
+
+/* Profile Dropdown & Floating Glass Popovers in Super Admin */
+.super-admin-glass-root .glass-profile-dropdown,
+.super-admin-glass-root .glass-modal-dialog,
+.glass-profile-dropdown {
+  background: linear-gradient(180deg, #FFFFFF 0%, #EDF5FD 100%) !important;
+  backdrop-filter: blur(24px) !important;
+  -webkit-backdrop-filter: blur(24px) !important;
+  border: 1px solid rgba(186, 218, 248, 0.90) !important;
+  box-shadow: 0 20px 50px -10px rgba(15, 42, 74, 0.22), 0 0 0 1px rgba(255, 255, 255, 0.95) inset !important;
+  color: #182B36 !important;
+}
+
+.super-admin-glass-root .glass-profile-dropdown a:hover,
+.super-admin-glass-root .glass-modal-dialog a:hover,
+.glass-profile-dropdown a:hover {
+  background: rgba(0, 133, 245, 0.08) !important;
   color: #0085F5 !important;
 }
 

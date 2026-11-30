@@ -183,25 +183,25 @@ const MetaTechPartnerOnboarding = () => {
                 </div>
 
                 <div className="flex items-center gap-2 flex-wrap">
-                    <span className="px-3 py-1.5 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-semibold flex items-center gap-1.5">
-                        <Shield className="w-3.5 h-3.5 text-indigo-400" />
+                    <span className="px-3 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-bold flex items-center gap-1.5 shadow-sm">
+                        <Shield className="w-3.5 h-3.5 text-indigo-600" />
                         Super Admin Access Only
                     </span>
-                    <span className="px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-xs font-semibold flex items-center gap-1.5">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                    <span className="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold flex items-center gap-1.5 shadow-sm">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
                         Interactive Lifecycle Demo
                     </span>
                 </div>
             </div>
 
             {/* MANDATORY SIMULATED DISCLAIMER BANNER */}
-            <div className="bg-amber-500/10 border border-amber-500/25 rounded-2xl p-4 sm:p-5 flex items-start gap-3.5">
-                <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
-                <div className="text-xs sm:text-sm text-amber-200/90 leading-relaxed">
-                    <strong className="text-amber-300 block mb-0.5 font-bold uppercase tracking-wider text-[11px]">
+            <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 sm:p-5 flex items-start gap-3.5 shadow-sm">
+                <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+                <div className="text-xs sm:text-sm text-amber-900 leading-relaxed font-medium">
+                    <strong className="text-amber-800 block mb-0.5 font-black uppercase tracking-wider text-[11px]">
                         Simulated Partner Onboarding Notice — Demonstration Only
                     </strong>
-                    All verification checklists, KYC documents, API permissions, and approval lifecycles shown in this interface are <strong>simulated demonstrations</strong> using local state. This module does not perform real network requests to Meta Business Manager, submit actual legal documents, or constitute official Meta Partner accreditation.
+                    All verification checklists, KYC documents, API permissions, and approval lifecycles shown in this interface are <strong className="text-amber-950 font-bold">simulated demonstrations</strong> using local state. This module does not perform real network requests to Meta Business Manager, submit actual legal documents, or constitute official Meta Partner accreditation.
                 </div>
             </div>
 
@@ -230,7 +230,7 @@ const MetaTechPartnerOnboarding = () => {
                     <div className="flex items-center gap-2 flex-wrap">
                         <button
                             onClick={handleSaveDraft}
-                            className="px-3 py-2 rounded-xl text-xs font-semibold bg-[#2D333B] hover:bg-[#383F4A] text-gray-300 transition"
+                            className="px-3 py-2 rounded-xl text-xs font-bold bg-white/90 hover:bg-white text-[#182B36] hover:text-[#0085F5] border border-[#BAE3FF] shadow-sm transition"
                         >
                             Save Draft
                         </button>
@@ -424,7 +424,7 @@ const MetaTechPartnerOnboarding = () => {
                                                             isVerified ? 'Pending Review' : 'Verified'
                                                         )
                                                     }
-                                                    className="px-2 py-1 rounded bg-[#2D333B] hover:bg-[#383F4A] text-gray-300 text-[10px] transition"
+                                                    className="px-2.5 py-1 rounded-lg bg-white/90 hover:bg-white text-[#182B36] hover:text-[#0085F5] border border-[#BAE3FF] text-[11px] font-bold shadow-sm transition"
                                                 >
                                                     Toggle
                                                 </button>
@@ -821,10 +821,10 @@ const MetaTechPartnerOnboarding = () => {
 
                                 <button
                                     onClick={() => toggleMetaPermission(perm.id)}
-                                    className={`px-3 py-1.5 rounded-xl font-semibold transition shrink-0 ${
+                                    className={`px-3 py-1.5 rounded-xl text-xs font-bold transition shrink-0 ${
                                         perm.approved
-                                            ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30'
-                                            : 'bg-[#2D333B] text-gray-400 border border-gray-600 hover:text-white'
+                                            ? 'bg-emerald-50 text-emerald-700 border border-emerald-300 hover:bg-emerald-100 shadow-sm'
+                                            : 'bg-white/90 text-[#486581] border border-[#BAE3FF] hover:text-[#182B36] hover:bg-white shadow-sm'
                                     }`}
                                 >
                                     {perm.approved ? 'Approved ✓' : 'Approve'}
