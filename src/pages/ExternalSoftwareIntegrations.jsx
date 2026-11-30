@@ -267,11 +267,10 @@ const ExternalSoftwareIntegrations = () => {
                                 key={row.customer.id}
                                 type="button"
                                 onClick={() => setSelectedCustomerId(row.customer.id)}
-                                className={`text-left p-3.5 rounded-xl border transition-colors ${
-                                    row.customer.id === activeCustomerId
+                                className={`text-left p-3.5 rounded-xl border transition-colors ${row.customer.id === activeCustomerId
                                         ? 'bg-[#8B5CF6]/15 border-[#8B5CF6]'
                                         : 'bg-[#111318] border-[#2D333B] hover:border-[#4B5563]'
-                                }`}
+                                    }`}
                             >
                                 <div className="flex items-center justify-between gap-2">
                                     <span className="text-xs font-bold text-white truncate">{row.customer.companyName}</span>
@@ -295,13 +294,12 @@ const ExternalSoftwareIntegrations = () => {
             {(syncingSoftwareId || lastSyncBanner) && (
                 <div
                     role="status"
-                    className={`rounded-2xl border p-4 space-y-2 ${
-                        syncingSoftwareId
+                    className={`rounded-2xl border p-4 space-y-2 ${syncingSoftwareId
                             ? 'bg-indigo-500/10 border-indigo-500/30 text-indigo-200'
                             : lastSyncBanner.failedRecords > 0
-                            ? 'bg-amber-500/10 border-amber-500/30 text-amber-200'
-                            : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-200'
-                    }`}
+                                ? 'bg-amber-500/10 border-amber-500/30 text-amber-200'
+                                : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-200'
+                        }`}
                 >
                     {syncingSoftwareId ? (
                         <>
@@ -354,11 +352,10 @@ const ExternalSoftwareIntegrations = () => {
                                     </div>
                                     <div className="flex items-center gap-2">
                                         <span
-                                            className={`px-2.5 py-0.5 rounded-md text-[10px] font-black uppercase tracking-widest border ${
-                                                sw.connected
+                                            className={`px-2.5 py-0.5 rounded-md text-[10px] font-black uppercase tracking-widest border ${sw.connected
                                                     ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
                                                     : 'bg-slate-500/10 text-slate-400 border-slate-500/20'
-                                            }`}
+                                                }`}
                                         >
                                             {sw.connected ? 'Connected' : 'Disconnected'}
                                         </span>
@@ -371,14 +368,12 @@ const ExternalSoftwareIntegrations = () => {
                                                 toggleExternalIntegration(activeCustomerId, sw.id);
                                                 toast.info(`${sw.shortName} ${sw.enabled ? 'disabled' : 'enabled'}.`);
                                             }}
-                                            className={`w-11 h-6 rounded-full transition-colors relative shrink-0 ${
-                                                sw.enabled ? 'bg-[#8B5CF6]' : 'bg-[#2D333B]'
-                                            }`}
+                                            className={`w-11 h-6 rounded-full transition-colors relative shrink-0 ${sw.enabled ? 'bg-[#8B5CF6]' : 'bg-[#2D333B]'
+                                                }`}
                                         >
                                             <div
-                                                className={`absolute top-[2px] h-5 w-5 bg-white rounded-full transition-all shadow-sm ${
-                                                    sw.enabled ? 'left-[22px]' : 'left-[2px]'
-                                                }`}
+                                                className={`absolute top-[2px] h-5 w-5 bg-white rounded-full transition-all shadow-sm ${sw.enabled ? 'left-[22px]' : 'left-[2px]'
+                                                    }`}
                                             />
                                         </button>
                                     </div>
@@ -405,13 +400,12 @@ const ExternalSoftwareIntegrations = () => {
                                     </div>
                                     <div className="text-right">
                                         <span className="text-slate-500 block">Sync Status</span>
-                                        <span className={`font-bold ${
-                                            sw.lastSyncStatus === 'Synced'
+                                        <span className={`font-bold ${sw.lastSyncStatus === 'Synced'
                                                 ? 'text-emerald-400'
                                                 : sw.lastSyncStatus === 'Partial Failed'
-                                                ? 'text-amber-300'
-                                                : 'text-slate-400'
-                                        }`}>
+                                                    ? 'text-amber-300'
+                                                    : 'text-slate-400'
+                                            }`}>
                                             {sw.lastSyncStatus}
                                         </span>
                                     </div>
@@ -482,11 +476,10 @@ const ExternalSoftwareIntegrations = () => {
                                     key={t.id}
                                     type="button"
                                     onClick={() => setPreviewTab(t.id)}
-                                    className={`flex-1 py-2 px-2 rounded-lg text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors ${
-                                        previewTab === t.id
+                                    className={`flex-1 py-2 px-2 rounded-lg text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors ${previewTab === t.id
                                             ? 'bg-[#8B5CF6] text-white'
                                             : 'text-slate-400 hover:text-white'
-                                    }`}
+                                        }`}
                                 >
                                     <t.icon size={13} />
                                     <span>{t.label}</span>
@@ -520,16 +513,15 @@ const ExternalSoftwareIntegrations = () => {
                                                 {previewTab === 'customers'
                                                     ? `${rec.phone} • ${rec.email}`
                                                     : previewTab === 'appointments'
-                                                    ? `${rec.scheduledAt} • ${rec.staff}`
-                                                    : `${rec.invoiceNo} • ${rec.amount} (${rec.method})`}
+                                                        ? `${rec.scheduledAt} • ${rec.staff}`
+                                                        : `${rec.invoiceNo} • ${rec.amount} (${rec.method})`}
                                             </p>
                                         </div>
                                         <span
-                                            className={`shrink-0 px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-widest border ${
-                                                stateLabel === 'Synced'
+                                            className={`shrink-0 px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-widest border ${stateLabel === 'Synced'
                                                     ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
                                                     : 'bg-rose-500/10 text-rose-400 border-rose-500/20'
-                                            }`}
+                                                }`}
                                         >
                                             {stateLabel}
                                         </span>

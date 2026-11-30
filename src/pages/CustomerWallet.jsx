@@ -36,10 +36,10 @@ import SuperAdminBilling from './SuperAdminBilling';
 const RECHARGE_PRESETS = [50, 100, 250, 500, 1000];
 
 const CATEGORY_COLORS = {
-    purple: 'bg-purple-500/10 text-purple-400 border-purple-500/20',
-    blue: 'bg-blue-500/10 text-blue-400 border-blue-500/20',
-    emerald: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
-    amber: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
+    purple: 'bg-purple-500/12 text-purple-700 border-purple-500/25',
+    blue: 'bg-[#0085F5]/12 text-[#0085F5] border-[#0085F5]/25',
+    emerald: 'bg-emerald-500/12 text-emerald-700 border-emerald-500/25',
+    amber: 'bg-amber-500/12 text-amber-700 border-amber-500/25',
 };
 
 const CustomerWallet = () => {
@@ -97,13 +97,13 @@ const CustomerWallet = () => {
 
     if (!canView) {
         return (
-            <div className="flex-1 p-6 md:p-8 flex items-center justify-center bg-[#111318] min-h-full text-white">
-                <div className="text-center p-8 bg-[#1C1F26] rounded-3xl border border-[#2D333B] max-w-md w-full">
+            <div className="flex-1 p-6 md:p-8 flex items-center justify-center min-h-full text-[#182B36]">
+                <div className="text-center p-8 glass-modal-dialog max-w-md w-full shadow-2xl">
                     <div className="w-16 h-16 bg-rose-500/10 text-rose-500 rounded-2xl flex items-center justify-center mx-auto mb-6">
                         <AlertCircle size={32} />
                     </div>
-                    <h2 className="text-xl font-black text-white tracking-tight mb-2">Access Denied</h2>
-                    <p className="text-sm font-medium text-slate-400">
+                    <h2 className="text-xl font-black text-[#182B36] tracking-tight mb-2">Access Denied</h2>
+                    <p className="text-sm font-semibold text-[#486581]">
                         Customer wallet and recharge controls are restricted to Customer Admin accounts.
                     </p>
                 </div>
@@ -112,7 +112,7 @@ const CustomerWallet = () => {
     }
 
     if (!customer || !summary) {
-        return <div className="p-6 text-white">No customer workspace assigned.</div>;
+        return <div className="p-6 text-[#182B36] font-semibold">No customer workspace assigned.</div>;
     }
 
     const balanceHealth = getWalletHealth(customer.walletBalance);
@@ -200,59 +200,77 @@ const CustomerWallet = () => {
             value: formatCurrency(customer.walletBalance),
             subtitle: balanceHealth.label,
             icon: Wallet,
-            bgLight:
+            iconBg:
                 balanceHealth.key === 'Insufficient'
-                    ? 'bg-rose-500/10'
+                    ? 'bg-rose-500/12'
                     : balanceHealth.key === 'Low'
-                    ? 'bg-amber-500/10'
-                    : 'bg-emerald-500/10',
-            textLight: balanceHealth.textClass,
+                    ? 'bg-amber-500/12'
+                    : 'bg-emerald-500/12',
+            iconColor:
+                balanceHealth.key === 'Insufficient'
+                    ? 'text-rose-700'
+                    : balanceHealth.key === 'Low'
+                    ? 'text-amber-700'
+                    : 'text-emerald-700',
+            borderColor:
+                balanceHealth.key === 'Insufficient'
+                    ? 'border-rose-500/30'
+                    : balanceHealth.key === 'Low'
+                    ? 'border-amber-500/30'
+                    : 'border-emerald-500/30',
         },
         {
             title: 'Total Recharged',
             value: formatCurrency(summary.totalRecharged),
             subtitle: `${summary.transactions.filter((t) => t.type === 'Recharge' && t.status === 'Success').length} completed top-ups`,
             icon: ArrowDownLeft,
-            bgLight: 'bg-indigo-500/10',
-            textLight: 'text-indigo-400',
+            iconBg: 'bg-[#0085F5]/10',
+            iconColor: 'text-[#0085F5]',
+            borderColor: 'border-[#0085F5]/25',
         },
         {
             title: 'Total Deductions',
             value: formatCurrency(summary.totalDeductions),
             subtitle: `${summary.billedMessages.toLocaleString()} billed demo messages`,
             icon: ArrowUpRight,
-            bgLight: 'bg-amber-500/10',
-            textLight: 'text-amber-400',
+            iconBg: 'bg-amber-500/10',
+            iconColor: 'text-amber-700',
+            borderColor: 'border-amber-500/25',
         },
         {
             title: 'WhatsApp Message Usage',
             value: (customer.messagesSent || 0).toLocaleString(),
             subtitle: `of ${(customer.monthlyQuotaCount || 0).toLocaleString()} monthly quota`,
             icon: MessageSquare,
-            bgLight: 'bg-purple-500/10',
-            textLight: 'text-purple-400',
+            iconBg: 'bg-purple-500/10',
+            iconColor: 'text-purple-700',
+            borderColor: 'border-purple-500/25',
         },
     ];
 
     return (
-        <div className="p-4 sm:p-6 md:p-8 space-y-6 max-w-[1600px] mx-auto pb-20 text-white min-w-0">
+        <div className="p-4 sm:p-6 md:p-8 space-y-6 max-w-[1600px] mx-auto pb-20 text-[#182B36] min-w-0">
             {/* Header */}
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
                 <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#1C1F26] border border-[#2D333B] text-xs font-bold text-indigo-300">
+                    <div className="flex flex-wrap items-center gap-2 mb-2">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl glass-pill text-xs font-bold text-[#0085F5]">
                             <Building2 size={13} />
                             {customer.workspaceCode}
                         </span>
-                        <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[10px] font-black uppercase tracking-widest ${balanceHealth.badgeClass}`}>
+                        <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-xl border text-[10px] font-black uppercase tracking-widest ${
+                            balanceHealth.key === 'Healthy'
+                                ? 'bg-emerald-500/12 text-emerald-700 border-emerald-500/30'
+                                : 'bg-rose-500/12 text-rose-700 border-rose-500/30'
+                        }`}>
                             {balanceHealth.key !== 'Healthy' && <AlertTriangle size={12} />}
                             {balanceHealth.label}
                         </span>
                     </div>
-                    <h1 className="text-[24px] sm:text-[28px] font-bold text-white tracking-tight truncate">
+                    <h1 className="text-[26px] sm:text-[30px] font-extrabold text-[#182B36] tracking-tight truncate">
                         Customer Wallet & Billing
                     </h1>
-                    <p className="text-xs sm:text-[13px] font-bold text-slate-400 uppercase tracking-widest">
+                    <p className="text-xs sm:text-[13px] font-bold text-[#486581] uppercase tracking-wider">
                         {customer.companyName} • {customer.assignedSoftware}
                     </p>
                 </div>
@@ -261,7 +279,7 @@ const CustomerWallet = () => {
                     <button
                         type="button"
                         onClick={() => setStatementModal({ open: true, transaction: null })}
-                        className="inline-flex items-center justify-center gap-2 min-h-[42px] px-4 py-2.5 rounded-xl bg-[#1C1F26] border border-[#2D333B] hover:border-[#4B5563] text-xs font-bold uppercase tracking-widest text-slate-200 transition-colors"
+                        className="glass-btn-secondary inline-flex items-center justify-center gap-2 min-h-[42px] px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider shadow-sm transition-all"
                     >
                         <FileText size={15} />
                         <span>Billing Statement</span>
@@ -269,7 +287,7 @@ const CustomerWallet = () => {
                     <button
                         type="button"
                         onClick={openPaymentModal}
-                        className="inline-flex items-center justify-center gap-2 min-h-[42px] px-5 py-2.5 rounded-xl bg-[#8B5CF6] hover:bg-[#7C3AED] text-xs font-black uppercase tracking-widest text-white transition-colors"
+                        className="glass-btn-primary inline-flex items-center justify-center gap-2 min-h-[42px] px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all shadow-md"
                     >
                         <PlusCircle size={15} />
                         <span>Recharge Wallet</span>
@@ -281,10 +299,10 @@ const CustomerWallet = () => {
             {balanceHealth.key !== 'Healthy' && (
                 <div
                     role="alert"
-                    className={`rounded-2xl border p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
+                    className={`rounded-2xl border p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm ${
                         balanceHealth.key === 'Insufficient'
-                            ? 'bg-rose-500/10 border-rose-500/30 text-rose-200'
-                            : 'bg-amber-500/10 border-amber-500/30 text-amber-200'
+                            ? 'bg-rose-500/12 border-rose-500/30 text-rose-800'
+                            : 'bg-amber-500/12 border-amber-500/30 text-amber-800'
                     }`}
                 >
                     <div className="flex items-start gap-3">
@@ -302,7 +320,7 @@ const CustomerWallet = () => {
                             setPaymentResult(null);
                             setIsPaymentModalOpen(true);
                         }}
-                        className="px-4 py-2 rounded-xl bg-white text-black text-xs font-black uppercase tracking-widest hover:bg-slate-200 transition-colors shrink-0"
+                        className="px-4 py-2 rounded-xl glass-btn-primary text-xs font-black uppercase tracking-widest transition-all shrink-0 shadow-sm"
                     >
                         Top Up Now
                     </button>
@@ -314,18 +332,18 @@ const CustomerWallet = () => {
                 {kpiCards.map((card, idx) => (
                     <div
                         key={idx}
-                        className="bg-[#1C1F26] rounded-[20px] p-5 sm:p-6 border border-[#2D333B] hover:border-[#4B5563] transition-colors min-w-0"
+                        className="glass-panel p-5 sm:p-6 min-w-0 relative overflow-hidden group"
                     >
-                        <div className={`h-11 w-11 rounded-2xl ${card.bgLight} ${card.textLight} flex items-center justify-center border border-white/5 mb-4`}>
+                        <div className={`h-11 w-11 rounded-2xl ${card.iconBg} ${card.iconColor} ${card.borderColor} border flex items-center justify-center mb-4 transition-transform group-hover:scale-105 shadow-sm`}>
                             <card.icon size={22} />
                         </div>
-                        <h3 className="text-[11px] font-black uppercase tracking-widest text-slate-400 mb-1">
+                        <h3 className="text-[11px] font-bold uppercase tracking-wider text-[#486581] mb-1">
                             {card.title}
                         </h3>
-                        <div className="text-[28px] font-black text-white tracking-tighter mb-1">
+                        <div className="text-[28px] font-black text-[#182B36] tracking-tight mb-1">
                             {card.value}
                         </div>
-                        <p className="text-xs font-medium text-slate-400 truncate">{card.subtitle}</p>
+                        <p className="text-xs font-semibold text-[#627D98] truncate">{card.subtitle}</p>
                     </div>
                 ))}
             </div>
@@ -333,19 +351,19 @@ const CustomerWallet = () => {
             {/* Recharge Panel + Category Usage & Deduction Simulator */}
             <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
                 {/* Quick Recharge Selection */}
-                <div className="xl:col-span-5 bg-[#1C1F26] rounded-[20px] border border-[#2D333B] p-5 sm:p-6 space-y-5 min-w-0">
+                <div className="xl:col-span-5 glass-panel p-5 sm:p-6 space-y-5 min-w-0">
                     <div className="flex items-center gap-3">
-                        <div className="h-9 w-9 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center justify-center shrink-0">
+                        <div className="h-9 w-9 rounded-xl bg-emerald-500/12 text-emerald-700 border border-emerald-500/30 flex items-center justify-center shrink-0 shadow-sm">
                             <CreditCard size={18} />
                         </div>
                         <div>
-                            <h2 className="text-[16px] font-bold text-white">Wallet Recharge (Simulated)</h2>
-                            <p className="text-xs text-slate-400">Select a preset or enter custom top-up amount</p>
+                            <h2 className="text-[17px] font-extrabold text-[#182B36]">Wallet Recharge (Simulated)</h2>
+                            <p className="text-xs font-medium text-[#486581]">Select a preset or enter custom top-up amount</p>
                         </div>
                     </div>
 
                     <div className="space-y-3">
-                        <label className="text-[11px] font-black uppercase tracking-widest text-slate-400 block">
+                        <label className="text-[11px] font-bold uppercase tracking-wider text-[#486581] block">
                             Quick Select Amount ({mockWalletConfig.currencyCode})
                         </label>
                         <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
@@ -359,10 +377,10 @@ const CustomerWallet = () => {
                                             setRechargeAmount(String(preset));
                                             setAmountError('');
                                         }}
-                                        className={`py-2.5 px-2 rounded-xl text-xs font-black border transition-colors ${
+                                        className={`py-2.5 px-2 rounded-xl text-xs font-bold transition-all shadow-sm ${
                                             isActive
-                                                ? 'bg-[#8B5CF6] border-[#8B5CF6] text-white'
-                                                : 'bg-[#111318] border-[#2D333B] text-slate-300 hover:border-[#8B5CF6]'
+                                                ? 'bg-[#0085F5] text-white shadow-[0_4px_16px_rgba(0,133,245,0.25)]'
+                                                : 'glass-btn-secondary text-[#182B36]'
                                         }`}
                                     >
                                         {mockWalletConfig.currencySymbol}{preset}
@@ -374,7 +392,7 @@ const CustomerWallet = () => {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div className="space-y-1.5">
-                            <label htmlFor="custom-recharge-amount" className="text-[11px] font-black uppercase tracking-widest text-slate-400 block">
+                            <label htmlFor="custom-recharge-amount" className="text-[11px] font-bold uppercase tracking-wider text-[#486581] block">
                                 Custom Amount ({mockWalletConfig.currencyCode})
                             </label>
                             <input
@@ -389,19 +407,19 @@ const CustomerWallet = () => {
                                     setAmountError('');
                                 }}
                                 placeholder="Enter amount"
-                                className="w-full min-h-[42px] bg-[#111318] border border-[#2D333B] rounded-xl px-3.5 py-2 text-sm font-bold text-white focus:outline-none focus:border-[#8B5CF6]"
+                                className="w-full min-h-[42px] glass-input rounded-xl px-3.5 py-2 text-sm font-bold text-[#182B36]"
                             />
                         </div>
 
                         <div className="space-y-1.5">
-                            <label htmlFor="wallet-payment-method" className="text-[11px] font-black uppercase tracking-widest text-slate-400 block">
+                            <label htmlFor="wallet-payment-method" className="text-[11px] font-bold uppercase tracking-wider text-[#486581] block">
                                 Dummy Payment Method
                             </label>
                             <select
                                 id="wallet-payment-method"
                                 value={paymentMethod}
                                 onChange={(e) => setPaymentMethod(e.target.value)}
-                                className="w-full min-h-[42px] bg-[#111318] border border-[#2D333B] rounded-xl px-3 py-2 text-xs font-semibold text-white focus:outline-none focus:border-[#8B5CF6] cursor-pointer"
+                                className="w-full min-h-[42px] glass-input rounded-xl px-3 py-2 text-xs font-bold text-[#182B36] cursor-pointer"
                             >
                                 {mockPaymentMethods.map((pm) => (
                                     <option key={pm.id} value={pm.shortLabel}>
@@ -413,33 +431,33 @@ const CustomerWallet = () => {
                     </div>
 
                     {amountError && (
-                        <p className="text-xs font-semibold text-rose-400">{amountError}</p>
+                        <p className="text-xs font-semibold text-rose-600">{amountError}</p>
                     )}
 
                     <button
                         type="button"
                         onClick={openPaymentModal}
-                        className="w-full min-h-[44px] py-2.5 px-5 rounded-xl bg-[#8B5CF6] hover:bg-[#7C3AED] text-white text-xs font-black uppercase tracking-widest flex items-center justify-center gap-2 transition-colors"
+                        className="w-full min-h-[44px] py-2.5 px-5 rounded-xl glass-btn-primary text-xs font-black uppercase tracking-widest flex items-center justify-center gap-2 transition-all shadow-md"
                     >
                         <PlusCircle size={16} />
                         <span>Proceed to Simulated Payment</span>
                     </button>
 
-                    <p className="text-[11px] text-slate-400 bg-[#111318] border border-[#2D333B] rounded-xl p-3">
+                    <p className="text-[11px] font-medium text-[#486581] glass-panel-subtle p-3 rounded-xl">
                         {mockWalletConfig.pricingDisclaimer} No real card charge or payment gateway call occurs.
                     </p>
                 </div>
 
                 {/* Category Pricing & Message Usage Breakdown */}
-                <div className="xl:col-span-7 bg-[#1C1F26] rounded-[20px] border border-[#2D333B] p-5 sm:p-6 space-y-5 min-w-0">
+                <div className="xl:col-span-7 glass-panel p-5 sm:p-6 space-y-5 min-w-0">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                            <h2 className="text-[16px] font-bold text-white">Message Pricing & Usage Breakdown</h2>
-                            <p className="text-xs text-slate-400">
+                            <h2 className="text-[17px] font-extrabold text-[#182B36]">Message Pricing & Usage Breakdown</h2>
+                            <p className="text-xs font-medium text-[#486581]">
                                 Configurable category rates and {customer.companyName} usage deductions
                             </p>
                         </div>
-                        <span className="text-[10px] font-black uppercase tracking-widest px-2.5 py-1 rounded-lg bg-[#111318] border border-[#2D333B] text-slate-300">
+                        <span className="text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-xl glass-pill text-[#486581]">
                             {mockWalletConfig.currencyCode} Rates
                         </span>
                     </div>
@@ -449,28 +467,28 @@ const CustomerWallet = () => {
                         {summary.categoryBreakdown.map((cat) => (
                             <div
                                 key={cat.category}
-                                className="p-4 rounded-xl bg-[#111318] border border-[#2D333B] flex flex-col justify-between gap-3"
+                                className="p-4 rounded-xl glass-panel-subtle flex flex-col justify-between gap-3 shadow-sm"
                             >
                                 <div className="flex items-start justify-between gap-2">
                                     <div>
                                         <span className={`inline-block px-2.5 py-0.5 rounded-md text-[10px] font-black uppercase tracking-widest border ${CATEGORY_COLORS[cat.badgeColor] || CATEGORY_COLORS.purple}`}>
                                             {cat.category}
                                         </span>
-                                        <p className="text-[11px] text-slate-400 mt-1.5 leading-snug">
+                                        <p className="text-[11px] font-medium text-[#486581] mt-1.5 leading-snug">
                                             {cat.description}
                                         </p>
                                     </div>
                                     <div className="text-right shrink-0">
-                                        <p className="text-sm font-black text-white">{formatUnitPrice(cat.unitPrice)}</p>
-                                        <p className="text-[10px] text-slate-500">per msg</p>
+                                        <p className="text-sm font-black text-[#182B36]">{formatUnitPrice(cat.unitPrice)}</p>
+                                        <p className="text-[10px] font-semibold text-[#627D98]">per msg</p>
                                     </div>
                                 </div>
-                                <div className="pt-2.5 border-t border-[#2D333B]/60 flex items-center justify-between text-xs">
-                                    <span className="text-slate-400">
-                                        Sent: <strong className="text-white">{cat.quantity.toLocaleString()}</strong>
+                                <div className="pt-2.5 border-t border-sky-100 flex items-center justify-between text-xs">
+                                    <span className="text-[#486581] font-medium">
+                                        Sent: <strong className="text-[#182B36] font-bold">{cat.quantity.toLocaleString()}</strong>
                                     </span>
-                                    <span className="text-slate-400">
-                                        Deducted: <strong className="text-amber-300">{formatCurrency(cat.totalCost)}</strong>
+                                    <span className="text-[#486581] font-medium">
+                                        Deducted: <strong className="text-amber-700 font-bold">{formatCurrency(cat.totalCost)}</strong>
                                     </span>
                                 </div>
                             </div>
@@ -480,16 +498,16 @@ const CustomerWallet = () => {
                     {/* Simulate Message Deduction Calculator */}
                     <form
                         onSubmit={handleSimulateDeduction}
-                        className="p-4 rounded-xl bg-[#16181D] border border-[#2D333B] space-y-3"
+                        className="p-4 rounded-xl glass-panel-subtle space-y-3 shadow-sm"
                     >
                         <div className="flex items-center justify-between gap-2">
                             <div className="flex items-center gap-2">
-                                <Calculator size={16} className="text-[#8B5CF6]" />
-                                <h3 className="text-xs font-black uppercase tracking-widest text-white">
+                                <Calculator size={16} className="text-[#0085F5]" />
+                                <h3 className="text-xs font-black uppercase tracking-widest text-[#182B36]">
                                     Simulate Usage Deduction (Frontend Demo)
                                 </h3>
                             </div>
-                            <span className={`text-xs font-black ${isInsufficientForSimulation ? 'text-rose-400' : 'text-emerald-400'}`}>
+                            <span className={`text-xs font-black ${isInsufficientForSimulation ? 'text-rose-600' : 'text-emerald-700'}`}>
                                 Est. Deduction: {formatCurrency(estimatedDeduction)}
                             </span>
                         </div>
@@ -502,7 +520,7 @@ const CustomerWallet = () => {
                                     setSimCategory(e.target.value);
                                     setSimFeedback(null);
                                 }}
-                                className="sm:col-span-4 min-h-[40px] bg-[#111318] border border-[#2D333B] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#8B5CF6]"
+                                className="sm:col-span-4 min-h-[40px] glass-input rounded-xl px-3 py-2 text-xs font-bold text-[#182B36]"
                             >
                                 {Object.keys(mockMessagePricing).map((cat) => (
                                     <option key={cat} value={cat}>
@@ -520,7 +538,7 @@ const CustomerWallet = () => {
                                     setSimFeedback(null);
                                 }}
                                 placeholder="Quantity"
-                                className="sm:col-span-3 min-h-[40px] bg-[#111318] border border-[#2D333B] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#8B5CF6]"
+                                className="sm:col-span-3 min-h-[40px] glass-input rounded-xl px-3 py-2 text-xs font-bold text-[#182B36]"
                             />
                             <input
                                 type="text"
@@ -528,12 +546,12 @@ const CustomerWallet = () => {
                                 value={simNote}
                                 onChange={(e) => setSimNote(e.target.value)}
                                 placeholder="Campaign note (optional)"
-                                className="sm:col-span-5 min-h-[40px] bg-[#111318] border border-[#2D333B] rounded-xl px-3 py-2 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-[#8B5CF6]"
+                                className="sm:col-span-5 min-h-[40px] glass-input rounded-xl px-3 py-2 text-xs font-medium text-[#182B36]"
                             />
                         </div>
 
                         {isInsufficientForSimulation && parsedSimQty > 0 && (
-                            <p className="text-xs font-semibold text-rose-400">
+                            <p className="text-xs font-semibold text-rose-600">
                                 Insufficient wallet balance: estimated deduction ({formatCurrency(estimatedDeduction)}) exceeds available balance ({formatCurrency(customer.walletBalance)}).
                             </p>
                         )}
@@ -543,157 +561,172 @@ const CustomerWallet = () => {
                                 role="status"
                                 className={`p-3 rounded-xl text-xs font-semibold border ${
                                     simFeedback.type === 'success'
-                                        ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
-                                        : 'bg-rose-500/10 border-rose-500/30 text-rose-300'
+                                        ? 'bg-emerald-500/12 border-emerald-500/30 text-emerald-800'
+                                        : 'bg-rose-500/12 border-rose-500/30 text-rose-800'
                                 }`}
                             >
                                 {simFeedback.message}
                             </div>
                         )}
 
-                        <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                            <span className="text-[11px] text-slate-400">
-                                {parsedSimQty.toLocaleString()} msgs × {formatUnitPrice(activeUnitPrice)} = {formatCurrency(estimatedDeduction)}
-                            </span>
-                            <button
-                                type="submit"
-                                className="inline-flex items-center gap-2 min-h-[38px] px-4 py-2 rounded-xl bg-[#1C1F26] border border-[#2D333B] hover:border-[#8B5CF6] text-xs font-bold text-white transition-colors"
-                            >
-                                <Send size={13} />
-                                <span>Simulate Deduction</span>
-                            </button>
-                        </div>
+                        <button
+                            type="submit"
+                            disabled={isInsufficientForSimulation || parsedSimQty <= 0}
+                            className="w-full min-h-[40px] py-2 px-4 rounded-xl glass-btn-secondary text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 disabled:opacity-50 transition-all shadow-sm"
+                        >
+                            <Send size={14} />
+                            <span>Apply Simulated Usage Deduction</span>
+                        </button>
                     </form>
                 </div>
             </div>
 
-            {/* Transaction History Table */}
+            {/* Transaction Ledger Panel */}
             <WalletTransactionsPanel
                 transactions={summary.transactions}
                 customers={customers}
                 showCustomerColumn={false}
                 title={`${customer.companyName} — Transaction History`}
-                subtitle="Search or filter recharges, simulated message usage deductions, and billing credits"
+                subtitle="Filter workspace wallet charges, broadcast deductions, and simulated top-ups"
                 onSelectInvoice={(txn) => setStatementModal({ open: true, transaction: txn })}
+                pageSize={6}
             />
 
-            {/* Simulated Payment Modal */}
+            {/* Simulated Payment Gateway Modal */}
             {isPaymentModalOpen && (
                 <div
                     role="dialog"
                     aria-modal="true"
-                    aria-label="Simulated Wallet Payment"
-                    className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+                    aria-label="Simulated Payment Gateway Checkout"
+                    className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-md animate-in fade-in duration-200"
                 >
-                    <div className="bg-[#1C1F26] border border-[#2D333B] rounded-3xl w-full max-w-md overflow-hidden shadow-2xl text-white">
-                        <div className="p-5 sm:p-6 border-b border-[#2D333B] bg-[#16181D] flex items-center justify-between">
-                            <div>
-                                <h3 className="text-lg font-bold text-white">Simulated Payment Gateway</h3>
-                                <p className="text-xs text-slate-400">Frontend demo checkout for {customer.companyName}</p>
+                    <div className="glass-modal-dialog rounded-3xl w-full max-w-lg overflow-hidden shadow-2xl flex flex-col">
+                        <div className="p-6 border-b border-sky-100/70 bg-[#EEF7FE]/60 flex items-center justify-between">
+                            <div className="flex items-center gap-3">
+                                <div className="h-10 w-10 rounded-xl bg-[#0085F5]/10 text-[#0085F5] border border-[#0085F5]/25 flex items-center justify-center shadow-sm">
+                                    <CreditCard size={20} />
+                                </div>
+                                <div>
+                                    <h3 className="text-base font-extrabold text-[#182B36]">Simulated Payment Gateway</h3>
+                                    <p className="text-xs font-semibold text-[#486581]">
+                                        Frontend demo checkout for {customer.companyName}
+                                    </p>
+                                </div>
                             </div>
                             <button
                                 type="button"
                                 onClick={() => setIsPaymentModalOpen(false)}
                                 aria-label="Close payment modal"
-                                className="h-9 w-9 rounded-xl bg-[#111318] border border-[#2D333B] flex items-center justify-center text-slate-400 hover:text-white"
+                                className="h-9 w-9 rounded-xl glass-pill text-[#486581] hover:text-[#182B36] flex items-center justify-center transition-all shadow-sm"
                             >
                                 <X size={18} />
                             </button>
                         </div>
 
-                        <div className="p-5 sm:p-6 space-y-4">
-                            <div className="p-4 rounded-2xl bg-[#111318] border border-[#2D333B] space-y-2">
-                                <div className="flex justify-between text-xs text-slate-400">
-                                    <span>Recharge Amount</span>
-                                    <span className="font-black text-lg text-white">{formatCurrency(parsedRecharge)}</span>
-                                </div>
-                                <div className="flex justify-between text-xs text-slate-400">
-                                    <span>Payment Method</span>
-                                    <span className="font-semibold text-slate-200">{paymentMethod}</span>
-                                </div>
-                                <div className="flex justify-between text-xs text-slate-400">
-                                    <span>Current Balance</span>
-                                    <span className="font-semibold text-slate-200">{formatCurrency(customer.walletBalance)}</span>
-                                </div>
-                            </div>
-
-                            <div className="space-y-2">
-                                <label className="text-[11px] font-black uppercase tracking-widest text-slate-400 block">
-                                    Simulation Outcome
-                                </label>
-                                <div className="grid grid-cols-2 gap-2">
-                                    <button
-                                        type="button"
-                                        onClick={() => setSimulateOutcome('success')}
-                                        className={`py-2.5 px-3 rounded-xl text-xs font-bold border transition-colors ${
-                                            simulateOutcome === 'success'
-                                                ? 'bg-emerald-500/15 border-emerald-500 text-emerald-300'
-                                                : 'bg-[#111318] border-[#2D333B] text-slate-400 hover:text-white'
-                                        }`}
-                                    >
-                                        Simulate Success
-                                    </button>
-                                    <button
-                                        type="button"
-                                        onClick={() => setSimulateOutcome('failure')}
-                                        className={`py-2.5 px-3 rounded-xl text-xs font-bold border transition-colors ${
-                                            simulateOutcome === 'failure'
-                                                ? 'bg-rose-500/15 border-rose-500 text-rose-300'
-                                                : 'bg-[#111318] border-[#2D333B] text-slate-400 hover:text-white'
-                                        }`}
-                                    >
-                                        Simulate Failure
-                                    </button>
-                                </div>
-                            </div>
-
-                            {paymentResult && (
+                        <div className="p-6 space-y-4">
+                            {paymentResult ? (
                                 <div
-                                    role="status"
-                                    className={`p-3.5 rounded-2xl border text-xs space-y-1 ${
+                                    className={`p-5 rounded-2xl border text-center space-y-3 ${
                                         paymentResult.ok
-                                            ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
-                                            : 'bg-rose-500/10 border-rose-500/30 text-rose-300'
+                                            ? 'bg-emerald-500/12 border-emerald-500/30 text-emerald-800'
+                                            : 'bg-rose-500/12 border-rose-500/30 text-rose-800'
                                     }`}
                                 >
-                                    <div className="flex items-center gap-2 font-bold">
-                                        {paymentResult.ok ? <CheckCircle2 size={15} /> : <AlertCircle size={15} />}
-                                        <span>{paymentResult.title}</span>
+                                    <div className="w-12 h-12 rounded-full mx-auto flex items-center justify-center bg-white shadow-sm">
+                                        {paymentResult.ok ? (
+                                            <CheckCircle2 size={26} className="text-emerald-600" />
+                                        ) : (
+                                            <AlertCircle size={26} className="text-rose-600" />
+                                        )}
                                     </div>
-                                    <p className="opacity-90">{paymentResult.message}</p>
+                                    <h4 className="text-base font-bold">{paymentResult.title}</h4>
+                                    <p className="text-xs font-semibold leading-relaxed">{paymentResult.message}</p>
+                                    {paymentResult.invoiceNumber && (
+                                        <p className="text-xs font-mono font-bold text-slate-700">
+                                            Reference: {paymentResult.invoiceNumber}
+                                        </p>
+                                    )}
                                 </div>
-                            )}
+                            ) : (
+                                <>
+                                    <div className="p-4 rounded-2xl glass-panel-subtle space-y-3">
+                                        <div className="flex justify-between items-center text-xs">
+                                            <span className="text-[#486581] font-semibold">Recharge Amount</span>
+                                            <span className="text-lg font-black text-[#182B36]">
+                                                {formatCurrency(parsedRecharge)}
+                                            </span>
+                                        </div>
+                                        <div className="flex justify-between items-center text-xs">
+                                            <span className="text-[#486581] font-semibold">Payment Method</span>
+                                            <span className="font-bold text-[#0085F5]">{paymentMethod}</span>
+                                        </div>
+                                        <div className="flex justify-between items-center text-xs pt-2 border-t border-sky-100">
+                                            <span className="text-[#486581] font-semibold">Current Balance</span>
+                                            <span className="font-bold text-[#182B36]">
+                                                {formatCurrency(customer.walletBalance)}
+                                            </span>
+                                        </div>
+                                    </div>
 
-                            <div className="flex gap-3 pt-2">
-                                <button
-                                    type="button"
-                                    onClick={() => setIsPaymentModalOpen(false)}
-                                    className="flex-1 min-h-[42px] py-2.5 rounded-xl bg-[#111318] border border-[#2D333B] text-xs font-bold text-slate-300 hover:text-white"
-                                >
-                                    {paymentResult?.ok ? 'Done' : 'Cancel'}
-                                </button>
+                                    {/* Simulation Toggles */}
+                                    <div className="space-y-2">
+                                        <label className="text-[11px] font-bold uppercase tracking-wider text-[#486581] block">
+                                            Simulation Outcome
+                                        </label>
+                                        <div className="grid grid-cols-2 gap-2">
+                                            <button
+                                                type="button"
+                                                onClick={() => setSimulateOutcome('success')}
+                                                className={`py-2 px-3 rounded-xl text-xs font-bold border transition-all ${
+                                                    simulateOutcome === 'success'
+                                                        ? 'bg-emerald-500/15 border-emerald-500 text-emerald-800 shadow-sm'
+                                                        : 'glass-btn-secondary text-[#486581]'
+                                                }`}
+                                            >
+                                                Simulate Success
+                                            </button>
+                                            <button
+                                                type="button"
+                                                onClick={() => setSimulateOutcome('failure')}
+                                                className={`py-2 px-3 rounded-xl text-xs font-bold border transition-all ${
+                                                    simulateOutcome === 'failure'
+                                                        ? 'bg-rose-500/15 border-rose-500 text-rose-800 shadow-sm'
+                                                        : 'glass-btn-secondary text-[#486581]'
+                                                }`}
+                                            >
+                                                Simulate Failure
+                                            </button>
+                                        </div>
+                                    </div>
+                                </>
+                            )}
+                        </div>
+
+                        <div className="p-6 pt-3 border-t border-sky-100/70 bg-[#EEF7FE]/40 flex items-center justify-end gap-3">
+                            <button
+                                type="button"
+                                onClick={() => setIsPaymentModalOpen(false)}
+                                className="px-5 py-2.5 rounded-xl glass-btn-secondary text-xs font-bold uppercase tracking-wider"
+                            >
+                                {paymentResult ? 'Close' : 'Cancel'}
+                            </button>
+                            {!paymentResult && (
                                 <button
                                     type="button"
                                     disabled={isProcessingPayment}
                                     onClick={handleSimulatedPayment}
-                                    className="flex-[2] min-h-[42px] py-2.5 rounded-xl bg-[#8B5CF6] hover:bg-[#7C3AED] text-xs font-black uppercase tracking-widest text-white flex items-center justify-center gap-2 disabled:opacity-50"
+                                    className="px-6 py-2.5 rounded-xl glass-btn-primary text-xs font-black uppercase tracking-widest flex items-center gap-2 shadow-md disabled:opacity-50"
                                 >
-                                    {isProcessingPayment ? (
-                                        <>
-                                            <Loader2 size={15} className="animate-spin" />
-                                            <span>Processing...</span>
-                                        </>
-                                    ) : (
-                                        <span>Confirm Simulated Pay</span>
-                                    )}
+                                    {isProcessingPayment && <Loader2 size={14} className="animate-spin" />}
+                                    <span>Confirm Simulated Pay</span>
                                 </button>
-                            </div>
+                            )}
                         </div>
                     </div>
                 </div>
             )}
 
-            {/* Statement & Invoice Preview Modal */}
+            {/* Statement / Invoice Preview Modal */}
             <BillingStatementModal
                 isOpen={statementModal.open}
                 onClose={() => setStatementModal({ open: false, transaction: null })}

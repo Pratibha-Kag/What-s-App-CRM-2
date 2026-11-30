@@ -675,12 +675,12 @@ const GoogleScraper = () => {
                                 <button
                                     onClick={handleTestConnection}
                                     disabled={isTestingConnection}
-                                    className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-[#2D333B] hover:bg-[#383F4A] text-white transition disabled:opacity-50"
+                                    className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold glass-btn-secondary bg-white/80 hover:bg-white text-[#182B36] border border-white/90 shadow-sm transition disabled:opacity-50"
                                 >
                                     {isTestingConnection ? (
-                                        <Loader2 className="w-3.5 h-3.5 animate-spin text-blue-400" />
+                                        <Loader2 className="w-3.5 h-3.5 animate-spin text-[#0085F5]" />
                                     ) : (
-                                        <RefreshCw className="w-3.5 h-3.5 text-blue-400" />
+                                        <RefreshCw className="w-3.5 h-3.5 text-[#0085F5]" />
                                     )}
                                     <span>Test Connection</span>
                                 </button>
@@ -915,9 +915,9 @@ const GoogleScraper = () => {
                         <button
                             onClick={handleResetFilters}
                             disabled={isScraping}
-                            className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-[#2D333B] hover:bg-[#383F4A] text-gray-300 transition disabled:opacity-40"
+                            className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold glass-btn-secondary bg-white/80 hover:bg-white text-[#182B36] border border-white/90 shadow-sm transition disabled:opacity-40"
                         >
-                            <RotateCcw className="w-3.5 h-3.5 text-gray-400" />
+                            <RotateCcw className="w-3.5 h-3.5 text-[#486581]" />
                             <span>Reset</span>
                         </button>
                     </div>
@@ -1084,9 +1084,9 @@ const GoogleScraper = () => {
 
                             <button
                                 onClick={handleExportCsv}
-                                className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-[#2D333B] hover:bg-[#383F4A] text-white transition"
+                                className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold glass-btn-secondary bg-white/80 hover:bg-white text-[#182B36] border border-white/90 shadow-sm transition"
                             >
-                                <Download className="w-3.5 h-3.5 text-emerald-400" />
+                                <Download className="w-3.5 h-3.5 text-emerald-600" />
                                 <span>Export CSV</span>
                             </button>
 
