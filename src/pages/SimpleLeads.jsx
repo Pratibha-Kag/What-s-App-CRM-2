@@ -9,14 +9,15 @@ import {
     Download,
     Phone,
     Mail,
-    GraduationCap,
-    Calendar,
-    ChevronDown,
-    Bot,
+    CheckCircle2,
+    Briefcase,
     Globe,
     Table2,
     Building2,
     AlertCircle,
+    Bot,
+    Calendar,
+    ChevronDown,
 } from 'lucide-react';
 import { FaWhatsapp, FaFacebook, FaGoogle } from 'react-icons/fa';
 import { mockUsers } from '../mock/mockData';
@@ -102,8 +103,8 @@ const AdvancedLeadModal = ({
         phone: lead?.phone || '',
         email: lead?.email || '',
         country: lead?.country || lead?.interested_country || '',
-        qualification: lead?.qualification || lead?.academic_background || '',
-        ielts_score: lead?.ielts_score || '',
+        companyName: lead?.companyName || lead?.organization || '',
+        consentStatus: lead?.consentStatus || 'Opted In',
         source: lead?.source || 'WhatsApp',
         customerId: lead?.customerId || defaultCustomerId,
     });
@@ -247,35 +248,67 @@ const AdvancedLeadModal = ({
                                 </div>
                             </div>
 
-                            {/* Academics & Country */}
+                            {/* Organization, Region & Consent */}
                             <div className="space-y-4 bg-[#1C1F26] p-6 rounded-3xl border border-[#2D333B]">
                                 <div className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-emerald-400 mb-2">
-                                    <GraduationCap size={14} /> Academic Profile
+                                    <Building2 size={14} /> Organization & Consent Status
                                 </div>
-                                {[
-                                    { label: 'Interested Country', name: 'country', type: 'text', icon: <Globe size={14} /> },
-                                    { label: 'Qualification', name: 'qualification', type: 'text', icon: <GraduationCap size={14} /> },
-                                    { label: 'IELTS Score', name: 'ielts_score', type: 'text', icon: <FileEdit size={14} /> },
-                                ].map((field) => (
-                                    <div key={field.name}>
-                                        <label htmlFor={`lead-${field.name}`} className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5 ml-1">
-                                            {field.label}
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label htmlFor="lead-companyName" className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5 ml-1">
+                                            Company / Organization
                                         </label>
                                         <div className="relative">
                                             <div className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500">
-                                                {field.icon}
+                                                <Building2 size={14} />
                                             </div>
                                             <input
-                                                id={`lead-${field.name}`}
-                                                type={field.type}
-                                                name={field.name}
-                                                value={formData[field.name]}
+                                                id="lead-companyName"
+                                                type="text"
+                                                name="companyName"
+                                                value={formData.companyName}
                                                 onChange={handleChange}
+                                                placeholder="e.g. Apex Digital Ltd"
                                                 className="w-full pl-10 pr-4 py-2.5 bg-[#111318] border border-[#2D333B] rounded-xl text-sm font-medium text-white focus:outline-none focus:border-emerald-500 transition-all"
                                             />
                                         </div>
                                     </div>
-                                ))}
+                                    <div>
+                                        <label htmlFor="lead-country" className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5 ml-1">
+                                            Country / Region
+                                        </label>
+                                        <div className="relative">
+                                            <div className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500">
+                                                <Globe size={14} />
+                                            </div>
+                                            <input
+                                                id="lead-country"
+                                                type="text"
+                                                name="country"
+                                                value={formData.country}
+                                                onChange={handleChange}
+                                                placeholder="e.g. United Kingdom"
+                                                className="w-full pl-10 pr-4 py-2.5 bg-[#111318] border border-[#2D333B] rounded-xl text-sm font-medium text-white focus:outline-none focus:border-emerald-500 transition-all"
+                                            />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label htmlFor="lead-consentStatus" className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5 ml-1">
+                                        WhatsApp / Messaging Consent Status
+                                    </label>
+                                    <select
+                                        id="lead-consentStatus"
+                                        name="consentStatus"
+                                        value={formData.consentStatus}
+                                        onChange={handleChange}
+                                        className="w-full px-4 py-2.5 bg-[#111318] border border-[#2D333B] rounded-xl text-sm font-medium text-white focus:outline-none focus:border-emerald-500 transition-all"
+                                    >
+                                        <option value="Opted In">Opted In (Verified WhatsApp Consent)</option>
+                                        <option value="Consent Pending">Consent Pending (Double Opt-In Sent)</option>
+                                        <option value="Opted Out">Opted Out (STOP Received / Do Not Contact)</option>
+                                    </select>
+                                </div>
                             </div>
                         </form>
                     </div>
@@ -305,6 +338,7 @@ const AdvancedLeadModal = ({
 const SimpleLeads = () => {
     const {
         role,
+        user,
         selectedAccount,
         customers,
         leads,
@@ -314,8 +348,10 @@ const SimpleLeads = () => {
         mergeDuplicateLead,
     } = useAppStore();
 
-    const isSuperAdmin = normalizeRoleKey(role) === 'SUPER_ADMIN';
-    const isCustomerAdmin = ['ADMIN', 'CUSTOMER_ADMIN'].includes(normalizeRoleKey(role));
+    const normalizedRole = normalizeRoleKey(role);
+    const isSuperAdmin = normalizedRole === 'SUPER_ADMIN';
+    const isCustomerAdmin = ['ADMIN', 'CUSTOMER_ADMIN'].includes(normalizedRole);
+    const isAgent = normalizedRole === 'AGENT';
     const defaultCustomerId =
         selectedAccount?.id && selectedAccount.id !== 'platform'
             ? selectedAccount.id
@@ -339,8 +375,31 @@ const SimpleLeads = () => {
     const filteredLeads = useMemo(() => {
         return leads.filter((l) => {
             if (activeCustomerScope !== 'All' && l.customerId !== activeCustomerScope) return false;
+
+            // Tenant Isolation & Agent Access Restrictions
+            if (isAgent) {
+                const currentAgentId = user?.id || 'usr-007';
+                const currentAgentName = (user?.name || 'Michael Chang').toLowerCase();
+                const isAssignedToAgent = 
+                    l.assigned_to === currentAgentId || 
+                    (l.assigned_name && l.assigned_name.toLowerCase() === currentAgentName);
+                const isUnassigned = !l.assigned_to || l.assigned_to === '' || l.assigned_name === 'System Handled';
+
+                if (filterAssigned === 'mine') {
+                    if (!isAssignedToAgent) return false;
+                } else if (filterAssigned === 'unassigned') {
+                    if (!isUnassigned) return false;
+                } else if (filterAssigned) {
+                    if (l.assigned_to !== filterAssigned) return false;
+                } else {
+                    // Agent can only see leads assigned to them + unassigned leads for triage
+                    if (!isAssignedToAgent && !isUnassigned) return false;
+                }
+            } else if (filterAssigned && l.assigned_to !== filterAssigned) {
+                return false;
+            }
+
             if (filterStage && l.stage !== filterStage) return false;
-            if (filterAssigned && l.assigned_to !== filterAssigned) return false;
             if (filterSource && String(l.source || '').toLowerCase() !== filterSource.toLowerCase()) return false;
             if (searchTerm) {
                 const query = searchTerm.toLowerCase();
@@ -353,7 +412,7 @@ const SimpleLeads = () => {
             }
             return true;
         });
-    }, [leads, activeCustomerScope, filterStage, filterAssigned, filterSource, searchTerm]);
+    }, [leads, activeCustomerScope, isAgent, user, filterStage, filterAssigned, filterSource, searchTerm]);
 
     const handleStageChange = (id, newStage) => {
         updateCrmLead(id, { stage: newStage });
@@ -412,8 +471,8 @@ const SimpleLeads = () => {
                 'Source',
                 'Stage',
                 'Assigned To',
-                'Qualification',
-                'IELTS Score',
+                'Organization',
+                'Consent Status',
                 'Received At',
             ],
             filteredLeads.map((lead) => [
@@ -426,8 +485,8 @@ const SimpleLeads = () => {
                 lead.source,
                 lead.stage,
                 lead.assigned_name || lead.assigned_to || 'System Handled',
-                lead.qualification || lead.academic_background || '',
-                lead.ielts_score || '',
+                lead.companyName || lead.organization || '-',
+                lead.consentStatus || 'Opted In',
                 lead.created_at ? new Date(lead.created_at).toLocaleString() : '',
             ]),
             `Leads_Export_${new Date().toISOString().split('T')[0]}.csv`
@@ -488,10 +547,12 @@ const SimpleLeads = () => {
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
                 <div>
                     <h1 className="text-[24px] sm:text-[28px] font-black text-white tracking-tight mb-1">
-                        Global Directory
+                        {isAgent ? 'Assigned Leads Directory' : 'Global Directory'}
                     </h1>
                     <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">
-                        {isCustomerAdmin && selectedAccount?.companyName
+                        {isAgent
+                            ? 'Manage your assigned leads, triage inquiries & customer follow-ups'
+                            : isCustomerAdmin && selectedAccount?.companyName
                             ? `${selectedAccount.companyName} — Incoming Leads, Routing & Conversions`
                             : 'Manage and route incoming lead intelligence across workspaces'}
                     </p>
@@ -500,7 +561,17 @@ const SimpleLeads = () => {
                 <div className="flex flex-wrap items-center gap-3">
                     <button
                         type="button"
-                        onClick={() => setEditingLead({ customerId: defaultCustomerId })}
+                        onClick={() =>
+                            setEditingLead({
+                                customerId: defaultCustomerId,
+                                ...(isAgent
+                                    ? {
+                                          assigned_to: user?.id || 'usr-007',
+                                          assigned_name: user?.name || 'Michael Chang',
+                                      }
+                                    : {}),
+                            })
+                        }
                         className="h-11 px-5 bg-[#8B5CF6] hover:bg-[#7C3AED] text-white rounded-xl text-xs font-black uppercase tracking-widest shadow-lg transition-all flex items-center gap-2"
                     >
                         <UserPlus size={16} /> Add Lead
@@ -582,12 +653,22 @@ const SimpleLeads = () => {
                             onChange={(e) => setFilterAssigned(e.target.value)}
                             className="appearance-none pl-3.5 pr-9 py-2.5 bg-[#111318] border border-[#2D333B] rounded-xl text-xs font-bold text-white outline-none focus:border-[#8B5CF6] cursor-pointer"
                         >
-                            <option value="">All Agents</option>
-                            {counselors.map((c) => (
-                                <option key={c.id} value={c.id}>
-                                    {c.name}
-                                </option>
-                            ))}
+                            {isAgent ? (
+                                <>
+                                    <option value="">Assigned &amp; Triage</option>
+                                    <option value="mine">My Assigned Leads</option>
+                                    <option value="unassigned">Unassigned Triage</option>
+                                </>
+                            ) : (
+                                <>
+                                    <option value="">All Agents</option>
+                                    {counselors.map((c) => (
+                                        <option key={c.id} value={c.id}>
+                                            {c.name}
+                                        </option>
+                                    ))}
+                                </>
+                            )}
                         </select>
                         <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
                     </div>
@@ -612,7 +693,7 @@ const SimpleLeads = () => {
                     <table className="w-full text-left border-collapse whitespace-nowrap min-w-[920px]">
                         <thead className="bg-[#16181D] border-b border-[#2D333B]">
                             <tr>
-                                {['Lead / Source / Received', 'Contact Info', 'Customer & Academic', 'Current Stage', 'Assigned To', ''].map((head, i) => (
+                                {['Lead / Source / Received', 'Contact Info', 'Organization & Consent', 'Current Stage', 'Assigned To', ''].map((head, i) => (
                                     <th key={i} className="py-4 px-5 text-[10px] font-black text-slate-400 uppercase tracking-widest">
                                         {head}
                                     </th>
@@ -664,8 +745,18 @@ const SimpleLeads = () => {
                                                 <Building2 size={12} />
                                                 <span>{lead.companyName || 'Apex Digital Solutions'}</span>
                                             </div>
-                                            <div className="text-slate-400">
-                                                {lead.qualification || lead.academic_background || '-'} • {lead.country || lead.interested_country || '-'}
+                                            <div className="flex items-center gap-2 text-slate-400">
+                                                <span>{lead.country || 'Global'}</span>
+                                                <span className="text-slate-600">•</span>
+                                                <span className={`inline-flex items-center gap-1 text-[10px] font-bold px-1.5 py-0.5 rounded ${
+                                                    lead.consentStatus === 'Opted Out'
+                                                        ? 'bg-rose-500/10 text-rose-400 border border-rose-500/20'
+                                                        : lead.consentStatus === 'Consent Pending'
+                                                        ? 'bg-amber-500/10 text-amber-400 border border-amber-500/20'
+                                                        : 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
+                                                }`}>
+                                                    {lead.consentStatus || 'Opted In'}
+                                                </span>
                                             </div>
                                         </div>
                                     </td>
@@ -722,7 +813,7 @@ const SimpleLeads = () => {
                                                 <ChevronDown size={14} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
                                             </div>
                                         ) : (
-                                            <div className="text-xs font-semibold text-[#182B36] flex items-center gap-2">
+                                            <div className="text-xs font-semibold text-slate-200 flex items-center gap-2">
                                                 <div className="w-2 h-2 rounded-full bg-emerald-400" />
                                                 {lead.assigned_name || 'System Handled'}
                                             </div>

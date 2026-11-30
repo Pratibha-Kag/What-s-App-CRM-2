@@ -178,6 +178,36 @@ const TemplatesLibrary = () => {
                     </div>
                 </div>
 
+                {/* WA-1: Phone Quality Rating & 24h Messaging Tier Banner */}
+                <div className="bg-[#16181D] border border-[#2D333B] p-4 rounded-2xl flex flex-wrap items-center justify-between gap-4 text-xs">
+                    <div className="flex flex-wrap items-center gap-4">
+                        <div className="flex items-center gap-2">
+                            <span className="text-slate-400 font-semibold">Phone Quality Rating:</span>
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/25">
+                                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                                High (Green)
+                            </span>
+                        </div>
+                        <div className="hidden sm:block text-slate-600">•</div>
+                        <div className="flex items-center gap-2">
+                            <span className="text-slate-400 font-semibold">Messaging Tier Limit:</span>
+                            <span className="px-2.5 py-1 rounded-lg font-mono font-bold bg-sky-500/10 text-sky-400 border border-sky-500/25">
+                                Tier 2 (10,000 / 24h rolling)
+                            </span>
+                        </div>
+                        <div className="hidden sm:block text-slate-600">•</div>
+                        <div className="flex items-center gap-2">
+                            <span className="text-slate-400 font-semibold">Meta WABA Status:</span>
+                            <span className="text-emerald-400 font-semibold flex items-center gap-1">
+                                <CheckCircle2 size={13} /> Official Cloud API Connected
+                            </span>
+                        </div>
+                    </div>
+                    <div className="text-[11px] text-slate-500 font-mono">
+                        Auto-sync enabled • WA-1 / WA-2 Compliant
+                    </div>
+                </div>
+
                 {/* 2. DYNAMIC METRIC CARDS */}
                 <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
                     {/* Total Templates */}

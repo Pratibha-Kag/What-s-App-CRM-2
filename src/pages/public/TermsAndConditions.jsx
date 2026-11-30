@@ -79,10 +79,10 @@ const TermsAndConditions = () => {
                             <strong className="text-slate-200">Super Admin:</strong> Manages global system tenants, customer wallet balances, software pricing tiers, and platform-wide security settings.
                         </li>
                         <li>
-                            <strong className="text-slate-200">Customer Admin:</strong> Responsible for tenant team members, counselor lead assignments, prepaid recharge funding, and compliance with messaging regulations within their workspace.
+                            <strong className="text-slate-200">Customer Admin:</strong> Responsible for tenant team members, agent lead assignments, prepaid recharge funding, and compliance with messaging regulations within their workspace.
                         </li>
                         <li>
-                            <strong className="text-slate-200">Counselors & Agents:</strong> Must maintain confidentiality of assigned student lead files and communicate respectfully through authorized channels.
+                            <strong className="text-slate-200">Agents:</strong> Must maintain confidentiality of assigned customer lead files and communicate respectfully through authorized channels.
                         </li>
                     </ul>
                 </section>

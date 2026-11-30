@@ -60,7 +60,7 @@ export const detectDuplicateLead = (
  */
 export const resolveScopedCustomerId = (role, selectedAccount, explicitCustomerId = 'All') => {
     const key = normalizeRoleKey(role);
-    if (key === 'ADMIN' || key === 'CUSTOMER_ADMIN') {
+    if (key === 'ADMIN' || key === 'CUSTOMER_ADMIN' || key === 'AGENT') {
         if (selectedAccount?.id && selectedAccount.id !== 'platform') {
             return selectedAccount.id;
         }

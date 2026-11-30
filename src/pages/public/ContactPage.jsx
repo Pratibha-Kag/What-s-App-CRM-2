@@ -46,7 +46,7 @@ const ContactPage = () => {
                         initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
                         className="text-slate-600 font-medium max-w-2xl mx-auto"
                     >
-                        Fill out the form below and one of our expert counselors will get in touch with you within 24 hours.
+                        Fill out the form below and one of our account specialists will get in touch with you within 24 hours.
                     </motion.p>
                 </div>
 
@@ -83,7 +83,7 @@ const ContactPage = () => {
                                     </div>
                                     <div>
                                         <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1">Email Support</p>
-                                        <p className="text-sm font-bold text-slate-700">admissions@whatsappcrm.com</p>
+                                        <p className="text-sm font-bold text-slate-700">contact@whatsappcrm.com</p>
                                     </div>
                                 </div>
                             </div>

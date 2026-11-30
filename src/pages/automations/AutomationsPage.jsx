@@ -99,10 +99,10 @@ const AutomationsPage = () => {
                     </div>
                     <h1 className="text-2xl font-bold text-white tracking-tight flex items-center gap-2.5">
                         <Zap className="w-6 h-6 text-[#8B5CF6]" />
-                        Common Automation &amp; Trigger Engine
+                        Omnichannel Automation &amp; Trigger Engine
                     </h1>
                     <p className="text-xs text-slate-400 mt-1 max-w-2xl">
-                        Universal event-driven and recurring trigger engine for WhatsApp CRM. Powers automated birthday wishes, festival greetings, appointment alerts, and tuition payment milestones.
+                        Universal event-driven and recurring workflow engine (WA-3 &amp; WA-6). Powers automated Birthday wishes, Appointment reminders, Fee Due notices, Renewal alerts, and Custom Reminders with webhook actions.
                     </p>
                 </div>
 
@@ -231,7 +231,7 @@ const AutomationsPage = () => {
                     }`}
                 >
                     <Zap className="w-4 h-4 text-[#8B5CF6]" />
-                    Automation Rules ({automations.length})
+                    Workflow Rules ({automations.length})
                 </button>
                 <button
                     type="button"
@@ -243,24 +243,9 @@ const AutomationsPage = () => {
                     }`}
                 >
                     <Cake className="w-4 h-4 text-[#EC4899]" />
-                    Birthday Automation
+                    Birthday Recipe
                     <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-[#EC4899]/15 text-[#EC4899] border border-[#EC4899]/30">
                         Annual
-                    </span>
-                </button>
-                <button
-                    type="button"
-                    onClick={() => setActiveTab('festival')}
-                    className={`flex items-center gap-2 px-5 py-3 text-xs font-bold border-b-2 transition-all whitespace-nowrap ${
-                        activeTab === 'festival'
-                            ? 'border-[#F59E0B] text-white bg-[#16181D]/40'
-                            : 'border-transparent text-slate-400 hover:text-white'
-                    }`}
-                >
-                    <Flame className="w-4 h-4 text-[#F59E0B]" />
-                    Festival Automation
-                    <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-[#F59E0B]/15 text-[#F59E0B] border border-[#F59E0B]/30">
-                        Diwali &amp; Dussehra
                     </span>
                 </button>
                 <button
@@ -273,9 +258,9 @@ const AutomationsPage = () => {
                     }`}
                 >
                     <CalendarClock className="w-4 h-4 text-indigo-400" />
-                    Appointment Automation
+                    Appointment Recipe
                     <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-indigo-500/15 text-indigo-400 border border-indigo-500/30">
-                        Booking Sync
+                        24h &amp; 2h
                     </span>
                 </button>
                 <button
@@ -288,9 +273,24 @@ const AutomationsPage = () => {
                     }`}
                 >
                     <DollarSign className="w-4 h-4 text-emerald-400" />
-                    Payment Reminders
+                    Fee Due Recipe
                     <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
-                        Collections
+                        Invoices
+                    </span>
+                </button>
+                <button
+                    type="button"
+                    onClick={() => setActiveTab('festival')}
+                    className={`flex items-center gap-2 px-5 py-3 text-xs font-bold border-b-2 transition-all whitespace-nowrap ${
+                        activeTab === 'festival' || activeTab === 'custom'
+                            ? 'border-[#F59E0B] text-white bg-[#16181D]/40'
+                            : 'border-transparent text-slate-400 hover:text-white'
+                    }`}
+                >
+                    <Flame className="w-4 h-4 text-[#F59E0B]" />
+                    Custom &amp; Renewal Reminders
+                    <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-[#F59E0B]/15 text-[#F59E0B] border border-[#F59E0B]/30">
+                        Festivals Merged
                     </span>
                 </button>
                 <button
@@ -303,7 +303,7 @@ const AutomationsPage = () => {
                     }`}
                 >
                     <History className="w-4 h-4 text-cyan-400" />
-                    Execution History &amp; Duplicate Logs
+                    Execution History &amp; Audit Logs
                 </button>
             </div>
 
