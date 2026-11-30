@@ -8,6 +8,9 @@ import {
     Activity,
     Building2,
     ChevronRight,
+    UserCheck,
+    ShieldCheck,
+    BarChart3,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import {
@@ -124,13 +127,29 @@ const CustomerAdminDashboard = () => {
                     </p>
                 </div>
 
-                <Link
-                    to="/admin/contacts"
-                    className="glass-btn-secondary inline-flex items-center justify-center gap-2 min-h-[42px] px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all w-full md:w-auto shrink-0 shadow-sm"
-                >
-                    <span>View Contacts</span>
-                    <ChevronRight size={15} />
-                </Link>
+                <div className="flex flex-wrap items-center gap-2.5 w-full md:w-auto shrink-0">
+                    <Link
+                        to="/admin/leads"
+                        className="glass-btn-primary inline-flex items-center justify-center gap-2 min-h-[42px] px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all shadow-sm"
+                    >
+                        <UserCheck size={14} />
+                        <span>Assign Leads</span>
+                    </Link>
+                    <Link
+                        to="/admin/users"
+                        className="glass-btn-secondary inline-flex items-center justify-center gap-2 min-h-[42px] px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all shadow-sm"
+                    >
+                        <Users size={14} />
+                        <span>Manage Team</span>
+                    </Link>
+                    <Link
+                        to="/admin/contacts"
+                        className="glass-btn-secondary inline-flex items-center justify-center gap-2 min-h-[42px] px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all shadow-sm"
+                    >
+                        <span>Contacts</span>
+                        <ChevronRight size={14} />
+                    </Link>
+                </div>
             </div>
 
             {/* KPI Grid */}
@@ -306,6 +325,95 @@ const CustomerAdminDashboard = () => {
                             </Link>
                         </div>
                     </div>
+                </div>
+            </div>
+
+            {/* Team Oversight & Management Controls (Migrated from Manager & Team Leader) */}
+            <div className="glass-panel p-5 sm:p-6 min-w-0">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 border-b border-sky-100/70 pb-4">
+                    <div>
+                        <div className="flex items-center gap-2 text-[#0085F5] text-xs font-bold uppercase tracking-wider mb-0.5">
+                            <ShieldCheck size={15} />
+                            Team Oversight & Lead Administration
+                        </div>
+                        <h2 className="text-[17px] font-extrabold text-[#182B36]">
+                            Operator Distribution & Performance Controls
+                        </h2>
+                    </div>
+                    <div className="flex items-center gap-2">
+                        <Link
+                            to="/admin/reports"
+                            className="glass-btn-secondary inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-[#0085F5]"
+                        >
+                            <BarChart3 size={13} />
+                            <span>Lead Reports</span>
+                        </Link>
+                        <Link
+                            to="/admin/users"
+                            className="glass-btn-secondary inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-[#0085F5]"
+                        >
+                            <Users size={13} />
+                            <span>Team Access ({customer.activeSeats || 4} Seats)</span>
+                        </Link>
+                    </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <Link
+                        to="/admin/leads"
+                        className="p-4 rounded-2xl glass-panel-subtle hover:bg-white/80 transition-all border border-sky-100/60 group block"
+                    >
+                        <div className="flex items-center justify-between mb-2">
+                            <span className="text-[11px] font-bold uppercase tracking-wider text-[#486581]">Lead Assignment</span>
+                            <div className="p-2 rounded-xl bg-[#0085F5]/10 text-[#0085F5] group-hover:scale-105 transition-transform">
+                                <UserCheck size={16} />
+                            </div>
+                        </div>
+                        <p className="text-sm font-extrabold text-[#182B36]">Triage & Redistribute</p>
+                        <p className="text-[11px] font-semibold text-[#627D98] mt-0.5">Assign incoming WhatsApp leads to active agents</p>
+                    </Link>
+
+                    <Link
+                        to="/admin/users"
+                        className="p-4 rounded-2xl glass-panel-subtle hover:bg-white/80 transition-all border border-sky-100/60 group block"
+                    >
+                        <div className="flex items-center justify-between mb-2">
+                            <span className="text-[11px] font-bold uppercase tracking-wider text-[#486581]">Team Management</span>
+                            <div className="p-2 rounded-xl bg-purple-500/10 text-purple-600 group-hover:scale-105 transition-transform">
+                                <Users size={16} />
+                            </div>
+                        </div>
+                        <p className="text-sm font-extrabold text-[#182B36]">Active Operator Seats</p>
+                        <p className="text-[11px] font-semibold text-[#627D98] mt-0.5">Manage operator permissions & agent profiles</p>
+                    </Link>
+
+                    <Link
+                        to="/admin/inbox"
+                        className="p-4 rounded-2xl glass-panel-subtle hover:bg-white/80 transition-all border border-sky-100/60 group block"
+                    >
+                        <div className="flex items-center justify-between mb-2">
+                            <span className="text-[11px] font-bold uppercase tracking-wider text-[#486581]">Live Inbox Oversight</span>
+                            <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-600 group-hover:scale-105 transition-transform">
+                                <MessageSquare size={16} />
+                            </div>
+                        </div>
+                        <p className="text-sm font-extrabold text-[#182B36]">Shared Conversation Feed</p>
+                        <p className="text-[11px] font-semibold text-[#627D98] mt-0.5">Audit customer chats, response times & 24h windows</p>
+                    </Link>
+
+                    <Link
+                        to="/admin/reports"
+                        className="p-4 rounded-2xl glass-panel-subtle hover:bg-white/80 transition-all border border-sky-100/60 group block"
+                    >
+                        <div className="flex items-center justify-between mb-2">
+                            <span className="text-[11px] font-bold uppercase tracking-wider text-[#486581]">Performance Analytics</span>
+                            <div className="p-2 rounded-xl bg-amber-500/10 text-amber-600 group-hover:scale-105 transition-transform">
+                                <BarChart3 size={16} />
+                            </div>
+                        </div>
+                        <p className="text-sm font-extrabold text-[#182B36]">Channel & Lead Reports</p>
+                        <p className="text-[11px] font-semibold text-[#627D98] mt-0.5">Export conversion metrics and daily activity logs</p>
+                    </Link>
                 </div>
             </div>
 

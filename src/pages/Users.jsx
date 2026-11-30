@@ -11,7 +11,7 @@ const Users = () => {
 
     const [isAddModalOpen, setIsAddModalOpen] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
-    const [formData, setFormData] = useState({ name: '', email: '', password: '', role: 'COUNSELOR' });
+    const [formData, setFormData] = useState({ name: '', email: '', password: '', role: 'AGENT' });
     const [users, setUsers] = useState(mockUsers);
 
     const handleAddSubmit = (e) => {
@@ -29,7 +29,7 @@ const Users = () => {
         toast.success("User added successfully!");
         setIsSubmitting(false);
         setIsAddModalOpen(false);
-        setFormData({ name: '', email: '', password: '', role: 'COUNSELOR' });
+        setFormData({ name: '', email: '', password: '', role: 'AGENT' });
     };
 
     if (!canView) {
@@ -206,11 +206,8 @@ const Users = () => {
                                         className="w-full min-h-[42px] bg-[#111318] border border-[#2D333B] rounded-xl px-4 py-2.5 text-sm font-semibold text-white focus:border-[#8B5CF6] outline-none transition-all cursor-pointer"
                                     >
                                         <option value="SUPER_ADMIN">Super Admin</option>
-                                        <option value="ADMIN">Admin</option>
-                                        <option value="MANAGER">Manager</option>
-                                        <option value="TEAM_LEADER">Team Leader</option>
-                                        <option value="CUSTOMER_SUPPORT">Customer Support</option>
-                                        <option value="COUNSELOR">Counselor</option>
+                                        <option value="ADMIN">Customer Admin</option>
+                                        <option value="AGENT">Agent</option>
                                     </select>
                                 </div>
                                 <div className="pt-4 mt-4 border-t border-[#2D333B]">

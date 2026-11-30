@@ -19,61 +19,61 @@ const Sidebar = () => {
         setMobileMenuOpen,
     } = useAppStore();
 
-    // Base menu structure with Role-Based Access Control (RBAC) — preserved intact
+    // Base menu structure with Role-Based Access Control (RBAC) — 3-Tier Consolidated Architecture
     const allMenuItems = [
         {
             path: '/dashboard',
             label: 'Dashboard',
             icon: LayoutDashboard,
-            roles: ['SUPER_ADMIN', 'ADMIN', 'MANAGER', 'TEAM_LEADER', 'CUSTOMER_SUPPORT', 'COUNSELOR']
+            roles: ['SUPER_ADMIN', 'ADMIN', 'CUSTOMER_ADMIN', 'AGENT', 'CUSTOMER_SUPPORT', 'SUPPORT']
         },
         {
             path: '/contacts',
             label: 'Contacts',
             icon: UserSquare,
-            roles: ['SUPER_ADMIN', 'ADMIN', 'MANAGER', 'TEAM_LEADER', 'CUSTOMER_SUPPORT', 'COUNSELOR']
+            roles: ['SUPER_ADMIN', 'ADMIN', 'CUSTOMER_ADMIN', 'AGENT', 'CUSTOMER_SUPPORT', 'SUPPORT']
         },
         {
             path: '/leads',
             label: 'Leads',
             icon: Target,
-            roles: ['SUPER_ADMIN', 'ADMIN', 'MANAGER', 'TEAM_LEADER', 'CUSTOMER_SUPPORT', 'COUNSELOR']
+            roles: ['SUPER_ADMIN', 'ADMIN', 'CUSTOMER_ADMIN', 'AGENT', 'CUSTOMER_SUPPORT', 'SUPPORT']
         },
         {
             path: '/inbox',
             label: 'Inbox / Connect',
             icon: MessageSquare,
-            roles: ['SUPER_ADMIN', 'ADMIN', 'TEAM_LEADER', 'CUSTOMER_SUPPORT', 'COUNSELOR']
+            roles: ['SUPER_ADMIN', 'ADMIN', 'CUSTOMER_ADMIN', 'AGENT', 'CUSTOMER_SUPPORT', 'SUPPORT']
         },
         {
             path: '/integrations',
             label: 'Integrations',
             icon: Link2,
-            roles: ['SUPER_ADMIN', 'ADMIN', 'MANAGER', 'COUNSELOR']
+            roles: ['SUPER_ADMIN', 'ADMIN', 'CUSTOMER_ADMIN']
         },
         {
             path: '/sales-agent',
             label: 'Sales Agent',
             icon: Bot,
-            roles: ['SUPER_ADMIN', 'ADMIN']
+            roles: ['SUPER_ADMIN', 'ADMIN', 'CUSTOMER_ADMIN']
         },
         {
             path: '/comments',
             label: 'Comments',
             icon: MessageCircle,
-            roles: ['SUPER_ADMIN', 'ADMIN', 'MANAGER']
+            roles: ['SUPER_ADMIN', 'ADMIN', 'CUSTOMER_ADMIN']
         },
         {
             path: '/meta-ads',
             label: 'Meta Ads',
             icon: Megaphone,
-            roles: ['SUPER_ADMIN', 'ADMIN']
+            roles: ['SUPER_ADMIN', 'ADMIN', 'CUSTOMER_ADMIN']
         },
         {
             path: '/lead-sources',
             label: 'Lead Sources',
             icon: Globe,
-            roles: ['SUPER_ADMIN', 'ADMIN']
+            roles: ['SUPER_ADMIN', 'ADMIN', 'CUSTOMER_ADMIN']
         },
         {
             path: '/external-integrations',
@@ -115,7 +115,7 @@ const Sidebar = () => {
             path: '/users',
             label: 'Users',
             icon: UsersIcon,
-            roles: ['SUPER_ADMIN', 'ADMIN']
+            roles: ['SUPER_ADMIN', 'ADMIN', 'CUSTOMER_ADMIN']
         },
         {
             path: '/settings',
@@ -127,7 +127,7 @@ const Sidebar = () => {
 
     const normalizedRole = normalizeRoleKey(role);
     const isSuperAdmin = normalizedRole === 'SUPER_ADMIN';
-    const isAdminView = ['ADMIN', 'CUSTOMER_ADMIN', 'MANAGER', 'COUNSELOR', 'CUSTOMER_SUPPORT', 'SUPPORT', 'TEAM_LEADER'].includes(normalizedRole);
+    const isAdminView = ['ADMIN', 'CUSTOMER_ADMIN', 'AGENT', 'CUSTOMER_SUPPORT', 'SUPPORT', 'MANAGER', 'COUNSELOR', 'TEAM_LEADER'].includes(normalizedRole);
     const isGlassSidebar = isSuperAdmin || isAdminView;
 
     const menuItems = allMenuItems.filter((item) => item.roles.includes(normalizedRole));

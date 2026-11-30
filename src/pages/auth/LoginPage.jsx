@@ -34,7 +34,7 @@ const demoAccounts = [
         hoverColor: 'hover:border-rose-400 hover:bg-rose-50/40',
     },
     {
-        role: 'Admin',
+        role: 'Customer Admin',
         roleKey: 'ADMIN',
         email: 'admin@example.com',
         icon: Settings,
@@ -43,40 +43,13 @@ const demoAccounts = [
         hoverColor: 'hover:border-sky-400 hover:bg-sky-50/40',
     },
     {
-        role: 'Manager',
-        roleKey: 'MANAGER',
-        email: 'manager@example.com',
-        icon: Building2,
-        color: 'text-indigo-500',
-        bg: 'bg-indigo-50/80 border-indigo-100',
-        hoverColor: 'hover:border-indigo-400 hover:bg-indigo-50/40',
-    },
-    {
-        role: 'Team Leader',
-        roleKey: 'TEAM_LEADER',
-        email: 'teamleader@example.com',
-        icon: Users,
+        role: 'Agent',
+        roleKey: 'AGENT',
+        email: 'agent@example.com',
+        icon: Headphones,
         color: 'text-emerald-500',
         bg: 'bg-emerald-50/80 border-emerald-100',
         hoverColor: 'hover:border-emerald-400 hover:bg-emerald-50/40',
-    },
-    {
-        role: 'Support',
-        roleKey: 'CUSTOMER_SUPPORT',
-        email: 'support@example.com',
-        icon: Headphones,
-        color: 'text-amber-500',
-        bg: 'bg-amber-50/80 border-amber-100',
-        hoverColor: 'hover:border-amber-400 hover:bg-amber-50/40',
-    },
-    {
-        role: 'Counselor',
-        roleKey: 'COUNSELOR',
-        email: 'counselor@example.com',
-        icon: UserCircle,
-        color: 'text-purple-500',
-        bg: 'bg-purple-50/80 border-purple-100',
-        hoverColor: 'hover:border-purple-400 hover:bg-purple-50/40',
     },
 ]
 
@@ -466,7 +439,7 @@ const LoginPage = () => {
                         <h3 className="login-quick-demo-title text-[8px] font-black text-[#627D98] uppercase tracking-[0.2em] text-center">
                             Quick Access Demo
                         </h3>
-                        <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
+                        <div className="grid grid-cols-3 gap-2">
                             {demoAccounts.map((account) => (
                                 <button
                                     key={account.roleKey}
