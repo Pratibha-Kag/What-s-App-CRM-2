@@ -126,7 +126,10 @@ const Sidebar = () => {
     ];
 
     const normalizedRole = normalizeRoleKey(role);
+    const isSuperAdmin = normalizedRole === 'SUPER_ADMIN';
     const isAdminView = ['ADMIN', 'CUSTOMER_ADMIN', 'MANAGER', 'COUNSELOR', 'CUSTOMER_SUPPORT', 'SUPPORT', 'TEAM_LEADER'].includes(normalizedRole);
+    const isGlassSidebar = isSuperAdmin || isAdminView;
+
     const menuItems = allMenuItems.filter((item) => item.roles.includes(normalizedRole));
     const rolePath = getRolePath(role);
 
@@ -166,7 +169,7 @@ const Sidebar = () => {
                     aria-hidden="true"
                     onClick={() => setMobileMenuOpen(false)}
                     className={`fixed inset-0 z-40 backdrop-blur-sm lg:hidden ${
-                        isAdminView ? 'bg-slate-900/40' : 'bg-black/60'
+                        isGlassSidebar ? 'bg-slate-900/30' : 'bg-black/60'
                     }`}
                 />
             )}
@@ -174,8 +177,8 @@ const Sidebar = () => {
             <aside
                 aria-label="Primary navigation"
                 className={`fixed inset-y-0 left-0 z-50 flex flex-col transition-all duration-300 w-72 ${
-                    isAdminView
-                        ? 'glass-sidebar text-[#182B36]'
+                    isGlassSidebar
+                        ? 'glass-sidebar bg-white/70 backdrop-blur-2xl border-r border-white/80 shadow-[0_4px_30px_rgba(35,115,185,0.08)] text-[#182B36]'
                         : 'bg-[#111318] border-r border-slate-800 shadow-2xl text-white'
                 } ${
                     sidebarCollapsed ? 'lg:w-20' : 'lg:w-72'
@@ -187,7 +190,7 @@ const Sidebar = () => {
             >
                 {/* Header / Logo */}
                 <div className={`flex items-center justify-between h-[72px] px-4 lg:px-5 relative overflow-hidden shrink-0 gap-2 ${
-                    isAdminView ? 'border-b border-white/80' : 'border-b border-slate-800/50'
+                    isGlassSidebar ? 'border-b border-white/80' : 'border-b border-slate-800/50'
                 }`}>
                     <div
                         className={`flex items-center gap-2.5 overflow-hidden transition-all duration-300 h-full min-w-0 ${
@@ -199,20 +202,20 @@ const Sidebar = () => {
                                 src={activeBranding.logoDataUrl}
                                 alt={`${activeBranding.appName} logo`}
                                 className={`h-8 w-8 rounded-lg object-contain p-0.5 shrink-0 ${
-                                    isAdminView ? 'bg-white/80 border border-white/90 shadow-sm' : 'bg-white/5'
+                                    isGlassSidebar ? 'bg-white shadow-sm border border-white/90' : 'bg-white/5'
                                 }`}
                             />
                         )}
                         <div className="min-w-0 flex flex-col">
                             <span className={`text-[18px] font-black tracking-tight whitespace-nowrap truncate ${
-                                isAdminView ? 'text-[#182B36]' : 'text-white'
+                                isGlassSidebar ? 'text-[#182B36]' : 'text-white'
                             }`}>
                                 {activeBranding.appName || 'WhatsApp CRM'}
                             </span>
                             {activeBranding.companyName &&
                                 activeBranding.companyName !== activeBranding.appName && (
                                     <span className={`text-[11px] font-semibold truncate ${
-                                        isAdminView ? 'text-[#486581]' : 'text-slate-400'
+                                        isGlassSidebar ? 'text-[#486581]' : 'text-slate-400'
                                     }`}>
                                         {activeBranding.companyName}
                                     </span>
@@ -228,8 +231,8 @@ const Sidebar = () => {
                         className={`hidden lg:flex h-8 w-8 rounded-lg items-center justify-center transition-colors z-10 shrink-0 ${
                             sidebarCollapsed ? 'mx-auto' : ''
                         } ${
-                            isAdminView
-                                ? 'text-[#486581] hover:text-[#182B36] hover:bg-white/80 border border-white/70'
+                            isGlassSidebar
+                                ? 'text-[#627D98] hover:text-[#0085F5] hover:bg-white/80'
                                 : 'text-slate-400 hover:text-white hover:bg-slate-800'
                         }`}
                     >
@@ -242,8 +245,8 @@ const Sidebar = () => {
                         onClick={() => setMobileMenuOpen(false)}
                         aria-label="Close navigation menu"
                         className={`lg:hidden h-9 w-9 rounded-lg flex items-center justify-center transition-colors shrink-0 ${
-                            isAdminView
-                                ? 'text-[#486581] hover:text-[#182B36] hover:bg-white/80 border border-white/70'
+                            isGlassSidebar
+                                ? 'text-[#627D98] hover:text-[#0085F5] hover:bg-white/80'
                                 : 'text-slate-400 hover:text-white hover:bg-slate-800'
                         }`}
                     >
@@ -259,7 +262,7 @@ const Sidebar = () => {
                             to={`/${rolePath}${item.path}`}
                             onClick={() => setMobileMenuOpen(false)}
                             style={({ isActive }) =>
-                                isActive && isCustomPrimary && !isAdminView
+                                isActive && isCustomPrimary && !isGlassSidebar
                                     ? {
                                           backgroundColor: brandPrimary,
                                           color: primaryFg,
@@ -268,13 +271,13 @@ const Sidebar = () => {
                             }
                             className={({ isActive }) =>
                                 `flex items-center min-h-[44px] px-4 py-3 rounded-xl transition-all duration-200 group relative overflow-hidden ${
-                                    isAdminView
-                                        ? isActive
-                                            ? 'bg-[#0085F5]/10 text-[#0085F5] font-bold border border-[#0085F5]/25 shadow-sm'
-                                            : 'text-[#486581] hover:bg-white/70 hover:text-[#182B36] font-medium'
-                                        : isActive
-                                        ? 'bg-[#1C1F26] text-white shadow-sm'
-                                        : 'text-slate-400 hover:bg-[#1C1F26]/50 hover:text-slate-200'
+                                    isActive
+                                        ? isGlassSidebar
+                                            ? 'bg-gradient-to-r from-[#0085F5] to-[#0072D6] text-white shadow-[0_4px_14px_rgba(0,133,245,0.28)] font-bold'
+                                            : 'bg-[#1C1F26] text-white shadow-sm'
+                                        : isGlassSidebar
+                                            ? 'text-[#486581] hover:bg-white/80 hover:text-[#0085F5] font-medium'
+                                            : 'text-slate-400 hover:bg-[#1C1F26]/50 hover:text-slate-200'
                                 }`
                             }
                             title={sidebarCollapsed ? item.label : undefined}
@@ -291,7 +294,7 @@ const Sidebar = () => {
                                     <span
                                         className={`ml-4 text-[13px] whitespace-nowrap ${
                                             sidebarCollapsed ? 'lg:hidden' : ''
-                                        } ${isAdminView ? (isActive ? 'font-bold' : 'font-semibold') : 'font-medium'}`}
+                                        } ${isGlassSidebar ? (isActive ? 'font-bold' : 'font-semibold') : 'font-medium'}`}
                                     >
                                         {item.label}
                                     </span>
@@ -303,7 +306,7 @@ const Sidebar = () => {
 
                 {/* Logout Button */}
                 <div className={`p-4 pb-safe shrink-0 ${
-                    isAdminView ? 'border-t border-white/80' : 'border-t border-slate-800/50'
+                    isGlassSidebar ? 'border-t border-white/80' : 'border-t border-slate-800/50'
                 }`}>
                     <button
                         type="button"
@@ -314,8 +317,8 @@ const Sidebar = () => {
                         className={`flex items-center min-h-[44px] px-4 py-3.5 rounded-xl transition-all duration-200 w-full group overflow-hidden relative ${
                             sidebarCollapsed ? 'lg:justify-center' : ''
                         } ${
-                            isAdminView
-                                ? 'text-[#486581] hover:bg-rose-500/10 hover:text-rose-600'
+                            isGlassSidebar
+                                ? 'text-rose-600 hover:bg-rose-50/80 hover:text-rose-700'
                                 : 'text-slate-400 hover:bg-rose-500/10 hover:text-rose-400'
                         }`}
                         title={sidebarCollapsed ? 'Terminate Session' : undefined}

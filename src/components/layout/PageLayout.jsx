@@ -4,19 +4,24 @@ import Topbar from './Topbar'
 import useAppStore, { normalizeRoleKey } from '../../store/useStore'
 import { cn } from '../../lib/utils'
 import { Outlet } from 'react-router-dom'
+import '../../styles/glassmorphismLanding.css'
 import '../../styles/glassmorphismAdmin.css'
 
 const PageLayout = () => {
     const { sidebarCollapsed, mobileMenuOpen, role } = useAppStore()
     const normalizedRole = normalizeRoleKey(role)
-    const isGlassView = ['ADMIN', 'CUSTOMER_ADMIN', 'MANAGER', 'COUNSELOR', 'CUSTOMER_SUPPORT', 'SUPPORT', 'TEAM_LEADER'].includes(normalizedRole)
+    const isSuperAdmin = normalizedRole === 'SUPER_ADMIN'
+    const isAdminView = ['ADMIN', 'CUSTOMER_ADMIN', 'MANAGER', 'COUNSELOR', 'CUSTOMER_SUPPORT', 'SUPPORT', 'TEAM_LEADER'].includes(normalizedRole)
+    const isGlassView = isSuperAdmin || isAdminView
 
     return (
         <div className={cn(
-            "flex h-[100dvh] w-full overflow-hidden pt-safe pb-safe relative",
-            isGlassView
-                ? "glassmorphism-admin-root glassmorphism-admin-bg text-[#182B36] selection:bg-[#0085F5]/20"
-                : "bg-[#111318] text-white"
+            "flex h-[100dvh] w-full overflow-hidden pt-safe pb-safe relative transition-colors",
+            isSuperAdmin
+                ? "super-admin-glass-root text-[#182B36]"
+                : isAdminView
+                    ? "glassmorphism-admin-root glassmorphism-admin-bg text-[#182B36] selection:bg-[#0085F5]/20"
+                    : "bg-[#111318] text-white"
         )}>
             {/* Ambient luminous glow shapes for Glassmorphism Theme (matching Landing Page) */}
             {isGlassView && (
@@ -40,7 +45,7 @@ const PageLayout = () => {
 
                 <main
                     className={cn(
-                        "flex-1 min-w-0 h-full overflow-x-hidden",
+                        "flex-1 min-w-0 h-full overflow-x-hidden relative",
                         mobileMenuOpen ? "overflow-hidden lg:overflow-y-auto" : "overflow-y-auto"
                     )}
                 >
