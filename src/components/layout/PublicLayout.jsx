@@ -5,6 +5,7 @@ import { Bot, X, Send, Menu } from 'lucide-react';
 import AIChatWidget from '../AIChatWidget';
 import useAppStore from '../../store/useStore';
 import { DEFAULT_BRANDING } from '../../lib/brandingUtils';
+import '../../styles/glassmorphismLanding.css';
 
 const PublicLayout = () => {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -18,19 +19,29 @@ const PublicLayout = () => {
     ];
 
     return (
-        <div className="min-h-screen bg-[#050812] font-sans flex flex-col selection:bg-indigo-500/30">
-            {/* Navigation Bar */}
-            <header className="fixed top-0 left-0 right-0 bg-[#0a0f1c]/80 backdrop-blur-md border-b border-white/10 z-50">
+        <div className="glassmorphism-landing-root glassmorphism-page-bg text-[#182B36] font-sans flex flex-col selection:bg-[#0085F5]/20 relative overflow-x-hidden min-h-screen">
+            {/* Layered Abstract Background Shapes matching Client Reference */}
+            {/* 1. Top-Left Luminous Tilted Frosted Layer */}
+            <div className="fixed -top-32 -left-24 w-[650px] h-[550px] bg-gradient-to-br from-white/80 via-white/45 to-transparent rounded-[80px] rotate-[-12deg] blur-[90px] pointer-events-none -z-10" />
+            {/* 2. Top-Right Angled Sky-Blue Ambient Luminous Beam */}
+            <div className="fixed top-24 -right-28 w-[720px] h-[650px] bg-gradient-to-bl from-[#4BACF7]/25 via-[#82CCFC]/20 to-transparent rounded-[100px] rotate-[16deg] blur-[120px] pointer-events-none -z-10" />
+            {/* 3. Mid-Page Subtle Frosted Glow */}
+            <div className="fixed top-1/2 -left-16 w-[550px] h-[450px] bg-white/55 rounded-full blur-[110px] pointer-events-none -z-10" />
+            {/* 4. Bottom-Right Ambient Cyan-Blue Glow */}
+            <div className="fixed -bottom-24 right-1/4 w-[550px] h-[450px] bg-[#0085F5]/12 rounded-full blur-[130px] pointer-events-none -z-10" />
+
+            {/* Navigation Bar - Refined Pure Frosted Glass */}
+            <header className="fixed top-0 left-0 right-0 glass-nav z-50 transition-all duration-300">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="flex justify-between items-center h-24">
+                    <div className="flex justify-between items-center h-20">
                         {/* Logo */}
                         <div className="flex-shrink-0 flex items-center gap-3">
-                            <Link to="/" className="flex items-center gap-2.5 text-xl sm:text-2xl font-black text-white tracking-tight hover:text-indigo-400 transition-colors">
+                            <Link to="/" className="flex items-center gap-2.5 text-xl sm:text-2xl font-bold text-[#182B36] tracking-tight hover:text-[#0085F5] transition-colors">
                                 {activeBranding.logoDataUrl && (
                                     <img
                                         src={activeBranding.logoDataUrl}
                                         alt={`${activeBranding.appName} logo`}
-                                        className="h-8 w-8 rounded-lg object-contain bg-white/5 p-0.5 shrink-0"
+                                        className="h-8 w-8 rounded-lg object-contain bg-white/90 border border-white/90 p-0.5 shrink-0"
                                     />
                                 )}
                                 <span>{activeBranding.appName || 'WhatsApp CRM'}</span>
@@ -38,62 +49,69 @@ const PublicLayout = () => {
                         </div>
 
                         {/* Desktop Nav */}
-                        <nav className="hidden md:flex items-center gap-8">
+                        <nav className="hidden md:flex items-center gap-6">
                             {navLinks.map((link) => (
                                 <Link 
                                     key={link.path} 
                                     to={link.path}
-                                    className={`text-[11px] font-black uppercase tracking-widest transition-colors ${
-                                        location.pathname === link.path ? 'text-indigo-400' : 'text-slate-400 hover:text-white'
+                                    className={`text-xs font-semibold tracking-wider uppercase px-3.5 py-1.5 rounded-xl transition-all ${
+                                        location.pathname === link.path 
+                                             ? 'bg-[#0085F5]/10 text-[#0085F5] border border-[#0085F5]/25 font-bold' 
+                                             : 'text-[#334E68] hover:text-[#182B36] hover:bg-white/60'
                                     }`}
                                 >
                                     {link.label}
                                 </Link>
                             ))}
-                            <Link to="/login" className="px-6 py-2.5 bg-indigo-600 text-white text-[10px] font-black uppercase tracking-widest rounded-xl hover:bg-indigo-500 transition-colors shadow-lg shadow-indigo-600/20">
+                            <Link to="/login" className="glass-button-primary px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider text-white">
                                 Portal Login
                             </Link>
                         </nav>
 
                         {/* Mobile Menu Button */}
                         <button 
-                            className="md:hidden p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition-colors"
+                            className="md:hidden p-2 text-[#182B36] hover:text-[#0085F5] hover:bg-white/80 border border-white/80 rounded-xl transition-all"
                             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                            aria-label="Toggle mobile menu"
                         >
                             {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
                         </button>
                     </div>
                 </div>
 
-                {/* Mobile Nav */}
+                {/* Mobile Dropdown Menu */}
                 <AnimatePresence>
                     {mobileMenuOpen && (
                         <motion.div 
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: 'auto', opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            className="md:hidden bg-[#0a0f1c] border-b border-white/10 overflow-hidden"
+                            initial={{ opacity: 0, height: 0 }}
+                            animate={{ opacity: 1, height: 'auto' }}
+                            exit={{ opacity: 0, height: 0 }}
+                            className="md:hidden glass-nav border-t border-white/70 overflow-hidden"
                         >
-                            <div className="px-4 py-4 flex flex-col gap-2">
+                            <div className="px-4 pt-3 pb-6 space-y-2.5">
                                 {navLinks.map((link) => (
-                                    <Link 
-                                        key={link.path} 
+                                    <Link
+                                        key={link.path}
                                         to={link.path}
                                         onClick={() => setMobileMenuOpen(false)}
-                                        className={`text-[11px] font-black uppercase tracking-widest px-4 py-3 rounded-xl transition-colors ${
-                                            location.pathname === link.path ? 'bg-indigo-500/20 text-indigo-400' : 'text-slate-400 hover:bg-white/5 hover:text-white'
+                                        className={`block px-4 py-2.5 rounded-xl text-sm font-semibold transition-all ${
+                                            location.pathname === link.path
+                                                ? 'bg-[#0085F5]/10 text-[#0085F5] font-bold border border-[#0085F5]/25'
+                                                : 'text-[#334E68] hover:bg-white/60'
                                         }`}
                                     >
                                         {link.label}
                                     </Link>
                                 ))}
-                                <Link 
-                                    to="/login"
-                                    onClick={() => setMobileMenuOpen(false)} 
-                                    className="px-4 py-3 mt-2 bg-indigo-600 text-white text-[11px] font-black uppercase tracking-widest rounded-xl hover:bg-indigo-500 text-center shadow-lg shadow-indigo-600/20"
-                                >
-                                    Portal Login
-                                </Link>
+                                <div className="pt-2">
+                                    <Link
+                                        to="/login"
+                                        onClick={() => setMobileMenuOpen(false)}
+                                        className="block text-center glass-button-primary py-3 rounded-xl text-xs font-bold uppercase tracking-wider text-white"
+                                    >
+                                        Portal Login
+                                    </Link>
+                                </div>
                             </div>
                         </motion.div>
                     )}
@@ -101,58 +119,58 @@ const PublicLayout = () => {
             </header>
 
             {/* Main Content Area */}
-            <main className="flex-1 pt-24">
+            <main className="flex-1 pt-20">
                 <Outlet />
             </main>
 
-            {/* Footer */}
-            <footer className="bg-[#050812] text-slate-400 py-16 border-t border-slate-800/50 mt-auto">
+            {/* Footer - Translucent Frosted Glass */}
+            <footer className="bg-white/55 backdrop-blur-xl text-[#334E68] py-14 border-t border-white/80 mt-auto relative z-10">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12 border-b border-slate-800/50 pb-12">
+                    <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-10 border-b border-white/70 pb-10">
                         <div className="col-span-1 md:col-span-2">
-                            <div className="mb-8 flex items-center gap-3">
+                            <div className="mb-5 flex items-center gap-3">
                                 {activeBranding.logoDataUrl && (
                                     <img
                                         src={activeBranding.logoDataUrl}
                                         alt={`${activeBranding.appName} logo`}
-                                        className="h-8 w-8 rounded-lg object-contain bg-white/5 p-0.5 shrink-0"
+                                        className="h-8 w-8 rounded-lg object-contain bg-white/90 border border-white/90 p-0.5 shrink-0"
                                     />
                                 )}
-                                <span className="text-xl font-black text-white tracking-tight">{activeBranding.appName || 'WhatsApp CRM'}</span>
+                                <span className="text-xl font-bold text-[#182B36] tracking-tight">{activeBranding.appName || 'WhatsApp CRM'}</span>
                             </div>
-                            <p className="text-sm font-medium leading-relaxed max-w-sm mb-6 text-slate-400">
+                            <p className="text-sm font-medium leading-relaxed max-w-sm mb-6 text-[#334E68]">
                                 Empowering global education through intelligent software. We streamline the admissions process for students and institutions worldwide.
                             </p>
                         </div>
                         
                         <div>
-                            <h4 className="text-white font-black uppercase tracking-widest text-[10px] mb-6">Platform & Legal</h4>
-                            <ul className="space-y-3 text-xs font-bold tracking-wide">
-                                <li><Link to="/" className="hover:text-white transition-colors">Product Overview</Link></li>
-                                <li><Link to="/contact" className="hover:text-white transition-colors">Apply & Contact</Link></li>
-                                <li><Link to="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link></li>
-                                <li><Link to="/terms-and-conditions" className="hover:text-white transition-colors">Terms & Conditions</Link></li>
-                                <li><Link to="/refund-policy" className="hover:text-white transition-colors">Refund Policy</Link></li>
-                                <li><Link to="/business-info" className="hover:text-white transition-colors">Business Info</Link></li>
+                            <h4 className="text-[#182B36] font-bold uppercase tracking-wider text-[11px] mb-5">Platform &amp; Legal</h4>
+                            <ul className="space-y-2.5 text-xs font-semibold">
+                                <li><Link to="/" className="text-[#486581] hover:text-[#0085F5] transition-colors">Product Overview</Link></li>
+                                <li><Link to="/contact" className="text-[#486581] hover:text-[#0085F5] transition-colors">Apply &amp; Contact</Link></li>
+                                <li><Link to="/privacy-policy" className="text-[#486581] hover:text-[#0085F5] transition-colors">Privacy Policy</Link></li>
+                                <li><Link to="/terms-and-conditions" className="text-[#486581] hover:text-[#0085F5] transition-colors">Terms &amp; Conditions</Link></li>
+                                <li><Link to="/refund-policy" className="text-[#486581] hover:text-[#0085F5] transition-colors">Refund Policy</Link></li>
+                                <li><Link to="/business-info" className="text-[#486581] hover:text-[#0085F5] transition-colors">Business Info</Link></li>
                             </ul>
                         </div>
                         
                         <div>
-                            <h4 className="text-white font-black uppercase tracking-widest text-[10px] mb-6">Contact</h4>
-                            <ul className="space-y-4 text-xs font-bold tracking-wide">
-                                <li className="flex items-center gap-2 hover:text-white transition-colors"><Bot size={14} className="text-emerald-500" /> support@whatsappcrm.com</li>
-                                <li className="flex items-center gap-2 hover:text-white transition-colors"><Send size={14} className="text-emerald-500" /> +1 (555) 123-4567</li>
-                                <li className="flex items-center gap-2 hover:text-white transition-colors">Global Headquarters</li>
+                            <h4 className="text-[#182B36] font-bold uppercase tracking-wider text-[11px] mb-5">Contact</h4>
+                            <ul className="space-y-3 text-xs font-semibold">
+                                <li className="flex items-center gap-2 text-[#486581] hover:text-[#0085F5] transition-colors"><Bot size={14} className="text-[#0085F5]" /> support@whatsappcrm.com</li>
+                                <li className="flex items-center gap-2 text-[#486581] hover:text-[#0085F5] transition-colors"><Send size={14} className="text-[#0085F5]" /> +1 (555) 123-4567</li>
+                                <li className="flex items-center gap-2 text-[#486581] hover:text-[#0085F5] transition-colors">Global Headquarters</li>
                             </ul>
                         </div>
                     </div>
-                    <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] font-black uppercase tracking-widest text-slate-500">
+                    <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-semibold text-[#486581]">
                         <p>&copy; {new Date().getFullYear()} WhatsApp CRM. All rights reserved.</p>
                         <div className="flex flex-wrap gap-4 sm:gap-6 justify-center">
-                            <Link to="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link>
-                            <Link to="/terms-and-conditions" className="hover:text-white transition-colors">Terms of Service</Link>
-                            <Link to="/refund-policy" className="hover:text-white transition-colors">Refund Policy</Link>
-                            <Link to="/business-info" className="hover:text-white transition-colors">Business Information</Link>
+                            <Link to="/privacy-policy" className="text-[#486581] hover:text-[#0085F5] transition-colors">Privacy Policy</Link>
+                            <Link to="/terms-and-conditions" className="text-[#486581] hover:text-[#0085F5] transition-colors">Terms of Service</Link>
+                            <Link to="/refund-policy" className="text-[#486581] hover:text-[#0085F5] transition-colors">Refund Policy</Link>
+                            <Link to="/business-info" className="text-[#486581] hover:text-[#0085F5] transition-colors">Business Information</Link>
                         </div>
                     </div>
                 </div>

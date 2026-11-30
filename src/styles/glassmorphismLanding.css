@@ -1,0 +1,195 @@
+/* ==========================================================================
+   GLASSMORPHISM LANDING PAGE SCOPED STYLES
+   Neutralizes index.css global overrides (!important enforcers) within the landing page
+   and provides authentic, luminous frosted-glass styling matching client references.
+   ========================================================================== */
+
+/* 1. Global typography override neutralization for Landing Page */
+.glassmorphism-landing-root {
+  --primary-accent: #0085F5;
+  --primary-hover: #0072D6;
+  --text-dark: #182B36;
+  --text-body: #334E68;
+  --text-muted: #486581;
+  --text-subtle: #627D98;
+  --glass-border: rgba(255, 255, 255, 0.88);
+  --glass-shadow: 0 10px 30px rgba(35, 115, 185, 0.08);
+  --glass-shadow-lg: 0 16px 45px rgba(35, 115, 185, 0.12);
+}
+
+/* Neutralize the 14px !important font-size enforcer from index.css */
+.glassmorphism-landing-root h1,
+.glassmorphism-landing-root .hero-title {
+  font-size: clamp(2.25rem, 5vw, 4rem) !important;
+  line-height: 1.1 !important;
+  letter-spacing: -0.025em !important;
+  box-shadow: none !important;
+  border: none !important;
+  background: transparent !important;
+}
+
+.glassmorphism-landing-root h1 span,
+.glassmorphism-landing-root .hero-title span,
+.glassmorphism-landing-root h1 *,
+.glassmorphism-landing-root .hero-title * {
+  font-size: inherit !important;
+  line-height: inherit !important;
+  letter-spacing: inherit !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+.glassmorphism-landing-root h2,
+.glassmorphism-landing-root .section-title {
+  font-size: clamp(1.85rem, 3.5vw, 2.75rem) !important;
+  line-height: 1.18 !important;
+  letter-spacing: -0.02em !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+.glassmorphism-landing-root h2 span,
+.glassmorphism-landing-root .section-title span,
+.glassmorphism-landing-root h2 *,
+.glassmorphism-landing-root .section-title * {
+  font-size: inherit !important;
+  line-height: inherit !important;
+  letter-spacing: inherit !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+.glassmorphism-landing-root h3 {
+  font-size: 1.15rem !important;
+  line-height: 1.35 !important;
+  box-shadow: none !important;
+}
+
+.glassmorphism-landing-root .hero-paragraph {
+  font-size: 1.05rem !important;
+  line-height: 1.65 !important;
+}
+
+/* 2. UNIVERSALLY Neutralize the dark embossed index.css [class*="shadow-"] enforcer */
+.glassmorphism-landing-root [class*="shadow-"] {
+  box-shadow: none !important;
+}
+
+.glassmorphism-landing-root .no-shadow,
+.glassmorphism-landing-root h1,
+.glassmorphism-landing-root h2,
+.glassmorphism-landing-root h3,
+.glassmorphism-landing-root p,
+.glassmorphism-landing-root span {
+  box-shadow: none !important;
+}
+
+/* 3. Authentic Frosted Glass Surfaces */
+.glassmorphism-landing-root .glass-card {
+  background: rgba(255, 255, 255, 0.72) !important;
+  backdrop-filter: blur(24px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(160%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.88) !important;
+  box-shadow: inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.95), 0 10px 30px rgba(35, 115, 185, 0.08) !important;
+}
+
+.glassmorphism-landing-root .glass-card:hover {
+  background: rgba(255, 255, 255, 0.86) !important;
+  border: 1px solid #ffffff !important;
+  box-shadow: inset 0 1px 1.5px 0 #ffffff, 0 14px 38px rgba(35, 115, 185, 0.12) !important;
+}
+
+.glassmorphism-landing-root .glass-card-subtle {
+  background: rgba(255, 255, 255, 0.58) !important;
+  backdrop-filter: blur(18px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(150%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.82) !important;
+  box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.85), 0 6px 20px rgba(35, 115, 185, 0.05) !important;
+}
+
+.glassmorphism-landing-root .glass-card-ice {
+  background: rgba(226, 242, 253, 0.72) !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.90) !important;
+  box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.9), 0 6px 20px rgba(35, 115, 185, 0.05) !important;
+}
+
+.glassmorphism-landing-root .glass-nav {
+  background: rgba(255, 255, 255, 0.68) !important;
+  backdrop-filter: blur(24px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(160%) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.82) !important;
+  box-shadow: 0 2px 16px rgba(35, 115, 185, 0.04) !important;
+}
+
+.glassmorphism-landing-root .glass-button-primary {
+  background: #0085F5 !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.4) !important;
+  box-shadow: 0 6px 20px rgba(0, 133, 245, 0.28) !important;
+  transition: all 0.25s ease !important;
+}
+
+.glassmorphism-landing-root .glass-button-primary:hover {
+  background: #0072D6 !important;
+  box-shadow: 0 8px 25px rgba(0, 133, 245, 0.38) !important;
+  transform: translateY(-1px) !important;
+}
+
+.glassmorphism-landing-root .glass-button-secondary {
+  background: rgba(255, 255, 255, 0.75) !important;
+  color: #182B36 !important;
+  border: 1px solid rgba(255, 255, 255, 0.92) !important;
+  box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.9), 0 4px 16px rgba(35, 115, 185, 0.06) !important;
+  transition: all 0.25s ease !important;
+}
+
+.glassmorphism-landing-root .glass-button-secondary:hover {
+  background: #ffffff !important;
+  box-shadow: inset 0 1px 1px 0 #ffffff, 0 8px 24px rgba(35, 115, 185, 0.12) !important;
+  transform: translateY(-1px) !important;
+}
+
+.glassmorphism-landing-root .glass-pill {
+  background: rgba(255, 255, 255, 0.75) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.90) !important;
+  box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.9), 0 3px 12px rgba(35, 115, 185, 0.05) !important;
+}
+
+.glassmorphism-landing-root .glass-input {
+  background: rgba(255, 255, 255, 0.82) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.92) !important;
+  box-shadow: inset 0 1px 2px rgba(35, 115, 185, 0.04), 0 2px 8px rgba(35, 115, 185, 0.03) !important;
+}
+
+.glassmorphism-landing-root .glass-input:focus {
+  background: #ffffff !important;
+  border-color: #0085F5 !important;
+  box-shadow: 0 0 0 3px rgba(0, 133, 245, 0.15) !important;
+}
+
+/* 4. Atmospheric Layered Background matching Client Reference */
+.glassmorphism-page-bg {
+  background: 
+    radial-gradient(ellipse at 12% 12%, rgba(255, 255, 255, 0.90) 0%, transparent 45%),
+    radial-gradient(ellipse at 88% 22%, rgba(97, 193, 245, 0.35) 0%, transparent 50%),
+    radial-gradient(ellipse at 30% 75%, rgba(255, 255, 255, 0.70) 0%, transparent 45%),
+    radial-gradient(ellipse at 85% 85%, rgba(0, 133, 245, 0.18) 0%, transparent 55%),
+    linear-gradient(135deg, #EFF8FE 0%, #D8EFFD 30%, #C2E6FB 65%, #A2D8F8 100%) !important;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* 5. Enhanced Contrast for Descriptions and Labels */
+.glassmorphism-landing-root .text-body-readable {
+  color: #334E68 !important;
+}
+
+.glassmorphism-landing-root .text-subtle-readable {
+  color: #486581 !important;
+}
