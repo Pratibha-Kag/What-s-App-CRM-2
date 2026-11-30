@@ -101,24 +101,24 @@ const Integrations = () => {
                                 </div>
                             </div>
                             <div>
-                                <h3 className="font-bold text-lg leading-tight mt-1">Telegram Bot (F5)</h3>
+                                <h3 className="font-bold text-lg leading-tight mt-1">Telegram Bot</h3>
                                 <span className="text-[11px] text-sky-400 font-mono">{tgBotUsername}</span>
                             </div>
                         </div>
                         {tgConnected && (
                             <span className="shrink-0 text-[10px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-md uppercase tracking-wider h-fit mt-1">
-                                Verified (P1)
+                                Connected (Simulated)
                             </span>
                         )}
                     </div>
                     <p className="text-slate-400 text-[13px] leading-relaxed mb-4 flex-1">
-                        Connect customer-owned bot token. Supports triggers, recipes, buttons, chat opt-in link, QR & rate limit queue (TG-1 to TG-4).
+                        Connect bot token. Supports automated trigger recipes, interactive buttons, chat opt-in links, QR access, and rate-limited dispatch.
                     </p>
 
                     <div className="space-y-3 mt-auto">
                         <div className="bg-[#111318] p-3 rounded-xl border border-[#2D333B] space-y-2">
                             <div className="flex items-center justify-between text-xs">
-                                <span className="text-slate-400 font-semibold">Opt-in Link (TG-2)</span>
+                                <span className="text-slate-400 font-semibold">Opt-in Link</span>
                                 <button
                                     type="button"
                                     onClick={handleCopyLink}
@@ -181,7 +181,7 @@ const Integrations = () => {
                         <h3 className="font-bold text-lg leading-tight mt-2">Facebook Page</h3>
                     </div>
                     <p className="text-slate-400 text-[13px] leading-relaxed mb-6 flex-1">
-                        Sync posts, automate comments, and auto-reply to messages from your dashboard.
+                        Connect Facebook Page for Lead Ad webhooks and customer messaging integration.
                     </p>
                     <div className="space-y-3 mt-auto">
                         <button 
@@ -212,7 +212,7 @@ const Integrations = () => {
                         <h3 className="font-bold text-lg leading-tight mt-2">Instagram</h3>
                     </div>
                     <p className="text-slate-400 text-[13px] leading-relaxed mb-6 flex-1">
-                        Manage DMs, track story mentions, and automate responses to post comments.
+                        Connect Instagram Business account for direct customer messaging and lead capture.
                     </p>
                     <button 
                         onClick={() => window.open('https://www.instagram.com/accounts/login/', '_blank')}
@@ -238,7 +238,7 @@ const Integrations = () => {
                                 <X size={18} />
                             </button>
                         </div>
-                        <p className="text-xs text-slate-400">Scan QR to initiate Telegram chat and map to contact (TG-2).</p>
+                        <p className="text-xs text-slate-400">Scan QR to initiate Telegram chat and map to contact.</p>
                         
                         <div className="bg-white p-4 rounded-2xl flex items-center justify-center shadow-inner">
                             <div className="w-48 h-48 border-4 border-dashed border-[#229ED9] rounded-xl flex flex-col items-center justify-center text-[#182B36] p-2 text-center">
