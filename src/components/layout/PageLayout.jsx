@@ -1,15 +1,24 @@
 import React from 'react'
 import Sidebar from './Sidebar'
 import Topbar from './Topbar'
-import useAppStore from '../../store/useStore'
+import useAppStore, { normalizeRoleKey } from '../../store/useStore'
 import { cn } from '../../lib/utils'
 import { Outlet } from 'react-router-dom'
+import '../../styles/glassmorphismLanding.css'
 
 const PageLayout = () => {
-    const { sidebarCollapsed, mobileMenuOpen } = useAppStore()
+    const { sidebarCollapsed, mobileMenuOpen, role } = useAppStore()
+    const isSuperAdmin = normalizeRoleKey(role) === 'SUPER_ADMIN'
 
     return (
-        <div className="flex h-[100dvh] w-full bg-[#111318] overflow-hidden text-white pt-safe pb-safe">
+        <div
+            className={cn(
+                "flex h-[100dvh] w-full overflow-hidden pt-safe pb-safe transition-colors",
+                isSuperAdmin
+                    ? "super-admin-glass-root text-[#182B36]"
+                    : "bg-[#111318] text-white"
+            )}
+        >
             <Sidebar />
 
             <div
@@ -22,7 +31,7 @@ const PageLayout = () => {
 
                 <main
                     className={cn(
-                        "flex-1 min-w-0 h-full overflow-x-hidden",
+                        "flex-1 min-w-0 h-full overflow-x-hidden relative",
                         mobileMenuOpen ? "overflow-hidden lg:overflow-y-auto" : "overflow-y-auto"
                     )}
                 >

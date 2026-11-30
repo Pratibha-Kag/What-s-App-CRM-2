@@ -126,6 +126,7 @@ const Sidebar = () => {
     ];
 
     const normalizedRole = normalizeRoleKey(role);
+    const isSuperAdmin = normalizedRole === 'SUPER_ADMIN';
     const menuItems = allMenuItems.filter((item) => item.roles.includes(normalizedRole));
     const rolePath = getRolePath(role);
 
@@ -164,13 +165,19 @@ const Sidebar = () => {
                     role="presentation"
                     aria-hidden="true"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm lg:hidden"
+                    className={`fixed inset-0 z-40 backdrop-blur-sm lg:hidden ${
+                        isSuperAdmin ? 'bg-slate-900/30' : 'bg-black/60'
+                    }`}
                 />
             )}
 
             <aside
                 aria-label="Primary navigation"
-                className={`fixed inset-y-0 left-0 z-50 flex flex-col bg-[#111318] border-r border-slate-800 shadow-2xl text-white transition-all duration-300 w-72 ${
+                className={`fixed inset-y-0 left-0 z-50 flex flex-col transition-all duration-300 w-72 ${
+                    isSuperAdmin
+                        ? 'bg-white/70 backdrop-blur-2xl border-r border-white/80 shadow-[0_4px_30px_rgba(35,115,185,0.08)] text-[#182B36]'
+                        : 'bg-[#111318] border-r border-slate-800 shadow-2xl text-white'
+                } ${
                     sidebarCollapsed ? 'lg:w-20' : 'lg:w-72'
                 } ${
                     mobileMenuOpen
@@ -179,7 +186,9 @@ const Sidebar = () => {
                 }`}
             >
                 {/* Header / Logo */}
-                <div className="flex items-center justify-between h-[72px] px-4 lg:px-5 border-b border-slate-800/50 relative overflow-hidden shrink-0 gap-2">
+                <div className={`flex items-center justify-between h-[72px] px-4 lg:px-5 relative overflow-hidden shrink-0 gap-2 ${
+                    isSuperAdmin ? 'border-b border-[#BAE3FF]/60' : 'border-b border-slate-800/50'
+                }`}>
                     <div
                         className={`flex items-center gap-2.5 overflow-hidden transition-all duration-300 h-full min-w-0 ${
                             sidebarCollapsed ? 'lg:opacity-0 lg:w-0' : 'opacity-100 w-full'
@@ -189,16 +198,22 @@ const Sidebar = () => {
                             <img
                                 src={activeBranding.logoDataUrl}
                                 alt={`${activeBranding.appName} logo`}
-                                className="h-8 w-8 rounded-lg object-contain bg-white/5 p-0.5 shrink-0"
+                                className={`h-8 w-8 rounded-lg object-contain p-0.5 shrink-0 ${
+                                    isSuperAdmin ? 'bg-white shadow-sm' : 'bg-white/5'
+                                }`}
                             />
                         )}
                         <div className="min-w-0 flex flex-col">
-                            <span className="text-[18px] font-black text-white tracking-tight whitespace-nowrap truncate">
+                            <span className={`text-[18px] font-black tracking-tight whitespace-nowrap truncate ${
+                                isSuperAdmin ? 'text-[#182B36]' : 'text-white'
+                            }`}>
                                 {activeBranding.appName || 'WhatsApp CRM'}
                             </span>
                             {activeBranding.companyName &&
                                 activeBranding.companyName !== activeBranding.appName && (
-                                    <span className="text-[11px] font-semibold text-slate-400 truncate">
+                                    <span className={`text-[11px] font-semibold truncate ${
+                                        isSuperAdmin ? 'text-[#627D98]' : 'text-slate-400'
+                                    }`}>
                                         {activeBranding.companyName}
                                     </span>
                                 )}
@@ -210,8 +225,12 @@ const Sidebar = () => {
                         type="button"
                         onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
                         aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-                        className={`hidden lg:flex h-8 w-8 rounded-lg items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800 transition-colors z-10 shrink-0 ${
+                        className={`hidden lg:flex h-8 w-8 rounded-lg items-center justify-center transition-colors z-10 shrink-0 ${
                             sidebarCollapsed ? 'mx-auto' : ''
+                        } ${
+                            isSuperAdmin
+                                ? 'text-[#627D98] hover:text-[#0085F5] hover:bg-white/80'
+                                : 'text-slate-400 hover:text-white hover:bg-slate-800'
                         }`}
                     >
                         {sidebarCollapsed ? <ChevronRight size={18} /> : <ChevronLeft size={18} />}
@@ -222,7 +241,11 @@ const Sidebar = () => {
                         type="button"
                         onClick={() => setMobileMenuOpen(false)}
                         aria-label="Close navigation menu"
-                        className="lg:hidden h-9 w-9 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800 transition-colors shrink-0"
+                        className={`lg:hidden h-9 w-9 rounded-lg flex items-center justify-center transition-colors shrink-0 ${
+                            isSuperAdmin
+                                ? 'text-[#627D98] hover:text-[#0085F5] hover:bg-white/80'
+                                : 'text-slate-400 hover:text-white hover:bg-slate-800'
+                        }`}
                     >
                         <X size={20} />
                     </button>
@@ -246,8 +269,12 @@ const Sidebar = () => {
                             className={({ isActive }) =>
                                 `flex items-center min-h-[44px] px-4 py-3 rounded-xl transition-all duration-200 group relative overflow-hidden ${
                                     isActive
-                                        ? 'bg-[#1C1F26] text-white shadow-sm'
-                                        : 'text-slate-400 hover:bg-[#1C1F26]/50 hover:text-slate-200'
+                                        ? isSuperAdmin
+                                            ? 'bg-gradient-to-r from-[#0085F5] to-[#0072D6] text-white shadow-[0_4px_14px_rgba(0,133,245,0.28)] font-bold'
+                                            : 'bg-[#1C1F26] text-white shadow-sm'
+                                        : isSuperAdmin
+                                            ? 'text-[#486581] hover:bg-white/80 hover:text-[#0085F5]'
+                                            : 'text-slate-400 hover:bg-[#1C1F26]/50 hover:text-slate-200'
                                 }`
                             }
                             title={sidebarCollapsed ? item.label : undefined}
@@ -275,7 +302,9 @@ const Sidebar = () => {
                 </nav>
 
                 {/* Logout Button */}
-                <div className="p-4 border-t border-slate-800/50 pb-safe shrink-0">
+                <div className={`p-4 pb-safe shrink-0 ${
+                    isSuperAdmin ? 'border-t border-[#BAE3FF]/60' : 'border-t border-slate-800/50'
+                }`}>
                     <button
                         type="button"
                         onClick={() => {
@@ -284,7 +313,11 @@ const Sidebar = () => {
                         }}
                         className={`flex items-center min-h-[44px] px-4 py-3.5 rounded-xl transition-all duration-200 w-full group overflow-hidden relative ${
                             sidebarCollapsed ? 'lg:justify-center' : ''
-                        } text-slate-400 hover:bg-rose-500/10 hover:text-rose-400`}
+                        } ${
+                            isSuperAdmin
+                                ? 'text-rose-600 hover:bg-rose-50/80 hover:text-rose-700'
+                                : 'text-slate-400 hover:bg-rose-500/10 hover:text-rose-400'
+                        }`}
                         title={sidebarCollapsed ? 'Terminate Session' : undefined}
                     >
                         <div className="flex items-center justify-center transition-transform duration-200 group-hover:scale-110 shrink-0">
