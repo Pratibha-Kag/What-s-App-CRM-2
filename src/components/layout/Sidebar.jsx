@@ -58,14 +58,8 @@ const Sidebar = () => {
             roles: ['SUPER_ADMIN', 'ADMIN', 'CUSTOMER_ADMIN']
         },
         {
-            path: '/comments',
-            label: 'Comments',
-            icon: MessageCircle,
-            roles: ['SUPER_ADMIN', 'ADMIN', 'CUSTOMER_ADMIN']
-        },
-        {
             path: '/meta-ads',
-            label: 'Meta Ads',
+            label: 'Meta & Google Ads',
             icon: Megaphone,
             roles: ['SUPER_ADMIN', 'ADMIN', 'CUSTOMER_ADMIN']
         },
