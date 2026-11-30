@@ -44,14 +44,14 @@
   border-color: rgba(255, 255, 255, 0.95) !important;
 }
 
-/* 2. Admin Background - Atmospheric Soft Sky Blue Gradient matching Landing Page */
+/* 2. Admin Background - Balanced Light Blue Glassmorphism Theme */
 .glassmorphism-admin-bg {
   background: 
-    radial-gradient(ellipse at 12% 12%, rgba(255, 255, 255, 0.92) 0%, transparent 45%),
-    radial-gradient(ellipse at 88% 22%, rgba(97, 193, 245, 0.38) 0%, transparent 50%),
-    radial-gradient(ellipse at 25% 75%, rgba(255, 255, 255, 0.75) 0%, transparent 45%),
-    radial-gradient(ellipse at 85% 85%, rgba(0, 133, 245, 0.18) 0%, transparent 55%),
-    linear-gradient(135deg, #EFF8FE 0%, #D8EFFD 30%, #C2E6FB 65%, #A2D8F8 100%) !important;
+    radial-gradient(ellipse at 15% 15%, rgba(255, 255, 255, 0.40) 0%, transparent 45%),
+    radial-gradient(ellipse at 85% 20%, rgba(142, 209, 246, 0.35) 0%, transparent 50%),
+    radial-gradient(ellipse at 25% 75%, rgba(201, 231, 246, 0.35) 0%, transparent 45%),
+    radial-gradient(ellipse at 85% 85%, rgba(142, 209, 246, 0.25) 0%, transparent 55%),
+    linear-gradient(135deg, #CBE7F8 0%, #DDF1FD 35%, #CEEBFB 70%, #BFE4F9 100%) !important;
   min-height: 100vh;
   position: relative;
 }
