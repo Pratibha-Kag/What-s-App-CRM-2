@@ -61,7 +61,7 @@ const PrivacyPolicy = () => {
                         {info.companyName || 'WhatsApp CRM Technologies Private Limited'} ("Company", "we", "us", or "our") operates the WhatsApp CRM multi-tenant software application and associated website platforms located at {info.officialWebsite || 'https://whatsappcrm.kiaansoftwaredemo.shop'}.
                     </p>
                     <p>
-                        This policy governs privacy practices for software users, tenant organizations (Customer Admins, Counselors, Support Agents), website visitors, and prospective students/leads whose contact details are managed through the CRM software.
+                        This policy governs privacy practices for software users, tenant organizations (Customer Admins, Agents), website visitors, and prospective business leads whose contact details are managed through the CRM software.
                     </p>
                 </section>
 
@@ -123,7 +123,7 @@ const PrivacyPolicy = () => {
                     </h2>
                     <ul className="list-disc pl-5 space-y-2 text-slate-400">
                         <li>To provide, operate, and maintain the multi-tenant WhatsApp CRM platform.</li>
-                        <li>To process admissions leads, schedule student counseling calls, and route automated WhatsApp template notifications.</li>
+                        <li>To process customer leads, schedule consultations, and route automated WhatsApp template notifications.</li>
                         <li>To manage prepaid customer wallets, calculate message unit deductions, and generate accurate billing invoices.</li>
                         <li>To monitor platform health, detect unauthorized logins, and enforce tenant workspace isolation.</li>
                     </ul>

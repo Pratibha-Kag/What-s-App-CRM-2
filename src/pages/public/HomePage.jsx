@@ -87,7 +87,7 @@ const HomePage = () => {
                                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#0085F5] opacity-75"></span>
                                   <span className="relative inline-flex rounded-full h-2 w-2 bg-[#0085F5]"></span>
                                 </span>
-                                Intelligent Admissions Engine v3.0
+                                Omnichannel Automation Platform v3.0
                             </motion.div>
                             
                             {/* Clean Hero Headline (Zero Rectangular Box, Perfectly Unified Typography) */}
@@ -97,13 +97,13 @@ const HomePage = () => {
                             >
                                 Supercharge your <br />
                                 <span className="text-[#0085F5]">
-                                    Admissions Process
+                                    Customer Engagement
                                 </span>
                             </motion.h1>
                             
                             {/* Balanced Subtitle with High Readability */}
                             <motion.p variants={fadeInUp} className="hero-paragraph text-[#334E68] font-normal max-w-xl leading-relaxed no-shadow">
-                                The ultimate AI-powered software platform. Capture leads from Facebook, WhatsApp, and your Website instantly. Automate counseling and boost conversions organically.
+                                The ultimate AI-powered software platform. Capture leads from Google, Meta Ads, and your Website instantly. Automate omnichannel workflows and boost conversions organically.
                             </motion.p>
                             
                             {/* Action Buttons */}
@@ -147,7 +147,7 @@ const HomePage = () => {
                                     </div>
                                     <div className="flex items-center gap-2 px-3 py-1.5 bg-white/80 border border-white/90 rounded-xl text-xs text-[#486581] w-64">
                                         <Search size={13} className="text-[#486581]"/>
-                                        <span className="text-[11px] font-semibold text-[#486581]">Search admissions, leads...</span>
+                                        <span className="text-[11px] font-semibold text-[#486581]">Search contacts, leads, campaigns...</span>
                                     </div>
                                     <div className="flex items-center gap-2">
                                         <span className="text-[11px] font-bold text-[#182B36]">Admin Portal</span>
@@ -319,17 +319,17 @@ const HomePage = () => {
                             A Seamless <span className="text-[#0085F5]">Workflow</span>
                         </h2>
                         <p className="text-sm text-[#334E68] font-normal leading-relaxed no-shadow">
-                            A completely unified platform designed to take students from initial inquiry across all social platforms to final university enrollment smoothly.
+                            A completely unified platform designed to take customers from initial inquiry across all digital channels to final closed deal smoothly.
                         </p>
                     </div>
 
                     {/* All 4 cards visible immediately with balanced responsive grid */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                         {[
-                            { step: "01", title: "Multi-Channel Capture", desc: "Instantly capture leads from Facebook Ads, WhatsApp API, and Website Forms. Zero manual entry.", icon: <Globe2 size={22} />, color: "text-[#0085F5]", bg: "bg-[#EAF5FE]" },
-                            { step: "02", title: "AI Auto-Screening", desc: "Our AI bot chats with leads 24/7, qualifies their budget and interests, and categorizes them automatically.", icon: <Bot size={22} />, color: "text-[#8B5CF6]", bg: "bg-[#F3E8FF]" },
-                            { step: "03", title: "Counselor Workspace", desc: "A unified inbox. Counselors can reply to WhatsApp, send documents, and track applications in one screen.", icon: <MessageSquare size={22} />, color: "text-[#0284C7]", bg: "bg-[#E0F2FE]" },
-                            { step: "04", title: "Enrollment & Analytics", desc: "Track conversions, manage finances, and generate beautiful ROI reports for your consultancy.", icon: <Target size={22} />, color: "text-[#059669]", bg: "bg-[#EAF8F1]" }
+                            { step: "01", title: "Multi-Channel Capture", desc: "Instantly capture leads from Meta Ads, Google Ads, and Website Forms. Zero manual entry.", icon: <Globe2 size={22} />, color: "text-[#0085F5]", bg: "bg-[#EAF5FE]" },
+                            { step: "02", title: "AI Auto-Screening", desc: "Our AI agent chats with leads 24/7, qualifies their requirements, and categorizes them automatically.", icon: <Bot size={22} />, color: "text-[#8B5CF6]", bg: "bg-[#F3E8FF]" },
+                            { step: "03", title: "Agent Workspace", desc: "A unified shared inbox. Agents reply to WhatsApp & Telegram, send rich documents, and manage deals in one screen.", icon: <MessageSquare size={22} />, color: "text-[#0284C7]", bg: "bg-[#E0F2FE]" },
+                            { step: "04", title: "Conversion & Analytics", desc: "Track lead stages, monitor wallet usage, and generate comprehensive ROI reports for your business.", icon: <Target size={22} />, color: "text-[#059669]", bg: "bg-[#EAF8F1]" }
                         ].map((item, i) => (
                             <motion.div 
                                 key={i}
@@ -377,7 +377,7 @@ const HomePage = () => {
                                 {[
                                     { icon: <BarChart3 size={18} className="text-[#0085F5]" />, title: "Real-time Reports", desc: "Live dashboard metrics" },
                                     { icon: <Clock size={18} className="text-[#8B5CF6]" />, title: "Automated Workflows", desc: "Save 10+ hours a week" },
-                                    { icon: <Shield size={18} className="text-[#059669]" />, title: "Role-Based Access", desc: "Control counselor limits" },
+                                    { icon: <Shield size={18} className="text-[#059669]" />, title: "Role-Based Access", desc: "Control agent permissions" },
                                     { icon: <Sparkles size={18} className="text-[#F59E0B]" />, title: "Smart Analytics", desc: "AI predicted conversions" },
                                     { icon: <Smartphone size={18} className="text-[#0284C7]" />, title: "WhatsApp API", desc: "Official meta integration" },
                                     { icon: <Globe2 size={18} className="text-[#EF4444]" />, title: "Website Widget", desc: "Capture direct traffic" }
@@ -408,8 +408,8 @@ const HomePage = () => {
                                     {[
                                         { label: "Raw Inquiries Captured", val: "18,459", w: "100%", color: "bg-[#0085F5]" },
                                         { label: "AI Qualified Leads", val: "12,210", w: "75%", color: "bg-[#0284C7]" },
-                                        { label: "Counselor Processing", val: "8,840", w: "55%", color: "bg-[#8B5CF6]" },
-                                        { label: "Successfully Enrolled", val: "3,205", w: "30%", color: "bg-[#10B981]" }
+                                        { label: "Agent Dispatched Leads", val: "8,840", w: "55%", color: "bg-[#8B5CF6]" },
+                                        { label: "Successfully Converted", val: "3,205", w: "30%", color: "bg-[#10B981]" }
                                     ].map((bar, i) => (
                                         <div key={i} className="space-y-1.5">
                                             <div className="flex justify-between text-xs font-semibold text-[#182B36]">
@@ -460,9 +460,9 @@ const HomePage = () => {
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                         {[
-                            { name: "Sarah Jenkins", role: "Director, GlobalEd", text: "This CRM completely transformed how we handle WhatsApp leads. Our counselors now respond 5x faster and our conversion rate jumped by 30%.", rating: 5 },
-                            { name: "Amit Patel", role: "CEO, Future Study", text: "The AI Chatbot is a game changer. It pre-qualifies students while we sleep, so our team only talks to serious candidates the next morning.", rating: 5 },
-                            { name: "Elena Rodriguez", role: "Admissions Head", text: "Finally, a software built specifically for educational consultancies. The pipeline tracking and role-based access are exactly what we needed to scale.", rating: 5 }
+                            { name: "Sarah Jenkins", role: "VP of Operations, GlobalScale", text: "This CRM completely transformed how we handle omnichannel leads. Our agents now respond 5x faster and our conversion rate jumped by 30%.", rating: 5 },
+                            { name: "Amit Patel", role: "CEO, RetailPro Solutions", text: "The AI agent is a game changer. It pre-qualifies customers 24/7, so our team only talks to serious buyers the next morning.", rating: 5 },
+                            { name: "Elena Rodriguez", role: "Growth Director, Apex Tech", text: "Finally, a platform built specifically for high-growth businesses. The campaign broadcast manager, Telegram bots, and role-based access are exactly what we needed to scale.", rating: 5 }
                         ].map((review, i) => (
                             <motion.div 
                                 key={i}
@@ -504,8 +504,8 @@ const HomePage = () => {
                         {[
                             { q: "How long does it take to setup?", a: "Most agencies are fully onboarded and capturing leads within 24 hours. Our team assists you with WhatsApp API and Facebook integration step-by-step." },
                             { q: "Do you integrate with official WhatsApp API?", a: "Yes, we use the official WhatsApp Cloud API. This means your numbers won't get banned, and you can send approved template messages for follow-ups." },
-                            { q: "Is there a limit on the number of leads?", a: "Our enterprise plans offer unlimited lead capture. You only pay based on the number of counselor seats and active automated workflows." },
-                            { q: "Can we restrict what our counselors see?", a: "Absolutely! The Super Admin can create specific roles and restrict counselors so they only see their assigned leads and cannot export your entire database." }
+                            { q: "Is there a limit on the number of leads?", a: "Our enterprise plans offer scalable lead capture. You only pay based on the number of agent seats and active automated workflows." },
+                            { q: "Can we restrict what our agents see?", a: "Absolutely! The Customer Admin can assign specific roles and restrict agents so they only see their assigned leads and cannot export your entire database without permission." }
                         ].map((faq, i) => (
                             <div 
                                 key={i}
@@ -531,11 +531,11 @@ const HomePage = () => {
                         </div>
                         
                         <h2 className="text-2xl md:text-3xl font-bold text-[#182B36] tracking-tight mb-3 no-shadow">
-                            Ready to <span className="text-[#0085F5]">transform</span> your agency?
+                            Ready to <span className="text-[#0085F5]">transform</span> your business?
                         </h2>
                         
                         <p className="text-[#334E68] text-xs md:text-sm font-normal mb-7 max-w-lg mx-auto leading-relaxed no-shadow">
-                            Join top educational consultancies globally who are using our platform to scale their international student enrollments securely and effortlessly.
+                            Join leading businesses and fast-growing enterprises globally who are using our platform to scale multi-channel customer engagements securely and effortlessly.
                         </p>
                         
                         <div className="flex flex-col sm:flex-row justify-center gap-3">

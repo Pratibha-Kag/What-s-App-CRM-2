@@ -534,7 +534,7 @@ const AgentDashboard = () => {
                 </div>
             </div>
 
-            {/* Counselor Operational Note Modal */}
+            {/* Agent Operational Note Modal */}
             <AnimatePresence>
                 {noteModalLead && (
                     <motion.div

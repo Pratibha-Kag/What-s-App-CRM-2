@@ -58,7 +58,7 @@ const RefundPolicy = () => {
                         Software Subscription Licenses & Trial Period
                     </h2>
                     <p className="mb-3">
-                        WhatsApp CRM SaaS licenses (including Super Admin, Customer Admin, and Counselor seat allocations) are billed on recurring monthly or annual billing terms.
+                        WhatsApp CRM SaaS licenses (including Super Admin, Customer Admin, and Agent seat allocations) are billed on recurring monthly or annual billing terms.
                     </p>
                     <ul className="list-disc pl-5 space-y-2 text-slate-400">
                         <li>

@@ -139,7 +139,7 @@ const PublicLayout = () => {
                                 <span className="text-xl font-bold text-[#182B36] tracking-tight">{activeBranding.appName || 'WhatsApp CRM'}</span>
                             </div>
                             <p className="text-sm font-medium leading-relaxed max-w-sm mb-6 text-[#334E68]">
-                                Empowering global education through intelligent software. We streamline the admissions process for students and institutions worldwide.
+                                Empowering modern enterprises through intelligent omnichannel software. We streamline customer engagement, campaigns, and automations for businesses worldwide.
                             </p>
                         </div>
                         

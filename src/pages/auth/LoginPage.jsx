@@ -228,7 +228,7 @@ const LoginPage = () => {
     const subtitleText =
         activeBranding.companyName && activeBranding.companyName !== activeBranding.appName
             ? activeBranding.companyName
-            : 'Employee Monitoring'
+            : 'Business Automation Platform'
 
     return (
         <div className="glassmorphism-landing-root glassmorphism-page-bg login-page-root min-h-[100dvh] lg:h-screen flex items-center justify-center p-4 sm:p-6 relative overflow-x-hidden overflow-y-auto lg:overflow-hidden text-[#182B36] font-sans selection:bg-[#0085F5]/20">

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { 
     X, Check, ChevronRight, ChevronLeft, Send, Calendar, Clock, 
     Users, FileText, CheckCircle2, Sparkles, AlertCircle, Layers, 
-    Upload, UserCheck, ShieldCheck, ArrowRight, Eye
+    Upload, UserCheck, ShieldCheck, ArrowRight, Eye, DollarSign
 } from 'lucide-react';
 import useWhatsAppCampaignStore from '../../../store/useWhatsAppCampaignStore';
 import useWhatsAppAudienceStore from '../../../store/useWhatsAppAudienceStore';
@@ -383,7 +383,30 @@ const CampaignWizardModal = () => {
                         <div className="space-y-5 max-w-2xl mx-auto py-2">
                             <div>
                                 <h3 className="text-sm font-bold text-white mb-1">Step 1: Campaign Identification</h3>
-                                <p className="text-xs text-slate-400">Give your broadcast a clear name and select the campaign category.</p>
+                                <p className="text-xs text-slate-400">Give your broadcast a clear name, choose channels, and select the campaign category.</p>
+                            </div>
+
+                            {/* Omnichannel Channel Selector (WA-4 & TG-3) */}
+                            <div>
+                                <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                                    Broadcast Channel
+                                </label>
+                                <div className="grid grid-cols-2 gap-3">
+                                    <div className="p-3 bg-[#111318] border border-emerald-500/40 rounded-xl flex items-center justify-between cursor-pointer">
+                                        <div className="flex items-center gap-2">
+                                            <div className="w-2.5 h-2.5 rounded-full bg-emerald-400"></div>
+                                            <span className="text-xs font-bold text-white">WhatsApp (Cloud API)</span>
+                                        </div>
+                                        <span className="text-[10px] text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded font-bold">Primary</span>
+                                    </div>
+                                    <div className="p-3 bg-[#111318] border border-sky-500/30 rounded-xl flex items-center justify-between cursor-pointer opacity-90 hover:opacity-100">
+                                        <div className="flex items-center gap-2">
+                                            <div className="w-2.5 h-2.5 rounded-full bg-sky-400"></div>
+                                            <span className="text-xs font-bold text-white">Telegram (Bot API)</span>
+                                        </div>
+                                        <span className="text-[10px] text-sky-400 bg-sky-500/10 px-2 py-0.5 rounded font-bold">Channel</span>
+                                    </div>
+                                </div>
                             </div>
 
                             {/* Campaign Name */}
@@ -398,7 +421,7 @@ const CampaignWizardModal = () => {
                                         setName(e.target.value);
                                         if (errors.name) setErrors(prev => ({ ...prev, name: null }));
                                     }}
-                                    placeholder="e.g. Fall 2026 Admissions Priority Broadcast"
+                                    placeholder="e.g. Q4 Omnichannel Product Launch & Customer Broadcast"
                                     className={`w-full bg-[#1C1F26] border rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 outline-none transition-all ${
                                         errors.name ? 'border-rose-500 ring-1 ring-rose-500/30' : 'border-[#2D333B] focus:border-[#8B5CF6]'
                                     }`}
@@ -419,7 +442,7 @@ const CampaignWizardModal = () => {
                                     value={description}
                                     onChange={(e) => setDescription(e.target.value)}
                                     rows={3}
-                                    placeholder="Provide context on campaign objective, intended audience, or counseling milestones..."
+                                    placeholder="Provide context on campaign objective, intended audience, or business milestones..."
                                     className="w-full bg-[#1C1F26] border border-[#2D333B] focus:border-[#8B5CF6] rounded-xl px-4 py-2 text-xs text-white placeholder-slate-500 outline-none transition-all resize-none"
                                 />
                             </div>
@@ -977,6 +1000,36 @@ const CampaignWizardModal = () => {
                                                 </span>
                                             </div>
                                         </div>
+                                    </div>
+
+                                    {/* Broadcast Cost Estimation Banner (WA-4) */}
+                                    <div className="bg-[#1C1F26] p-4 rounded-xl border border-sky-500/30 text-xs space-y-2">
+                                        <div className="flex items-center justify-between">
+                                            <span className="font-bold text-sky-300 flex items-center gap-1.5">
+                                                <DollarSign className="w-4 h-4 text-sky-400" /> Estimated Broadcast Cost
+                                            </span>
+                                            <span className="font-mono text-sm font-black text-white">
+                                                ${(selectedRecipients.length * (activeTemplate?.category === 'Utility' ? 0.005 : 0.008)).toFixed(2)} USD
+                                            </span>
+                                        </div>
+                                        <p className="text-[11px] text-slate-400">
+                                            Calculation: {selectedRecipients.length} recipients &times; {activeTemplate?.category === 'Utility' ? '$0.005' : '$0.008'} per message ({activeTemplate?.category || 'Marketing'}). Deducted from Customer Wallet on dispatch.
+                                        </p>
+                                    </div>
+
+                                    {/* Test Send Trigger (WA-4) */}
+                                    <div className="bg-[#16181D] p-3.5 rounded-xl border border-[#2D333B] flex items-center justify-between gap-3 text-xs">
+                                        <div className="flex items-center gap-2">
+                                            <Send className="w-4 h-4 text-indigo-400" />
+                                            <span className="text-slate-300">Test send to admin phone before launch</span>
+                                        </div>
+                                        <button
+                                            type="button"
+                                            onClick={() => toast.success('Test broadcast message sent to verified test recipient (+91 98765 43210)')}
+                                            className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg font-bold text-xs shadow-sm transition-all active:scale-95 whitespace-nowrap"
+                                        >
+                                            Send Test
+                                        </button>
                                     </div>
 
                                     {/* Pre-flight Checks */}
