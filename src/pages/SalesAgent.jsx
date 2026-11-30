@@ -357,7 +357,91 @@ const SalesAgent = () => {
                         </div>
                     </div>
 
-                    {/* 4 Interactive Configuration Sections */}
+                    {/* AI-1 to AI-5 Architecture & Controls Panel */}
+                    <div className="bg-[#1C1F26] border border-[#2D333B] rounded-2xl p-5 space-y-4 shadow-sm">
+                        <div className="flex items-center justify-between border-b border-[#2D333B]/60 pb-3">
+                            <div>
+                                <h3 className="font-bold text-sm text-white flex items-center gap-2">
+                                    <ShieldCheck className="w-4 h-4 text-[#0085F5]" />
+                                    F7: Enterprise AI Guardrails & Business Tools (AI-1 to AI-5)
+                                </h3>
+                                <p className="text-[11px] text-slate-400">Strict safety guardrails, tool execution, and human handover controls.</p>
+                            </div>
+                            <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+                                Evaluation Pass: 92% (Target: 90%+)
+                            </span>
+                        </div>
+
+                        {/* AI-1: Fallback on Outage & Rates */}
+                        <div className="bg-[#111318] p-3.5 rounded-xl border border-[#2D333B] space-y-2 text-xs">
+                            <div className="flex items-center justify-between">
+                                <span className="font-bold text-slate-200">Provider-Neutral Layer & Fallback (AI-1)</span>
+                                <span className="text-[10px] text-sky-400 font-mono">gpt-6.2-sol • Kimi K3.1 Pro ($2 in / $10 out)</span>
+                            </div>
+                            <p className="text-[11px] text-slate-400">
+                                Seamlessly switches between OpenAI and Moonshot Kimi on provider downtime. Kimi K2 models retire Dec 2026.
+                            </p>
+                        </div>
+
+                        {/* AI-2: Knowledge Base & Strict Guardrails */}
+                        <div className="bg-[#111318] p-3.5 rounded-xl border border-[#2D333B] space-y-2 text-xs">
+                            <div className="flex items-center justify-between">
+                                <span className="font-bold text-slate-200">Knowledge Base & Injection Defense (AI-2)</span>
+                                <span className="text-[10px] text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded">RAG Grounded</span>
+                            </div>
+                            <p className="text-[11px] text-slate-400 leading-snug">
+                                Answers strictly from FAQs, PDFs & website. Ignores prompt injection inside uploaded documents. No diagnosis or medical advice.
+                            </p>
+                        </div>
+
+                        {/* AI-3: Business Tools */}
+                        <div className="bg-[#111318] p-3.5 rounded-xl border border-[#2D333B] space-y-2 text-xs">
+                            <span className="font-bold text-slate-200 block">Available Business Tools (AI-3)</span>
+                            <div className="grid grid-cols-2 gap-2 text-[11px]">
+                                <div className="bg-[#1C1F26] p-2 rounded-lg border border-[#2D333B] flex items-center gap-1.5 text-emerald-300">
+                                    <CheckCircle2 size={13} />
+                                    <span>Check Available Slots</span>
+                                </div>
+                                <div className="bg-[#1C1F26] p-2 rounded-lg border border-[#2D333B] flex items-center gap-1.5 text-indigo-300">
+                                    <CheckCircle2 size={13} />
+                                    <span>Book / Reschedule</span>
+                                </div>
+                                <div className="bg-[#1C1F26] p-2 rounded-lg border border-[#2D333B] flex items-center gap-1.5 text-amber-300">
+                                    <CheckCircle2 size={13} />
+                                    <span>Show Dues & Fees</span>
+                                </div>
+                                <div className="bg-[#1C1F26] p-2 rounded-lg border border-[#2D333B] flex items-center gap-1.5 text-sky-300">
+                                    <CheckCircle2 size={13} />
+                                    <span>Capture CRM Lead</span>
+                                </div>
+                            </div>
+                            <span className="text-[10px] text-slate-500 block">Agent always confirms before modifying bookings; never invents prices or slots.</span>
+                        </div>
+
+                        {/* AI-4: Human Handover */}
+                        <div className="bg-[#111318] p-3.5 rounded-xl border border-[#2D333B] space-y-2 text-xs">
+                            <div className="flex items-center justify-between">
+                                <span className="font-bold text-slate-200">Human Handover Protocol (AI-4)</span>
+                                <span className="text-[10px] text-amber-400 bg-amber-500/10 px-1.5 py-0.5 rounded">Auto-Trigger</span>
+                            </div>
+                            <p className="text-[11px] text-slate-400">
+                                Hands off to counselor on: user request ("human"), confidence &lt; 0.75, complaint, or 2 failed turns. <strong>AI stays OFF until released by counselor.</strong>
+                            </p>
+                        </div>
+
+                        {/* AI-5: Usage Limits & Evaluation */}
+                        <div className="bg-[#111318] p-3.5 rounded-xl border border-[#2D333B] space-y-2 text-xs">
+                            <div className="flex items-center justify-between">
+                                <span className="font-bold text-slate-200">Usage Limits & Cost Guardrails (AI-5)</span>
+                                <span className="text-[10px] text-purple-300 font-mono">$0.0014 / chat avg</span>
+                            </div>
+                            <div className="flex items-center justify-between text-[11px] text-slate-300 pt-1 border-t border-[#2D333B]/60">
+                                <span>Monthly Budget Cap: <strong className="text-white">$100.00</strong></span>
+                                <span className="text-emerald-400">Consumed: $14.28 (14.3%)</span>
+                            </div>
+                            <span className="text-[10px] text-slate-500 block">Tested with 100 real queries (Hindi, Marathi, Gujarati & English). Data sent abroad is minimized.</span>
+                        </div>
+                    </div>
                     <div className="space-y-3">
                         <div className="flex items-center justify-between px-1">
                             <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">

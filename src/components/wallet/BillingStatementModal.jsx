@@ -113,6 +113,21 @@ const BillingStatementModal = ({
                                     </tr>
                                 </tbody>
                             </table>
+                            {/* WL-5: GST Breakdown */}
+                            <div className="p-3.5 bg-[#14161D] border-t border-[#2D333B] text-[11px] text-slate-400 space-y-1">
+                                <div className="flex justify-between">
+                                    <span>Base Value:</span>
+                                    <span className="font-mono text-slate-200">{formatCurrency(transaction.amount / 1.18)}</span>
+                                </div>
+                                <div className="flex justify-between">
+                                    <span>GST @ 18% (SAC 998413 — Telephony & Messaging):</span>
+                                    <span className="font-mono text-slate-200">{formatCurrency(transaction.amount - transaction.amount / 1.18)}</span>
+                                </div>
+                                <div className="flex justify-between text-slate-500 text-[10px]">
+                                    <span>GSTIN: 27AAPCU9812M1Z5 • Reverse Charge: No</span>
+                                    <span>CGST: 9% | SGST: 9%</span>
+                                </div>
+                            </div>
                             <div className="p-4 bg-[#111318] border-t border-[#2D333B] flex items-center justify-between">
                                 <span className="text-xs font-bold uppercase tracking-widest text-slate-400">
                                     Resulting Wallet Balance

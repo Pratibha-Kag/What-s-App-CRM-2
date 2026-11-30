@@ -15,6 +15,9 @@ import {
     Loader2,
     X,
     Send,
+    ShieldCheck,
+    Layers,
+    Zap,
 } from 'lucide-react';
 import useAppStore, { normalizeRoleKey } from '../store/useStore';
 import {
@@ -308,8 +311,8 @@ const CustomerWallet = () => {
                     <div className="flex items-start gap-3">
                         <AlertTriangle size={20} className="shrink-0 mt-0.5" />
                         <div>
-                            <p className="text-sm font-bold">{balanceHealth.label} Warning</p>
-                            <p className="text-xs opacity-90">{balanceHealth.hint}</p>
+                            <p className="text-sm font-bold">{balanceHealth.label} Warning (WL-5)</p>
+                            <p className="text-xs opacity-90">{balanceHealth.hint} Broadcast campaigns automatically pause at zero balance.</p>
                         </div>
                     </div>
                     <button
@@ -326,6 +329,17 @@ const CustomerWallet = () => {
                     </button>
                 </div>
             )}
+
+            {/* F6 Regulatory Guardrail & Prepaid Category Notice */}
+            <div className="rounded-2xl p-4 bg-sky-500/10 border border-sky-500/25 flex items-start gap-3 text-xs text-[#182B36] shadow-sm">
+                <ShieldCheck size={18} className="text-[#0085F5] shrink-0 mt-0.5" />
+                <div className="space-y-1">
+                    <span className="font-bold text-[#0085F5]">F6 Regulatory Guardrail (Closed-System Prepaid Category):</span>
+                    <p className="text-[#486581]">
+                        Wallet credits buy only platform messaging and automation services, with no cash withdrawal or transfer. Append-only ledger blocks overdraw and duplicate webhook credits (WL-1 to WL-3).
+                    </p>
+                </div>
+            </div>
 
             {/* KPI Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6">
@@ -446,6 +460,35 @@ const CustomerWallet = () => {
                     <p className="text-[11px] font-medium text-[#486581] glass-panel-subtle p-3 rounded-xl">
                         {mockWalletConfig.pricingDisclaimer} No real card charge or payment gateway call occurs.
                     </p>
+
+                    {/* WL-6: Auto-Recharge & e-Mandate Settings */}
+                    <div className="p-4 rounded-xl glass-panel-subtle space-y-3 shadow-sm border border-sky-100">
+                        <div className="flex items-center justify-between">
+                            <div className="flex items-center gap-2">
+                                <Zap size={16} className="text-[#0085F5]" />
+                                <h3 className="text-xs font-black uppercase tracking-wider text-[#182B36]">
+                                    Auto-Recharge & Mandate (WL-6)
+                                </h3>
+                            </div>
+                            <span className="text-[10px] font-bold text-emerald-700 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+                                Mandate Active
+                            </span>
+                        </div>
+                        <div className="grid grid-cols-2 gap-2 text-xs text-[#486581]">
+                            <div>
+                                <span className="text-[10px] uppercase font-bold block">Trigger Below:</span>
+                                <span className="font-bold text-[#182B36]">$50.00</span>
+                            </div>
+                            <div>
+                                <span className="text-[10px] uppercase font-bold block">Top-up Amount:</span>
+                                <span className="font-bold text-[#182B36]">$250.00</span>
+                            </div>
+                            <div className="col-span-2 pt-1 border-t border-sky-100 flex items-center justify-between text-[11px]">
+                                <span>Monthly Spend Cap: <strong className="text-[#182B36]">$1,500.00</strong></span>
+                                <span className="text-[#0085F5] font-semibold">UPI / Card Mandate</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 {/* Category Pricing & Message Usage Breakdown */}

@@ -394,12 +394,12 @@ const ExternalConfigModal = ({
 
                             <div className="p-4 rounded-2xl bg-[#111318] border border-[#2D333B] space-y-2.5">
                                 <p className="text-xs font-black uppercase tracking-widest text-slate-300">
-                                    Entities Included in Sync
+                                    Entities Included in Sync (INT-1)
                                 </p>
                                 {[
-                                    { key: 'syncCustomers', label: 'Synchronize Customer Records' },
-                                    { key: 'syncAppointments', label: 'Synchronize Appointment Schedules' },
-                                    { key: 'syncPayments', label: 'Synchronize Payment & Invoice Receipts' },
+                                    { key: 'syncCustomers', label: 'Synchronize Customer / Contact Records (using external ID)' },
+                                    { key: 'syncAppointments', label: 'Synchronize Appointment Schedules & Timers' },
+                                    { key: 'syncPayments', label: 'Synchronize Invoices, Subscriptions & Paid Events' },
                                 ].map((item) => (
                                     <label key={item.key} className="flex items-center gap-2.5 text-xs text-slate-200 cursor-pointer py-1">
                                         <input
@@ -419,6 +419,54 @@ const ExternalConfigModal = ({
                                         <span>{item.label}</span>
                                     </label>
                                 ))}
+                            </div>
+
+                            {/* INT-4 Write-Back & INT-3 Nightly Reconciliation Options */}
+                            <div className="p-4 rounded-2xl bg-[#111318] border border-[#2D333B] space-y-3">
+                                <p className="text-xs font-black uppercase tracking-widest text-indigo-300">
+                                    F2 Protocol Settings
+                                </p>
+                                <label className="flex items-start gap-2.5 text-xs text-slate-200 cursor-pointer">
+                                    <input
+                                        type="checkbox"
+                                        checked={form.syncPreferences.writeBackReplies ?? true}
+                                        onChange={(e) =>
+                                            setForm((prev) => ({
+                                                ...prev,
+                                                syncPreferences: {
+                                                    ...prev.syncPreferences,
+                                                    writeBackReplies: e.target.checked,
+                                                },
+                                            }))
+                                        }
+                                        className="accent-[#8B5CF6] mt-0.5"
+                                    />
+                                    <div>
+                                        <span className="font-bold">Write Back Status & Replies (INT-4)</span>
+                                        <p className="text-[11px] text-slate-400">Post delivery confirmations, read receipts, and customer replies (Confirm / Reschedule) back to external software.</p>
+                                    </div>
+                                </label>
+
+                                <label className="flex items-start gap-2.5 text-xs text-slate-200 cursor-pointer">
+                                    <input
+                                        type="checkbox"
+                                        checked={form.syncPreferences.nightlyReconciliation ?? true}
+                                        onChange={(e) =>
+                                            setForm((prev) => ({
+                                                ...prev,
+                                                syncPreferences: {
+                                                    ...prev.syncPreferences,
+                                                    nightlyReconciliation: e.target.checked,
+                                                },
+                                            }))
+                                        }
+                                        className="accent-[#8B5CF6] mt-0.5"
+                                    />
+                                    <div>
+                                        <span className="font-bold">Nightly Pull Reconciliation (INT-3)</span>
+                                        <p className="text-[11px] text-slate-400">Run automated nightly reconciliation at 02:00 AM UTC+05:30 to catch any missed webhook events.</p>
+                                    </div>
+                                </label>
                             </div>
                         </div>
                     )}

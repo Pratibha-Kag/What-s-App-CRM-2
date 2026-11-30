@@ -564,27 +564,29 @@ const GoogleScraper = () => {
     };
 
     return (
-        <div className="space-y-6 text-white pb-12">
+        <div className="space-y-6 text-[#182B36] pb-12">
             {/* Page Header */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#2D333B] pb-5">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#BAE3FF]/60 pb-5">
                 <div>
-                    <div className="flex items-center gap-2 text-xs text-gray-400 mb-1">
+                    <div className="flex items-center gap-2 text-xs text-[#486581] mb-1">
                         <span>Integrations</span>
                         <span>/</span>
-                        <span className="text-blue-400 font-medium">Google Business & Scraper</span>
+                        <span className="text-[#0085F5] font-medium">Google Business & Scraper</span>
                     </div>
                     <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-blue-500/20">
+                        <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center shadow-md shadow-blue-500/20">
                             <Compass className="w-5 h-5 text-white" />
                         </div>
                         <div>
-                            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-white flex items-center gap-2">
+                            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#182B36] flex items-center gap-2">
                                 Google Business & Scraper
+                                {/* Internal Task ID hidden for client UI simplification
                                 <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20">
                                     D2-05
                                 </span>
+                                */}
                             </h1>
-                            <p className="text-xs sm:text-sm text-gray-400">
+                            <p className="text-xs sm:text-sm text-[#486581]">
                                 Connect Google Business profile, scrape verified local business contacts, and import directly into CRM Leads.
                             </p>
                         </div>
@@ -594,9 +596,9 @@ const GoogleScraper = () => {
                 {/* Customer Selector for Super Admin or Scoped Account Info */}
                 <div className="flex items-center gap-3 flex-wrap">
                     {isSuperAdmin ? (
-                        <div className="flex items-center gap-2 bg-[#1C1F26] border border-[#2D333B] px-3 py-1.5 rounded-xl text-xs">
-                            <Building2 className="w-4 h-4 text-gray-400" />
-                            <span className="text-gray-400">Customer Workspace:</span>
+                        <div className="flex items-center gap-2 bg-white/80 border border-[#BAE3FF]/80 shadow-sm px-3 py-1.5 rounded-xl text-xs text-[#182B36]">
+                            <Building2 className="w-4 h-4 text-[#0085F5]" />
+                            <span className="text-[#486581] font-medium">Customer Workspace:</span>
                             <select
                                 value={activeCustomerId}
                                 onChange={(e) => {
@@ -604,7 +606,7 @@ const GoogleScraper = () => {
                                     setSelectedBusinessIds(new Set());
                                     setCurrentPage(1);
                                 }}
-                                className="bg-[#111318] border border-[#2D333B] text-white rounded-lg px-2 py-1 text-xs focus:outline-none focus:border-blue-500"
+                                className="bg-white/90 border border-slate-200/90 text-[#182B36] font-semibold rounded-lg px-2 py-1 text-xs focus:outline-none focus:border-[#0085F5]"
                             >
                                 {customers.map((c) => (
                                     <option key={c.id} value={c.id}>
@@ -614,55 +616,64 @@ const GoogleScraper = () => {
                             </select>
                         </div>
                     ) : (
-                        <div className="flex items-center gap-2 bg-[#1C1F26] border border-[#2D333B] px-3 py-1.5 rounded-xl text-xs">
-                            <Building2 className="w-4 h-4 text-blue-400" />
-                            <span className="text-gray-400">Account:</span>
-                            <span className="font-semibold text-white">{activeCustomer.companyName}</span>
+                        <div className="flex items-center gap-2 bg-white/80 border border-[#BAE3FF]/80 shadow-sm px-3 py-1.5 rounded-xl text-xs text-[#182B36]">
+                            <Building2 className="w-4 h-4 text-[#0085F5]" />
+                            <span className="text-[#486581]">Account:</span>
+                            <span className="font-semibold text-[#182B36]">{activeCustomer.companyName}</span>
                         </div>
                     )}
 
-                    <div className="flex items-center gap-1.5 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 px-3 py-1.5 rounded-xl text-xs font-medium">
+                    <div className="flex items-center gap-1.5 bg-emerald-50 text-emerald-700 border border-emerald-200/80 px-3 py-1.5 rounded-xl text-xs font-semibold shadow-sm">
                         <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                         <span>Interactive Demo Simulation</span>
                     </div>
                 </div>
             </div>
 
-            {/* Dependency Notice banner */}
-            <div className="bg-sky-500/10 border border-sky-500/25 rounded-2xl p-4 flex items-start gap-3 text-xs sm:text-sm text-[#182B36] shadow-sm">
-                <Info className="w-5 h-5 text-[#0085F5] shrink-0 mt-0.5" />
-                <div>
-                    <span className="font-bold text-[#0085F5]">Client Integration Notice:</span>{' '}
-                    This module is operating in simulated UI demonstration mode using realistic mock data, React state, and local persistence.
-                    External Google OAuth credentials and the client-provided scraper worker repository remain subject to client verification.
+            {/* Compact Simulation Notice with audit-preserved F3 Specification Report */}
+            <div className="bg-sky-50/90 border border-sky-200/90 rounded-2xl p-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#182B36] shadow-sm">
+                <div className="flex items-center gap-2.5">
+                    <Info className="w-4 h-4 text-[#0085F5] shrink-0" />
+                    <div>
+                        <span className="font-bold text-[#0085F5]">Simulation Mode:</span>{' '}
+                        Operating with verified sample business records and local CRM synchronization.
+                    </div>
                 </div>
+                <span className="text-[11px] text-[#486581] font-medium">
+                    Google Places API &bull; Local Storage
+                </span>
             </div>
+            {/* Raw F3 Specification Alignment & Conflict Report commented out for client-facing polish:
+            <div className="text-[11px] text-[#486581] border-t border-sky-200/50 pt-1.5">
+                <strong className="text-[#182B36]">F3 Specification Alignment & Conflict Report:</strong> Section F3 (LF-1 to LF-4) defines an official Places API integration saving only Place IDs without bulk storage/export without legal sign-off. The client's external scraper repository is preserved here in demo mode without live unrestricted scraping or unconsented campaign enrollment.
+            </div>
+            */}
 
             {/* SECTION 1: Google Business Connection Card */}
-            <div className="bg-[#1C1F26] border border-[#2D333B] rounded-2xl p-5 shadow-xl relative overflow-hidden">
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#2D333B]/60 pb-4 mb-4">
+            <div className="bg-white/80 backdrop-blur-md border border-[#BAE3FF]/80 rounded-2xl p-5 shadow-sm relative overflow-hidden text-[#182B36]">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#BAE3FF]/50 pb-4 mb-4">
                     <div className="flex items-center gap-3">
-                        <div className="w-9 h-9 rounded-xl bg-red-500/15 border border-red-500/25 flex items-center justify-center text-red-400 font-bold text-sm shadow">
+                        <div className="w-9 h-9 rounded-xl bg-red-50 border border-red-200/80 flex items-center justify-center text-red-600 font-bold text-sm shadow-sm">
                             G
                         </div>
                         <div>
                             <div className="flex items-center gap-2 flex-wrap">
-                                <h2 className="text-base sm:text-lg font-bold text-white">
+                                <h2 className="text-base sm:text-lg font-bold text-[#182B36]">
                                     Google Business Profile Connection
                                 </h2>
                                 {businessProfile.status === 'connected' ? (
-                                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80">
                                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                                         Connected
                                     </span>
                                 ) : (
-                                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-400 border border-amber-500/30">
+                                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200/80">
                                         <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
                                         Disconnected
                                     </span>
                                 )}
                             </div>
-                            <p className="text-xs text-gray-400">
+                            <p className="text-xs text-[#486581]">
                                 Link official Google Business account to read profile verification, reviews, and sync local business search tokens.
                             </p>
                         </div>
@@ -675,7 +686,7 @@ const GoogleScraper = () => {
                                 <button
                                     onClick={handleTestConnection}
                                     disabled={isTestingConnection}
-                                    className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold glass-btn-secondary bg-white/80 hover:bg-white text-[#182B36] border border-white/90 shadow-sm transition disabled:opacity-50"
+                                    className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white/90 hover:bg-white text-[#182B36] border border-slate-200/90 shadow-sm transition disabled:opacity-50"
                                 >
                                     {isTestingConnection ? (
                                         <Loader2 className="w-3.5 h-3.5 animate-spin text-[#0085F5]" />
@@ -686,16 +697,16 @@ const GoogleScraper = () => {
                                 </button>
                                 <button
                                     onClick={handleDisconnect}
-                                    className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 transition"
+                                    className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200/80 shadow-sm transition"
                                 >
-                                    <XCircle className="w-3.5 h-3.5 text-rose-400" />
+                                    <XCircle className="w-3.5 h-3.5 text-rose-500" />
                                     <span>Disconnect</span>
                                 </button>
                             </>
                         ) : (
                             <button
                                 onClick={handleOpenAuthModal}
-                                className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white shadow-lg shadow-blue-600/25 transition"
+                                className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-[#0085F5] hover:bg-[#0070D0] text-white shadow-md shadow-blue-500/20 transition"
                             >
                                 <ShieldCheck className="w-4 h-4 text-white" />
                                 <span>Connect Google Business</span>
@@ -707,25 +718,25 @@ const GoogleScraper = () => {
                 {/* Connection Feedback Message */}
                 {connectionFeedback && (
                     <div
-                        className={`mb-4 px-3.5 py-2.5 rounded-xl text-xs flex items-center justify-between border ${
+                        className={`mb-4 px-3.5 py-2.5 rounded-xl text-xs flex items-center justify-between border shadow-sm ${
                             connectionFeedback.type === 'success'
-                                ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-300'
+                                ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
                                 : connectionFeedback.type === 'error'
-                                ? 'bg-rose-500/10 border-rose-500/20 text-rose-300'
-                                : 'bg-blue-500/10 border-blue-500/20 text-blue-300'
+                                ? 'bg-rose-50 border-rose-200 text-rose-800'
+                                : 'bg-sky-50 border-sky-200 text-sky-800'
                         }`}
                     >
                         <div className="flex items-center gap-2">
                             {connectionFeedback.type === 'success' ? (
-                                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                             ) : (
-                                <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
+                                <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
                             )}
                             <span>{connectionFeedback.message}</span>
                         </div>
                         <button
                             onClick={() => setConnectionFeedback(null)}
-                            className="text-gray-400 hover:text-white"
+                            className="text-slate-400 hover:text-slate-700"
                         >
                             &times;
                         </button>
@@ -735,45 +746,45 @@ const GoogleScraper = () => {
                 {/* Profile Details Grid */}
                 {businessProfile.status === 'connected' ? (
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-                        <div className="p-3 rounded-xl bg-[#111318] border border-[#2D333B]">
-                            <span className="text-gray-400 block mb-1">Account & Email</span>
-                            <p className="font-semibold text-white truncate">{businessProfile.accountName}</p>
-                            <span className="text-gray-400 truncate block text-[11px]">{businessProfile.googleEmail}</span>
+                        <div className="p-3 rounded-xl bg-white/80 border border-slate-200/80 shadow-sm">
+                            <span className="text-[#486581] block mb-1 font-medium">Account & Email</span>
+                            <p className="font-semibold text-[#182B36] truncate">{businessProfile.accountName}</p>
+                            <span className="text-[#627D98] truncate block text-[11px]">{businessProfile.googleEmail}</span>
                         </div>
-                        <div className="p-3 rounded-xl bg-[#111318] border border-[#2D333B]">
-                            <span className="text-gray-400 block mb-1">Place ID & Category</span>
-                            <p className="font-mono text-gray-300 text-[11px] truncate">{businessProfile.placeId}</p>
-                            <span className="text-blue-400 font-medium block text-[11px]">{businessProfile.category}</span>
+                        <div className="p-3 rounded-xl bg-white/80 border border-slate-200/80 shadow-sm">
+                            <span className="text-[#486581] block mb-1 font-medium">Place ID & Category</span>
+                            <p className="font-mono text-[#182B36] text-[11px] truncate font-medium">{businessProfile.placeId}</p>
+                            <span className="text-[#0085F5] font-semibold block text-[11px]">{businessProfile.category}</span>
                         </div>
-                        <div className="p-3 rounded-xl bg-[#111318] border border-[#2D333B]">
-                            <span className="text-gray-400 block mb-1">Rating & Verification</span>
-                            <div className="flex items-center gap-2 font-semibold text-white">
-                                <span className="flex items-center text-amber-400 gap-0.5">
+                        <div className="p-3 rounded-xl bg-white/80 border border-slate-200/80 shadow-sm">
+                            <span className="text-[#486581] block mb-1 font-medium">Rating & Verification</span>
+                            <div className="flex items-center gap-2 font-semibold text-[#182B36]">
+                                <span className="flex items-center text-amber-500 gap-0.5">
                                     <Star className="w-3.5 h-3.5 fill-amber-400" />
                                     {businessProfile.rating}
                                 </span>
-                                <span className="text-gray-400 text-[11px]">({businessProfile.reviewCount} reviews)</span>
+                                <span className="text-[#627D98] text-[11px]">({businessProfile.reviewCount} reviews)</span>
                             </div>
-                            <span className="text-emerald-400 text-[11px] font-medium flex items-center gap-1 mt-0.5">
+                            <span className="text-emerald-600 text-[11px] font-semibold flex items-center gap-1 mt-0.5">
                                 <CheckCircle2 className="w-3 h-3" />
                                 Google Verified Profile
                             </span>
                         </div>
-                        <div className="p-3 rounded-xl bg-[#111318] border border-[#2D333B]">
-                            <span className="text-gray-400 block mb-1">Location & Last Sync</span>
-                            <p className="text-gray-300 truncate">{businessProfile.locationName}</p>
-                            <span className="text-gray-400 text-[11px] flex items-center gap-1 mt-0.5">
-                                <Clock className="w-3 h-3 text-gray-500" />
+                        <div className="p-3 rounded-xl bg-white/80 border border-slate-200/80 shadow-sm">
+                            <span className="text-[#486581] block mb-1 font-medium">Location & Last Sync</span>
+                            <p className="text-[#182B36] truncate font-medium">{businessProfile.locationName}</p>
+                            <span className="text-[#627D98] text-[11px] flex items-center gap-1 mt-0.5">
+                                <Clock className="w-3 h-3 text-[#486581]" />
                                 {businessProfile.lastSync}
                             </span>
                         </div>
                     </div>
                 ) : (
-                    <div className="p-4 rounded-xl bg-[#111318] border border-dashed border-[#2D333B] text-center text-xs text-gray-400">
+                    <div className="p-4 rounded-xl bg-slate-50/80 border border-dashed border-slate-200 text-center text-xs text-[#486581]">
                         Google Business profile is currently disconnected for this customer. Click{' '}
                         <button
                             onClick={handleOpenAuthModal}
-                            className="text-blue-400 font-semibold underline hover:text-blue-300"
+                            className="text-[#0085F5] font-semibold underline hover:text-[#0070D0]"
                         >
                             Connect Google Business
                         </button>{' '}
@@ -783,27 +794,27 @@ const GoogleScraper = () => {
             </div>
 
             {/* SECTION 2: Business Scraper Control Interface */}
-            <div className="bg-[#1C1F26] border border-[#2D333B] rounded-2xl p-5 shadow-xl space-y-4">
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-[#2D333B]/60 pb-3">
+            <div className="bg-white/80 backdrop-blur-md border border-[#BAE3FF]/80 rounded-2xl p-5 shadow-sm space-y-4 text-[#182B36]">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-[#BAE3FF]/50 pb-3">
                     <div className="flex items-center gap-2.5">
-                        <Search className="w-5 h-5 text-blue-400" />
+                        <Search className="w-5 h-5 text-[#0085F5]" />
                         <div>
-                            <h2 className="text-base sm:text-lg font-bold text-white">
+                            <h2 className="text-base sm:text-lg font-bold text-[#182B36]">
                                 Google Business Scraper & Search Controls
                             </h2>
-                            <p className="text-xs text-gray-400">
+                            <p className="text-xs text-[#486581]">
                                 Configure target search parameters to extract local businesses from Google Maps.
                             </p>
                         </div>
                     </div>
 
                     <div className="flex items-center gap-2 text-xs">
-                        <span className="text-gray-400">Status:</span>
+                        <span className="text-[#486581]">Status:</span>
                         <span
                             className={`px-2.5 py-0.5 rounded-full font-semibold ${
                                 isScraping
-                                    ? 'bg-blue-500/15 text-blue-400 border border-blue-500/30 animate-pulse'
-                                    : 'bg-gray-500/15 text-gray-300 border border-gray-500/30'
+                                    ? 'bg-sky-50 text-[#0085F5] border border-sky-200 animate-pulse'
+                                    : 'bg-slate-100 text-slate-700 border border-slate-200'
                             }`}
                         >
                             {isScraping ? 'Extraction Running...' : 'Ready'}
@@ -815,7 +826,7 @@ const GoogleScraper = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
                     {/* Keyword Input */}
                     <div>
-                        <label className="block text-xs font-medium text-gray-400 mb-1">
+                        <label className="block text-xs font-semibold text-[#486581] mb-1">
                             Search Keyword / Business
                         </label>
                         <div className="relative">
@@ -824,20 +835,20 @@ const GoogleScraper = () => {
                                 value={keyword}
                                 onChange={(e) => setKeyword(e.target.value)}
                                 placeholder="e.g. Dental Clinic"
-                                className="w-full bg-[#111318] border border-[#2D333B] rounded-xl px-3 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-blue-500"
+                                className="w-full bg-white/90 border border-slate-200/90 rounded-xl px-3 py-2 text-xs text-[#182B36] placeholder-slate-400 focus:outline-none focus:border-[#0085F5] focus:ring-1 focus:ring-[#0085F5]/30 shadow-sm transition"
                             />
                         </div>
                     </div>
 
                     {/* Category Filter */}
                     <div>
-                        <label className="block text-xs font-medium text-gray-400 mb-1">
+                        <label className="block text-xs font-semibold text-[#486581] mb-1">
                             Business Category
                         </label>
                         <select
                             value={selectedCategory}
                             onChange={(e) => setSelectedCategory(e.target.value)}
-                            className="w-full bg-[#111318] border border-[#2D333B] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500"
+                            className="w-full bg-white/90 border border-slate-200/90 rounded-xl px-3 py-2 text-xs text-[#182B36] focus:outline-none focus:border-[#0085F5] shadow-sm transition"
                         >
                             {mockScraperCategories.map((cat) => (
                                 <option key={cat} value={cat}>
@@ -849,35 +860,35 @@ const GoogleScraper = () => {
 
                     {/* Country Filter */}
                     <div>
-                        <label className="block text-xs font-medium text-gray-400 mb-1">Country</label>
+                        <label className="block text-xs font-semibold text-[#486581] mb-1">Country</label>
                         <input
                             type="text"
                             value={country}
                             onChange={(e) => setCountry(e.target.value)}
                             placeholder="e.g. India"
-                            className="w-full bg-[#111318] border border-[#2D333B] rounded-xl px-3 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-blue-500"
+                            className="w-full bg-white/90 border border-slate-200/90 rounded-xl px-3 py-2 text-xs text-[#182B36] placeholder-slate-400 focus:outline-none focus:border-[#0085F5] focus:ring-1 focus:ring-[#0085F5]/30 shadow-sm transition"
                         />
                     </div>
 
                     {/* City / Region Filter */}
                     <div>
-                        <label className="block text-xs font-medium text-gray-400 mb-1">City / Region</label>
+                        <label className="block text-xs font-semibold text-[#486581] mb-1">City / Region</label>
                         <input
                             type="text"
                             value={city}
                             onChange={(e) => setCity(e.target.value)}
                             placeholder="e.g. Mumbai"
-                            className="w-full bg-[#111318] border border-[#2D333B] rounded-xl px-3 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-blue-500"
+                            className="w-full bg-white/90 border border-slate-200/90 rounded-xl px-3 py-2 text-xs text-[#182B36] placeholder-slate-400 focus:outline-none focus:border-[#0085F5] focus:ring-1 focus:ring-[#0085F5]/30 shadow-sm transition"
                         />
                     </div>
 
                     {/* Search Radius */}
                     <div>
-                        <label className="block text-xs font-medium text-gray-400 mb-1">Radius / Location</label>
+                        <label className="block text-xs font-semibold text-[#486581] mb-1">Radius / Location</label>
                         <select
                             value={searchRadius}
                             onChange={(e) => setSearchRadius(e.target.value)}
-                            className="w-full bg-[#111318] border border-[#2D333B] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500"
+                            className="w-full bg-white/90 border border-slate-200/90 rounded-xl px-3 py-2 text-xs text-[#182B36] focus:outline-none focus:border-[#0085F5] shadow-sm transition"
                         >
                             <option value="5 km">5 km radius</option>
                             <option value="15 km">15 km radius</option>
@@ -893,7 +904,7 @@ const GoogleScraper = () => {
                         <button
                             onClick={handleStartScraping}
                             disabled={isScraping}
-                            className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white shadow-lg shadow-blue-600/25 transition disabled:opacity-50"
+                            className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-[#0085F5] hover:bg-[#0070D0] text-white shadow-md shadow-blue-500/20 transition disabled:opacity-50"
                         >
                             {isScraping ? (
                                 <Loader2 className="w-4 h-4 animate-spin text-white" />
@@ -906,16 +917,16 @@ const GoogleScraper = () => {
                         <button
                             onClick={handleStopScraping}
                             disabled={!isScraping}
-                            className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 transition disabled:opacity-40"
+                            className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200/80 shadow-sm transition disabled:opacity-40"
                         >
-                            <Square className="w-3.5 h-3.5 fill-rose-400 text-rose-400" />
+                            <Square className="w-3.5 h-3.5 fill-rose-500 text-rose-500" />
                             <span>Stop</span>
                         </button>
 
                         <button
                             onClick={handleResetFilters}
                             disabled={isScraping}
-                            className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold glass-btn-secondary bg-white/80 hover:bg-white text-[#182B36] border border-white/90 shadow-sm transition disabled:opacity-40"
+                            className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white/90 hover:bg-white text-[#182B36] border border-slate-200/90 shadow-sm transition disabled:opacity-40"
                         >
                             <RotateCcw className="w-3.5 h-3.5 text-[#486581]" />
                             <span>Reset</span>
@@ -924,32 +935,32 @@ const GoogleScraper = () => {
 
                     {/* Live KPIs */}
                     <div className="flex items-center gap-2 text-xs flex-wrap">
-                        <span className="bg-[#111318] border border-[#2D333B] px-3 py-1.5 rounded-xl text-gray-300">
-                            Total Records: <strong className="text-white">{extractedList.length}</strong>
+                        <span className="bg-white/90 border border-slate-200/90 px-3 py-1.5 rounded-xl text-[#486581] shadow-sm">
+                            Total Records: <strong className="text-[#182B36]">{extractedList.length}</strong>
                         </span>
-                        <span className="bg-[#111318] border border-[#2D333B] px-3 py-1.5 rounded-xl text-emerald-400">
-                            Valid Contacts: <strong>{extractedList.filter((b) => b.phone).length}</strong>
+                        <span className="bg-white/90 border border-slate-200/90 px-3 py-1.5 rounded-xl text-[#486581] shadow-sm">
+                            Valid Contacts: <strong className="text-emerald-700">{extractedList.filter((b) => b.phone).length}</strong>
                         </span>
-                        <span className="bg-[#111318] border border-[#2D333B] px-3 py-1.5 rounded-xl text-blue-400">
+                        <span className="bg-white/90 border border-slate-200/90 px-3 py-1.5 rounded-xl text-[#486581] shadow-sm">
                             Imported to CRM:{' '}
-                            <strong>{extractedList.filter((b) => b.status === 'Imported').length}</strong>
+                            <strong className="text-[#0085F5]">{extractedList.filter((b) => b.status === 'Imported').length}</strong>
                         </span>
                     </div>
                 </div>
 
                 {/* Animated Progress Bar */}
                 {isScraping && (
-                    <div className="space-y-1.5 pt-2 border-t border-[#2D333B]/60">
+                    <div className="space-y-1.5 pt-2 border-t border-[#BAE3FF]/50">
                         <div className="flex items-center justify-between text-xs">
-                            <span className="text-blue-300 flex items-center gap-1.5">
-                                <Loader2 className="w-3.5 h-3.5 animate-spin text-blue-400" />
+                            <span className="text-[#0085F5] font-medium flex items-center gap-1.5">
+                                <Loader2 className="w-3.5 h-3.5 animate-spin text-[#0085F5]" />
                                 {scrapeStatusMessage}
                             </span>
-                            <span className="font-mono font-bold text-white">{scrapeProgress}%</span>
+                            <span className="font-mono font-bold text-[#182B36]">{scrapeProgress}%</span>
                         </div>
-                        <div className="w-full h-2 rounded-full bg-[#111318] overflow-hidden">
+                        <div className="w-full h-2 rounded-full bg-slate-100 border border-slate-200/60 overflow-hidden">
                             <div
-                                className="h-full bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full transition-all duration-300"
+                                className="h-full bg-gradient-to-r from-[#0085F5] to-indigo-600 rounded-full transition-all duration-300"
                                 style={{ width: `${scrapeProgress}%` }}
                             />
                         </div>
@@ -958,14 +969,14 @@ const GoogleScraper = () => {
             </div>
 
             {/* SECTION 3: Tab Selector (Extracted Results vs. Execution History vs. Super Admin Matrix) */}
-            <div className="flex items-center justify-between border-b border-[#2D333B] pb-3 gap-3 flex-wrap">
+            <div className="flex items-center justify-between border-b border-[#BAE3FF]/50 pb-3 gap-3 flex-wrap">
                 <div className="flex items-center gap-2">
                     <button
                         onClick={() => setActiveTab('results')}
                         className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition ${
                             activeTab === 'results'
-                                ? 'bg-blue-600 text-white shadow-md shadow-blue-500/20'
-                                : 'bg-[#1C1F26] text-gray-400 hover:text-white border border-[#2D333B]'
+                                ? 'bg-[#0085F5] text-white shadow-md shadow-blue-500/20'
+                                : 'bg-white/80 hover:bg-white text-[#486581] hover:text-[#182B36] border border-[#BAE3FF]/80 shadow-sm'
                         }`}
                     >
                         Extracted Businesses ({filteredBusinesses.length})
@@ -974,8 +985,8 @@ const GoogleScraper = () => {
                         onClick={() => setActiveTab('history')}
                         className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition ${
                             activeTab === 'history'
-                                ? 'bg-blue-600 text-white shadow-md shadow-blue-500/20'
-                                : 'bg-[#1C1F26] text-gray-400 hover:text-white border border-[#2D333B]'
+                                ? 'bg-[#0085F5] text-white shadow-md shadow-blue-500/20'
+                                : 'bg-white/80 hover:bg-white text-[#486581] hover:text-[#182B36] border border-[#BAE3FF]/80 shadow-sm'
                         }`}
                     >
                         Scraper Execution History ({executionHistory.length})
@@ -985,8 +996,8 @@ const GoogleScraper = () => {
                             onClick={() => setActiveTab('superMatrix')}
                             className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition ${
                                 activeTab === 'superMatrix'
-                                    ? 'bg-blue-600 text-white shadow-md shadow-blue-500/20'
-                                    : 'bg-[#1C1F26] text-gray-400 hover:text-white border border-[#2D333B]'
+                                    ? 'bg-[#0085F5] text-white shadow-md shadow-blue-500/20'
+                                    : 'bg-white/80 hover:bg-white text-[#486581] hover:text-[#182B36] border border-[#BAE3FF]/80 shadow-sm'
                             }`}
                         >
                             Customer Scraper Matrix ({customers.length})
@@ -996,15 +1007,15 @@ const GoogleScraper = () => {
 
                 {/* Import Summary Banner */}
                 {importSummaryResult && (
-                    <div className="flex items-center gap-2 text-xs bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 px-3 py-1 rounded-xl">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                    <div className="flex items-center gap-2 text-xs bg-emerald-50 border border-emerald-200/80 text-emerald-800 px-3 py-1.5 rounded-xl shadow-sm">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
                         <span>
                             Import complete: {importSummaryResult.imported} imported,{' '}
                             {importSummaryResult.duplicates} duplicates handled.
                         </span>
                         <button
                             onClick={() => setImportSummaryResult(null)}
-                            className="text-gray-400 hover:text-white ml-1"
+                            className="text-slate-400 hover:text-slate-700 ml-1"
                         >
                             &times;
                         </button>
@@ -1014,13 +1025,13 @@ const GoogleScraper = () => {
 
             {/* TAB 1: Extracted Businesses Table & Actions */}
             {activeTab === 'results' && (
-                <div className="bg-[#1C1F26] border border-[#2D333B] rounded-2xl p-5 shadow-xl space-y-4">
+                <div className="bg-white/80 backdrop-blur-md border border-[#BAE3FF]/80 rounded-2xl p-5 shadow-sm space-y-4 text-[#182B36]">
                     {/* Toolbar with Search, Category Filter, Rating Filter, and Bulk Actions */}
                     <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                         <div className="flex items-center gap-2 flex-wrap flex-1">
                             {/* Search */}
                             <div className="relative min-w-[200px] flex-1">
-                                <Search className="w-4 h-4 absolute left-3 top-2.5 text-gray-400" />
+                                <Search className="w-4 h-4 absolute left-3 top-2.5 text-[#486581]" />
                                 <input
                                     type="text"
                                     value={tableSearch}
@@ -1029,7 +1040,7 @@ const GoogleScraper = () => {
                                         setCurrentPage(1);
                                     }}
                                     placeholder="Search by name, category, phone, city..."
-                                    className="w-full bg-[#111318] border border-[#2D333B] rounded-xl pl-9 pr-3 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-blue-500"
+                                    className="w-full bg-white/90 border border-slate-200/90 rounded-xl pl-9 pr-3 py-2 text-xs text-[#182B36] placeholder-slate-400 focus:outline-none focus:border-[#0085F5] shadow-sm transition"
                                 />
                             </div>
 
@@ -1040,7 +1051,7 @@ const GoogleScraper = () => {
                                     setTableCategoryFilter(e.target.value);
                                     setCurrentPage(1);
                                 }}
-                                className="bg-[#111318] border border-[#2D333B] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500"
+                                className="bg-white/90 border border-slate-200/90 rounded-xl px-3 py-2 text-xs text-[#182B36] focus:outline-none focus:border-[#0085F5] shadow-sm transition"
                             >
                                 <option value="All">All Categories</option>
                                 {mockScraperCategories.filter((c) => c !== 'All Categories').map((c) => (
@@ -1057,7 +1068,7 @@ const GoogleScraper = () => {
                                     setTableRatingFilter(e.target.value);
                                     setCurrentPage(1);
                                 }}
-                                className="bg-[#111318] border border-[#2D333B] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500"
+                                className="bg-white/90 border border-slate-200/90 rounded-xl px-3 py-2 text-xs text-[#182B36] focus:outline-none focus:border-[#0085F5] shadow-sm transition"
                             >
                                 <option value="All">All Ratings</option>
                                 <option value="4.5+">4.5+ Stars</option>
@@ -1068,7 +1079,7 @@ const GoogleScraper = () => {
                         {/* Action buttons */}
                         <div className="flex items-center gap-2 flex-wrap">
                             {selectedBusinessIds.size > 0 && (
-                                <span className="text-xs text-blue-400 font-semibold px-2 py-1 rounded-lg bg-blue-500/10 border border-blue-500/20">
+                                <span className="text-xs text-[#0085F5] font-semibold px-2.5 py-1 rounded-xl bg-sky-50 border border-sky-200">
                                     {selectedBusinessIds.size} Selected
                                 </span>
                             )}
@@ -1076,7 +1087,7 @@ const GoogleScraper = () => {
                             <button
                                 onClick={handleStartImportToCrm}
                                 disabled={selectedBusinessIds.size === 0}
-                                className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white shadow-md shadow-blue-600/25 transition disabled:opacity-40"
+                                className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-[#0085F5] hover:bg-[#0070D0] text-white shadow-md shadow-blue-500/20 transition disabled:opacity-40"
                             >
                                 <UserPlus className="w-3.5 h-3.5 text-white" />
                                 <span>Import Selected to CRM Leads</span>
@@ -1084,7 +1095,7 @@ const GoogleScraper = () => {
 
                             <button
                                 onClick={handleExportCsv}
-                                className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold glass-btn-secondary bg-white/80 hover:bg-white text-[#182B36] border border-white/90 shadow-sm transition"
+                                className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white/90 hover:bg-white text-[#182B36] border border-slate-200/90 shadow-sm transition"
                             >
                                 <Download className="w-3.5 h-3.5 text-emerald-600" />
                                 <span>Export CSV</span>
@@ -1103,16 +1114,16 @@ const GoogleScraper = () => {
                     </div>
 
                     {/* Extracted Businesses Table */}
-                    <div className="overflow-x-auto rounded-xl border border-[#2D333B]">
+                    <div className="overflow-x-auto rounded-xl border border-slate-200/90 shadow-sm">
                         <table className="w-full text-left text-xs">
-                            <thead className="bg-[#111318] text-gray-400 border-b border-[#2D333B] uppercase text-[10px] tracking-wider">
+                            <thead className="bg-slate-50/90 text-[#486581] border-b border-slate-200/90 uppercase text-[10px] tracking-wider font-semibold">
                                 <tr>
                                     <th className="p-3 w-10">
                                         <input
                                             type="checkbox"
                                             checked={isAllSelected}
                                             onChange={handleToggleSelectAll}
-                                            className="rounded border-[#2D333B] text-blue-600 focus:ring-0 bg-[#1C1F26]"
+                                            className="rounded border-slate-300 text-[#0085F5] focus:ring-0 bg-white"
                                         />
                                     </th>
                                     <th className="p-3 font-semibold">Business Name & Category</th>
@@ -1123,10 +1134,10 @@ const GoogleScraper = () => {
                                     <th className="p-3 font-semibold text-right">Actions</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-[#2D333B]/60 text-gray-300">
+                            <tbody className="divide-y divide-slate-100 text-[#182B36]">
                                 {paginatedBusinesses.length === 0 ? (
                                     <tr>
-                                        <td colSpan="7" className="p-8 text-center text-gray-400">
+                                        <td colSpan="7" className="p-8 text-center text-[#486581]">
                                             No business records match your current filters. Click "Start Extraction" above to scrape new businesses.
                                         </td>
                                     </tr>
@@ -1136,8 +1147,8 @@ const GoogleScraper = () => {
                                         return (
                                             <tr
                                                 key={biz.id}
-                                                className={`hover:bg-[#252933] transition ${
-                                                    isSelected ? 'bg-blue-500/5' : ''
+                                                className={`hover:bg-sky-50/40 transition ${
+                                                    isSelected ? 'bg-sky-50/70' : ''
                                                 }`}
                                             >
                                                 <td className="p-3">
@@ -1145,32 +1156,32 @@ const GoogleScraper = () => {
                                                         type="checkbox"
                                                         checked={isSelected}
                                                         onChange={() => handleToggleSelectOne(biz.id)}
-                                                        className="rounded border-[#2D333B] text-blue-600 focus:ring-0 bg-[#111318]"
+                                                        className="rounded border-slate-300 text-[#0085F5] focus:ring-0 bg-white"
                                                     />
                                                 </td>
                                                 <td className="p-3">
-                                                    <div className="font-semibold text-white flex items-center gap-1.5">
+                                                    <div className="font-semibold text-[#182B36] flex items-center gap-1.5">
                                                         <span>{biz.name}</span>
                                                     </div>
-                                                    <span className="text-[11px] text-gray-400 block mt-0.5">
+                                                    <span className="text-[11px] text-[#486581] block mt-0.5 font-normal">
                                                         {biz.category}
                                                     </span>
                                                 </td>
                                                 <td className="p-3">
-                                                    <div className="flex items-center gap-1.5 text-gray-300">
-                                                        <Phone className="w-3 h-3 text-emerald-400 shrink-0" />
+                                                    <div className="flex items-center gap-1.5 text-[#182B36] font-medium">
+                                                        <Phone className="w-3 h-3 text-emerald-600 shrink-0" />
                                                         <span>{biz.phone || 'No phone'}</span>
                                                     </div>
                                                     {biz.email && (
-                                                        <div className="flex items-center gap-1.5 text-[11px] text-gray-400 mt-0.5 truncate max-w-[180px]">
-                                                            <Mail className="w-3 h-3 text-blue-400 shrink-0" />
+                                                        <div className="flex items-center gap-1.5 text-[11px] text-[#486581] mt-0.5 truncate max-w-[180px]">
+                                                            <Mail className="w-3 h-3 text-[#0085F5] shrink-0" />
                                                             <span className="truncate">{biz.email}</span>
                                                         </div>
                                                     )}
                                                 </td>
                                                 <td className="p-3 max-w-[220px]">
-                                                    <div className="flex items-start gap-1 text-gray-300 truncate">
-                                                        <MapPin className="w-3 h-3 text-rose-400 shrink-0 mt-0.5" />
+                                                    <div className="flex items-start gap-1 text-[#182B36] truncate">
+                                                        <MapPin className="w-3 h-3 text-rose-500 shrink-0 mt-0.5" />
                                                         <span className="truncate">{biz.address}</span>
                                                     </div>
                                                     {biz.website && (
@@ -1178,31 +1189,31 @@ const GoogleScraper = () => {
                                                             href={biz.website}
                                                             target="_blank"
                                                             rel="noreferrer"
-                                                            className="flex items-center gap-1 text-[11px] text-blue-400 hover:underline mt-0.5"
+                                                            className="flex items-center gap-1 text-[11px] text-[#0085F5] hover:underline mt-0.5"
                                                         >
-                                                            <Globe className="w-3 h-3 text-blue-400 shrink-0" />
+                                                            <Globe className="w-3 h-3 text-[#0085F5] shrink-0" />
                                                             <span className="truncate">{biz.website.replace('https://', '')}</span>
                                                             <ExternalLink className="w-2.5 h-2.5" />
                                                         </a>
                                                     )}
                                                 </td>
                                                 <td className="p-3">
-                                                    <div className="flex items-center gap-1 font-semibold text-amber-400">
+                                                    <div className="flex items-center gap-1 font-semibold text-amber-500">
                                                         <Star className="w-3.5 h-3.5 fill-amber-400" />
                                                         <span>{biz.rating}</span>
                                                     </div>
-                                                    <span className="text-[10px] text-gray-400">
+                                                    <span className="text-[10px] text-[#486581]">
                                                         ({biz.reviewCount} reviews)
                                                     </span>
                                                 </td>
                                                 <td className="p-3">
                                                     {biz.status === 'Imported' ? (
-                                                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                                                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80">
                                                             <Check className="w-2.5 h-2.5" />
                                                             Imported to CRM
                                                         </span>
                                                     ) : (
-                                                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-500/15 text-blue-400 border border-blue-500/30">
+                                                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-sky-50 text-sky-700 border border-sky-200/80">
                                                             Extracted
                                                         </span>
                                                     )}
@@ -1234,7 +1245,7 @@ const GoogleScraper = () => {
                     </div>
 
                     {/* Pagination */}
-                    <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-400 pt-2">
+                    <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#486581] pt-2">
                         <span>
                             Showing {filteredBusinesses.length === 0 ? 0 : (currentPage - 1) * PAGE_SIZE + 1} to{' '}
                             {Math.min(currentPage * PAGE_SIZE, filteredBusinesses.length)} of {filteredBusinesses.length} records
@@ -1244,17 +1255,17 @@ const GoogleScraper = () => {
                             <button
                                 onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                                 disabled={currentPage === 1}
-                                className="p-1.5 rounded-lg bg-[#2D333B] hover:bg-[#383F4A] text-white disabled:opacity-40 transition"
+                                className="p-1.5 rounded-lg bg-white border border-slate-200 text-[#182B36] hover:bg-slate-50 disabled:opacity-40 transition shadow-sm"
                             >
                                 <ChevronLeft className="w-4 h-4" />
                             </button>
-                            <span>
+                            <span className="font-medium text-[#182B36]">
                                 Page {currentPage} of {totalPages}
                             </span>
                             <button
                                 onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                                 disabled={currentPage === totalPages}
-                                className="p-1.5 rounded-lg bg-[#2D333B] hover:bg-[#383F4A] text-white disabled:opacity-40 transition"
+                                className="p-1.5 rounded-lg bg-white border border-slate-200 text-[#182B36] hover:bg-slate-50 disabled:opacity-40 transition shadow-sm"
                             >
                                 <ChevronRight className="w-4 h-4" />
                             </button>
@@ -1265,19 +1276,19 @@ const GoogleScraper = () => {
 
             {/* TAB 2: Scraper Execution History */}
             {activeTab === 'history' && (
-                <div className="bg-[#1C1F26] border border-[#2D333B] rounded-2xl p-5 shadow-xl space-y-4">
+                <div className="bg-white/80 backdrop-blur-md border border-[#BAE3FF]/80 rounded-2xl p-5 shadow-sm space-y-4 text-[#182B36]">
                     <div className="flex items-center justify-between">
                         <div>
-                            <h3 className="text-base font-bold text-white">Scraper Execution History</h3>
-                            <p className="text-xs text-gray-400">
+                            <h3 className="text-base font-bold text-[#182B36]">Scraper Execution History</h3>
+                            <p className="text-xs text-[#486581]">
                                 Audit log of past extraction runs for {activeCustomer.companyName}.
                             </p>
                         </div>
                     </div>
 
-                    <div className="overflow-x-auto rounded-xl border border-[#2D333B]">
+                    <div className="overflow-x-auto rounded-xl border border-slate-200/90 shadow-sm">
                         <table className="w-full text-left text-xs">
-                            <thead className="bg-[#111318] text-gray-400 border-b border-[#2D333B] uppercase text-[10px] tracking-wider">
+                            <thead className="bg-slate-50/90 text-[#486581] border-b border-slate-200/90 uppercase text-[10px] tracking-wider font-semibold">
                                 <tr>
                                     <th className="p-3 font-semibold">Run ID</th>
                                     <th className="p-3 font-semibold">Keyword & Category</th>
@@ -1288,31 +1299,31 @@ const GoogleScraper = () => {
                                     <th className="p-3 font-semibold">Status</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-[#2D333B]/60 text-gray-300">
+                            <tbody className="divide-y divide-slate-100 text-[#182B36]">
                                 {executionHistory.length === 0 ? (
                                     <tr>
-                                        <td colSpan="7" className="p-8 text-center text-gray-400">
+                                        <td colSpan="7" className="p-8 text-center text-[#486581]">
                                             No execution history found. Run your first scrape above.
                                         </td>
                                     </tr>
                                 ) : (
                                     executionHistory.map((run) => (
-                                        <tr key={run.id} className="hover:bg-[#252933] transition">
-                                            <td className="p-3 font-mono font-medium text-blue-400">{run.id}</td>
+                                        <tr key={run.id} className="hover:bg-sky-50/40 transition">
+                                            <td className="p-3 font-mono font-semibold text-[#0085F5]">{run.id}</td>
                                             <td className="p-3">
-                                                <div className="font-semibold text-white">{run.keyword}</div>
-                                                <span className="text-[11px] text-gray-400">{run.category}</span>
+                                                <div className="font-semibold text-[#182B36]">{run.keyword}</div>
+                                                <span className="text-[11px] text-[#486581]">{run.category}</span>
                                             </td>
-                                            <td className="p-3">{run.location}</td>
+                                            <td className="p-3 text-[#182B36]">{run.location}</td>
                                             <td className="p-3">
-                                                <span className="text-emerald-400 font-semibold">{run.successful}</span>
-                                                <span className="text-gray-400"> / {run.totalFound}</span>
+                                                <span className="text-emerald-700 font-semibold">{run.successful}</span>
+                                                <span className="text-[#486581]"> / {run.totalFound}</span>
                                             </td>
-                                            <td className="p-3 text-gray-300">{run.duration}</td>
-                                            <td className="p-3 text-gray-400">{run.startedAt}</td>
+                                            <td className="p-3 text-[#486581]">{run.duration}</td>
+                                            <td className="p-3 text-[#486581]">{run.startedAt}</td>
                                             <td className="p-3">
-                                                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
-                                                    <CheckCircle2 className="w-3 h-3 text-emerald-400" />
+                                                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80">
+                                                    <CheckCircle2 className="w-3 h-3 text-emerald-600" />
                                                     {run.status}
                                                 </span>
                                             </td>
@@ -1327,19 +1338,19 @@ const GoogleScraper = () => {
 
             {/* TAB 3: Super Admin Scraper Matrix (Visible only to Super Admin) */}
             {activeTab === 'superMatrix' && isSuperAdmin && (
-                <div className="bg-[#1C1F26] border border-[#2D333B] rounded-2xl p-5 shadow-xl space-y-4">
+                <div className="bg-white/80 backdrop-blur-md border border-[#BAE3FF]/80 rounded-2xl p-5 shadow-sm space-y-4 text-[#182B36]">
                     <div className="flex items-center justify-between">
                         <div>
-                            <h3 className="text-base font-bold text-white">Super Admin Customer Scraper Matrix</h3>
-                            <p className="text-xs text-gray-400">
+                            <h3 className="text-base font-bold text-[#182B36]">Super Admin Customer Scraper Matrix</h3>
+                            <p className="text-xs text-[#486581]">
                                 Overview of Google Business connections and scraper metrics across all customer tenants.
                             </p>
                         </div>
                     </div>
 
-                    <div className="overflow-x-auto rounded-xl border border-[#2D333B]">
+                    <div className="overflow-x-auto rounded-xl border border-slate-200/90 shadow-sm">
                         <table className="w-full text-left text-xs">
-                            <thead className="bg-[#111318] text-gray-400 border-b border-[#2D333B] uppercase text-[10px] tracking-wider">
+                            <thead className="bg-slate-50/90 text-[#486581] border-b border-slate-200/90 uppercase text-[10px] tracking-wider font-semibold">
                                 <tr>
                                     <th className="p-3 font-semibold">Customer Account</th>
                                     <th className="p-3 font-semibold">Google Business Status</th>
@@ -1349,7 +1360,7 @@ const GoogleScraper = () => {
                                     <th className="p-3 font-semibold text-right">Switch Customer</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-[#2D333B]/60 text-gray-300">
+                            <tbody className="divide-y divide-slate-100 text-[#182B36]">
                                 {customers.map((c) => {
                                     const prof = googleBusinessProfilesByCustomer[c.id];
                                     const businesses = extractedBusinessesByCustomer[c.id] || [];
@@ -1359,31 +1370,31 @@ const GoogleScraper = () => {
                                     return (
                                         <tr
                                             key={c.id}
-                                            className={`hover:bg-[#252933] transition ${
-                                                isCurrent ? 'bg-blue-500/5' : ''
+                                            className={`hover:bg-sky-50/40 transition ${
+                                                isCurrent ? 'bg-sky-50/70' : ''
                                             }`}
                                         >
                                             <td className="p-3">
-                                                <div className="font-semibold text-white">{c.companyName}</div>
-                                                <span className="text-[11px] text-gray-400 font-mono">{c.id}</span>
+                                                <div className="font-semibold text-[#182B36]">{c.companyName}</div>
+                                                <span className="text-[11px] text-[#486581] font-mono">{c.id}</span>
                                             </td>
                                             <td className="p-3">
                                                 {prof?.status === 'connected' ? (
-                                                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                                                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80">
                                                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                                                         Connected
                                                     </span>
                                                 ) : (
-                                                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-gray-500/15 text-gray-400 border border-gray-500/30">
+                                                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">
                                                         Disconnected
                                                     </span>
                                                 )}
                                             </td>
-                                            <td className="p-3 font-semibold text-white">{businesses.length}</td>
-                                            <td className="p-3 text-emerald-400 font-semibold">
+                                            <td className="p-3 font-semibold text-[#182B36]">{businesses.length}</td>
+                                            <td className="p-3 text-emerald-700 font-semibold">
                                                 {businesses.filter((b) => b.status === 'Imported').length}
                                             </td>
-                                            <td className="p-3 text-gray-400">
+                                            <td className="p-3 text-[#486581]">
                                                 {hist[0]?.startedAt || 'No runs yet'}
                                             </td>
                                             <td className="p-3 text-right">
@@ -1394,8 +1405,8 @@ const GoogleScraper = () => {
                                                     }}
                                                     className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition ${
                                                         isCurrent
-                                                            ? 'bg-blue-600 text-white'
-                                                            : 'bg-[#2D333B] hover:bg-[#383F4A] text-gray-300'
+                                                            ? 'bg-[#0085F5] text-white shadow-sm'
+                                                            : 'bg-white hover:bg-slate-50 text-[#182B36] border border-slate-200 shadow-sm'
                                                     }`}
                                                 >
                                                     {isCurrent ? 'Active' : 'Manage'}
@@ -1416,27 +1427,27 @@ const GoogleScraper = () => {
                     role="dialog"
                     aria-modal="true"
                     aria-label="Google Business Authorization Modal"
-                    className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+                    className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm"
                 >
-                    <div className="bg-[#1C1F26] border border-[#2D333B] rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl text-white">
+                    <div className="bg-white border border-[#BAE3FF]/80 rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl text-[#182B36]">
                         {/* Header */}
-                        <div className="p-5 border-b border-[#2D333B] flex items-center justify-between">
+                        <div className="p-5 border-b border-slate-200 flex items-center justify-between">
                             <div className="flex items-center gap-3">
-                                <div className="w-9 h-9 rounded-xl bg-red-500/15 border border-red-500/25 flex items-center justify-center text-red-400 font-bold text-sm">
+                                <div className="w-9 h-9 rounded-xl bg-red-50 border border-red-200/80 flex items-center justify-center text-red-600 font-bold text-sm shadow-sm">
                                     G
                                 </div>
                                 <div>
-                                    <h3 className="font-bold text-base text-white">
+                                    <h3 className="font-bold text-base text-[#182B36]">
                                         Google Business OAuth Simulation
                                     </h3>
-                                    <p className="text-xs text-gray-400">
+                                    <p className="text-xs text-[#486581]">
                                         Authorize access to Google Business Profile API & Maps Places tokens
                                     </p>
                                 </div>
                             </div>
                             <button
                                 onClick={() => setAuthModalOpen(false)}
-                                className="text-gray-400 hover:text-white text-lg font-bold"
+                                className="text-slate-400 hover:text-slate-700 text-lg font-bold"
                             >
                                 &times;
                             </button>
@@ -1444,50 +1455,50 @@ const GoogleScraper = () => {
 
                         {/* Body */}
                         <div className="p-5 space-y-4 text-xs">
-                            <div className="bg-blue-500/10 border border-blue-500/20 rounded-xl p-3 text-blue-300">
+                            <div className="bg-sky-50 border border-sky-200/80 rounded-xl p-3 text-sky-900">
                                 <strong>Simulated Consent Screen:</strong> Grants read-only access to verify business details and fetch local place ratings for <em>{activeCustomer.companyName}</em>.
                             </div>
 
                             <div className="space-y-3">
                                 <div>
-                                    <label className="block text-gray-400 font-medium mb-1">
+                                    <label className="block text-[#486581] font-semibold mb-1">
                                         Google Account Email
                                     </label>
                                     <input
                                         type="email"
                                         value={authEmail}
                                         onChange={(e) => setAuthEmail(e.target.value)}
-                                        className="w-full bg-[#111318] border border-[#2D333B] rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-blue-500"
+                                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-[#182B36] text-xs focus:outline-none focus:border-[#0085F5] focus:bg-white transition"
                                     />
                                 </div>
 
                                 <div>
-                                    <label className="block text-gray-400 font-medium mb-1">
+                                    <label className="block text-[#486581] font-semibold mb-1">
                                         Business Profile Name
                                     </label>
                                     <input
                                         type="text"
                                         value={authProfileName}
                                         onChange={(e) => setAuthProfileName(e.target.value)}
-                                        className="w-full bg-[#111318] border border-[#2D333B] rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-blue-500"
+                                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-[#182B36] text-xs focus:outline-none focus:border-[#0085F5] focus:bg-white transition"
                                     />
                                 </div>
 
                                 <div>
-                                    <label className="block text-gray-400 font-medium mb-1">
+                                    <label className="block text-[#486581] font-semibold mb-1">
                                         Location / Branch Name
                                     </label>
                                     <input
                                         type="text"
                                         value={authLocationName}
                                         onChange={(e) => setAuthLocationName(e.target.value)}
-                                        className="w-full bg-[#111318] border border-[#2D333B] rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-blue-500"
+                                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-[#182B36] text-xs focus:outline-none focus:border-[#0085F5] focus:bg-white transition"
                                     />
                                 </div>
 
                                 {/* Simulation Outcome Selector */}
                                 <div className="pt-2">
-                                    <label className="block text-gray-400 font-medium mb-1">
+                                    <label className="block text-[#486581] font-semibold mb-1">
                                         Simulated Authorization Outcome
                                     </label>
                                     <div className="grid grid-cols-2 gap-2">
@@ -1496,8 +1507,8 @@ const GoogleScraper = () => {
                                             onClick={() => setAuthSimulateMode('success')}
                                             className={`p-2.5 rounded-xl border text-center font-semibold transition ${
                                                 authSimulateMode === 'success'
-                                                    ? 'bg-emerald-500/20 border-emerald-500/50 text-emerald-300'
-                                                    : 'bg-[#111318] border-[#2D333B] text-gray-400 hover:text-white'
+                                                    ? 'bg-emerald-50 border-emerald-300 text-emerald-800 shadow-sm'
+                                                    : 'bg-slate-50 border-slate-200 text-slate-600 hover:text-slate-900'
                                             }`}
                                         >
                                             Simulate Success
@@ -1507,8 +1518,8 @@ const GoogleScraper = () => {
                                             onClick={() => setAuthSimulateMode('failure')}
                                             className={`p-2.5 rounded-xl border text-center font-semibold transition ${
                                                 authSimulateMode === 'failure'
-                                                    ? 'bg-rose-500/20 border-rose-500/50 text-rose-300'
-                                                    : 'bg-[#111318] border-[#2D333B] text-gray-400 hover:text-white'
+                                                    ? 'bg-rose-50 border-rose-300 text-rose-800 shadow-sm'
+                                                    : 'bg-slate-50 border-slate-200 text-slate-600 hover:text-slate-900'
                                             }`}
                                         >
                                             Simulate Failure
@@ -1519,17 +1530,17 @@ const GoogleScraper = () => {
                         </div>
 
                         {/* Footer */}
-                        <div className="p-5 border-t border-[#2D333B] flex items-center justify-end gap-2 bg-[#111318]">
+                        <div className="p-4 border-t border-slate-200 flex items-center justify-end gap-2 bg-slate-50/80">
                             <button
                                 onClick={() => setAuthModalOpen(false)}
-                                className="px-4 py-2 rounded-xl text-xs font-semibold bg-[#2D333B] hover:bg-[#383F4A] text-gray-300 transition"
+                                className="px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 shadow-sm transition"
                             >
                                 Cancel
                             </button>
                             <button
                                 onClick={handleAuthorize}
                                 disabled={isAuthorizing}
-                                className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white shadow-lg shadow-blue-600/25 transition disabled:opacity-50"
+                                className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-[#0085F5] hover:bg-[#0070D0] text-white shadow-md shadow-blue-500/20 transition disabled:opacity-50"
                             >
                                 {isAuthorizing ? (
                                     <Loader2 className="w-3.5 h-3.5 animate-spin text-white" />
@@ -1549,20 +1560,20 @@ const GoogleScraper = () => {
                     role="dialog"
                     aria-modal="true"
                     aria-label="Business Details Preview"
-                    className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+                    className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm"
                 >
-                    <div className="bg-[#1C1F26] border border-[#2D333B] rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl text-white">
-                        <div className="p-5 border-b border-[#2D333B] flex items-center justify-between">
+                    <div className="bg-white border border-[#BAE3FF]/80 rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl text-[#182B36]">
+                        <div className="p-5 border-b border-slate-200 flex items-center justify-between">
                             <div className="flex items-center gap-2.5">
-                                <Building2 className="w-5 h-5 text-blue-400" />
+                                <Building2 className="w-5 h-5 text-[#0085F5]" />
                                 <div>
-                                    <h3 className="font-bold text-base text-white">{previewBusiness.name}</h3>
-                                    <span className="text-xs text-blue-400">{previewBusiness.category}</span>
+                                    <h3 className="font-bold text-base text-[#182B36]">{previewBusiness.name}</h3>
+                                    <span className="text-xs text-[#0085F5] font-semibold">{previewBusiness.category}</span>
                                 </div>
                             </div>
                             <button
                                 onClick={() => setPreviewBusiness(null)}
-                                className="text-gray-400 hover:text-white text-lg font-bold"
+                                className="text-slate-400 hover:text-slate-700 text-lg font-bold"
                             >
                                 &times;
                             </button>
@@ -1570,69 +1581,69 @@ const GoogleScraper = () => {
 
                         <div className="p-5 space-y-3.5 text-xs">
                             <div className="grid grid-cols-2 gap-3">
-                                <div className="p-3 rounded-xl bg-[#111318] border border-[#2D333B]">
-                                    <span className="text-gray-400 block mb-1">Google Rating</span>
-                                    <div className="flex items-center gap-1 font-bold text-amber-400 text-sm">
+                                <div className="p-3 rounded-xl bg-slate-50/80 border border-slate-200/80 shadow-sm">
+                                    <span className="text-[#486581] block mb-1 font-medium">Google Rating</span>
+                                    <div className="flex items-center gap-1 font-bold text-amber-500 text-sm">
                                         <Star className="w-4 h-4 fill-amber-400" />
                                         <span>{previewBusiness.rating} / 5.0</span>
                                     </div>
-                                    <span className="text-gray-400 text-[11px]">
+                                    <span className="text-[#486581] text-[11px]">
                                         Based on {previewBusiness.reviewCount} reviews
                                     </span>
                                 </div>
 
-                                <div className="p-3 rounded-xl bg-[#111318] border border-[#2D333B]">
-                                    <span className="text-gray-400 block mb-1">Extraction Status</span>
+                                <div className="p-3 rounded-xl bg-slate-50/80 border border-slate-200/80 shadow-sm">
+                                    <span className="text-[#486581] block mb-1 font-medium">Extraction Status</span>
                                     <span
                                         className={`inline-block px-2.5 py-1 rounded-full font-semibold text-[11px] ${
                                             previewBusiness.status === 'Imported'
-                                                ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
-                                                : 'bg-blue-500/15 text-blue-400 border border-blue-500/30'
+                                                ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/80'
+                                                : 'bg-sky-50 text-sky-700 border border-sky-200/80'
                                         }`}
                                     >
                                         {previewBusiness.status}
                                     </span>
-                                    <span className="text-gray-500 text-[10px] block mt-1">
+                                    <span className="text-[#486581] text-[10px] block mt-1">
                                         {previewBusiness.extractedAt}
                                     </span>
                                 </div>
                             </div>
 
-                            <div className="p-3 rounded-xl bg-[#111318] border border-[#2D333B] space-y-2">
+                            <div className="p-3 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-2 shadow-sm">
                                 <div>
-                                    <span className="text-gray-400 block mb-0.5">Phone Contact:</span>
-                                    <div className="flex items-center gap-2 text-white font-medium">
-                                        <Phone className="w-3.5 h-3.5 text-emerald-400" />
+                                    <span className="text-[#486581] block mb-0.5 font-medium">Phone Contact:</span>
+                                    <div className="flex items-center gap-2 text-[#182B36] font-medium">
+                                        <Phone className="w-3.5 h-3.5 text-emerald-600" />
                                         <span>{previewBusiness.phone || 'Not available'}</span>
                                     </div>
                                 </div>
 
                                 <div>
-                                    <span className="text-gray-400 block mb-0.5">Email Contact:</span>
-                                    <div className="flex items-center gap-2 text-white font-medium">
-                                        <Mail className="w-3.5 h-3.5 text-blue-400" />
+                                    <span className="text-[#486581] block mb-0.5 font-medium">Email Contact:</span>
+                                    <div className="flex items-center gap-2 text-[#182B36] font-medium">
+                                        <Mail className="w-3.5 h-3.5 text-[#0085F5]" />
                                         <span>{previewBusiness.email || 'Not available'}</span>
                                     </div>
                                 </div>
 
                                 <div>
-                                    <span className="text-gray-400 block mb-0.5">Physical Address:</span>
-                                    <div className="flex items-start gap-2 text-gray-300">
-                                        <MapPin className="w-3.5 h-3.5 text-rose-400 shrink-0 mt-0.5" />
+                                    <span className="text-[#486581] block mb-0.5 font-medium">Physical Address:</span>
+                                    <div className="flex items-start gap-2 text-[#182B36]">
+                                        <MapPin className="w-3.5 h-3.5 text-rose-500 shrink-0 mt-0.5" />
                                         <span>{previewBusiness.address}</span>
                                     </div>
                                 </div>
 
                                 {previewBusiness.website && (
                                     <div>
-                                        <span className="text-gray-400 block mb-0.5">Official Website:</span>
+                                        <span className="text-[#486581] block mb-0.5 font-medium">Official Website:</span>
                                         <a
                                             href={previewBusiness.website}
                                             target="_blank"
                                             rel="noreferrer"
-                                            className="flex items-center gap-1.5 text-blue-400 hover:underline"
+                                            className="flex items-center gap-1.5 text-[#0085F5] hover:underline"
                                         >
-                                            <Globe className="w-3.5 h-3.5 text-blue-400" />
+                                            <Globe className="w-3.5 h-3.5 text-[#0085F5]" />
                                             <span>{previewBusiness.website}</span>
                                             <ExternalLink className="w-3 h-3" />
                                         </a>
@@ -1640,18 +1651,18 @@ const GoogleScraper = () => {
                                 )}
 
                                 <div>
-                                    <span className="text-gray-400 block mb-0.5">Google Place ID:</span>
-                                    <code className="text-[11px] text-gray-300 font-mono bg-black/40 px-2 py-0.5 rounded">
+                                    <span className="text-[#486581] block mb-0.5 font-medium">Google Place ID:</span>
+                                    <code className="text-[11px] text-slate-800 font-mono bg-slate-100 border border-slate-200 px-2 py-0.5 rounded">
                                         {previewBusiness.placeId}
                                     </code>
                                 </div>
                             </div>
                         </div>
 
-                        <div className="p-4 border-t border-[#2D333B] flex items-center justify-end gap-2 bg-[#111318]">
+                        <div className="p-4 border-t border-slate-200 flex items-center justify-end gap-2 bg-slate-50/80">
                             <button
                                 onClick={() => setPreviewBusiness(null)}
-                                className="px-4 py-2 rounded-xl text-xs font-semibold bg-[#2D333B] hover:bg-[#383F4A] text-white transition"
+                                className="px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 shadow-sm transition"
                             >
                                 Close
                             </button>

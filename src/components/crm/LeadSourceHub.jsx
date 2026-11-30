@@ -24,10 +24,12 @@ import DuplicateReviewModal from './DuplicateReviewModal';
 
 const CRM_TARGET_FIELDS = [
     { value: 'name', label: 'Full Name (name)' },
-    { value: 'phone', label: 'Phone / WhatsApp (phone)' },
+    { value: 'phone', label: 'Phone / WhatsApp (E.164 Normalized phone)' },
     { value: 'email', label: 'Email Address (email)' },
     { value: 'country', label: 'Target Country (country)' },
     { value: 'qualification', label: 'Qualification / Note (qualification)' },
+    { value: 'optInText', label: 'WhatsApp Opt-In Consent Text (LD-4)' },
+    { value: 'optInTimestamp', label: 'Opt-In Timestamp (LD-4)' },
 ];
 
 const SOURCE_VISUALS = {

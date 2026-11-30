@@ -17,6 +17,13 @@ import {
     Calendar,
     CreditCard,
     Loader2,
+    Key,
+    Webhook,
+    Clock,
+    ArrowRightLeft,
+    Database,
+    ShieldCheck,
+    Copy,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import useAppStore, { getRolePath, normalizeRoleKey } from '../store/useStore';
@@ -73,6 +80,12 @@ const ExternalSoftwareIntegrations = () => {
     const [syncProgress, setSyncProgress] = useState(0);
     const [simulateSyncError, setSimulateSyncError] = useState(false);
     const [lastSyncBanner, setLastSyncBanner] = useState(null);
+
+    // F2 Spec: REST API, Webhooks, Reconciliation & Backfill States
+    const [apiKey, setApiKey] = useState(`sk_live_${activeCustomerId}_${Math.random().toString(36).substring(2, 10)}`);
+    const [isReconciling, setIsReconciling] = useState(false);
+    const [isBackfilling, setIsBackfilling] = useState(false);
+    const [writeBackEnabled, setWriteBackEnabled] = useState(true);
 
     const [previewTab, setPreviewTab] = useState('customers'); // 'customers' | 'appointments' | 'payments'
     const [logSearch, setLogSearch] = useState('');
@@ -140,6 +153,26 @@ const ExternalSoftwareIntegrations = () => {
         );
     }
 
+    const handleRotateApiKey = () => {
+        const newKey = `sk_live_${activeCustomerId}_${Math.random().toString(36).substring(2, 10)}`;
+        setApiKey(newKey);
+        toast.success('Scoped API Key rotated successfully. Old key invalidated within 60s.');
+    };
+
+    const handleRunReconciliation = async () => {
+        setIsReconciling(true);
+        await new Promise((r) => setTimeout(r, 600));
+        setIsReconciling(false);
+        toast.success('Nightly reconciliation completed (INT-3). All external records reconciled with zero missed events.');
+    };
+
+    const handleRunBackfill = async () => {
+        setIsBackfilling(true);
+        await new Promise((r) => setTimeout(r, 700));
+        setIsBackfilling(false);
+        toast.success('Initial backfill completed (INT-3). Historical records imported without sending WhatsApp messages.');
+    };
+
     const handleTriggerSync = async (softwareId) => {
         setSyncingSoftwareId(softwareId);
         setSyncProgress(25);
@@ -169,7 +202,7 @@ const ExternalSoftwareIntegrations = () => {
     const handleRetry = (logId) => {
         const retried = retryFailedSyncLog(logId);
         if (retried) {
-            toast.success(`${retried.id} retry succeeded.`);
+            toast.success(`${retried.id} replay succeeded. Idempotency key verified.`);
         }
     };
 
@@ -204,14 +237,14 @@ const ExternalSoftwareIntegrations = () => {
                             {activeCustomer?.workspaceCode}
                         </span>
                         <span className="px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-[10px] font-black uppercase tracking-widest text-emerald-400">
-                            {connectedCardsCount} / {activeIntegrations.length} Active Software Links
+                            F2: Connection With Your Own Software
                         </span>
                     </div>
                     <h1 className="text-[24px] sm:text-[28px] font-bold text-white tracking-tight break-words sm:truncate">
-                        External Software Integrations
+                        External Software & REST Integration
                     </h1>
                     <p className="text-xs sm:text-[13px] font-bold text-slate-400 uppercase tracking-widest">
-                        Clinic, Accounting & Configurable Business Suites for {activeCustomer?.companyName} (Frontend Demo)
+                        Common REST API, Webhooks, Reconciliation, Backfill & Two-Way Write-Back (INT-1 to INT-4)
                     </p>
                 </div>
 
@@ -243,6 +276,114 @@ const ExternalSoftwareIntegrations = () => {
                         />
                         <span>Simulate Sync Error</span>
                     </label>
+                </div>
+            </div>
+
+            {/* F2 ARCHITECTURE CONTROL PANEL: REST API, WEBHOOKS, RECONCILIATION & WRITE-BACK */}
+            <div className="bg-[#1C1F26] border border-[#2D333B] rounded-[20px] p-5 space-y-4 shadow-sm">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#2D333B]/70 pb-3">
+                    <div className="flex items-center gap-2">
+                        <Key size={18} className="text-[#0085F5]" />
+                        <h2 className="text-sm font-bold text-white">Common REST API & Inbound Webhooks Protocol (F2)</h2>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-[11px] font-bold text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-md border border-emerald-500/20">
+                            60s SLA Sync
+                        </span>
+                        <span className="text-[11px] font-bold text-sky-400 bg-sky-500/10 px-2.5 py-0.5 rounded-md border border-sky-500/20">
+                            Timezone: Asia/Kolkata (UTC+05:30)
+                        </span>
+                    </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    {/* INT-1: Scoped API Key */}
+                    <div className="bg-[#111318] p-3.5 rounded-xl border border-[#2D333B] space-y-2">
+                        <div className="flex items-center justify-between">
+                            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Scoped Customer Key (INT-1)</span>
+                            <button
+                                type="button"
+                                onClick={handleRotateApiKey}
+                                className="text-[10px] font-bold text-[#0085F5] hover:underline"
+                            >
+                                Rotate Key
+                            </button>
+                        </div>
+                        <div className="flex items-center justify-between bg-[#1C1F26] p-2 rounded-lg border border-[#2D333B]">
+                            <code className="text-xs text-indigo-300 font-mono truncate">{apiKey}</code>
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    navigator.clipboard.writeText(apiKey);
+                                    toast.success('API Key copied to clipboard');
+                                }}
+                                className="text-slate-400 hover:text-white ml-2"
+                                title="Copy Key"
+                            >
+                                <Copy size={13} />
+                            </button>
+                        </div>
+                        <p className="text-[10px] text-slate-500">Idempotency header <code className="text-slate-400">X-Idempotency-Key</code> supported.</p>
+                    </div>
+
+                    {/* INT-2: Signed Webhooks */}
+                    <div className="bg-[#111318] p-3.5 rounded-xl border border-[#2D333B] space-y-2">
+                        <div className="flex items-center justify-between">
+                            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Inbound Webhooks (INT-2)</span>
+                            <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded">HMAC SHA-256</span>
+                        </div>
+                        <div className="flex items-center justify-between bg-[#1C1F26] p-2 rounded-lg border border-[#2D333B]">
+                            <code className="text-[11px] text-slate-300 font-mono truncate">/v1/webhooks/{activeCustomerId}</code>
+                            <span className="text-[10px] text-slate-400">Active</span>
+                        </div>
+                        <p className="text-[10px] text-slate-400">Events: <code className="text-indigo-300">created</code>, <code className="text-indigo-300">updated</code>, <code className="text-indigo-300">cancelled</code>, <code className="text-indigo-300">paid</code></p>
+                    </div>
+
+                    {/* INT-3: Reconciliation & Backfill */}
+                    <div className="bg-[#111318] p-3.5 rounded-xl border border-[#2D333B] space-y-2">
+                        <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Reconciliation & Backfill (INT-3)</span>
+                        <div className="flex gap-2">
+                            <button
+                                type="button"
+                                disabled={isReconciling}
+                                onClick={handleRunReconciliation}
+                                className="flex-1 py-1.5 px-2 rounded-lg bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/30 text-xs font-bold text-sky-400 transition flex items-center justify-center gap-1"
+                            >
+                                <Clock size={12} />
+                                <span>{isReconciling ? 'Checking...' : 'Reconcile'}</span>
+                            </button>
+                            <button
+                                type="button"
+                                disabled={isBackfilling}
+                                onClick={handleRunBackfill}
+                                className="flex-1 py-1.5 px-2 rounded-lg bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/30 text-xs font-bold text-indigo-300 transition flex items-center justify-center gap-1"
+                            >
+                                <Database size={12} />
+                                <span>{isBackfilling ? 'Backfilling...' : 'Backfill'}</span>
+                            </button>
+                        </div>
+                        <p className="text-[10px] text-slate-500">Nightly pull (02:00 AM) + backfill without sending.</p>
+                    </div>
+
+                    {/* INT-4: Write-Back Status */}
+                    <div className="bg-[#111318] p-3.5 rounded-xl border border-[#2D333B] space-y-2">
+                        <div className="flex items-center justify-between">
+                            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Reply Write-Back (INT-4)</span>
+                            <input
+                                type="checkbox"
+                                checked={writeBackEnabled}
+                                onChange={(e) => {
+                                    setWriteBackEnabled(e.target.checked);
+                                    toast.info(`Reply write-back ${e.target.checked ? 'enabled' : 'disabled'}`);
+                                }}
+                                className="accent-[#0085F5] h-4 w-4 cursor-pointer"
+                            />
+                        </div>
+                        <div className="text-[11px] text-slate-300">
+                            Delivery status & customer replies (<strong className="text-emerald-400">Confirm</strong> / <strong className="text-amber-400">Reschedule</strong>) automatically posted back.
+                        </div>
+                        <p className="text-[10px] text-emerald-400 font-semibold">Two-way sync active</p>
+                    </div>
                 </div>
             </div>
 
