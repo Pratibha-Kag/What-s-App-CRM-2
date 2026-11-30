@@ -232,14 +232,6 @@ const LoginPage = () => {
 
     return (
         <div className="glassmorphism-landing-root glassmorphism-page-bg login-page-root min-h-[100dvh] lg:h-screen flex items-center justify-center p-4 sm:p-6 relative overflow-x-hidden overflow-y-auto lg:overflow-hidden text-[#182B36] font-sans selection:bg-[#0085F5]/20">
-            {/* Background Layered Light Blue Ambient Shapes matching Master Theme */}
-            <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-                <div className="absolute -top-32 -left-24 w-[650px] h-[550px] bg-gradient-to-br from-white/80 via-white/45 to-transparent rounded-[80px] rotate-[-12deg] blur-[90px]" />
-                <div className="absolute top-24 -right-28 w-[720px] h-[650px] bg-gradient-to-bl from-[#4BACF7]/25 via-[#82CCFC]/20 to-transparent rounded-[100px] rotate-[16deg] blur-[120px]" />
-                <div className="absolute top-1/2 -left-16 w-[550px] h-[450px] bg-white/55 rounded-full blur-[110px]" />
-                <div className="absolute -bottom-24 right-1/4 w-[550px] h-[450px] bg-[#0085F5]/12 rounded-full blur-[130px]" />
-            </div>
-
             <div className="w-full max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr,400px] gap-8 lg:gap-16 items-center relative z-10">
                 {/* Left Side: Branding */}
                 <div className="space-y-8">

@@ -20,17 +20,17 @@
     --radius: 0.75rem;
   }
 
-  /* Global Shadow Enforcer - Enterprise depth */
-  .shadow-sm,
-  .shadow,
-  .shadow-md,
-  .shadow-lg,
-  .shadow-xl,
-  .shadow-2xl,
-  .crm-card,
-  .crm-table-container,
-  [class*="shadow-"] {
-    box-shadow: rgba(0, 0, 0, 0.16) 0px 3px 6px, rgba(0, 0, 0, 0.23) 0px 3px 6px !important;
+  /* Global Shadow Enforcer - Enterprise depth (scoped to non-glass contexts) */
+  :not(.glassmorphism-admin-root):not(.super-admin-glass-root):not(.glassmorphism-landing-root) .shadow-sm,
+  :not(.glassmorphism-admin-root):not(.super-admin-glass-root):not(.glassmorphism-landing-root) .shadow,
+  :not(.glassmorphism-admin-root):not(.super-admin-glass-root):not(.glassmorphism-landing-root) .shadow-md,
+  :not(.glassmorphism-admin-root):not(.super-admin-glass-root):not(.glassmorphism-landing-root) .shadow-lg,
+  :not(.glassmorphism-admin-root):not(.super-admin-glass-root):not(.glassmorphism-landing-root) .shadow-xl,
+  :not(.glassmorphism-admin-root):not(.super-admin-glass-root):not(.glassmorphism-landing-root) .shadow-2xl,
+  :not(.glassmorphism-admin-root):not(.super-admin-glass-root):not(.glassmorphism-landing-root) .crm-card,
+  :not(.glassmorphism-admin-root):not(.super-admin-glass-root):not(.glassmorphism-landing-root) .crm-table-container,
+  :not(.glassmorphism-admin-root):not(.super-admin-glass-root):not(.glassmorphism-landing-root) [class*="shadow-"] {
+    box-shadow: rgba(0, 0, 0, 0.08) 0px 2px 4px, rgba(0, 0, 0, 0.06) 0px 2px 6px;
   }
 }
 

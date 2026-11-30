@@ -240,7 +240,7 @@ const AgentDashboard = () => {
             <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
                 <div className="xl:col-span-8 glass-card rounded-[20px] border border-white/80 shadow-[0_4px_20px_rgba(35,115,185,0.06)] min-w-0 overflow-hidden flex flex-col">
                     {/* Header Bar: Tabs & Search */}
-                    <div className="p-5 border-b border-sky-100/70 bg-[#EEF7FE]/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div className="p-5 border-b border-sky-100/70 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div className="inline-flex p-1 rounded-xl bg-sky-100/80 border border-white/90 shadow-inner">
                             <button
                                 type="button"

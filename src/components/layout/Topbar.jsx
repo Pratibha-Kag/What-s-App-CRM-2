@@ -39,7 +39,7 @@ const Topbar = () => {
     return (
         <div className={`h-[60px] flex items-center justify-between px-3 sm:px-4 md:px-6 gap-2 sm:gap-3 shrink-0 relative z-30 transition-all duration-300 ${
             isGlassTopbar
-                ? 'glass-topbar bg-white/70 backdrop-blur-2xl border-b border-white/80 shadow-[0_2px_15px_rgba(35,115,185,0.04)] text-[#182B36]'
+                ? 'glass-topbar text-[#182B36]'
                 : 'bg-[#111318] border-b border-[#1E232B] text-white'
         }`}>
             {/* Left: Mobile Hamburger + Brand & Active Customer Account Identity */}
@@ -203,11 +203,14 @@ const Topbar = () => {
                                 className="fixed inset-0 z-40"
                                 onClick={() => setShowProfileMenu(false)}
                             />
-                            <div className={`absolute right-0 mt-2 w-64 max-w-[calc(100vw-24px)] rounded-2xl py-2 z-50 animate-in fade-in slide-in-from-top-2 duration-200 ${
-                                isGlassTopbar
-                                    ? 'glass-profile-dropdown glass-modal-dialog border border-white/90 shadow-2xl'
-                                    : 'bg-[#1C1F26] border border-[#2D333B] shadow-2xl'
-                            }`}>
+                            <div
+                                style={{ backgroundColor: '#FFFFFF' }}
+                                className={`absolute right-0 mt-2 w-64 max-w-[calc(100vw-24px)] rounded-2xl py-2 z-50 animate-in fade-in slide-in-from-top-2 duration-200 ${
+                                    isGlassTopbar
+                                        ? 'glass-profile-dropdown glass-modal-dialog bg-white border border-sky-200/90 shadow-[0_20px_50px_-10px_rgba(15,42,74,0.25)]'
+                                        : 'bg-[#1C1F26] border border-[#2D333B] shadow-2xl'
+                                }`}
+                            >
                                 <div className={`px-4 py-2.5 space-y-1 ${
                                     isGlassTopbar ? 'border-b border-sky-100 bg-[#F0F7FF]/70' : 'border-b border-[#2D333B]'
                                 }`}>

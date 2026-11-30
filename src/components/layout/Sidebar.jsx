@@ -172,7 +172,7 @@ const Sidebar = () => {
                 aria-label="Primary navigation"
                 className={`fixed inset-y-0 left-0 z-50 flex flex-col transition-all duration-300 w-72 ${
                     isGlassSidebar
-                        ? 'glass-sidebar bg-white/70 backdrop-blur-2xl border-r border-white/80 shadow-[0_4px_30px_rgba(35,115,185,0.08)] text-[#182B36]'
+                        ? 'glass-sidebar text-[#182B36]'
                         : 'bg-[#111318] border-r border-slate-800 shadow-2xl text-white'
                 } ${
                     sidebarCollapsed ? 'lg:w-20' : 'lg:w-72'

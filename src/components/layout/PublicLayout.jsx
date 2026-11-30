@@ -20,16 +20,6 @@ const PublicLayout = () => {
 
     return (
         <div className="glassmorphism-landing-root glassmorphism-page-bg text-[#182B36] font-sans flex flex-col selection:bg-[#0085F5]/20 relative overflow-x-hidden min-h-screen">
-            {/* Layered Abstract Background Shapes matching Client Reference */}
-            {/* 1. Top-Left Luminous Tilted Frosted Layer */}
-            <div className="fixed -top-32 -left-24 w-[650px] h-[550px] bg-gradient-to-br from-white/80 via-white/45 to-transparent rounded-[80px] rotate-[-12deg] blur-[90px] pointer-events-none -z-10" />
-            {/* 2. Top-Right Angled Sky-Blue Ambient Luminous Beam */}
-            <div className="fixed top-24 -right-28 w-[720px] h-[650px] bg-gradient-to-bl from-[#4BACF7]/25 via-[#82CCFC]/20 to-transparent rounded-[100px] rotate-[16deg] blur-[120px] pointer-events-none -z-10" />
-            {/* 3. Mid-Page Subtle Frosted Glow */}
-            <div className="fixed top-1/2 -left-16 w-[550px] h-[450px] bg-white/55 rounded-full blur-[110px] pointer-events-none -z-10" />
-            {/* 4. Bottom-Right Ambient Cyan-Blue Glow */}
-            <div className="fixed -bottom-24 right-1/4 w-[550px] h-[450px] bg-[#0085F5]/12 rounded-full blur-[130px] pointer-events-none -z-10" />
-
             {/* Navigation Bar - Refined Pure Frosted Glass */}
             <header className="fixed top-0 left-0 right-0 glass-nav z-50 transition-all duration-300">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -41,10 +31,10 @@ const PublicLayout = () => {
                                     <img
                                         src={activeBranding.logoDataUrl}
                                         alt={`${activeBranding.appName} logo`}
-                                        className="h-8 w-8 rounded-lg object-contain bg-white/90 border border-white/90 p-0.5 shrink-0"
+                                        className="h-9 w-9 rounded-xl object-contain bg-white/90 border border-white/90 p-0.5 shrink-0 shadow-sm"
                                     />
                                 )}
-                                <span>{activeBranding.appName || 'WhatsApp CRM'}</span>
+                                <span className="landing-brand-logo">{activeBranding.appName || 'WhatsApp CRM'}</span>
                             </Link>
                         </div>
 

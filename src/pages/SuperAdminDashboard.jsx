@@ -160,13 +160,6 @@ const SuperAdminDashboard = () => {
 
     return (
         <div className="super-admin-glass-root p-4 sm:p-6 md:p-8 space-y-6 max-w-[1600px] mx-auto pb-20 text-[#182B36] min-w-0 relative">
-            {/* Ambient Background Glows */}
-            <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-                <div className="absolute top-10 left-10 w-[450px] h-[350px] bg-white/70 rounded-full blur-[90px]" />
-                <div className="absolute top-40 right-10 w-[500px] h-[400px] bg-[#0085F5]/10 rounded-full blur-[110px]" />
-                <div className="absolute bottom-20 left-1/3 w-[600px] h-[300px] bg-[#82CCFC]/15 rounded-full blur-[100px]" />
-            </div>
-
             <div className="relative z-10 space-y-6">
                 {/* Header */}
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -276,7 +269,7 @@ const SuperAdminDashboard = () => {
                             {resellingBreakdown.map((item) => (
                                 <div
                                     key={item.product}
-                                    className="p-3.5 rounded-xl bg-white/70 border border-white/90 shadow-sm flex items-center justify-between gap-3 hover:bg-white transition-all"
+                                    className="p-3.5 rounded-xl glass-card-subtle flex items-center justify-between gap-3 transition-all"
                                 >
                                     <div className="min-w-0">
                                         <p className="text-sm font-bold text-[#182B36] truncate">{item.product}</p>
@@ -295,7 +288,7 @@ const SuperAdminDashboard = () => {
                 <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
                     {/* Customer Performance & Wallet Table */}
                     <div className="xl:col-span-8 glass-card rounded-[20px] border border-white/80 overflow-hidden flex flex-col min-w-0 shadow-[0_4px_20px_rgba(35,115,185,0.06)]">
-                        <div className="p-4 sm:p-6 border-b border-slate-200/80 bg-white/60 space-y-4">
+                        <div className="p-4 sm:p-6 border-b border-white/70 space-y-4">
                             <div className="flex flex-wrap items-center justify-between gap-3">
                                 <div className="flex items-center gap-3">
                                     <div className="h-8 w-8 rounded-lg bg-sky-50 text-[#0085F5] flex items-center justify-center border border-sky-200 shrink-0 shadow-sm">
@@ -441,7 +434,7 @@ const SuperAdminDashboard = () => {
                             {mockCustomerActivityFeed.map((item) => (
                                 <div
                                     key={item.id}
-                                    className="p-3.5 rounded-xl bg-white/70 border border-white/90 shadow-sm space-y-1 hover:bg-white transition-all"
+                                    className="p-3.5 rounded-xl glass-card-subtle space-y-1 transition-all"
                                 >
                                     <div className="flex items-center justify-between gap-2">
                                         <span className="text-xs font-bold text-[#182B36] truncate">{item.customerName}</span>

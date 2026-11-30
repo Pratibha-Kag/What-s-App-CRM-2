@@ -623,23 +623,23 @@ const GoogleScraper = () => {
                         </div>
                     )}
 
-                    <div className="flex items-center gap-1.5 bg-emerald-50 text-emerald-700 border border-emerald-200/80 px-3 py-1.5 rounded-xl text-xs font-semibold shadow-sm">
-                        <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                    <div className="flex items-center gap-1.5 bg-emerald-100/90 text-emerald-800 border border-emerald-300 px-3 py-1.5 rounded-xl text-xs font-bold shadow-sm">
+                        <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
                         <span>Interactive Demo Simulation</span>
                     </div>
                 </div>
             </div>
 
             {/* Compact Simulation Notice with audit-preserved F3 Specification Report */}
-            <div className="bg-sky-50/90 border border-sky-200/90 rounded-2xl p-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#182B36] shadow-sm">
+            <div className="bg-sky-50/95 border border-sky-300 rounded-2xl p-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#102536] shadow-sm">
                 <div className="flex items-center gap-2.5">
                     <Info className="w-4 h-4 text-[#0085F5] shrink-0" />
                     <div>
                         <span className="font-bold text-[#0085F5]">Simulation Mode:</span>{' '}
-                        Operating with verified sample business records and local CRM synchronization.
+                        <span className="font-medium text-[#182B36]">Operating with verified sample business records and local CRM synchronization.</span>
                     </div>
                 </div>
-                <span className="text-[11px] text-[#486581] font-medium">
+                <span className="text-[11px] text-[#486581] font-semibold">
                     Google Places API &bull; Local Storage
                 </span>
             </div>
@@ -697,9 +697,9 @@ const GoogleScraper = () => {
                                 </button>
                                 <button
                                     onClick={handleDisconnect}
-                                    className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200/80 shadow-sm transition"
+                                    className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-300 shadow-sm transition"
                                 >
-                                    <XCircle className="w-3.5 h-3.5 text-rose-500" />
+                                    <XCircle className="w-3.5 h-3.5 text-rose-600" />
                                     <span>Disconnect</span>
                                 </button>
                             </>

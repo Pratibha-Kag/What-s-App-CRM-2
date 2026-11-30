@@ -60,7 +60,7 @@ const AIChatWidget = () => {
     };
 
     return (
-        <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end pointer-events-auto">
+        <div className="fixed bottom-4 sm:bottom-6 right-4 sm:right-6 z-50 flex flex-col items-end pointer-events-auto max-w-[calc(100vw-32px)]">
             <AnimatePresence>
                 {isOpen && (
                     <motion.div 
@@ -68,7 +68,7 @@ const AIChatWidget = () => {
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 20, scale: 0.95 }}
                         transition={{ duration: 0.2 }}
-                        className="glass-card rounded-[24px] border border-white/95 w-[340px] sm:w-[380px] h-[480px] sm:h-[540px] max-h-[75vh] mb-3 flex flex-col overflow-hidden"
+                        className="glass-card rounded-[24px] border border-white/95 w-[calc(100vw-32px)] sm:w-[380px] max-w-[380px] h-[480px] sm:h-[540px] max-h-[75vh] mb-3 flex flex-col overflow-hidden"
                     >
                         {/* Header */}
                         <div className="bg-gradient-to-r from-[#0085F5] to-[#2BA6FF] p-4 flex items-center justify-between relative z-10 border-b border-white/20">

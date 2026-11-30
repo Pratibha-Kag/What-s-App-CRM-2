@@ -157,25 +157,25 @@ const MetaTechPartnerOnboarding = () => {
     return (
         <div className="space-y-6 text-white pb-16">
             {/* Page Header */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#2D333B] pb-5">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-sky-100 pb-5">
                 <div>
-                    <div className="flex items-center gap-2 text-xs text-gray-400 mb-1">
+                    <div className="flex items-center gap-2 text-xs text-[#486581] mb-1">
                         <span>Settings</span>
                         <span>/</span>
-                        <span className="text-blue-400 font-medium">Meta Tech Partner</span>
+                        <span className="text-[#0085F5] font-medium">Meta Tech Partner</span>
                     </div>
                     <div className="flex items-center gap-3">
                         <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-purple-600 flex items-center justify-center shadow-lg shadow-indigo-500/20">
                             <Award className="w-5 h-5 text-white" />
                         </div>
                         <div>
-                            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-white flex items-center gap-2">
+                            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#182B36] flex items-center gap-2">
                                 Meta Tech Partner Onboarding
-                                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                                <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
                                     D2-08
                                 </span>
                             </h1>
-                            <p className="text-xs sm:text-sm text-gray-400">
+                            <p className="text-xs sm:text-sm text-[#486581]">
                                 Super Admin interface for Meta Business Solution Provider verification, KYC documents, and Cloud API compliance.
                             </p>
                         </div>
@@ -183,11 +183,11 @@ const MetaTechPartnerOnboarding = () => {
                 </div>
 
                 <div className="flex items-center gap-2 flex-wrap">
-                    <span className="px-3 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-bold flex items-center gap-1.5 shadow-sm">
+                    <span className="px-3 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-800 text-xs font-bold flex items-center gap-1.5 shadow-sm">
                         <Shield className="w-3.5 h-3.5 text-indigo-600" />
                         Super Admin Access Only
                     </span>
-                    <span className="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold flex items-center gap-1.5 shadow-sm">
+                    <span className="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold flex items-center gap-1.5 shadow-sm">
                         <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
                         Interactive Lifecycle Demo
                     </span>
@@ -195,10 +195,10 @@ const MetaTechPartnerOnboarding = () => {
             </div>
 
             {/* MANDATORY SIMULATED DISCLAIMER BANNER */}
-            <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 sm:p-5 flex items-start gap-3.5 shadow-sm">
+            <div className="bg-amber-50/95 border border-amber-300 rounded-2xl p-4 sm:p-5 flex items-start gap-3.5 shadow-sm">
                 <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
-                <div className="text-xs sm:text-sm text-amber-900 leading-relaxed font-medium">
-                    <strong className="text-amber-800 block mb-0.5 font-black uppercase tracking-wider text-[11px]">
+                <div className="text-xs sm:text-sm text-amber-950 leading-relaxed font-medium">
+                    <strong className="text-amber-900 block mb-0.5 font-black uppercase tracking-wider text-[11px]">
                         Simulated Partner Onboarding Notice — Demonstration Only
                     </strong>
                     All verification checklists, KYC documents, API permissions, and approval lifecycles shown in this interface are <strong className="text-amber-950 font-bold">simulated demonstrations</strong> using local state. This module does not perform real network requests to Meta Business Manager, submit actual legal documents, or constitute official Meta Partner accreditation.
@@ -206,22 +206,22 @@ const MetaTechPartnerOnboarding = () => {
             </div>
 
             {/* SECTION 1: Status & Application Progress Header Card */}
-            <div className="bg-[#1C1F26] border border-[#2D333B] rounded-2xl p-5 shadow-xl space-y-4">
-                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#2D333B]/60 pb-4">
+            <div className="glass-card rounded-2xl p-5 shadow-xl space-y-4 border border-white/80">
+                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-sky-100 pb-4">
                     <div>
                         <div className="flex items-center gap-3 flex-wrap">
-                            <span className="text-xs font-mono text-gray-400">
-                                App ID: <strong className="text-white">{onboarding.applicationId || 'META-TP-2026-9812'}</strong>
+                            <span className="text-xs font-mono text-[#486581]">
+                                App ID: <strong className="text-[#182B36]">{onboarding.applicationId || 'META-TP-2026-9812'}</strong>
                             </span>
                             <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border ${currentStatusConfig.color}`}>
                                 <span className={`w-2 h-2 rounded-full ${currentStatusConfig.badge}`} />
                                 {currentStatusConfig.label}
                             </span>
                         </div>
-                        <h2 className="text-base sm:text-lg font-bold text-white mt-1">
+                        <h2 className="text-base sm:text-lg font-bold text-[#182B36] mt-1">
                             {businessInfo.legalName || 'WhatsApp CRM Technologies Private Limited'}
                         </h2>
-                        <span className="text-xs text-indigo-400 font-medium">
+                        <span className="text-xs text-[#0085F5] font-semibold">
                             Track: {onboarding.track || 'Technology Provider / Solution Partner'}
                         </span>
                     </div>

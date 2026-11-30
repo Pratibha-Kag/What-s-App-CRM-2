@@ -33,18 +33,18 @@ const ContactPage = () => {
     };
 
     return (
-        <div className="w-full bg-slate-50 min-h-screen py-12 md:py-24">
+        <div className="w-full bg-transparent min-h-screen py-12 md:py-24">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="text-center mb-16">
                     <motion.h1 
                         initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
-                        className="text-4xl md:text-5xl font-black text-slate-900 tracking-tighter mb-4"
+                        className="text-4xl md:text-5xl font-black text-[#102536] tracking-tighter mb-4"
                     >
                         Start Your Application
                     </motion.h1>
                     <motion.p 
                         initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
-                        className="text-slate-600 font-medium max-w-2xl mx-auto"
+                        className="text-[#486581] font-medium max-w-2xl mx-auto"
                     >
                         Fill out the form below and one of our account specialists will get in touch with you within 24 hours.
                     </motion.p>
@@ -56,34 +56,34 @@ const ContactPage = () => {
                         initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 }}
                         className="w-full lg:w-1/3 space-y-8"
                     >
-                        <div className="bg-white p-8 rounded-3xl border border-slate-100 shadow-xl shadow-slate-200/50">
-                            <h3 className="text-xl font-black text-slate-900 tracking-tight mb-6">Contact Information</h3>
+                        <div className="glass-card p-8 rounded-3xl">
+                            <h3 className="text-xl font-black text-[#102536] tracking-tight mb-6">Contact Information</h3>
                             <div className="space-y-6">
                                 <div className="flex items-start gap-4">
-                                    <div className="w-10 h-10 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center shrink-0">
+                                    <div className="w-10 h-10 bg-sky-50 text-[#0085F5] border border-sky-200 rounded-xl flex items-center justify-center shrink-0 shadow-sm">
                                         <MapPin size={20} />
                                     </div>
                                     <div>
-                                        <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1">Global Headquarters</p>
-                                        <p className="text-sm font-bold text-slate-700">123 Education Boulevard,<br/>New York, NY 10001</p>
+                                        <p className="text-[10px] font-black uppercase tracking-widest text-[#627D98] mb-1">Global Headquarters</p>
+                                        <p className="text-sm font-bold text-[#102536]">123 Education Boulevard,<br/>New York, NY 10001</p>
                                     </div>
                                 </div>
                                 <div className="flex items-start gap-4">
-                                    <div className="w-10 h-10 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center shrink-0">
+                                    <div className="w-10 h-10 bg-emerald-50 text-emerald-600 border border-emerald-200 rounded-xl flex items-center justify-center shrink-0 shadow-sm">
                                         <Phone size={20} />
                                     </div>
                                     <div>
-                                        <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1">Direct Line</p>
-                                        <p className="text-sm font-bold text-slate-700">+1 (555) 123-4567</p>
+                                        <p className="text-[10px] font-black uppercase tracking-widest text-[#627D98] mb-1">Direct Line</p>
+                                        <p className="text-sm font-bold text-[#102536]">+1 (555) 123-4567</p>
                                     </div>
                                 </div>
                                 <div className="flex items-start gap-4">
-                                    <div className="w-10 h-10 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center shrink-0">
+                                    <div className="w-10 h-10 bg-blue-50 text-[#0085F5] border border-blue-200 rounded-xl flex items-center justify-center shrink-0 shadow-sm">
                                         <Mail size={20} />
                                     </div>
                                     <div>
-                                        <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1">Email Support</p>
-                                        <p className="text-sm font-bold text-slate-700">contact@whatsappcrm.com</p>
+                                        <p className="text-[10px] font-black uppercase tracking-widest text-[#627D98] mb-1">Email Support</p>
+                                        <p className="text-sm font-bold text-[#102536]">contact@whatsappcrm.com</p>
                                     </div>
                                 </div>
                             </div>
@@ -95,45 +95,42 @@ const ContactPage = () => {
                         initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3 }}
                         className="w-full lg:w-2/3"
                     >
-                        <div className="bg-white p-8 md:p-12 rounded-3xl border border-slate-100 shadow-2xl shadow-slate-200/50 relative overflow-hidden">
-                            {/* Decorative Blur */}
-                            <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-50 rounded-full blur-3xl -z-10" />
-
+                        <div className="glass-card p-8 md:p-12 rounded-3xl relative overflow-hidden">
                             <form onSubmit={handleSubmit} className="space-y-6 relative z-10">
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                     <div>
-                                        <label className="block text-[10px] font-black uppercase tracking-widest text-slate-500 mb-2 ml-1">Full Legal Name *</label>
+                                        <label className="block text-[10px] font-black uppercase tracking-widest text-[#486581] mb-2 ml-1">Full Legal Name *</label>
                                         <input 
                                             required name="name" value={formData.name} onChange={handleChange}
-                                            className="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-bold text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all"
+                                            className="w-full px-5 py-4 glass-input rounded-2xl text-sm font-bold text-[#102536] placeholder:text-[#8FA7B5] focus:outline-none focus:border-[#0085F5] transition-all"
                                             placeholder="John Doe"
                                         />
                                     </div>
                                     <div>
-                                        <label className="block text-[10px] font-black uppercase tracking-widest text-slate-500 mb-2 ml-1">WhatsApp Number *</label>
+                                        <label className="block text-[10px] font-black uppercase tracking-widest text-[#486581] mb-2 ml-1">WhatsApp Number *</label>
                                         <input 
                                             required name="phone" value={formData.phone} onChange={handleChange}
-                                            className="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-bold text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all"
+                                            className="w-full px-5 py-4 glass-input rounded-2xl text-sm font-bold text-[#102536] placeholder:text-[#8FA7B5] focus:outline-none focus:border-[#0085F5] transition-all"
                                             placeholder="+1 234 567 8900"
                                         />
                                     </div>
                                 </div>
                                 
                                 <div>
-                                    <label className="block text-[10px] font-black uppercase tracking-widest text-slate-500 mb-2 ml-1">Email Address</label>
+                                    <label className="block text-[10px] font-black uppercase tracking-widest text-[#486581] mb-2 ml-1">Email Address</label>
                                     <input 
                                         type="email" name="email" value={formData.email} onChange={handleChange}
-                                        className="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-bold text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all"
+                                        className="w-full px-5 py-4 glass-input rounded-2xl text-sm font-bold text-[#102536] placeholder:text-[#8FA7B5] focus:outline-none focus:border-[#0085F5] transition-all"
                                         placeholder="john@example.com"
                                     />
                                 </div>
 
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                     <div>
-                                        <label className="block text-[10px] font-black uppercase tracking-widest text-slate-500 mb-2 ml-1">Target Destination</label>
+                                        <label className="block text-[10px] font-black uppercase tracking-widest text-[#486581] mb-2 ml-1">Target Destination</label>
                                         <select 
                                             name="interested_country" value={formData.interested_country} onChange={handleChange}
-                                            className="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all cursor-pointer appearance-none"
+                                            className="w-full px-5 py-4 glass-input rounded-2xl text-sm font-bold text-[#102536] focus:outline-none focus:border-[#0085F5] transition-all cursor-pointer appearance-none"
                                         >
                                             <option value="">Select a Country...</option>
                                             <option value="USA">United States</option>
@@ -144,10 +141,10 @@ const ContactPage = () => {
                                         </select>
                                     </div>
                                     <div>
-                                        <label className="block text-[10px] font-black uppercase tracking-widest text-slate-500 mb-2 ml-1">Highest Qualification</label>
+                                        <label className="block text-[10px] font-black uppercase tracking-widest text-[#486581] mb-2 ml-1">Highest Qualification</label>
                                         <select 
                                             name="academic_background" value={formData.academic_background} onChange={handleChange}
-                                            className="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all cursor-pointer appearance-none"
+                                            className="w-full px-5 py-4 glass-input rounded-2xl text-sm font-bold text-[#102536] focus:outline-none focus:border-[#0085F5] transition-all cursor-pointer appearance-none"
                                         >
                                             <option value="">Select Level...</option>
                                             <option value="High School">High School (12th)</option>
@@ -165,7 +162,7 @@ const ContactPage = () => {
                                             ? 'bg-emerald-500 text-white shadow-lg shadow-emerald-500/30' 
                                             : status === 'error'
                                             ? 'bg-rose-500 text-white shadow-lg shadow-rose-500/30'
-                                            : 'bg-indigo-600 text-white shadow-xl shadow-indigo-600/30 hover:bg-indigo-700 hover:-translate-y-1'
+                                            : 'glass-button-primary text-white shadow-xl shadow-[#0085F5]/30 hover:brightness-110 hover:-translate-y-0.5'
                                     }`}
                                 >
                                     {status === 'loading' ? (

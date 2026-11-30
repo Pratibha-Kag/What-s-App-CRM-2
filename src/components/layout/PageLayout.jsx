@@ -18,10 +18,8 @@ const PageLayout = () => {
         <div className={cn(
             "flex h-[100dvh] w-full overflow-hidden pt-safe pb-safe relative transition-colors",
             isSuperAdmin
-                ? "super-admin-glass-root text-[#182B36]"
-                : isAdminView
-                    ? "glassmorphism-admin-root glassmorphism-admin-bg text-[#182B36] selection:bg-[#0085F5]/20"
-                    : "bg-[#111318] text-white"
+                ? "super-admin-glass-root glassmorphism-admin-root glassmorphism-admin-bg text-[#182B36] selection:bg-[#0085F5]/20"
+                : "glassmorphism-admin-root glassmorphism-admin-bg text-[#182B36] selection:bg-[#0085F5]/20"
         )}>
             <Sidebar />
 

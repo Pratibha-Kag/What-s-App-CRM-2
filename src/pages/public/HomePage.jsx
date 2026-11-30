@@ -47,16 +47,6 @@ const HomePage = () => {
         <div className="w-full text-[#182B36] overflow-hidden font-sans selection:bg-[#0085F5]/20">
             {/* --- HERO SECTION --- */}
             <section className="relative min-h-[760px] lg:min-h-[820px] pt-16 pb-12 flex items-center justify-center overflow-hidden">
-                {/* Dynamic Subtle Mouse-Following Ambient Light */}
-                <div 
-                    className="absolute w-[500px] h-[500px] bg-white/40 rounded-full blur-[130px] pointer-events-none transition-transform duration-1000 ease-out -z-10"
-                    style={{ transform: `translate(${mousePosition.x - 250}px, ${mousePosition.y - 250}px)` }}
-                />
-                
-                {/* Soft Layered Sky-Blue Luminous Glows */}
-                <div className="absolute top-1/4 left-1/4 w-[420px] h-[420px] bg-white/50 rounded-full blur-[120px] -z-10 pointer-events-none" />
-                <div className="absolute bottom-1/4 right-1/4 w-[460px] h-[460px] bg-[#61C1F5]/20 rounded-full blur-[140px] -z-10 pointer-events-none" />
-
                 <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
                     <div className="grid grid-cols-1 xl:grid-cols-2 gap-12 items-center">
                         
