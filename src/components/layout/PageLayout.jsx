@@ -11,7 +11,7 @@ const PageLayout = () => {
     const { sidebarCollapsed, mobileMenuOpen, role } = useAppStore()
     const normalizedRole = normalizeRoleKey(role)
     const isSuperAdmin = normalizedRole === 'SUPER_ADMIN'
-    const isAdminView = ['ADMIN', 'CUSTOMER_ADMIN', 'MANAGER', 'COUNSELOR', 'CUSTOMER_SUPPORT', 'SUPPORT', 'TEAM_LEADER'].includes(normalizedRole)
+    const isAdminView = ['ADMIN', 'CUSTOMER_ADMIN', 'AGENT', 'CUSTOMER_SUPPORT', 'SUPPORT', 'MANAGER', 'COUNSELOR', 'TEAM_LEADER'].includes(normalizedRole)
     const isGlassView = isSuperAdmin || isAdminView
 
     return (

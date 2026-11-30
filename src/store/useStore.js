@@ -24,24 +24,28 @@ import { DEFAULT_BRANDING, applyBrandingCssVars } from '../lib/brandingUtils'
 // Maps backend/mock role enum → frontend display role string used throughout app
 export const ROLE_MAP = {
     'SUPER_ADMIN': 'Super Admin',
-    'ADMIN': 'Admin',
-    'CUSTOMER_ADMIN': 'Admin',
-    'MANAGER': 'Manager',
-    'TEAM_LEADER': 'Team Leader',
-    'COUNSELOR': 'Counselor',
-    'CUSTOMER_SUPPORT': 'Customer Support',
-    'SUPPORT': 'Customer Support',
+    'ADMIN': 'Customer Admin',
+    'CUSTOMER_ADMIN': 'Customer Admin',
+    'AGENT': 'Agent',
+    'CUSTOMER_SUPPORT': 'Agent',
+    'SUPPORT': 'Agent',
+    // Legacy role aliases consolidated to Customer Admin & Agent
+    'MANAGER': 'Customer Admin',
+    'TEAM_LEADER': 'Customer Admin',
+    'COUNSELOR': 'Agent',
 }
 
 export const ROLE_PATH_MAP = {
     'SUPER_ADMIN': 'super-admin',
     'ADMIN': 'admin',
     'CUSTOMER_ADMIN': 'admin',
-    'MANAGER': 'manager',
-    'TEAM_LEADER': 'team-leader',
-    'CUSTOMER_SUPPORT': 'support',
-    'SUPPORT': 'support',
-    'COUNSELOR': 'counselor',
+    'AGENT': 'agent',
+    'CUSTOMER_SUPPORT': 'agent',
+    'SUPPORT': 'agent',
+    // Legacy path aliases redirected to consolidated role paths
+    'MANAGER': 'admin',
+    'TEAM_LEADER': 'admin',
+    'COUNSELOR': 'agent',
 }
 
 export const normalizeRoleKey = (roleValue) => {

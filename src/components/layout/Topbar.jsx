@@ -20,7 +20,7 @@ const Topbar = () => {
 
     const normalizedRole = normalizeRoleKey(role);
     const isSuperAdmin = normalizedRole === 'SUPER_ADMIN';
-    const isAdminView = ['ADMIN', 'CUSTOMER_ADMIN', 'MANAGER', 'COUNSELOR', 'CUSTOMER_SUPPORT', 'SUPPORT', 'TEAM_LEADER'].includes(normalizedRole);
+    const isAdminView = ['ADMIN', 'CUSTOMER_ADMIN', 'AGENT', 'CUSTOMER_SUPPORT', 'SUPPORT', 'MANAGER', 'COUNSELOR', 'TEAM_LEADER'].includes(normalizedRole);
     const isGlassTopbar = isSuperAdmin || isAdminView;
 
     const rolePath = getRolePath(role);

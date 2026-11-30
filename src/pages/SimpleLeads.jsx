@@ -331,7 +331,7 @@ const SimpleLeads = () => {
     const [duplicateReview, setDuplicateReview] = useState(null); // { match, incomingLead }
 
     const counselors = mockUsers.filter((u) =>
-        ['COUNSELOR', 'Counselor', 'MANAGER', 'TEAM_LEADER'].includes(u.role)
+        ['AGENT', 'Agent', 'COUNSELOR', 'CUSTOMER_SUPPORT'].includes(u.role)
     );
 
     const activeCustomerScope = resolveScopedCustomerId(role, selectedAccount, filterCustomer);
@@ -435,7 +435,7 @@ const SimpleLeads = () => {
         toast.success(`Exported ${filteredLeads.length} lead(s) to CSV`);
     };
 
-    const canAssign = ['SUPER_ADMIN', 'ADMIN', 'CUSTOMER_ADMIN', 'MANAGER', 'TEAM_LEADER', 'CUSTOMER_SUPPORT'].includes(
+    const canAssign = ['SUPER_ADMIN', 'ADMIN', 'CUSTOMER_ADMIN'].includes(
         normalizeRoleKey(role)
     );
 
