@@ -5,6 +5,7 @@ import {
     Mail,
     Lock,
     ArrowRight,
+    ArrowLeft,
     UserCircle,
     Building2,
     Users,
@@ -14,7 +15,7 @@ import {
     Eye,
     EyeOff,
 } from 'lucide-react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, Link } from 'react-router-dom'
 import { mockCustomerAccounts, mockDemoCredentials, mockUsers } from '../../mock/mockData'
 import useAppStore, { PLATFORM_ACCOUNT, ROLE_MAP, getRolePath } from '../../store/useStore'
 import { toast } from '../../components/ui/Toast'
@@ -233,6 +234,14 @@ const LoginPage = () => {
 
     return (
         <div className="glassmorphism-landing-root glassmorphism-page-bg login-page-root min-h-[100dvh] lg:h-screen flex items-center justify-center p-4 sm:p-6 relative overflow-x-hidden overflow-y-auto lg:overflow-hidden text-[#182B36] font-sans selection:bg-[#0085F5]/20">
+            <Link
+                to="/"
+                aria-label="Back to landing page"
+                className="fixed top-4 left-4 sm:top-6 sm:left-6 z-20 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/75 hover:bg-white border border-white/90 text-[#182B36] hover:text-[#0085F5] text-xs font-bold backdrop-blur-md shadow-sm transition-all"
+            >
+                <ArrowLeft size={16} />
+                <span className="hidden sm:inline">Back to Home</span>
+            </Link>
             <div className="w-full max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr,400px] gap-8 lg:gap-16 items-center relative z-10">
                 {/* Left Side: Branding */}
                 <div className="space-y-8">

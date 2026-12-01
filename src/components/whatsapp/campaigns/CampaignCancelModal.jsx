@@ -1,4 +1,5 @@
 import React from 'react';
+import { createPortal } from 'react-dom';
 import { AlertCircle, Ban, X } from 'lucide-react';
 import useWhatsAppCampaignStore from '../../../store/useWhatsAppCampaignStore';
 
@@ -16,9 +17,9 @@ const CampaignCancelModal = () => {
         cancelCampaign(campaignToCancel.id);
     };
 
-    return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-            <div className="bg-[#16181D] border border-[#2D333B] rounded-2xl w-full max-w-md shadow-2xl overflow-hidden text-white animate-in fade-in zoom-in-95 duration-150">
+    return createPortal(
+        <div className="glassmorphism-admin-root fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-6 bg-[#0F2A4A]/18 backdrop-blur-md overflow-hidden">
+            <div className="glass-modal-dialog bg-[#16181D] border border-[#2D333B] rounded-2xl w-full max-w-md shadow-2xl flex flex-col max-h-[90dvh] overflow-y-auto text-white animate-in fade-in zoom-in-95 duration-150">
                 <div className="p-6 space-y-4">
                     <div className="flex items-center justify-between">
                         <div className="w-11 h-11 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center">
@@ -68,7 +69,8 @@ const CampaignCancelModal = () => {
                     </div>
                 </div>
             </div>
-        </div>
+        </div>,
+        document.body
     );
 };
 

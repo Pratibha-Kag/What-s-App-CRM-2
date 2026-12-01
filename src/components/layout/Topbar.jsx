@@ -34,6 +34,7 @@ const QUICK_NAV_ITEMS = [
 const Topbar = () => {
     const navigate = useNavigate();
     const searchInputRef = useRef(null);
+    const profileMenuRef = useRef(null);
     const [showProfileMenu, setShowProfileMenu] = useState(false);
     const [showPresenceMenu, setShowPresenceMenu] = useState(false);
     const [showSearchDropdown, setShowSearchDropdown] = useState(false);
@@ -82,6 +83,17 @@ const Topbar = () => {
         window.addEventListener('keydown', onKey);
         return () => window.removeEventListener('keydown', onKey);
     }, []);
+
+    useEffect(() => {
+        if (!showProfileMenu) return undefined;
+        const handleClickOutside = (e) => {
+            if (profileMenuRef.current && !profileMenuRef.current.contains(e.target)) {
+                setShowProfileMenu(false);
+            }
+        };
+        document.addEventListener('mousedown', handleClickOutside);
+        return () => document.removeEventListener('mousedown', handleClickOutside);
+    }, [showProfileMenu]);
 
     const searchResults = useMemo(() => {
         const q = String(searchTerm || '').trim().toLowerCase();
@@ -390,7 +402,7 @@ const Topbar = () => {
                 </Link>
 
                 {/* Profile Dropdown */}
-                <div className="relative">
+                <div className="relative" ref={profileMenuRef}>
                     <button
                         type="button"
                         onClick={() => setShowProfileMenu(!showProfileMenu)}

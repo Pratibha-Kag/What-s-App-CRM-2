@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { 
     X, Sparkles, Calendar, Clock, Users, FileText, 
     CheckCircle2, AlertCircle, Eye, Send, ArrowRight 
@@ -148,9 +149,9 @@ const FestivalCampaignModal = () => {
         }
     };
 
-    return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
-            <div className="bg-[#16181D] border border-[#2D333B] rounded-2xl w-full max-w-4xl shadow-2xl flex flex-col max-h-[92vh] overflow-hidden my-auto text-white">
+    return createPortal(
+        <div className="glassmorphism-admin-root fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-6 bg-[#0F2A4A]/18 backdrop-blur-md overflow-hidden">
+            <div className="glass-modal-dialog bg-[#16181D] border border-[#2D333B] rounded-2xl w-full max-w-4xl shadow-2xl flex flex-col max-h-[90dvh] overflow-hidden text-white">
                 {/* Header */}
                 <div className="px-6 py-4 border-b border-[#2D333B] bg-[#111318] flex items-center justify-between">
                     <div>
@@ -355,7 +356,8 @@ const FestivalCampaignModal = () => {
                     </div>
                 </div>
             </div>
-        </div>
+        </div>,
+        document.body
     );
 };
 

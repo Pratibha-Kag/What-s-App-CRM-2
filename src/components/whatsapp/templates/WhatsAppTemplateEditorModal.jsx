@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
     X, Plus, Trash2, Send, Save, AlertCircle, Sparkles, 
@@ -185,14 +186,14 @@ const WhatsAppTemplateEditorModal = () => {
         variables
     };
 
-    return (
+    return createPortal(
         <AnimatePresence>
-            <div className="fixed inset-0 z-50 flex items-center justify-center p-3 md:p-6 bg-black/75 backdrop-blur-sm animate-in fade-in duration-200">
+            <div className="glassmorphism-admin-root fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-6 bg-[#0F2A4A]/18 backdrop-blur-md overflow-hidden animate-in fade-in duration-200">
                 <motion.div
                     initial={{ scale: 0.95, opacity: 0, y: 15 }}
                     animate={{ scale: 1, opacity: 1, y: 0 }}
                     exit={{ scale: 0.95, opacity: 0, y: 15 }}
-                    className="bg-[#1C1F26] border border-[#2D333B] rounded-2xl w-full max-w-5xl overflow-hidden shadow-2xl text-white flex flex-col max-h-[92vh]"
+                    className="glass-modal-dialog bg-[#1C1F26] border border-white/80 rounded-2xl w-full max-w-5xl overflow-hidden shadow-2xl text-[#182B36] flex flex-col max-h-[90dvh]"
                 >
                     {/* Modal Header */}
                     <div className="p-5 border-b border-[#2D333B] flex items-center justify-between bg-[#16181D]">
@@ -519,7 +520,8 @@ const WhatsAppTemplateEditorModal = () => {
                     </div>
                 </motion.div>
             </div>
-        </AnimatePresence>
+        </AnimatePresence>,
+        document.body
     );
 };
 

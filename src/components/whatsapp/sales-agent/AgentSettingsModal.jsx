@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { 
     X, Keyboard, Image as ImageIcon, BrainCircuit, 
     Languages, Check, CheckCircle2, AlertTriangle, ShieldCheck 
@@ -40,9 +41,9 @@ const AgentSettingsModal = () => {
         }, 1000);
     };
 
-    return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in overflow-y-auto">
-            <div className="bg-[#16181D] border border-[#2D333B] w-full max-w-2xl rounded-2xl shadow-2xl flex flex-col max-h-[92vh] overflow-hidden my-auto">
+    return createPortal(
+        <div className="glassmorphism-admin-root fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-6 bg-[#0F2A4A]/18 backdrop-blur-md animate-fade-in overflow-hidden">
+            <div className="glass-modal-dialog bg-[#16181D] border border-[#2D333B] w-full max-w-2xl rounded-2xl shadow-2xl flex flex-col max-h-[90dvh] overflow-hidden">
                 
                 {/* Header */}
                 <div className="p-5 border-b border-[#2D333B] flex items-center justify-between bg-[#1C1F26]">
@@ -357,7 +358,8 @@ const AgentSettingsModal = () => {
                 </form>
 
             </div>
-        </div>
+        </div>,
+        document.body
     );
 };
 

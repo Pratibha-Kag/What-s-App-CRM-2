@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { 
     X, Bell, Clock, Calendar, CheckCircle2, ShieldCheck, 
     Sparkles, Eye, Check, Sliders 
@@ -60,9 +61,9 @@ const AppointmentReminderConfigModal = () => {
         }, 800);
     };
 
-    return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
-            <div className="bg-[#16181D] border border-[#2D333B] rounded-2xl w-full max-w-3xl shadow-2xl overflow-hidden my-auto text-white">
+    return createPortal(
+        <div className="glassmorphism-admin-root fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-6 bg-[#0F2A4A]/18 backdrop-blur-md overflow-hidden">
+            <div className="glass-modal-dialog bg-[#16181D] border border-[#2D333B] rounded-2xl w-full max-w-3xl shadow-2xl flex flex-col max-h-[90dvh] overflow-hidden text-white">
                 <div className="px-6 py-4 border-b border-[#2D333B] bg-[#111318] flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
                         <div className="w-8 h-8 rounded-lg bg-[#8B5CF6]/20 border border-[#8B5CF6]/30 text-[#8B5CF6] flex items-center justify-center font-bold">
@@ -82,7 +83,7 @@ const AppointmentReminderConfigModal = () => {
                     </button>
                 </div>
 
-                <div className="p-6 space-y-6 overflow-y-auto max-h-[75vh] text-xs">
+                <div className="p-6 space-y-6 overflow-y-auto flex-1 text-xs">
                     {/* Primary Reminder Offset */}
                     <div className="p-4 bg-[#111318] rounded-xl border border-[#2D333B] space-y-3">
                         <span className="font-bold text-white uppercase text-[10px] tracking-wider block">
@@ -217,7 +218,8 @@ const AppointmentReminderConfigModal = () => {
                     </button>
                 </div>
             </div>
-        </div>
+        </div>,
+        document.body
     );
 };
 
