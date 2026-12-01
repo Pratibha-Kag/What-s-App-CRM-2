@@ -1,23 +1,25 @@
 /**
- * Developer 1 — Module-Specific WhatsApp Mock Dataset
- * Standalone mock dataset specifically powering WhatsApp Messaging & Tracking UI.
- * Does not modify global src/mock/mockData.js.
+ * WhatsApp & Telegram Inbox Mock Dataset
+ * Tenant-scoped and agent-assigned conversations for unified inbox testing.
  */
 
 export const initialWhatsAppAccount = {
     connected: true,
     status: 'connected', // 'connected' | 'disconnected' | 'connecting'
-    businessName: 'WhatsApp CRM Official',
-    phone: '+1 (555) 019-2834',
+    businessName: 'Apex Digital Official',
+    phone: '+1 (555) 210-8840',
     verified: true,
     qualityRating: 'High (Green)',
-    channelType: 'WhatsApp Cloud API',
+    messagingLimit: '100K/day',
+    channelType: 'WhatsApp Cloud API (Embedded Signup)',
     lastSynced: 'Just now'
 };
 
 export const initialWhatsAppConversations = [
     {
         id: 'conv-101',
+        customerId: 'cust-001',
+        assigned_to: 'usr-007',
         lead_id: 101,
         lead_name: 'Aarav Patel',
         lead_phone: '+91 98765 43210',
@@ -25,12 +27,19 @@ export const initialWhatsAppConversations = [
         channel: 'WhatsApp',
         avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&crop=faces',
         tag: 'Order / Enterprise Plan',
+        tags: ['Order / Enterprise Plan', 'Priority'],
+        notes: 'Verified webhook brief. Ready for renewal quote.',
+        optedOut: false,
+        aiPaused: false,
+        lastInboundAt: new Date(Date.now() - 4 * 3600 * 1000).toISOString(),
         last_message: 'Thank you! I have uploaded the company verification brief.',
-        last_message_time: '2026-09-06T10:30:00.000Z',
+        last_message_time: new Date(Date.now() - 4 * 3600 * 1000).toISOString(),
         last_message_status: 'read'
     },
     {
         id: 'conv-102',
+        customerId: 'cust-001',
+        assigned_to: '',
         lead_id: 102,
         lead_name: 'Fatima Al-Zahra',
         lead_phone: '+971 50 123 4567',
@@ -38,12 +47,19 @@ export const initialWhatsAppConversations = [
         channel: 'WhatsApp',
         avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop&crop=faces',
         tag: 'Support / Onboarding',
+        tags: ['Support / Onboarding'],
+        notes: 'Currently handled by AI / Unassigned triage queue.',
+        optedOut: false,
+        aiPaused: false,
+        lastInboundAt: new Date(Date.now() - 2 * 3600 * 1000).toISOString(),
         last_message: 'Can you please confirm the annual volume discount for Q1?',
-        last_message_time: '2026-09-07T06:45:00.000Z',
-        last_message_status: null // Incoming
+        last_message_time: new Date(Date.now() - 2 * 3600 * 1000).toISOString(),
+        last_message_status: null
     },
     {
         id: 'conv-103',
+        customerId: 'cust-001',
+        assigned_to: 'usr-007',
         lead_id: 103,
         lead_name: 'Carlos Mendoza',
         lead_phone: '+1 (555) 234-5678',
@@ -51,12 +67,60 @@ export const initialWhatsAppConversations = [
         channel: 'WhatsApp',
         avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=faces',
         tag: 'Demo / Growth Plan',
+        tags: ['Demo / Growth Plan'],
+        notes: 'Thursday afternoon walkthrough confirmed.',
+        optedOut: false,
+        aiPaused: false,
+        lastInboundAt: new Date(Date.now() - 26 * 3600 * 1000).toISOString(), // >24h window expired demo
         last_message: 'Sounds great. Let us schedule the call for Thursday afternoon.',
-        last_message_time: '2026-09-05T15:20:00.000Z',
+        last_message_time: new Date(Date.now() - 26 * 3600 * 1000).toISOString(),
         last_message_status: 'delivered'
     },
     {
+        id: 'conv-107',
+        customerId: 'cust-001',
+        assigned_to: 'usr-007',
+        lead_id: 109,
+        lead_name: 'Sophia Alvarez (Telegram)',
+        lead_phone: '@sophia_alvarez · +1 (555) 892-1190',
+        telegramChatId: 'tg_84920144',
+        unread_count: 1,
+        channel: 'Telegram',
+        avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&h=100&fit=crop&crop=faces',
+        tag: 'Telegram Bot / Demo',
+        tags: ['Telegram Bot', 'Qualified'],
+        notes: 'Started Telegram bot via QR link.',
+        optedOut: false,
+        aiPaused: false,
+        lastInboundAt: new Date(Date.now() - 1 * 3600 * 1000).toISOString(),
+        last_message: '/pricing Can you send the enterprise bot tier brochure?',
+        last_message_time: new Date(Date.now() - 1 * 3600 * 1000).toISOString(),
+        last_message_status: null
+    },
+    {
+        id: 'conv-108',
+        customerId: 'cust-001',
+        assigned_to: 'usr-003',
+        lead_id: 111,
+        lead_name: 'Sameer Verma (Apex Inquiry)',
+        lead_phone: '+1 555 901 7788',
+        unread_count: 1,
+        channel: 'WhatsApp',
+        avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&h=100&fit=crop&crop=faces',
+        tag: 'Enterprise / Apex',
+        tags: ['Enterprise / Apex'],
+        notes: 'Apex Solutions thread — isolated from NovaRetail.',
+        optedOut: false,
+        aiPaused: false,
+        lastInboundAt: new Date(Date.now() - 3 * 3600 * 1000).toISOString(),
+        last_message: 'Checking multi-seat licensing pricing for our Apex Digital deployment.',
+        last_message_time: new Date(Date.now() - 3 * 3600 * 1000).toISOString(),
+        last_message_status: null
+    },
+    {
         id: 'conv-104',
+        customerId: 'cust-002',
+        assigned_to: 'usr-006',
         lead_id: 104,
         lead_name: 'Zoe Chen',
         lead_phone: '+1 (416) 789-0123',
@@ -64,35 +128,74 @@ export const initialWhatsAppConversations = [
         channel: 'WhatsApp',
         avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&h=100&fit=crop&crop=faces',
         tag: 'Renewal / Paid',
+        tags: ['Renewal / Paid'],
+        notes: 'Service proposal accepted.',
+        optedOut: false,
+        aiPaused: false,
+        lastInboundAt: new Date(Date.now() - 12 * 3600 * 1000).toISOString(),
         last_message: 'Service proposal received! Thank you so much for your assistance.',
-        last_message_time: '2026-09-04T18:00:00.000Z',
+        last_message_time: new Date(Date.now() - 12 * 3600 * 1000).toISOString(),
         last_message_status: 'read'
     },
     {
+        id: 'conv-109',
+        customerId: 'cust-002',
+        assigned_to: 'usr-009',
+        lead_id: 112,
+        lead_name: 'Sameer Verma (Nova Order)',
+        lead_phone: '+1 555 901 7788',
+        unread_count: 1,
+        channel: 'WhatsApp',
+        avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&h=100&fit=crop&crop=faces',
+        tag: 'Order / NovaRetail',
+        tags: ['Order / NovaRetail'],
+        notes: 'NovaRetail thread — isolated from Apex Digital.',
+        optedOut: false,
+        aiPaused: false,
+        lastInboundAt: new Date(Date.now() - 2 * 3600 * 1000).toISOString(),
+        last_message: 'When will NovaRetail dispatch order #NR-4410?',
+        last_message_time: new Date(Date.now() - 2 * 3600 * 1000).toISOString(),
+        last_message_status: null
+    },
+    {
         id: 'conv-105',
+        customerId: 'cust-003',
+        assigned_to: 'usr-008',
         lead_id: 105,
         lead_name: 'Tariq Mahmoud',
         lead_phone: '+20 100 555 1234',
         unread_count: 1,
         channel: 'WhatsApp',
         avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=faces',
-        tag: 'Mechanical Eng / Germany',
-        last_message: 'Do I need German B1 proficiency before applying for the Master program?',
-        last_message_time: '2026-09-07T08:15:00.000Z',
+        tag: 'Clinic API / Webhook',
+        tags: ['Clinic API / Webhook'],
+        notes: 'Crescent Health onboarding.',
+        optedOut: false,
+        aiPaused: false,
+        lastInboundAt: new Date(Date.now() - 5 * 3600 * 1000).toISOString(),
+        last_message: 'Do we need webhook verification before activating multi-agent clinic routing?',
+        last_message_time: new Date(Date.now() - 5 * 3600 * 1000).toISOString(),
         last_message_status: null
     },
     {
         id: 'conv-106',
-        lead_id: 106,
+        customerId: 'cust-004',
+        assigned_to: 'usr-005',
+        lead_id: 108,
         lead_name: 'Ananya Deshmukh',
         lead_phone: '+91 99887 76655',
         unread_count: 0,
         channel: 'WhatsApp',
         avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=faces',
         tag: 'Support / Urgent',
+        tags: ['Support / Urgent'],
+        notes: 'Check failed template retry.',
+        optedOut: false,
+        aiPaused: false,
+        lastInboundAt: new Date(Date.now() - 6 * 3600 * 1000).toISOString(),
         last_message: 'Your official account onboarding checklist has been generated.',
-        last_message_time: '2026-09-07T11:20:00.000Z',
-        last_message_status: 'failed' // Showcases retry UI!
+        last_message_time: new Date(Date.now() - 6 * 3600 * 1000).toISOString(),
+        last_message_status: 'failed'
     }
 ];
 
@@ -228,7 +331,7 @@ export const initialWhatsAppMessages = {
             id: 'msg-104-3',
             conversation_id: 'conv-104',
             sender_type: 'Customer',
-            message: 'Offer letter received! Thank you so much for your assistance.',
+            message: 'Service proposal received! Thank you so much for your assistance.',
             created_at: '2026-09-04T18:00:00.000Z',
             status: null
         },
@@ -236,7 +339,7 @@ export const initialWhatsAppMessages = {
             id: 'msg-104-4',
             conversation_id: 'conv-104',
             sender_type: 'Agent',
-            message: 'Congratulations Zoe! 🎉 That is fantastic news! Next step is visa document collection.',
+            message: 'Congratulations Zoe! 🎉 We have scheduled your workspace onboarding call.',
             created_at: '2026-09-04T18:05:00.000Z',
             status: 'sent'
         }
@@ -246,7 +349,7 @@ export const initialWhatsAppMessages = {
             id: 'msg-105-1',
             conversation_id: 'conv-105',
             sender_type: 'Customer',
-            message: 'Do I need German B1 proficiency before applying for the Master program in Mechanical Engineering?',
+            message: 'Do we need webhook verification before activating multi-agent clinic routing?',
             created_at: '2026-09-07T08:15:00.000Z',
             status: null
         }
@@ -256,7 +359,7 @@ export const initialWhatsAppMessages = {
             id: 'msg-106-1',
             conversation_id: 'conv-106',
             sender_type: 'Customer',
-            message: 'Hi team, could you please send the pharmacy board verification checklist?',
+            message: 'Hi team, could you please send the compliance verification checklist?',
             created_at: '2026-09-07T11:00:00.000Z',
             status: null
         },
@@ -264,10 +367,56 @@ export const initialWhatsAppMessages = {
             id: 'msg-106-2',
             conversation_id: 'conv-106',
             sender_type: 'Agent',
-            message: 'Your official document checklist has been generated.',
+            message: 'Your official account onboarding checklist has been generated.',
             created_at: '2026-09-07T11:20:00.000Z',
             status: 'failed',
             error_reason: 'Network timeout (Simulated error)'
+        }
+    ],
+    'conv-107': [
+        {
+            id: 'msg-107-1',
+            conversation_id: 'conv-107',
+            sender_type: 'Customer',
+            message: '/start',
+            created_at: new Date(Date.now() - 2 * 3600 * 1000).toISOString(),
+            status: null
+        },
+        {
+            id: 'msg-107-2',
+            conversation_id: 'conv-107',
+            sender_type: 'Agent',
+            message: 'Welcome to Apex Digital Telegram Bot! Choose /pricing, /demo, or reply directly to chat with an advisor.',
+            created_at: new Date(Date.now() - 1.5 * 3600 * 1000).toISOString(),
+            status: 'delivered'
+        },
+        {
+            id: 'msg-107-3',
+            conversation_id: 'conv-107',
+            sender_type: 'Customer',
+            message: '/pricing Can you send the enterprise bot tier brochure?',
+            created_at: new Date(Date.now() - 1 * 3600 * 1000).toISOString(),
+            status: null
+        }
+    ],
+    'conv-108': [
+        {
+            id: 'msg-108-1',
+            conversation_id: 'conv-108',
+            sender_type: 'Customer',
+            message: 'Checking multi-seat licensing pricing for our Apex Digital deployment.',
+            created_at: new Date(Date.now() - 3 * 3600 * 1000).toISOString(),
+            status: null
+        }
+    ],
+    'conv-109': [
+        {
+            id: 'msg-109-1',
+            conversation_id: 'conv-109',
+            sender_type: 'Customer',
+            message: 'When will NovaRetail dispatch order #NR-4410?',
+            created_at: new Date(Date.now() - 2 * 3600 * 1000).toISOString(),
+            status: null
         }
     ]
 };

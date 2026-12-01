@@ -97,10 +97,12 @@ export const automationPresets = [
 export const initialWhatsAppAutomations = [
     {
         id: 'auto-101',
-        name: 'Applicant Birthday Greeting Engine',
-        description: 'Scans applicant DOBs daily and sends birthday wishes with anniversary application fee waiver.',
+        customerId: 'cust-001',
+        name: 'Customer Birthday Greeting Engine',
+        description: 'Scans contact birth dates daily (handles 29 Feb leap years) and sends birthday wishes. Stops automatically on STOP opt-out.',
         type: 'birthday',
-        triggerType: 'SCHEDULE_ANNUAL', // 'SCHEDULE_ONCE' | 'SCHEDULE_RECURRING' | 'SCHEDULE_ANNUAL' | 'EVENT_RELATIVE' | 'EXTERNAL_EVENT'
+        triggerType: 'SCHEDULE_ANNUAL',
+        quietHours: { enabled: true, start: '21:00', end: '09:00' },
         conditions: {
             field: 'dob',
             matchType: 'MONTH_DAY_MATCH',
@@ -111,7 +113,7 @@ export const initialWhatsAppAutomations = [
             group: 'All Contacts',
             targetCount: 12
         },
-        templateId: 'tpl-107',
+        templateId: 'tmpl-107',
         templateName: 'birthday_wishes',
         templateCategory: 'Marketing',
         templateSnapshot: {
@@ -145,15 +147,18 @@ export const initialWhatsAppAutomations = [
     },
     {
         id: 'auto-102',
+        customerId: 'cust-001',
         name: 'Consultation Appointment 24-Hour Reminder',
-        description: 'Sends automated consultation reminders 24 hours prior to appointment slot.',
+        description: 'Sends automated consultation reminders 24 hours & 2 hours prior to appointment slot.',
         type: 'appointment_reminder',
         triggerType: 'EVENT_RELATIVE',
+        quietHours: { enabled: true, start: '21:00', end: '09:00' },
         conditions: {
             event: 'appointment.scheduled_time',
             offsetValue: 24,
             offsetUnit: 'hours',
             offsetDirection: 'before',
+            intervals: ['24h', '2h'],
             timezone: 'GMT+5:30 (IST)'
         },
         audienceConfig: {
@@ -161,7 +166,7 @@ export const initialWhatsAppAutomations = [
             group: 'Product Inquiries',
             targetCount: 4
         },
-        templateId: 'tpl-102',
+        templateId: 'tmpl-102',
         templateName: 'appointment_reminder',
         templateCategory: 'Utility',
         templateSnapshot: {
@@ -197,15 +202,18 @@ export const initialWhatsAppAutomations = [
     },
     {
         id: 'auto-103',
-        name: 'Invoice Payment Milestone 3-Day Reminder',
-        description: 'Notifies active clients 3 days before invoice due date.',
+        customerId: 'cust-001',
+        name: 'Invoice Payment Milestone Reminder',
+        description: 'Notifies active clients 7d & 1d before due date, on due date, and +3/+7d overdue.',
         type: 'payment_reminder',
         triggerType: 'EVENT_RELATIVE',
+        quietHours: { enabled: true, start: '21:00', end: '09:00' },
         conditions: {
             event: 'payment.due_date',
-            offsetValue: 3,
+            offsetValue: 7,
             offsetUnit: 'days',
             offsetDirection: 'before',
+            intervals: ['-7d', '-1d', '0d', '+3d', '+7d'],
             timezone: 'GMT+5:30 (IST)'
         },
         audienceConfig: {
@@ -213,7 +221,7 @@ export const initialWhatsAppAutomations = [
             group: 'VIP Leads',
             targetCount: 2
         },
-        templateId: 'tpl-105',
+        templateId: 'tmpl-105',
         templateName: 'payment_reminder',
         templateCategory: 'Utility',
         templateSnapshot: {
@@ -248,10 +256,12 @@ export const initialWhatsAppAutomations = [
     },
     {
         id: 'auto-104',
+        customerId: 'cust-001',
         name: 'New Year 2027 Global Holiday Greeting',
         description: 'Scheduled broadcast greeting on January 1st to all active contacts and clients.',
         type: 'festival',
         triggerType: 'SCHEDULE_ONCE',
+        quietHours: { enabled: true, start: '21:00', end: '09:00' },
         conditions: {
             scheduledDate: '2027-01-01',
             scheduledTime: '08:00',
@@ -262,7 +272,7 @@ export const initialWhatsAppAutomations = [
             group: 'All Contacts',
             targetCount: 12
         },
-        templateId: 'tpl-108',
+        templateId: 'tmpl-108',
         templateName: 'festival_greetings',
         templateCategory: 'Marketing',
         templateSnapshot: {
@@ -291,10 +301,12 @@ export const initialWhatsAppAutomations = [
     },
     {
         id: 'auto-105',
+        customerId: 'cust-001',
         name: 'Appointment Rescheduling Instant Notification',
         description: 'Instant notification dispatched when specialist or client moves meeting time.',
         type: 'appointment_reschedule',
         triggerType: 'EXTERNAL_EVENT',
+        quietHours: { enabled: false, start: '21:00', end: '09:00' },
         conditions: {
             eventCode: 'crm.appointment_rescheduled',
             payloadField: 'appointment_id'
@@ -304,7 +316,7 @@ export const initialWhatsAppAutomations = [
             group: 'Enterprise Leads',
             targetCount: 3
         },
-        templateId: 'tpl-103',
+        templateId: 'tmpl-103',
         templateName: 'appointment_rescheduling',
         templateCategory: 'Utility',
         templateSnapshot: {
@@ -337,6 +349,81 @@ export const initialWhatsAppAutomations = [
         },
         createdAt: '2026-10-20T11:15:00.000Z',
         updatedAt: '2026-11-26T14:40:00.000Z'
+    },
+    {
+        id: 'auto-106',
+        customerId: 'cust-001',
+        name: 'Annual Contract & Plan Renewal Cadence',
+        description: 'Multi-step renewal reminders at 30d, 15d, 7d, and 1d before expiry. Cancels automatically upon renewal payment.',
+        type: 'renewal',
+        triggerType: 'EVENT_RELATIVE',
+        quietHours: { enabled: true, start: '21:00', end: '09:00' },
+        conditions: {
+            event: 'contract.expiry_date',
+            offsetValue: 30,
+            offsetUnit: 'days',
+            offsetDirection: 'before',
+            intervals: ['30d', '15d', '7d', '1d'],
+            timezone: 'GMT+5:30 (IST)'
+        },
+        audienceConfig: {
+            source: 'CRM_AUDIENCE',
+            group: 'Enterprise Leads',
+            targetCount: 6
+        },
+        templateId: 'tmpl-105',
+        templateName: 'fee_payment_reminder',
+        templateCategory: 'Utility',
+        templateSnapshot: {
+            header: 'Contract Renewal Notice',
+            body: 'Hi {{1}}, your subscription plan {{2}} expires in {{3}}. Renew now to keep uninterrupted automation access.',
+            footer: 'Account Renewals Desk',
+            buttons: [{ type: 'URL', text: 'Renew Plan', url: 'https://portal.business.org/renew' }]
+        },
+        variableMappings: [
+            { key: '1', source: 'name', fallback: 'Customer' },
+            { key: '2', source: 'custom', customValue: 'Enterprise Annual' },
+            { key: '3', source: 'custom', customValue: '30 days' }
+        ],
+        schedule: {
+            time: '10:00',
+            timezone: 'GMT+5:30 (IST)',
+            frequency: 'Daily Check',
+            nextExecutionAt: '2026-12-01T10:00:00.000Z'
+        },
+        status: 'Active',
+        stats: { totalRuns: 9, success: 9, failed: 0, skipped: 0 },
+        createdAt: '2026-11-10T10:00:00.000Z',
+        updatedAt: '2026-11-26T10:00:00.000Z'
+    },
+    {
+        id: 'auto-201',
+        customerId: 'cust-002',
+        name: 'NovaRetail Order Dispatch & Birthday Nurture',
+        description: 'Tenant-isolated workflow sending birthday greetings and order updates for NovaRetail.',
+        type: 'birthday',
+        triggerType: 'SCHEDULE_ANNUAL',
+        quietHours: { enabled: true, start: '21:00', end: '09:00' },
+        conditions: { field: 'dob', matchType: 'MONTH_DAY_MATCH', timezone: 'GMT+0:00 (UTC)' },
+        audienceConfig: { source: 'CRM_AUDIENCE', group: 'VIP Buyers', targetCount: 4 },
+        templateId: 'tmpl-107',
+        templateName: 'birthday_wishes',
+        templateCategory: 'Marketing',
+        templateSnapshot: {
+            header: 'Happy Birthday from NovaRetail!',
+            body: 'Happy Birthday {{1}}! Enjoy {{2}} off your next order with code {{3}}.',
+            footer: 'NovaRetail Commerce'
+        },
+        variableMappings: [
+            { key: '1', source: 'name', fallback: 'Customer' },
+            { key: '2', source: 'custom', customValue: '20% discount' },
+            { key: '3', source: 'custom', customValue: 'NOVA20' }
+        ],
+        schedule: { time: '09:30', timezone: 'GMT+0:00 (UTC)', frequency: 'Annual', nextExecutionAt: '2026-12-05T09:30:00.000Z' },
+        status: 'Active',
+        stats: { totalRuns: 6, success: 6, failed: 0, skipped: 0 },
+        createdAt: '2026-11-05T09:00:00.000Z',
+        updatedAt: '2026-11-25T09:00:00.000Z'
     }
 ];
 

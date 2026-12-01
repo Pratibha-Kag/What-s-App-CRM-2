@@ -18,10 +18,13 @@ import {
     mockMessagePricing,
     mockUsers,
     mockWalletTransactions,
+    mockNotifications,
+    mockMetaAdsByCustomer,
 } from '../mock/mockData'
 import { DEFAULT_BRANDING, applyBrandingCssVars } from '../lib/brandingUtils'
+import { normalizePhoneToE164, detectDuplicateLead } from '../lib/crmUtils'
 
-// Maps backend/mock role enum → frontend display role string used throughout app
+// Maps backend/mock role enum -> frontend display role string (strict 3 active roles)
 export const ROLE_MAP = {
     'SUPER_ADMIN': 'Super Admin',
     'ADMIN': 'Customer Admin',
@@ -29,10 +32,11 @@ export const ROLE_MAP = {
     'AGENT': 'Agent',
     'CUSTOMER_SUPPORT': 'Agent',
     'SUPPORT': 'Agent',
-    // Legacy role aliases consolidated to Customer Admin & Agent
+    /* Legacy retired roles consolidated into Customer Admin / Agent:
     'MANAGER': 'Customer Admin',
     'TEAM_LEADER': 'Customer Admin',
     'COUNSELOR': 'Agent',
+    */
 }
 
 export const ROLE_PATH_MAP = {
@@ -42,10 +46,11 @@ export const ROLE_PATH_MAP = {
     'AGENT': 'agent',
     'CUSTOMER_SUPPORT': 'agent',
     'SUPPORT': 'agent',
-    // Legacy path aliases redirected to consolidated role paths
+    /* Legacy retired role paths blocked in route guard:
     'MANAGER': 'admin',
     'TEAM_LEADER': 'admin',
     'COUNSELOR': 'agent',
+    */
 }
 
 export const normalizeRoleKey = (roleValue) => {
@@ -96,9 +101,38 @@ const useAppStore = create((set) => {
     const parsedExtractedBusinesses = safeParseJson(localStorage.getItem('demo_extracted_businesses'));
     const parsedScraperExecutions = safeParseJson(localStorage.getItem('demo_scraper_executions'));
     const parsedMetaOnboarding = safeParseJson(localStorage.getItem('demo_meta_tech_partner'));
-    const initialCustomers = Array.isArray(parsedCustomers) && parsedCustomers.length > 0
+    const parsedUsers = safeParseJson(localStorage.getItem('demo_users'));
+    const parsedNotifications = safeParseJson(localStorage.getItem('demo_notifications'));
+    const parsedLeadSourcesByCustomer = safeParseJson(localStorage.getItem('demo_lead_sources_by_customer'));
+    const parsedMetaAdsByCustomer = safeParseJson(localStorage.getItem('demo_meta_ads_by_customer'));
+
+    const buildDefaultSourcesForTenant = (custId) =>
+        mockLeadSources.map((src) =>
+            custId === 'cust-001'
+                ? { ...src, config: { ...src.config }, fieldMapping: { ...src.fieldMapping } }
+                : {
+                      ...src,
+                      connected: false,
+                      enabled: false,
+                      receivedCount: 0,
+                      lastSync: 'Never',
+                      lastTestStatus: 'Not connected',
+                      config: { ...src.config },
+                      fieldMapping: { ...src.fieldMapping },
+                  }
+        );
+
+    const initialCustomers = (Array.isArray(parsedCustomers) && parsedCustomers.length > 0
         ? parsedCustomers
-        : mockCustomerAccounts;
+        : mockCustomerAccounts).map((c) => ({
+            reservedBalance: 0,
+            autoRechargeEnabled: c.id === 'cust-001',
+            autoRechargeThreshold: 100,
+            autoRechargeAmount: 250,
+            monthlySpendCap: c.planTier === 'Enterprise' ? 2000 : 1000,
+            autoPauseOnZeroBalance: true,
+            ...c,
+        }));
     const initialTransactions = Array.isArray(parsedTransactions) && parsedTransactions.length > 0
         ? parsedTransactions
         : mockWalletTransactions;
@@ -114,6 +148,21 @@ const useAppStore = create((set) => {
     const initialLeadSources = Array.isArray(parsedLeadSources) && parsedLeadSources.length > 0
         ? parsedLeadSources
         : mockLeadSources;
+    const initialLeadSourcesByCustomer = parsedLeadSourcesByCustomer && typeof parsedLeadSourcesByCustomer === 'object'
+        ? parsedLeadSourcesByCustomer
+        : initialCustomers.reduce((acc, c) => {
+              acc[c.id] = c.id === 'cust-001' ? initialLeadSources : buildDefaultSourcesForTenant(c.id);
+              return acc;
+          }, {});
+    const initialUsers = Array.isArray(parsedUsers) && parsedUsers.length > 0
+        ? parsedUsers
+        : mockUsers;
+    const initialNotifications = Array.isArray(parsedNotifications) && parsedNotifications.length > 0
+        ? parsedNotifications
+        : mockNotifications;
+    const initialMetaAds = parsedMetaAdsByCustomer && typeof parsedMetaAdsByCustomer === 'object'
+        ? parsedMetaAdsByCustomer
+        : mockMetaAdsByCustomer;
     const initialAutomation = parsedAutomation && typeof parsedAutomation === 'object'
         ? { ...mockLeadAutomationConfig, ...parsedAutomation }
         : mockLeadAutomationConfig;
@@ -162,6 +211,12 @@ const useAppStore = create((set) => {
         leads: initialLeads,
         contacts: initialContacts,
         leadSources: initialLeadSources,
+        leadSourcesByCustomer: initialLeadSourcesByCustomer,
+        buildDefaultSourcesForTenant,
+        users: initialUsers,
+        notifications: initialNotifications,
+        metaAdsByCustomer: initialMetaAds,
+        userPresenceStatus: 'Online',
         leadAutomationConfig: initialAutomation,
         externalIntegrationsByCustomer: initialExtIntegrations,
         externalSyncLogs: initialExtLogs,
@@ -201,17 +256,25 @@ const useAppStore = create((set) => {
             });
         },
 
+        setUserPresenceStatus: (status) => set({ userPresenceStatus: status }),
+
         setBranding: (nextBranding) => {
-            const merged = { ...DEFAULT_BRANDING, ...(nextBranding || {}) };
-            localStorage.setItem('demo_branding', JSON.stringify(merged));
-            applyBrandingCssVars(merged);
-            set({ branding: merged });
+            set((state) => {
+                if (normalizeRoleKey(state.role) !== 'SUPER_ADMIN') return {};
+                const merged = { ...DEFAULT_BRANDING, ...(nextBranding || {}) };
+                localStorage.setItem('demo_branding', JSON.stringify(merged));
+                applyBrandingCssVars(merged);
+                return { branding: merged };
+            });
         },
 
         resetBranding: () => {
-            localStorage.removeItem('demo_branding');
-            applyBrandingCssVars(DEFAULT_BRANDING);
-            set({ branding: { ...DEFAULT_BRANDING } });
+            set((state) => {
+                if (normalizeRoleKey(state.role) !== 'SUPER_ADMIN') return {};
+                localStorage.removeItem('demo_branding');
+                applyBrandingCssVars(DEFAULT_BRANDING);
+                return { branding: { ...DEFAULT_BRANDING } };
+            });
         },
 
         updateUserProfile: (updates) => {
@@ -697,8 +760,187 @@ const useAppStore = create((set) => {
             return result;
         },
 
+        holdCustomerWalletBalance: ({ customerId, campaignId, amount, category = 'Marketing', note = '' }) => {
+            const holdAmount = Number(Number(amount).toFixed(2));
+            if (!Number.isFinite(holdAmount) || holdAmount < 0) {
+                return { ok: false, error: 'Invalid wallet hold amount.' };
+            }
+            if (holdAmount === 0) return { ok: true, reservedBalance: 0 };
+
+            let result = { ok: false, error: 'Customer account not found.' };
+            set((state) => {
+                const targetCustomer = state.customers.find((c) => c.id === customerId);
+                if (!targetCustomer) return {};
+                const available = Number(targetCustomer.walletBalance) || 0;
+                const currentReserved = Number(targetCustomer.reservedBalance) || 0;
+                if (holdAmount > available) {
+                    result = {
+                        ok: false,
+                        required: holdAmount,
+                        available,
+                        error: `Insufficient wallet balance ($${available.toFixed(2)} available, $${holdAmount.toFixed(2)} required to reserve campaign). Campaign paused.`,
+                    };
+                    return {};
+                }
+                const nextAvailable = Number((available - holdAmount).toFixed(2));
+                const nextReserved = Number((currentReserved + holdAmount).toFixed(2));
+                const now = new Date();
+                const dateStr = now.toISOString().split('T')[0];
+                const timeStr = `${dateStr} ${now.toTimeString().slice(0, 5)}`;
+                const holdTxn = {
+                    id: `TXN-${Math.floor(10000 + Math.random() * 89999)}`,
+                    customerId: targetCustomer.id,
+                    customerName: targetCustomer.companyName,
+                    date: dateStr,
+                    timestamp: timeStr,
+                    type: 'Hold',
+                    category,
+                    campaignId,
+                    quantity: null,
+                    unitPrice: null,
+                    amount: holdAmount,
+                    balanceAfter: nextAvailable,
+                    status: 'Held',
+                    paymentMethod: 'Wallet Reserve',
+                    invoiceNumber: null,
+                    actor: state.user?.name || 'Campaign Billing Guard',
+                    note: note || `Reserved funds for campaign ${campaignId}`,
+                };
+
+                const nextCustomers = state.customers.map((cust) =>
+                    cust.id === customerId
+                        ? { ...cust, walletBalance: nextAvailable, reservedBalance: nextReserved }
+                        : cust
+                );
+                const nextTransactions = [holdTxn, ...state.walletTransactions];
+                localStorage.setItem('demo_customers', JSON.stringify(nextCustomers));
+                localStorage.setItem('demo_wallet_transactions', JSON.stringify(nextTransactions));
+                const nextSelected = state.selectedAccount?.id === customerId
+                    ? nextCustomers.find((c) => c.id === customerId) || state.selectedAccount
+                    : state.selectedAccount;
+                if (nextSelected && state.selectedAccount?.id === customerId) {
+                    localStorage.setItem('demo_customer_account', JSON.stringify(nextSelected));
+                }
+                result = { ok: true, transaction: holdTxn, newBalance: nextAvailable, reservedBalance: nextReserved };
+                return { customers: nextCustomers, walletTransactions: nextTransactions, selectedAccount: nextSelected };
+            });
+            return result;
+        },
+
+        releaseCustomerWalletHold: ({ customerId, campaignId, heldAmount = 0, spentAmount = 0, category = 'Marketing', deliveredCount = 0, note = '' }) => {
+            const held = Number(Number(heldAmount).toFixed(2));
+            const spent = Number(Math.min(held, Number(spentAmount) || 0).toFixed(2));
+            const refunded = Number(Math.max(0, held - spent).toFixed(2));
+            let result = { ok: false };
+
+            set((state) => {
+                const targetCustomer = state.customers.find((c) => c.id === customerId);
+                if (!targetCustomer) return {};
+                const available = Number(targetCustomer.walletBalance) || 0;
+                const currentReserved = Number(targetCustomer.reservedBalance) || 0;
+                const nextReserved = Number(Math.max(0, currentReserved - held).toFixed(2));
+                const nextAvailable = Number((available + refunded).toFixed(2));
+                const now = new Date();
+                const dateStr = now.toISOString().split('T')[0];
+                const timeStr = `${dateStr} ${now.toTimeString().slice(0, 5)}`;
+                const addedTxns = [];
+
+                if (spent > 0) {
+                    addedTxns.push({
+                        id: `TXN-${Math.floor(10000 + Math.random() * 89999)}`,
+                        customerId: targetCustomer.id,
+                        customerName: targetCustomer.companyName,
+                        date: dateStr,
+                        timestamp: timeStr,
+                        type: 'Deduction',
+                        category,
+                        campaignId,
+                        quantity: deliveredCount,
+                        unitPrice: deliveredCount > 0 ? Number((spent / deliveredCount).toFixed(4)) : null,
+                        amount: spent,
+                        balanceAfter: Number((nextAvailable).toFixed(2)),
+                        status: 'Success',
+                        paymentMethod: 'Wallet Reserve Settlement',
+                        invoiceNumber: null,
+                        actor: 'Billing Settlement (Demo)',
+                        note: note || `Settled ${deliveredCount} delivered campaign messages for ${campaignId}`,
+                    });
+                }
+                if (refunded > 0) {
+                    addedTxns.push({
+                        id: `TXN-${Math.floor(10000 + Math.random() * 89999)}`,
+                        customerId: targetCustomer.id,
+                        customerName: targetCustomer.companyName,
+                        date: dateStr,
+                        timestamp: timeStr,
+                        type: 'Release',
+                        category,
+                        campaignId,
+                        quantity: null,
+                        unitPrice: null,
+                        amount: refunded,
+                        balanceAfter: nextAvailable,
+                        status: 'Released',
+                        paymentMethod: 'Unused Campaign Hold Refund',
+                        invoiceNumber: null,
+                        actor: 'Billing Settlement (Demo)',
+                        note: `Released unused hold back to available balance for ${campaignId}`,
+                    });
+                }
+
+                const nextCustomers = state.customers.map((cust) =>
+                    cust.id === customerId
+                        ? {
+                              ...cust,
+                              walletBalance: nextAvailable,
+                              reservedBalance: nextReserved,
+                              messagesSent: (Number(cust.messagesSent) || 0) + (Number(deliveredCount) || 0),
+                              monthlySpend: Number(((Number(cust.monthlySpend) || 0) + spent).toFixed(2)),
+                          }
+                        : cust
+                );
+                const nextTransactions = [...addedTxns, ...state.walletTransactions];
+                localStorage.setItem('demo_customers', JSON.stringify(nextCustomers));
+                localStorage.setItem('demo_wallet_transactions', JSON.stringify(nextTransactions));
+                const nextSelected = state.selectedAccount?.id === customerId
+                    ? nextCustomers.find((c) => c.id === customerId) || state.selectedAccount
+                    : state.selectedAccount;
+                if (nextSelected && state.selectedAccount?.id === customerId) {
+                    localStorage.setItem('demo_customer_account', JSON.stringify(nextSelected));
+                }
+                result = { ok: true, newBalance: nextAvailable, reservedBalance: nextReserved, spent, refunded };
+                return { customers: nextCustomers, walletTransactions: nextTransactions, selectedAccount: nextSelected };
+            });
+            return result;
+        },
+
+        updateWalletAutomationSettings: ({ customerId, autoRechargeEnabled, autoRechargeThreshold, autoRechargeAmount, monthlySpendCap, autoPauseOnZeroBalance }) => {
+            set((state) => {
+                const nextCustomers = state.customers.map((cust) => {
+                    if (cust.id !== customerId) return cust;
+                    return {
+                        ...cust,
+                        autoRechargeEnabled: autoRechargeEnabled !== undefined ? Boolean(autoRechargeEnabled) : cust.autoRechargeEnabled,
+                        autoRechargeThreshold: Number(autoRechargeThreshold) >= 0 ? Number(autoRechargeThreshold) : cust.autoRechargeThreshold,
+                        autoRechargeAmount: Number(autoRechargeAmount) >= 10 ? Number(autoRechargeAmount) : cust.autoRechargeAmount,
+                        monthlySpendCap: Number(monthlySpendCap) >= 0 ? Number(monthlySpendCap) : cust.monthlySpendCap,
+                        autoPauseOnZeroBalance: autoPauseOnZeroBalance !== undefined ? Boolean(autoPauseOnZeroBalance) : cust.autoPauseOnZeroBalance,
+                    };
+                });
+                localStorage.setItem('demo_customers', JSON.stringify(nextCustomers));
+                const nextSelected = state.selectedAccount?.id === customerId
+                    ? nextCustomers.find((c) => c.id === customerId) || state.selectedAccount
+                    : state.selectedAccount;
+                if (nextSelected && state.selectedAccount?.id === customerId) {
+                    localStorage.setItem('demo_customer_account', JSON.stringify(nextSelected));
+                }
+                return { customers: nextCustomers, selectedAccount: nextSelected };
+            });
+        },
+
         updateMessagePricing: (pricingUpdates) => {
             set((state) => {
+                if (normalizeRoleKey(state.role) !== 'SUPER_ADMIN') return {};
                 const nextPricing = { ...state.messagePricing };
                 Object.keys(mockMessagePricing).forEach((cat) => {
                     const incoming = pricingUpdates?.[cat];
@@ -706,7 +948,7 @@ const useAppStore = create((set) => {
                     nextPricing[cat] = {
                         ...mockMessagePricing[cat],
                         ...(state.messagePricing?.[cat] || {}),
-                        unitPrice: Number.isFinite(parsedRate) && parsedRate > 0
+                        unitPrice: Number.isFinite(parsedRate) && parsedRate >= 0
                             ? Number(parsedRate.toFixed(4))
                             : mockMessagePricing[cat].unitPrice,
                     };
@@ -721,45 +963,20 @@ const useAppStore = create((set) => {
             set({ messagePricing: mockMessagePricing });
         },
 
-        // Phase 05: CRM Contacts, Leads, Duplicate Handling & Lead Source Integrations
-        findDuplicateMatch: ({ email, phone, excludeLeadId = null }) => {
+        // Phase 05: CRM Contacts, Leads, Duplicate Handling & Lead Source Integrations (Strictly Tenant-Scoped)
+        findDuplicateMatch: ({ email, phone, excludeLeadId = null, customerId = null }) => {
             let match = null;
             set((state) => {
-                const targetEmail = String(email || '').trim().toLowerCase();
-                const normDigits = (v) => String(v || '').replace(/\D/g, '');
-                const samePhone = (a, b) => {
-                    const da = normDigits(a);
-                    const db = normDigits(b);
-                    if (da.length < 7 || db.length < 7) return false;
-                    return da === db || da.slice(-9) === db.slice(-9);
-                };
-                const existingLead = state.leads.find((l) => {
-                    if (excludeLeadId != null && String(l.id) === String(excludeLeadId)) return false;
-                    return (targetEmail && String(l.email || '').trim().toLowerCase() === targetEmail) || samePhone(phone, l.phone);
-                });
-                const existingContact = state.contacts.find((c) => {
-                    return (targetEmail && String(c.email || '').trim().toLowerCase() === targetEmail) || samePhone(phone, c.phone);
-                });
-                if (existingLead || existingContact) {
-                    const reasons = [];
-                    if (
-                        (existingLead && targetEmail && String(existingLead.email || '').trim().toLowerCase() === targetEmail) ||
-                        (existingContact && targetEmail && String(existingContact.email || '').trim().toLowerCase() === targetEmail)
-                    ) {
-                        reasons.push('Email');
-                    }
-                    if (
-                        (existingLead && samePhone(phone, existingLead.phone)) ||
-                        (existingContact && samePhone(phone, existingContact.phone))
-                    ) {
-                        reasons.push('Phone');
-                    }
-                    match = {
-                        existingLead: existingLead || null,
-                        existingContact: existingContact || null,
-                        matchedBy: reasons.join(' & ') || 'Email / Phone',
-                    };
-                }
+                const targetCustomerId = customerId || (
+                    state.selectedAccount?.id && state.selectedAccount.id !== 'platform'
+                        ? state.selectedAccount.id
+                        : null
+                );
+                match = detectDuplicateLead(
+                    { email, phone, excludeLeadId, customerId: targetCustomerId },
+                    state.leads,
+                    state.contacts
+                );
                 return {};
             });
             return match;
@@ -773,65 +990,44 @@ const useAppStore = create((set) => {
                     (state.selectedAccount?.id && state.selectedAccount.id !== 'platform'
                         ? state.customers.find((c) => c.id === state.selectedAccount.id)
                         : null) ||
-                    state.customers[0];
+                    null;
 
-                const targetEmail = String(leadData.email || '').trim().toLowerCase();
-                const normDigits = (v) => String(v || '').replace(/\D/g, '');
-                const samePhone = (a, b) => {
-                    const da = normDigits(a);
-                    const db = normDigits(b);
-                    if (da.length < 7 || db.length < 7) return false;
-                    return da === db || da.slice(-9) === db.slice(-9);
-                };
+                if (!targetCustomer) {
+                    outcome = { ok: false, error: 'Select a customer workspace before creating a lead.' };
+                    return {};
+                }
 
-                if (!forceCreate) {
-                    const existingLead = state.leads.find((l) =>
-                        (targetEmail && String(l.email || '').trim().toLowerCase() === targetEmail) || samePhone(leadData.phone, l.phone)
-                    );
-                    const existingContact = state.contacts.find((c) =>
-                        (targetEmail && String(c.email || '').trim().toLowerCase() === targetEmail) || samePhone(leadData.phone, c.phone)
-                    );
-                    if (existingLead || existingContact) {
-                        const reasons = [];
-                        if (
-                            (existingLead && targetEmail && String(existingLead.email || '').trim().toLowerCase() === targetEmail) ||
-                            (existingContact && targetEmail && String(existingContact.email || '').trim().toLowerCase() === targetEmail)
-                        ) {
-                            reasons.push('Email');
-                        }
-                        if (
-                            (existingLead && samePhone(leadData.phone, existingLead.phone)) ||
-                            (existingContact && samePhone(leadData.phone, existingContact.phone))
-                        ) {
-                            reasons.push('Phone');
-                        }
-                        outcome = {
-                            ok: false,
-                            duplicate: {
-                                existingLead: existingLead || null,
-                                existingContact: existingContact || null,
-                                matchedBy: reasons.join(' & ') || 'Email / Phone',
-                            },
-                        };
-                        return {};
-                    }
+                const targetCustomerId = targetCustomer.id;
+                const normalizedPhone = normalizePhoneToE164(leadData.phone);
+                const dup = !forceCreate
+                    ? detectDuplicateLead(
+                          { email: leadData.email, phone: normalizedPhone, customerId: targetCustomerId },
+                          state.leads,
+                          state.contacts
+                      )
+                    : null;
+
+                if (dup) {
+                    outcome = { ok: false, duplicate: dup };
+                    return {};
                 }
 
                 const nextId = Math.max(...state.leads.map((l) => Number(l.id) || 0), 100) + 1;
-                const assignedUser = mockUsers.find((u) => u.id === leadData.assigned_to);
+                const assignedUser = (state.users || mockUsers).find((u) => u.id === leadData.assigned_to);
                 const nowIso = new Date().toISOString();
+                const todayDate = nowIso.split('T')[0];
                 const newLead = {
                     id: nextId,
-                    customerId: targetCustomer?.id || 'cust-001',
-                    companyName: targetCustomer?.companyName || 'Apex Digital Solutions',
+                    customerId: targetCustomerId,
+                    companyName: targetCustomer.companyName,
                     name: String(leadData.name || 'New Lead').trim(),
-                    phone: String(leadData.phone || '').trim(),
+                    phone: normalizedPhone || String(leadData.phone || '').trim(),
                     email: String(leadData.email || '').trim(),
-                    country: leadData.country || leadData.interested_country || targetCustomer?.country || 'Global',
-                    interested_country: leadData.country || leadData.interested_country || targetCustomer?.country || 'Global',
-                    qualification: leadData.qualification || leadData.academic_background || '-',
-                    academic_background: leadData.qualification || leadData.academic_background || '-',
-                    ielts_score: leadData.ielts_score || '-',
+                    country: leadData.country || leadData.interested_country || targetCustomer.country || 'Global',
+                    interested_country: leadData.country || leadData.interested_country || targetCustomer.country || 'Global',
+                    qualification: leadData.qualification || '-',
+                    consentStatus: leadData.consentStatus || 'Opted In',
+                    consentDate: leadData.consentDate || todayDate,
                     source: leadData.source || 'WhatsApp',
                     stage: leadData.stage || 'New',
                     assigned_to: assignedUser?.id || leadData.assigned_to || null,
@@ -844,20 +1040,26 @@ const useAppStore = create((set) => {
                 const nextLeads = [newLead, ...state.leads];
                 localStorage.setItem('demo_leads', JSON.stringify(nextLeads));
 
-                // Also upsert into CRM Contacts if missing
-                const hasContact = state.contacts.some((c) =>
-                    (targetEmail && String(c.email || '').trim().toLowerCase() === targetEmail) || samePhone(newLead.phone, c.phone)
+                // Upsert into tenant-scoped CRM Contacts if missing in THIS workspace
+                const hasContact = Boolean(
+                    detectDuplicateLead(
+                        { email: newLead.email, phone: newLead.phone, customerId: targetCustomerId },
+                        [],
+                        state.contacts
+                    )?.existingContact
                 );
                 let nextContacts = state.contacts;
                 let contactAdded = false;
                 if (!hasContact) {
                     const newContact = {
-                        id: `cnt-${Date.now().toString().slice(-5)}`,
+                        id: `cnt-${Date.now().toString().slice(-6)}`,
                         customerId: newLead.customerId,
                         companyName: newLead.companyName,
                         name: newLead.name,
                         phone: newLead.phone,
                         email: newLead.email,
+                        assigned_to: newLead.assigned_to || null,
+                        consentStatus: newLead.consentStatus,
                         channel: newLead.source === 'Meta Ads' || newLead.source === 'Facebook' ? 'Meta Ads' : newLead.source,
                         source: newLead.source,
                         label: newLead.stage === 'Converted' ? 'VIP Customer' : `${newLead.stage} Lead`,
@@ -869,7 +1071,7 @@ const useAppStore = create((set) => {
                                 id: `cact-${Date.now()}`,
                                 title: `Lead captured from ${newLead.source}`,
                                 time: 'Just now',
-                                detail: `Added to ${newLead.companyName} (${newLead.country || 'Global'})`,
+                                detail: `Added to ${newLead.companyName} (${newLead.consentStatus})`,
                             },
                         ],
                     };
@@ -940,13 +1142,11 @@ const useAppStore = create((set) => {
                     mergedRecord = {
                         ...l,
                         name: incomingLead.name || l.name,
-                        phone: incomingLead.phone || l.phone,
+                        phone: normalizePhoneToE164(incomingLead.phone) || l.phone,
                         email: incomingLead.email || l.email,
                         country: incomingLead.country || l.country,
                         interested_country: incomingLead.country || l.interested_country,
                         qualification: incomingLead.qualification || l.qualification,
-                        academic_background: incomingLead.qualification || l.academic_background,
-                        ielts_score: incomingLead.ielts_score || l.ielts_score,
                         last_conversation_date: nowIso,
                     };
                     return mergedRecord;
@@ -954,6 +1154,7 @@ const useAppStore = create((set) => {
                 localStorage.setItem('demo_leads', JSON.stringify(nextLeads));
 
                 const nextContacts = state.contacts.map((c) => {
+                    if (affectedCustomerId && c.customerId && c.customerId !== affectedCustomerId) return c;
                     const isMatch = existingContactId
                         ? c.id === existingContactId
                         : mergedRecord && (
@@ -1029,8 +1230,8 @@ const useAppStore = create((set) => {
                     return {
                         ...lead,
                         ...updates,
+                        phone: updates.phone !== undefined ? (normalizePhoneToE164(updates.phone) || updates.phone) : lead.phone,
                         interested_country: updates.country ?? lead.interested_country,
-                        academic_background: updates.qualification ?? lead.academic_background,
                         companyName: nextCustomer ? nextCustomer.companyName : lead.companyName,
                     };
                 });
@@ -1071,8 +1272,14 @@ const useAppStore = create((set) => {
         },
 
         assignCrmLead: (leadId, assigneeId) => {
-            const assignedUser = mockUsers.find((u) => u.id === assigneeId);
             set((state) => {
+                const targetLead = state.leads.find((l) => String(l.id) === String(leadId));
+                if (!targetLead) return {};
+                const assignedUser = (state.users || mockUsers).find((u) => u.id === assigneeId);
+                // Prevent cross-tenant agent assignment
+                if (assignedUser && assignedUser.customerId && assignedUser.customerId !== 'platform' && targetLead.customerId && assignedUser.customerId !== targetLead.customerId) {
+                    return {};
+                }
                 const nextLeads = state.leads.map((lead) =>
                     String(lead.id) === String(leadId)
                         ? {
@@ -1083,13 +1290,156 @@ const useAppStore = create((set) => {
                         : lead
                 );
                 localStorage.setItem('demo_leads', JSON.stringify(nextLeads));
-                return { leads: nextLeads };
+
+                const nextContacts = state.contacts.map((c) =>
+                    c.customerId === targetLead.customerId &&
+                    ((targetLead.email && String(c.email || '').toLowerCase() === String(targetLead.email).toLowerCase()) ||
+                     (targetLead.phone && String(c.phone || '').replace(/\D/g, '').slice(-9) === String(targetLead.phone).replace(/\D/g, '').slice(-9)))
+                        ? { ...c, assigned_to: assigneeId || null }
+                        : c
+                );
+                localStorage.setItem('demo_contacts', JSON.stringify(nextContacts));
+
+                return { leads: nextLeads, contacts: nextContacts };
             });
         },
 
-        updateLeadSource: (sourceId, updates) => {
+        updateLeadConsent: ({ leadId = null, contactId = null, phone = '', customerId = null, consentStatus = 'Opted Out', source = 'WhatsApp STOP' }) => {
             set((state) => {
-                const nextSources = state.leadSources.map((src) => {
+                const todayDate = new Date().toISOString().split('T')[0];
+                const tail = String(phone || '').replace(/\D/g, '').slice(-9);
+                const matchesRecord = (rec) => {
+                    if (customerId && rec.customerId && rec.customerId !== customerId) return false;
+                    if (leadId != null && String(rec.id) === String(leadId)) return true;
+                    if (contactId != null && String(rec.id) === String(contactId)) return true;
+                    if (tail.length >= 7 && String(rec.phone || '').replace(/\D/g, '').slice(-9) === tail) return true;
+                    return false;
+                };
+
+                const nextLeads = state.leads.map((l) =>
+                    matchesRecord(l)
+                        ? { ...l, consentStatus, consentDate: todayDate }
+                        : l
+                );
+                const nextContacts = state.contacts.map((c) =>
+                    matchesRecord(c)
+                        ? {
+                              ...c,
+                              consentStatus,
+                              consentDate: todayDate,
+                              activities: [
+                                  {
+                                      id: `cact-${Date.now()}`,
+                                      title: `Consent updated: ${consentStatus}`,
+                                      time: 'Just now',
+                                      detail: `Source: ${source}`,
+                                  },
+                                  ...(c.activities || []).slice(0, 8),
+                              ],
+                          }
+                        : c
+                );
+
+                localStorage.setItem('demo_leads', JSON.stringify(nextLeads));
+                localStorage.setItem('demo_contacts', JSON.stringify(nextContacts));
+                return { leads: nextLeads, contacts: nextContacts };
+            });
+        },
+
+        bulkImportLeads: (rows = [], { customerId, source = 'CSV Import' } = {}) => {
+            let summary = { imported: 0, skippedDuplicates: 0, errors: 0 };
+            set((state) => {
+                const targetCustomer =
+                    state.customers.find((c) => c.id === customerId) ||
+                    (state.selectedAccount?.id && state.selectedAccount.id !== 'platform'
+                        ? state.customers.find((c) => c.id === state.selectedAccount.id)
+                        : null);
+                if (!targetCustomer) return {};
+
+                let nextLeads = [...state.leads];
+                let nextContacts = [...state.contacts];
+                let maxId = Math.max(...nextLeads.map((l) => Number(l.id) || 0), 100);
+                const nowIso = new Date().toISOString();
+                const today = nowIso.split('T')[0];
+
+                rows.forEach((raw) => {
+                    const name = String(raw.name || '').trim();
+                    const phone = normalizePhoneToE164(raw.phone);
+                    const email = String(raw.email || '').trim();
+                    if (!name || (!phone && !email)) {
+                        summary.errors += 1;
+                        return;
+                    }
+                    const dup = detectDuplicateLead(
+                        { email, phone, customerId: targetCustomer.id },
+                        nextLeads,
+                        nextContacts
+                    );
+                    if (dup) {
+                        summary.skippedDuplicates += 1;
+                        return;
+                    }
+                    maxId += 1;
+                    const createdLead = {
+                        id: maxId,
+                        customerId: targetCustomer.id,
+                        companyName: targetCustomer.companyName,
+                        name,
+                        phone,
+                        email,
+                        country: raw.country || targetCustomer.country || 'Global',
+                        interested_country: raw.country || targetCustomer.country || 'Global',
+                        qualification: raw.qualification || '-',
+                        consentStatus: raw.consentStatus || 'Opted In',
+                        consentDate: today,
+                        source: raw.source || source,
+                        stage: raw.stage || 'New',
+                        assigned_to: raw.assigned_to || null,
+                        assigned_name: raw.assigned_name || null,
+                        last_conversation_date: nowIso,
+                        next_followup_date: null,
+                        created_at: nowIso,
+                    };
+                    nextLeads = [createdLead, ...nextLeads];
+                    nextContacts = [
+                        {
+                            id: `cnt-${maxId}-${Date.now().toString().slice(-3)}`,
+                            customerId: targetCustomer.id,
+                            companyName: targetCustomer.companyName,
+                            name,
+                            phone,
+                            email,
+                            assigned_to: createdLead.assigned_to,
+                            consentStatus: createdLead.consentStatus,
+                            channel: createdLead.source,
+                            source: createdLead.source,
+                            label: 'Imported Lead',
+                            lastContacted: 'Just now',
+                            customerSince: today,
+                            orders: [],
+                            activities: [{ id: `cact-${Date.now()}-${maxId}`, title: `Imported from ${source}`, time: 'Just now', detail: `Added via bulk CSV (${createdLead.consentStatus})` }],
+                        },
+                        ...nextContacts,
+                    ];
+                    summary.imported += 1;
+                });
+
+                localStorage.setItem('demo_leads', JSON.stringify(nextLeads));
+                localStorage.setItem('demo_contacts', JSON.stringify(nextContacts));
+                return { leads: nextLeads, contacts: nextContacts };
+            });
+            return summary;
+        },
+
+        updateLeadSource: (sourceId, updates, customerId = null) => {
+            set((state) => {
+                const resolvedTenant = customerId || (
+                    state.selectedAccount?.id && state.selectedAccount.id !== 'platform'
+                        ? state.selectedAccount.id
+                        : 'cust-001'
+                );
+                const currentTenantSources = state.leadSourcesByCustomer[resolvedTenant] || state.buildDefaultSourcesForTenant(resolvedTenant);
+                const nextTenantSources = currentTenantSources.map((src) => {
                     if (src.id !== sourceId) return src;
                     return {
                         ...src,
@@ -1098,16 +1448,25 @@ const useAppStore = create((set) => {
                         fieldMapping: updates.fieldMapping ? { ...src.fieldMapping, ...updates.fieldMapping } : src.fieldMapping,
                     };
                 });
-                localStorage.setItem('demo_lead_sources', JSON.stringify(nextSources));
-                return { leadSources: nextSources };
+                const nextByCustomer = { ...state.leadSourcesByCustomer, [resolvedTenant]: nextTenantSources };
+                localStorage.setItem('demo_lead_sources_by_customer', JSON.stringify(nextByCustomer));
+                const nextFlat = resolvedTenant === 'cust-001' ? nextTenantSources : state.leadSources;
+                localStorage.setItem('demo_lead_sources', JSON.stringify(nextFlat));
+                return { leadSourcesByCustomer: nextByCustomer, leadSources: nextFlat };
             });
         },
 
-        testLeadSourceConnection: (sourceId) => {
+        testLeadSourceConnection: (sourceId, customerId = null) => {
             let updatedSource = null;
             set((state) => {
+                const resolvedTenant = customerId || (
+                    state.selectedAccount?.id && state.selectedAccount.id !== 'platform'
+                        ? state.selectedAccount.id
+                        : 'cust-001'
+                );
                 const nowStr = `${new Date().toISOString().split('T')[0]} ${new Date().toTimeString().slice(0, 5)}`;
-                const nextSources = state.leadSources.map((src) => {
+                const currentTenantSources = state.leadSourcesByCustomer[resolvedTenant] || state.buildDefaultSourcesForTenant(resolvedTenant);
+                const nextTenantSources = currentTenantSources.map((src) => {
                     if (src.id !== sourceId) return src;
                     updatedSource = {
                         ...src,
@@ -1117,26 +1476,44 @@ const useAppStore = create((set) => {
                     };
                     return updatedSource;
                 });
-                localStorage.setItem('demo_lead_sources', JSON.stringify(nextSources));
-                return { leadSources: nextSources };
+                const nextByCustomer = { ...state.leadSourcesByCustomer, [resolvedTenant]: nextTenantSources };
+                localStorage.setItem('demo_lead_sources_by_customer', JSON.stringify(nextByCustomer));
+                const nextFlat = resolvedTenant === 'cust-001' ? nextTenantSources : state.leadSources;
+                localStorage.setItem('demo_lead_sources', JSON.stringify(nextFlat));
+                return { leadSourcesByCustomer: nextByCustomer, leadSources: nextFlat };
             });
             return updatedSource;
         },
 
-        toggleLeadSource: (sourceId) => {
+        toggleLeadSource: (sourceId, customerId = null) => {
             set((state) => {
-                const nextSources = state.leadSources.map((src) =>
+                const resolvedTenant = customerId || (
+                    state.selectedAccount?.id && state.selectedAccount.id !== 'platform'
+                        ? state.selectedAccount.id
+                        : 'cust-001'
+                );
+                const currentTenantSources = state.leadSourcesByCustomer[resolvedTenant] || state.buildDefaultSourcesForTenant(resolvedTenant);
+                const nextTenantSources = currentTenantSources.map((src) =>
                     src.id === sourceId ? { ...src, enabled: !src.enabled } : src
                 );
-                localStorage.setItem('demo_lead_sources', JSON.stringify(nextSources));
-                return { leadSources: nextSources };
+                const nextByCustomer = { ...state.leadSourcesByCustomer, [resolvedTenant]: nextTenantSources };
+                localStorage.setItem('demo_lead_sources_by_customer', JSON.stringify(nextByCustomer));
+                const nextFlat = resolvedTenant === 'cust-001' ? nextTenantSources : state.leadSources;
+                localStorage.setItem('demo_lead_sources', JSON.stringify(nextFlat));
+                return { leadSourcesByCustomer: nextByCustomer, leadSources: nextFlat };
             });
         },
 
-        recordLeadSourceSync: (sourceId) => {
+        recordLeadSourceSync: (sourceId, customerId = null) => {
             set((state) => {
+                const resolvedTenant = customerId || (
+                    state.selectedAccount?.id && state.selectedAccount.id !== 'platform'
+                        ? state.selectedAccount.id
+                        : 'cust-001'
+                );
                 const nowStr = `${new Date().toISOString().split('T')[0]} ${new Date().toTimeString().slice(0, 5)}`;
-                const nextSources = state.leadSources.map((src) =>
+                const currentTenantSources = state.leadSourcesByCustomer[resolvedTenant] || state.buildDefaultSourcesForTenant(resolvedTenant);
+                const nextTenantSources = currentTenantSources.map((src) =>
                     src.id === sourceId
                         ? {
                               ...src,
@@ -1146,8 +1523,110 @@ const useAppStore = create((set) => {
                           }
                         : src
                 );
-                localStorage.setItem('demo_lead_sources', JSON.stringify(nextSources));
-                return { leadSources: nextSources };
+                const nextByCustomer = { ...state.leadSourcesByCustomer, [resolvedTenant]: nextTenantSources };
+                localStorage.setItem('demo_lead_sources_by_customer', JSON.stringify(nextByCustomer));
+                const nextFlat = resolvedTenant === 'cust-001' ? nextTenantSources : state.leadSources;
+                localStorage.setItem('demo_lead_sources', JSON.stringify(nextFlat));
+                return { leadSourcesByCustomer: nextByCustomer, leadSources: nextFlat };
+            });
+        },
+
+        // Persisted Team Users CRUD (Users.jsx)
+        addUser: (userData) => {
+            let created = null;
+            set((state) => {
+                const nextId = `usr-${Date.now().toString().slice(-4)}`;
+                created = {
+                    id: nextId,
+                    customerId: userData.customerId || (state.selectedAccount?.id && state.selectedAccount.id !== 'platform' ? state.selectedAccount.id : 'cust-001'),
+                    name: String(userData.name || '').trim(),
+                    email: String(userData.email || '').trim().toLowerCase(),
+                    role: userData.role === 'SUPER_ADMIN' && normalizeRoleKey(state.role) !== 'SUPER_ADMIN' ? 'ADMIN' : (userData.role || 'AGENT'),
+                    status: userData.status || 'Active',
+                    country: userData.country || 'USA',
+                };
+                const nextUsers = [created, ...state.users];
+                localStorage.setItem('demo_users', JSON.stringify(nextUsers));
+                return { users: nextUsers };
+            });
+            return created;
+        },
+
+        updateUserRecord: (userId, updates) => {
+            set((state) => {
+                const nextUsers = state.users.map((u) => (u.id === userId ? { ...u, ...updates } : u));
+                localStorage.setItem('demo_users', JSON.stringify(nextUsers));
+                return { users: nextUsers };
+            });
+        },
+
+        toggleUserStatus: (userId) => {
+            set((state) => {
+                const nextUsers = state.users.map((u) =>
+                    u.id === userId ? { ...u, status: u.status === 'Active' ? 'Inactive' : 'Active' } : u
+                );
+                localStorage.setItem('demo_users', JSON.stringify(nextUsers));
+                return { users: nextUsers };
+            });
+        },
+
+        // Persisted Notifications CRUD
+        addNotification: (notif) => {
+            set((state) => {
+                const created = {
+                    id: `notif-${Date.now()}`,
+                    customerId: notif.customerId || 'platform',
+                    targetRole: notif.targetRole || 'ALL',
+                    userId: notif.userId || null,
+                    type: notif.type || 'Info',
+                    title: notif.title || 'Workspace Update',
+                    message: notif.message || '',
+                    time: 'Just now',
+                    read: false,
+                    route: notif.route || '/dashboard',
+                };
+                const nextNotifs = [created, ...state.notifications].slice(0, 60);
+                localStorage.setItem('demo_notifications', JSON.stringify(nextNotifs));
+                return { notifications: nextNotifs };
+            });
+        },
+
+        markNotificationRead: (notifId) => {
+            set((state) => {
+                const nextNotifs = state.notifications.map((n) => (n.id === notifId ? { ...n, read: true } : n));
+                localStorage.setItem('demo_notifications', JSON.stringify(nextNotifs));
+                return { notifications: nextNotifs };
+            });
+        },
+
+        markAllNotificationsRead: (customerId = null) => {
+            set((state) => {
+                const nextNotifs = state.notifications.map((n) =>
+                    !customerId || n.customerId === customerId || n.customerId === 'platform'
+                        ? { ...n, read: true }
+                        : n
+                );
+                localStorage.setItem('demo_notifications', JSON.stringify(nextNotifs));
+                return { notifications: nextNotifs };
+            });
+        },
+
+        // Persisted Meta & Google Ads per tenant (F4)
+        updateMetaAdsWorkspace: (customerId, updater) => {
+            set((state) => {
+                const current = state.metaAdsByCustomer[customerId] || {
+                    connected: false,
+                    adAccountId: '',
+                    pageName: '',
+                    dailySpendCap: 100,
+                    billingConfirmation: 'Direct Meta Ad Manager Billing (Platform zero-commission)',
+                    leadForms: [],
+                    campaigns: [],
+                };
+                const nextWorkspace = typeof updater === 'function' ? updater(current) : { ...current, ...updater };
+                const nextMap = { ...state.metaAdsByCustomer, [customerId]: nextWorkspace };
+                localStorage.setItem('demo_meta_ads_by_customer', JSON.stringify(nextMap));
+                return { metaAdsByCustomer: nextMap };
             });
         },
 

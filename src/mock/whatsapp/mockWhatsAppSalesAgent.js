@@ -14,13 +14,13 @@ export const initialSalesAgentProviders = {
         description: 'Advanced conversational reasoning, multilingual sales persuasion, and versatile context handling.',
         status: 'Connected (Simulated)',
         isConfigured: true,
-        latencyMs: 128,
+        latencyMs: 118,
         models: [
-            { id: 'gpt-4o', name: 'GPT-4o (Omni Flagship - Recommended)', description: 'Fast multimodal reasoning, ideal for sales negotiations' },
-            { id: 'gpt-4o-mini', name: 'GPT-4o-mini (Lightweight & Low Latency)', description: 'Ultra-fast response for high-volume customer inquiries' },
-            { id: 'gpt-4-turbo', name: 'GPT-4 Turbo (High Capability)', description: 'Deep analytical context for complex B2B quotes' }
+            { id: 'gpt-6.2-sol', name: 'GPT-6.2 Sol (Flagship Sales Agent)', description: 'Next-gen reasoning & structured CRM tool execution' },
+            { id: 'gpt-4o', name: 'GPT-4o (Omni Fast)', description: 'Fast multimodal reasoning, ideal for sales negotiations' },
+            { id: 'gpt-4o-mini', name: 'GPT-4o-mini (Low Latency)', description: 'Ultra-fast response for high-volume customer inquiries' }
         ],
-        selectedModel: 'gpt-4o',
+        selectedModel: 'gpt-6.2-sol',
         endpoint: 'https://api.openai.com/v1/chat/completions (Sandbox)'
     },
     kimi: {
@@ -29,16 +29,16 @@ export const initialSalesAgentProviders = {
         company: 'Moonshot AI Ltd.',
         icon: 'BrainCircuit',
         badgeColor: '#6366F1',
-        description: 'Exceptional long-context document synthesis, nuanced bilingual nuances, and structured data queries.',
+        description: 'Exceptional long-context document synthesis, nuanced bilingual support, and fallback resilience.',
         status: 'Connected (Simulated)',
         isConfigured: true,
-        latencyMs: 142,
+        latencyMs: 134,
         models: [
-            { id: 'kimi-k1.5', name: 'Kimi k1.5 (Multimodal Long-Context)', description: 'Leading 200k context window with nuanced consultative answers' },
-            { id: 'moonshot-v1-8k', name: 'Moonshot v1 (8k Standard)', description: 'Optimized for quick transactional replies' },
-            { id: 'moonshot-v1-32k', name: 'Moonshot v1 (32k Extended)', description: 'Deep context memory for multi-turn sales journeys' }
+            { id: 'kimi-k3.1-pro', name: 'Kimi K3.1 Pro (Long-Context Primary)', description: 'Extended knowledge base RAG + automatic failover model' },
+            { id: 'kimi-k1.5', name: 'Kimi k1.5 (Multimodal)', description: 'Leading context window with nuanced consultative answers' },
+            { id: 'moonshot-v1-32k', name: 'Moonshot v1 (32k Standard)', description: 'Deep context memory for multi-turn sales journeys' }
         ],
-        selectedModel: 'kimi-k1.5',
+        selectedModel: 'kimi-k3.1-pro',
         endpoint: 'https://api.moonshot.cn/v1/chat/completions (Sandbox)'
     }
 };
@@ -47,8 +47,15 @@ export const initialSalesAgentConfig = {
     agentEnabled: true,
     automationEnabled: true,
     selectedProvider: 'chatgpt', // 'chatgpt' | 'kimi'
+    autoFallbackEnabled: true,
+    fallbackProvider: 'kimi',
+    simulateOutage: false,
+    monthlySpendCapUsd: 250,
+    estimatedTokenCostUsd: 0.015,
+    disclosuresEnabled: true,
+    disclosureBannerText: 'AI Disclosure: You are chatting with an automated AI assistant. Complex medical, legal, or regulatory cases are escalated to a human specialist.',
     agentDisplayName: 'Aria - AI Sales Specialist',
-    businessName: 'WhatsApp CRM Enterprise',
+    businessName: 'Apex Digital Solutions',
     businessDescription: 'All-in-one WhatsApp Marketing, Automated Workflows, and Multi-Agent CRM suite for growing businesses.',
     responseLanguage: 'English (Global)',
     autoDetectLanguage: true,
@@ -61,16 +68,21 @@ export const initialSalesAgentConfig = {
     businessInfo: {
         industry: 'SaaS / Marketing Automation',
         supportEmail: 'support@whatsapp-crm.demo',
-        supportPhone: '+91 98765 43210',
-        workingHours: 'Mon - Sat: 9:00 AM - 7:00 PM IST',
-        pricingSummary: 'Starter: ₹2,499/mo (5k msgs) • Growth: ₹5,999/mo (25k msgs) • Enterprise: ₹14,999/mo (Unlimited + Dedicated IP)'
+        supportPhone: '+1 (555) 210-8840',
+        workingHours: 'Mon - Sat: 9:00 AM - 7:00 PM',
+        pricingSummary: 'Starter: $99/mo • Growth: $299/mo • Enterprise: $499/mo (Dedicated API)'
     },
+    knowledgeBase: [
+        { id: 'kb-1', type: 'FAQ', title: 'What are the platform pricing plans?', content: 'Starter is $99/mo, Growth is $299/mo, and Enterprise is $499/mo with unlimited agents and dedicated API.', updatedAt: '2026-11-26' },
+        { id: 'kb-2', type: 'PDF', title: 'Enterprise_Cloud_API_Brochure_2026.pdf', content: 'Covers WhatsApp Cloud API throughput (100k/day), Meta Embedded Signup, and CRM webhook triggers.', updatedAt: '2026-11-25' },
+        { id: 'kb-3', type: 'URL', title: 'https://docs.apexdigital.example/sla', content: '99.9% uptime SLA, GDPR opt-in logging, and human escalation rules.', updatedAt: '2026-11-24' },
+    ],
     imageRecognition: {
         enabled: false,
         simulated: true,
         statusNote: 'Image Recognition is currently running in a simulated sandbox. Real-time vision model processing requires dedicated cloud GPU quota and client confirmation.'
     },
-    systemInstructions: 'Answer customer inquiries politely about pricing, WhatsApp templates, bulk campaign scheduling, and integrations. Offer a live 1-on-1 walkthrough link (https://crm.io/demo) whenever appropriate.'
+    systemInstructions: 'Answer customer inquiries politely using verified Knowledge Base FAQs, check live CRM appointments and invoice balances via tools when asked, and escalate to a human agent when confidence is low or human review is requested.'
 };
 
 export const initialDemoConversation = [

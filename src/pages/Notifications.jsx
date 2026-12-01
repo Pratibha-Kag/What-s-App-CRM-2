@@ -1,208 +1,171 @@
 import React, { useMemo, useState } from 'react';
-import { Bell, Search, Trash2, ChevronLeft, ChevronRight, ChevronsRight, ChevronsLeft, RotateCcw } from 'lucide-react';
+import { Bell, Search, CheckCheck, Check, ArrowRight } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import useAppStore, { getRolePath, normalizeRoleKey } from '../store/useStore';
+import { resolveScopedCustomerId } from '../lib/crmUtils';
 import { toast } from '../components/ui/Toast';
 
-const INITIAL_NOTIFICATIONS = [
-    { id: 1, text: 'Agent jubi max is assigned for Ashiqur Rahman Apu', type: 'agent_assignment', time: '1h ago' },
-    { id: 2, text: 'Agent Shohel Rana is assigned for Ahanaf Uchiha', type: 'agent_assignment', time: '1h ago' },
-    { id: 3, text: 'Agent jubi max is assigned for Md Shahiduzzaman Sujon', type: 'agent_assignment', time: '1h ago' },
-    { id: 4, text: 'Agent Shohel Rana is assigned for Apu Roy Rahul', type: 'agent_assignment', time: '1h ago' },
-    { id: 5, text: 'Agent jubi max is assigned for Abu Tayab', type: 'agent_assignment', time: '1h ago' },
-    { id: 6, text: 'Agent Shohel Rana is assigned for Tauhid Hasan Shawon', type: 'agent_assignment', time: '1h ago' },
-];
-
 const Notifications = () => {
+    const navigate = useNavigate();
+    const {
+        role,
+        user,
+        selectedAccount,
+        notifications = [],
+        markNotificationRead,
+        markAllNotificationsRead,
+    } = useAppStore();
+
+    const normalizedRole = normalizeRoleKey(role);
+    const isSuperAdmin = normalizedRole === 'SUPER_ADMIN';
+    const isAgent = ['AGENT', 'CUSTOMER_SUPPORT', 'SUPPORT'].includes(normalizedRole);
+    const rolePath = getRolePath(role);
+    const scopedTenantId = resolveScopedCustomerId(role, selectedAccount, 'All', user);
+
     const [searchTerm, setSearchTerm] = useState('');
-    const [perPage, setPerPage] = useState(25);
-    const [currentPage, setCurrentPage] = useState(1);
-    const [notificationsList, setNotificationsList] = useState(INITIAL_NOTIFICATIONS);
+    const [statusFilter, setStatusFilter] = useState('All');
 
-    const filteredNotifications = useMemo(() => {
-        const query = searchTerm.trim().toLowerCase();
-        if (!query) return notificationsList;
-        return notificationsList.filter(
-            (n) =>
-                n.text.toLowerCase().includes(query) ||
-                n.type.toLowerCase().includes(query) ||
-                String(n.id).includes(query)
-        );
-    }, [notificationsList, searchTerm]);
+    const visibleNotifications = useMemo(() => {
+        if (!isSuperAdmin && scopedTenantId === '__unassigned__') return [];
+        const q = searchTerm.trim().toLowerCase();
+        return notifications.filter((n) => {
+            if (!isSuperAdmin && n.customerId !== scopedTenantId && n.customerId !== 'platform') return false;
+            if (isAgent && n.userId && n.userId !== user?.id) return false;
+            if (!isSuperAdmin && n.targetRole === 'SUPER_ADMIN') return false;
+            if (isAgent && n.targetRole === 'ADMIN') return false;
+            if (statusFilter === 'Unread' && n.read) return false;
+            if (statusFilter === 'Read' && !n.read) return false;
+            if (q) {
+                return (
+                    (n.title || '').toLowerCase().includes(q) ||
+                    (n.message || '').toLowerCase().includes(q) ||
+                    (n.type || '').toLowerCase().includes(q)
+                );
+            }
+            return true;
+        });
+    }, [notifications, isSuperAdmin, isAgent, scopedTenantId, user?.id, searchTerm, statusFilter]);
 
-    const totalPages = Math.max(1, Math.ceil(filteredNotifications.length / perPage));
-    const safePage = Math.min(currentPage, totalPages);
-    const paginatedNotifications = filteredNotifications.slice(
-        (safePage - 1) * perPage,
-        safePage * perPage
-    );
+    const unreadCount = visibleNotifications.filter((n) => !n.read).length;
 
-    const handleDelete = (id) => {
-        setNotificationsList((prev) => prev.filter((item) => item.id !== id));
-        toast.info('Notification removed from demo feed.');
-    };
-
-    const handleRestore = () => {
-        setNotificationsList(INITIAL_NOTIFICATIONS);
-        setSearchTerm('');
-        setCurrentPage(1);
-        toast.success('Demo notifications restored.');
+    const handleMarkAllRead = () => {
+        markAllNotificationsRead(isSuperAdmin ? null : scopedTenantId);
+        toast.success('All workspace notifications marked as read.');
     };
 
     return (
-        <div className="flex-1 p-4 sm:p-6 md:p-8 bg-[#111318] min-h-full pb-20 text-white font-sans">
-            <div className="max-w-[1200px] mx-auto bg-[#16181D] border border-[#2D333B] rounded-xl overflow-hidden shadow-xl">
-
+        <div className="flex-1 p-4 sm:p-6 md:p-8 min-h-full pb-20 text-[#182B36]">
+            <div className="max-w-[1200px] mx-auto glass-card rounded-3xl overflow-hidden shadow-lg">
                 {/* Header */}
-                <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-4 sm:py-5 border-b border-[#2D333B]">
+                <div className="flex flex-wrap items-center justify-between gap-3 px-5 sm:px-6 py-5 border-b border-sky-100/80 bg-white/40">
                     <div className="flex items-center gap-3">
-                        <Bell size={20} className="text-slate-200 shrink-0" />
-                        <h2 className="text-[17px] font-semibold text-white">Notifications</h2>
+                        <div className="h-10 w-10 rounded-xl bg-[#0085F5]/12 text-[#0085F5] border border-[#0085F5]/20 flex items-center justify-center shrink-0">
+                            <Bell size={20} />
+                        </div>
+                        <div>
+                            <h1 className="text-lg font-extrabold text-[#182B36]">Notifications</h1>
+                            <p className="text-xs font-semibold text-[#486581]">
+                                {unreadCount} unread {unreadCount === 1 ? 'alert' : 'alerts'} in your active scope
+                            </p>
+                        </div>
                     </div>
-                    {notificationsList.length < INITIAL_NOTIFICATIONS.length && (
+                    {unreadCount > 0 && (
                         <button
                             type="button"
-                            onClick={handleRestore}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#111318] border border-[#2D333B] hover:border-[#4B5563] text-xs font-semibold text-slate-300 hover:text-white transition-colors"
+                            onClick={handleMarkAllRead}
+                            className="glass-btn-secondary inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-[#182B36]"
                         >
-                            <RotateCcw size={13} /> Restore Demo Feed
+                            <CheckCheck size={14} /> Mark All Read
                         </button>
                     )}
                 </div>
 
-                {/* Toolbar (Search & Per Page) */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-4 sm:px-6 py-4 border-b border-[#2D333B]">
-                    <div className="relative w-full sm:max-w-[300px]">
-                        <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
+                {/* Toolbar */}
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 sm:px-6 py-4 border-b border-sky-100/60 bg-white/25">
+                    <div className="relative w-full sm:max-w-[320px]">
+                        <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#627D98]" />
                         <input
                             type="text"
                             placeholder="Search notifications..."
                             value={searchTerm}
-                            onChange={(e) => {
-                                setSearchTerm(e.target.value);
-                                setCurrentPage(1);
-                            }}
-                            className="w-full min-h-[40px] bg-[#111318] border border-[#2D333B] rounded-lg pl-9 pr-4 py-2 text-[13px] text-white placeholder:text-slate-500 focus:outline-none focus:border-[#4B5563] transition-colors"
+                            onChange={(e) => setSearchTerm(e.target.value)}
+                            className="w-full glass-input rounded-xl pl-10 pr-4 py-2 text-xs font-semibold text-[#182B36]"
                         />
                     </div>
-                    <div className="flex items-center justify-end">
-                        <select
-                            aria-label="Notifications per page"
-                            value={perPage}
-                            onChange={(e) => {
-                                setPerPage(Number(e.target.value));
-                                setCurrentPage(1);
-                            }}
-                            className="min-h-[40px] bg-[#111318] border border-[#2D333B] rounded-lg px-3 py-2 text-[13px] text-white focus:outline-none focus:border-[#4B5563] cursor-pointer min-w-[80px]"
-                        >
-                            <option value={25}>25</option>
-                            <option value={50}>50</option>
-                            <option value={100}>100</option>
-                        </select>
-                    </div>
+                    <select
+                        aria-label="Filter notification status"
+                        value={statusFilter}
+                        onChange={(e) => setStatusFilter(e.target.value)}
+                        className="glass-input rounded-xl px-3.5 py-2 text-xs font-bold text-[#182B36] cursor-pointer"
+                    >
+                        <option value="All">All ({visibleNotifications.length})</option>
+                        <option value="Unread">Unread ({unreadCount})</option>
+                        <option value="Read">Read</option>
+                    </select>
                 </div>
 
-                {/* Table */}
-                <div className="overflow-x-auto">
-                    <table className="w-full text-left border-collapse min-w-[640px]">
-                        <thead>
-                            <tr className="border-b border-[#2D333B]">
-                                <th className="px-4 sm:px-6 py-4 text-[13px] font-semibold text-white w-16">#</th>
-                                <th className="px-4 sm:px-6 py-4 text-[13px] font-semibold text-white">Notification</th>
-                                <th className="px-4 sm:px-6 py-4 text-[13px] font-semibold text-white w-44 text-center">Type</th>
-                                <th className="px-4 sm:px-6 py-4 text-[13px] font-semibold text-white w-32 text-center">Time</th>
-                                <th className="px-4 sm:px-6 py-4 text-[13px] font-semibold text-white w-24 text-center">Action</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {paginatedNotifications.length === 0 ? (
-                                <tr>
-                                    <td colSpan={5} className="px-6 py-12 text-center text-sm text-slate-400">
-                                        No notifications match your current filter.
-                                    </td>
-                                </tr>
-                            ) : (
-                                paginatedNotifications.map((notif) => (
-                                    <tr key={notif.id} className="border-b border-[#2D333B]/50 hover:bg-[#1C1F26] transition-colors group">
-                                        <td className="px-4 sm:px-6 py-4 text-[13px] text-slate-400">{notif.id}</td>
-                                        <td className="px-4 sm:px-6 py-4 text-[13px] text-slate-200">{notif.text}</td>
-                                        <td className="px-4 sm:px-6 py-4 text-center">
-                                            <span className="inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-medium bg-[#111318] text-slate-400 border border-[#2D333B]">
-                                                {notif.type}
-                                            </span>
-                                        </td>
-                                        <td className="px-4 sm:px-6 py-4 text-[13px] text-slate-400 text-center">
-                                            <div className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
-                                                <div className="w-2.5 h-2.5 rounded-full border border-slate-500 flex items-center justify-center shrink-0">
-                                                    <div className="w-1 h-1 bg-slate-500 rounded-full"></div>
-                                                </div>
-                                                {notif.time}
-                                            </div>
-                                        </td>
-                                        <td className="px-4 sm:px-6 py-4 text-center">
-                                            <button
-                                                type="button"
-                                                onClick={() => handleDelete(notif.id)}
-                                                aria-label={`Delete notification ${notif.id}`}
-                                                className="p-2 rounded-lg bg-[#111318] border border-[#2D333B] text-slate-400 hover:text-rose-400 hover:border-rose-400/30 hover:bg-rose-500/10 transition-all mx-auto inline-flex items-center justify-center"
-                                            >
-                                                <Trash2 size={14} />
-                                            </button>
-                                        </td>
-                                    </tr>
-                                ))
-                            )}
-                        </tbody>
-                    </table>
-                </div>
-
-                {/* Footer / Pagination */}
-                <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-4 border-t border-[#2D333B] bg-[#111318]">
-                    <span className="text-[13px] text-slate-400">
-                        {filteredNotifications.length} {filteredNotifications.length === 1 ? 'notification' : 'notifications'}
-                    </span>
-
-                    <div className="flex items-center gap-4">
-                        <span className="text-[13px] text-slate-400">{safePage}/{totalPages}</span>
-                        <div className="flex items-center gap-1">
-                            <button
-                                type="button"
-                                disabled={safePage <= 1}
-                                onClick={() => setCurrentPage(1)}
-                                aria-label="First page"
-                                className="p-1.5 rounded-md text-slate-500 hover:bg-[#1C1F26] hover:text-white transition-colors disabled:opacity-30"
-                            >
-                                <ChevronsLeft size={16} />
-                            </button>
-                            <button
-                                type="button"
-                                disabled={safePage <= 1}
-                                onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                                aria-label="Previous page"
-                                className="p-1.5 rounded-md text-slate-500 hover:bg-[#1C1F26] hover:text-white transition-colors disabled:opacity-30"
-                            >
-                                <ChevronLeft size={16} />
-                            </button>
-                            <button
-                                type="button"
-                                disabled={safePage >= totalPages}
-                                onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-                                aria-label="Next page"
-                                className="p-1.5 rounded-md text-slate-500 hover:bg-[#1C1F26] hover:text-white transition-colors disabled:opacity-30"
-                            >
-                                <ChevronRight size={16} />
-                            </button>
-                            <button
-                                type="button"
-                                disabled={safePage >= totalPages}
-                                onClick={() => setCurrentPage(totalPages)}
-                                aria-label="Last page"
-                                className="p-1.5 rounded-md text-slate-500 hover:bg-[#1C1F26] hover:text-white transition-colors disabled:opacity-30"
-                            >
-                                <ChevronsRight size={16} />
-                            </button>
+                {/* List */}
+                <div className="divide-y divide-sky-100/60">
+                    {visibleNotifications.length === 0 ? (
+                        <div className="p-12 text-center text-sm font-semibold text-[#627D98]">
+                            No notifications found in this workspace.
                         </div>
-                    </div>
-                </div>
+                    ) : (
+                        visibleNotifications.map((notif) => (
+                            <div
+                                key={notif.id}
+                                className={`px-5 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-colors ${
+                                    notif.read ? 'bg-white/20' : 'bg-[#0085F5]/5'
+                                }`}
+                            >
+                                <div className="space-y-1 min-w-0">
+                                    <div className="flex flex-wrap items-center gap-2">
+                                        <span className={`px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider border ${
+                                            notif.type === 'Alert' || notif.type === 'Warning'
+                                                ? 'bg-amber-500/12 text-amber-700 border-amber-500/25'
+                                                : notif.type === 'Success'
+                                                ? 'bg-emerald-500/12 text-emerald-700 border-emerald-500/25'
+                                                : 'bg-[#0085F5]/12 text-[#0085F5] border-[#0085F5]/25'
+                                        }`}>
+                                            {notif.type}
+                                        </span>
+                                        <span className="text-sm font-bold text-[#182B36]">{notif.title}</span>
+                                        {!notif.read && (
+                                            <span className="h-2 w-2 rounded-full bg-[#0085F5]" title="Unread" />
+                                        )}
+                                    </div>
+                                    <p className="text-xs font-medium text-[#486581]">{notif.message}</p>
+                                    <p className="text-[11px] font-semibold text-[#627D98]">{notif.time}</p>
+                                </div>
 
+                                <div className="flex items-center gap-2 shrink-0">
+                                    {!notif.read && (
+                                        <button
+                                            type="button"
+                                            onClick={() => markNotificationRead(notif.id)}
+                                            className="glass-pill px-3 py-1.5 rounded-lg text-xs font-bold text-[#182B36] hover:bg-white inline-flex items-center gap-1"
+                                        >
+                                            <Check size={13} /> Read
+                                        </button>
+                                    )}
+                                    {notif.route && (
+                                        <button
+                                            type="button"
+                                            onClick={() => {
+                                                markNotificationRead(notif.id);
+                                                navigate(`/${rolePath}${notif.route}`);
+                                            }}
+                                            className="glass-btn-secondary px-3 py-1.5 rounded-lg text-xs font-bold text-[#0085F5] inline-flex items-center gap-1"
+                                        >
+                                            <span>View</span>
+                                            <ArrowRight size={13} />
+                                        </button>
+                                    )}
+                                </div>
+                            </div>
+                        ))
+                    )}
+                </div>
             </div>
         </div>
     );

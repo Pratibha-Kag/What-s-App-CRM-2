@@ -75,6 +75,7 @@ const useWhatsAppTemplateStore = create((set, get) => ({
     addTemplate: (formData, submitForApproval = false) => {
         const newTemplate = {
             id: 'tmpl-' + Date.now(),
+            customerId: formData.customerId || 'cust-001',
             name: (formData.name || 'new_template').toLowerCase().replace(/\s+/g, '_').replace(/[^a-z0-9_]/g, ''),
             title: formData.title || formData.name || 'Untitled Template',
             category: formData.category || 'Utility',
@@ -115,11 +116,14 @@ const useWhatsAppTemplateStore = create((set, get) => ({
                         nextStatus = 'Pending';
                     }
 
+                    const categoryChanged = formData.category && formData.category !== tpl.category;
                     return {
                         ...tpl,
                         name: (formData.name || tpl.name).toLowerCase().replace(/\s+/g, '_').replace(/[^a-z0-9_]/g, ''),
                         title: formData.title || tpl.title,
                         category: formData.category || tpl.category,
+                        previousCategory: categoryChanged ? tpl.category : tpl.previousCategory || null,
+                        recategorizedAt: categoryChanged ? new Date().toISOString() : tpl.recategorizedAt || null,
                         language: formData.language || tpl.language,
                         status: nextStatus,
                         header: formData.header?.text ? { type: 'TEXT', text: formData.header.text } : null,

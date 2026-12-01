@@ -38,7 +38,9 @@ const Settings = () => {
         updateUserProfile,
     } = useAppStore();
 
-    const canView = ['SUPER_ADMIN'].includes(normalizeRoleKey(role));
+    const normalizedRole = normalizeRoleKey(role);
+    const isSuperAdmin = normalizedRole === 'SUPER_ADMIN';
+    const canView = ['SUPER_ADMIN', 'ADMIN', 'CUSTOMER_ADMIN', 'AGENT', 'CUSTOMER_SUPPORT', 'SUPPORT'].includes(normalizedRole);
     const logoInputRef = useRef(null);
 
     // Profile State
@@ -388,6 +390,7 @@ const Settings = () => {
                 </motion.form>
 
                 {/* White-Label Branding Section (Super Admin Only) */}
+                {isSuperAdmin && (
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -709,6 +712,7 @@ const Settings = () => {
                         </div>
                     </div>
                 </motion.div>
+                )}
             </div>
 
             {/* Simulated Password Update Modal */}

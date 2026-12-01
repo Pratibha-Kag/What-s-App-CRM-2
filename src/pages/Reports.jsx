@@ -1,46 +1,76 @@
 import React, { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { Download, Calendar as CalendarIcon, TrendingUp, Users, MessageSquare, Target, Loader2, AlertCircle } from 'lucide-react';
-import { mockDailyReports } from '../mock/mockData';
 import useAppStore, { normalizeRoleKey } from '../store/useStore';
+import useWhatsAppStore from '../store/useWhatsAppStore';
+import { resolveScopedCustomerId, exportRowsToCsv } from '../lib/crmUtils';
 
 const Reports = () => {
-    const { role } = useAppStore();
+    const { role, user, selectedAccount, leads = [], users = [] } = useAppStore();
+    const { conversations = [], messagesStore = {} } = useWhatsAppStore();
     const todayStr = new Date().toISOString().split('T')[0];
-    const [selectedDate, setSelectedDate] = useState(todayStr);
+    const [selectedDate, setSelectedDate] = useState('');
 
     const normalizedRole = normalizeRoleKey(role);
-    const canView = ['SUPER_ADMIN', 'ADMIN', 'CUSTOMER_ADMIN', 'AGENT'].includes(normalizedRole);
+    const isSuperAdmin = normalizedRole === 'SUPER_ADMIN';
+    const isAgent = ['AGENT', 'CUSTOMER_SUPPORT', 'SUPPORT'].includes(normalizedRole);
+    const canView = ['SUPER_ADMIN', 'ADMIN', 'CUSTOMER_ADMIN', 'AGENT', 'CUSTOMER_SUPPORT', 'SUPPORT'].includes(normalizedRole);
+    const scopedTenantId = resolveScopedCustomerId(role, selectedAccount, 'All', user);
 
-    const reportData = mockDailyReports;
+    // Live calculation from persisted leads, users, conversations and outgoing messages
+    const reportData = useMemo(() => {
+        if (!canView || scopedTenantId === '__unassigned__') return [];
+
+        const visibleAgents = (users || []).filter((u) => {
+            if (normalizeRoleKey(u.role) !== 'AGENT') return false;
+            if (!isSuperAdmin && scopedTenantId !== 'All' && u.customerId !== scopedTenantId) return false;
+            if (isAgent && u.id !== user?.id) return false;
+            return true;
+        });
+
+        return visibleAgents.map((agent) => {
+            const agentLeads = leads.filter((l) => {
+                if (scopedTenantId !== 'All' && l.customerId !== scopedTenantId) return false;
+                if (l.assigned_to !== agent.id) return false;
+                if (selectedDate && l.created_at && !l.created_at.startsWith(selectedDate)) return false;
+                return true;
+            });
+            const agentConvs = conversations.filter((c) => {
+                if (scopedTenantId !== 'All' && c.customerId !== scopedTenantId) return false;
+                return c.assigned_to === agent.id;
+            });
+            let replyCount = 0;
+            agentConvs.forEach((conv) => {
+                const msgs = messagesStore[conv.id] || [];
+                replyCount += msgs.filter((m) => {
+                    if (m.sender_type !== 'Agent') return false;
+                    if (selectedDate && m.created_at && !m.created_at.startsWith(selectedDate)) return false;
+                    return true;
+                }).length;
+            });
+
+            return {
+                agentId: agent.id,
+                agentName: agent.name,
+                role: agent.role || 'AGENT',
+                assignedLeads: agentLeads.length,
+                replyCount,
+                followupsCompleted: agentLeads.filter((l) => l.stage === 'Follow-up' || l.stage === 'Qualified' || Boolean(l.next_followup_date)).length,
+                conversions: agentLeads.filter((l) => l.stage === 'Converted').length,
+            };
+        });
+    }, [canView, scopedTenantId, users, leads, conversations, messagesStore, selectedDate, isSuperAdmin, isAgent, user?.id]);
+
     const isLoading = false;
     const isError = false;
-    const error = null;
 
     const exportToCSV = () => {
-        if (!reportData || reportData.length === 0) return;
-        
-        const headers = ['Agent Name', 'Role', 'Assigned Leads', 'Messages Sent', 'Follow-ups Completed', 'Conversions'];
-        const rows = reportData.map(r => [
-            `"${r.agentName}"`,
-            `"${r.role}"`,
-            r.assignedLeads,
-            r.replyCount,
-            r.followupsCompleted,
-            r.conversions
-        ]);
-        
-        const csvContent = "data:text/csv;charset=utf-8," 
-            + headers.join(",") + "\n" 
-            + rows.map(e => e.join(",")).join("\n");
-            
-        const encodedUri = encodeURI(csvContent);
-        const link = document.createElement("a");
-        link.setAttribute("href", encodedUri);
-        link.setAttribute("download", `Daily_Activity_Report_${selectedDate}.csv`);
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
+        if (isAgent || !reportData || reportData.length === 0) return;
+        exportRowsToCsv(
+            ['Agent Name', 'Role', 'Assigned Leads', 'Messages Sent', 'Follow-ups Completed', 'Conversions'],
+            reportData.map((r) => [r.agentName, r.role, r.assignedLeads, r.replyCount, r.followupsCompleted, r.conversions]),
+            `Daily_Activity_Report_${selectedDate || todayStr}.csv`
+        );
     };
 
     // Calculate Totals
@@ -74,7 +104,13 @@ const Reports = () => {
             <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 mb-8">
                 <div className="min-w-0">
                     <h1 className="text-2xl font-black text-[#182B36] tracking-tight mb-1">Performance Reports</h1>
-                    <p className="text-xs font-bold uppercase tracking-widest text-[#486581]">Daily Agent Activity & Metrics</p>
+                    <p className="text-xs font-bold uppercase tracking-widest text-[#486581]">
+                        {isAgent
+                            ? `My Personal Performance • ${selectedAccount?.companyName || 'Workspace'}`
+                            : isSuperAdmin
+                            ? 'Platform Agent Activity & Live Metrics'
+                            : `${selectedAccount?.companyName || 'Workspace'} • Live Agent Activity`}
+                    </p>
                 </div>
                 
                 <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 w-full md:w-auto min-w-0">
@@ -82,20 +118,32 @@ const Reports = () => {
                         <CalendarIcon size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#486581] pointer-events-none" />
                         <input 
                             type="date"
+                            aria-label="Filter report by date"
                             value={selectedDate}
                             onChange={(e) => setSelectedDate(e.target.value)}
                             max={todayStr}
                             className="w-full md:w-48 pl-10 pr-4 py-2.5 glass-input rounded-xl text-sm font-bold text-[#182B36] focus:outline-none transition-all cursor-pointer"
                         />
                     </div>
-                    
-                    <button 
-                        onClick={exportToCSV}
-                        disabled={!reportData || reportData.length === 0}
-                        className="w-full sm:w-auto justify-center px-5 py-2.5 glass-btn-primary text-white rounded-xl text-sm font-black uppercase tracking-widest transition-all flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed shrink-0"
-                    >
-                        <Download size={16} /> Export CSV
-                    </button>
+                    {selectedDate && (
+                        <button
+                            type="button"
+                            onClick={() => setSelectedDate('')}
+                            className="px-3 py-2 glass-btn-secondary rounded-xl text-xs font-bold text-[#182B36] shrink-0"
+                        >
+                            All Dates
+                        </button>
+                    )}
+                    {!isAgent && (
+                        <button 
+                            type="button"
+                            onClick={exportToCSV}
+                            disabled={!reportData || reportData.length === 0}
+                            className="w-full sm:w-auto justify-center px-5 py-2.5 glass-btn-primary text-white rounded-xl text-sm font-black uppercase tracking-widest transition-all flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed shrink-0"
+                        >
+                            <Download size={16} /> Export CSV
+                        </button>
+                    )}
                 </div>
             </div>
 

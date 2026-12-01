@@ -21,6 +21,8 @@ import {
 } from 'lucide-react';
 import { useNavigate, Link } from 'react-router-dom';
 import useAppStore from '../store/useStore';
+import useWhatsAppStore from '../store/useWhatsAppStore';
+import { resolveScopedCustomerId } from '../lib/crmUtils';
 import { toast } from '../components/ui/Toast';
 import '../styles/glassmorphismLanding.css';
 
@@ -28,12 +30,14 @@ const AgentDashboard = () => {
     const navigate = useNavigate();
     const {
         user,
+        role,
         leads = [],
         contacts = [],
         updateCrmLead,
         assignCrmLead,
         selectedAccount,
     } = useAppStore();
+    const { openOrCreateConversationForLead } = useWhatsAppStore();
 
     // Operational tab state: 'assigned' vs 'triage'
     const [activeTab, setActiveTab] = useState('assigned'); // 'assigned' | 'triage'
@@ -41,25 +45,25 @@ const AgentDashboard = () => {
     const [noteModalLead, setNoteModalLead] = useState(null);
     const [noteText, setNoteText] = useState('');
 
-    // Active Agent Identity
-    const currentAgentId = user?.id || 'usr-007';
-    const currentAgentName = user?.name || 'Michael Chang';
+    // Active Agent Identity (strictly tenant + user scoped, fail closed)
+    const currentAgentId = user?.id || '';
+    const currentAgentName = user?.name || 'Agent';
+    const scopedCustomerId = resolveScopedCustomerId(role, selectedAccount, 'All', user);
 
-    // Filter leads for this customer workspace
+    // Filter leads strictly for this customer workspace (never fall back to global leads)
     const workspaceLeads = useMemo(() => {
-        if (!selectedAccount?.id || selectedAccount.id === 'platform') return leads;
-        const scoped = leads.filter((l) => !l.customerId || l.customerId === selectedAccount.id);
-        return scoped.length > 0 ? scoped : leads;
-    }, [leads, selectedAccount]);
+        if (!scopedCustomerId || scopedCustomerId === '__unassigned__') return [];
+        if (scopedCustomerId === 'All') return leads;
+        return leads.filter((l) => l.customerId === scopedCustomerId);
+    }, [leads, scopedCustomerId]);
 
-    // Assigned leads (strictly assigned to this operator)
+    // Assigned leads (strictly assigned to THIS active agent only)
     const assignedLeads = useMemo(() => {
+        if (!currentAgentId) return [];
         return workspaceLeads.filter((l) => {
             if (!l.assigned_to && !l.assigned_name) return false;
             if (l.assigned_to === currentAgentId) return true;
             if (currentAgentName && l.assigned_name && l.assigned_name.toLowerCase() === currentAgentName.toLowerCase()) return true;
-            // Demo fallback assignments for instant sandbox verification
-            if (['usr-007', 'usr-005'].includes(l.assigned_to)) return true;
             return false;
         });
     }, [workspaceLeads, currentAgentId, currentAgentName]);
@@ -131,6 +135,7 @@ const AgentDashboard = () => {
     };
 
     const handleOpenChat = (lead) => {
+        openOrCreateConversationForLead(lead);
         navigate(`/agent/inbox?lead=${lead.id}&phone=${encodeURIComponent(lead.phone || '')}`);
     };
 

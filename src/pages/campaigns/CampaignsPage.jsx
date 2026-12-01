@@ -7,6 +7,8 @@ import {
 } from 'lucide-react';
 import useWhatsAppCampaignStore from '../../store/useWhatsAppCampaignStore';
 import useWhatsAppAudienceStore from '../../store/useWhatsAppAudienceStore';
+import useAppStore, { normalizeRoleKey } from '../../store/useStore';
+import { resolveScopedCustomerId } from '../../lib/crmUtils';
 import CampaignWizardModal from '../../components/whatsapp/campaigns/CampaignWizardModal';
 import CampaignDetailsModal from '../../components/whatsapp/campaigns/CampaignDetailsModal';
 import CampaignDeleteModal from '../../components/whatsapp/campaigns/CampaignDeleteModal';
@@ -36,12 +38,19 @@ const CampaignsPage = () => {
     } = useWhatsAppCampaignStore();
 
     const { audiences } = useWhatsAppAudienceStore();
+    const { role, user, selectedAccount } = useAppStore();
+    const isSuperAdmin = normalizeRoleKey(role) === 'SUPER_ADMIN';
+    const scopedTenantId = resolveScopedCustomerId(role, selectedAccount, 'All', user);
 
     const overallStats = getOverallStats();
 
-    // Filter campaigns based on search, status, and type
+    // Filter campaigns based on tenant isolation, search, status, and type
     const filteredCampaigns = useMemo(() => {
+        if (!isSuperAdmin && scopedTenantId === '__unassigned__') return [];
         return campaigns.filter(c => {
+            if (!isSuperAdmin && scopedTenantId !== 'All' && (c.customerId || 'cust-001') !== scopedTenantId) {
+                return false;
+            }
             if (statusFilter !== 'All' && c.status !== statusFilter) {
                 return false;
             }

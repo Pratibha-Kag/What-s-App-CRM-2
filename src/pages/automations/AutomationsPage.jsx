@@ -7,6 +7,8 @@ import {
     Cake, Flame, CalendarClock, DollarSign
 } from 'lucide-react';
 import useWhatsAppAutomationStore from '../../store/useWhatsAppAutomationStore';
+import useAppStore, { normalizeRoleKey } from '../../store/useStore';
+import { resolveScopedCustomerId } from '../../lib/crmUtils';
 import AutomationRuleBuilderModal from '../../components/whatsapp/automations/AutomationRuleBuilderModal';
 import AutomationTestRunModal from '../../components/whatsapp/automations/AutomationTestRunModal';
 import AutomationDetailsModal from '../../components/whatsapp/automations/AutomationDetailsModal';
@@ -45,12 +47,25 @@ const AutomationsPage = () => {
 
     const [isTriggerMenuOpen, setIsTriggerMenuOpen] = useState(false);
     const [simulatedFeedback, setSimulatedFeedback] = useState(null);
+    const [quietHoursEnabled, setQuietHoursEnabled] = useState(true);
+    const [flowNodes, setFlowNodes] = useState([
+        { id: 'n1', kind: 'Trigger', title: 'New Lead / Webhook Event', detail: 'On Lead Arrival or External Sync' },
+        { id: 'n2', kind: 'Condition', title: 'Branch: Opted In & Quiet Hours?', detail: 'IF Opted-In = True AND Time 09:00–21:00' },
+        { id: 'n3', kind: 'Action', title: 'Send WhatsApp Template', detail: 'Dispatch approved Utility / Welcome template' },
+        { id: 'n4', kind: 'Webhook', title: 'HTTP POST Webhook (WA-6)', detail: 'POST https://hooks.business.example/crm-event' },
+    ]);
+
+    const { role, user, selectedAccount } = useAppStore();
+    const isSuperAdmin = normalizeRoleKey(role) === 'SUPER_ADMIN';
+    const scopedTenantId = resolveScopedCustomerId(role, selectedAccount, 'All', user);
 
     const stats = getOverallStats();
 
-    // Filter automations
+    // Filter automations strictly by tenant
     const filteredAutomations = useMemo(() => {
+        if (!isSuperAdmin && scopedTenantId === '__unassigned__') return [];
         return automations.filter(a => {
+            if (!isSuperAdmin && scopedTenantId !== 'All' && (a.customerId || 'cust-001') !== scopedTenantId) return false;
             if (statusFilter !== 'All' && a.status !== statusFilter) return false;
             if (typeFilter !== 'All' && a.type !== typeFilter) return false;
             if (searchQuery.trim()) {
@@ -87,6 +102,56 @@ const AutomationsPage = () => {
 
     return (
         <div className="w-full max-w-full min-w-0 overflow-x-hidden min-h-screen bg-[#111318] text-white p-4 sm:p-6 lg:p-8 space-y-6">
+            {/* Quiet Hours & Visual Pabbly-Style Workflow Canvas (WA-3 / WA-6) */}
+            <div className="bg-[#16181D] border border-[#2D333B] rounded-2xl p-4 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h2 className="text-xs font-black uppercase tracking-widest text-white flex items-center gap-2">
+                            <Sparkles className="w-4 h-4 text-[#8B5CF6]" />
+                            Visual Flow Builder &amp; Quiet Hours (WA-3 / WA-6)
+                        </h2>
+                        <p className="text-[11px] text-slate-400">
+                            Reorder or add Trigger → Branching Condition → Template → HTTP Webhook nodes. Quiet Hours (9 PM–9 AM) defer non-urgent marketing sends.
+                        </p>
+                    </div>
+                    <div className="flex items-center gap-2 flex-wrap">
+                        <label className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#111318] border border-[#2D333B] text-xs font-bold text-slate-200 cursor-pointer">
+                            <input
+                                type="checkbox"
+                                checked={quietHoursEnabled}
+                                onChange={(e) => setQuietHoursEnabled(e.target.checked)}
+                                className="accent-[#8B5CF6]"
+                            />
+                            <span>Quiet Hours (9 PM–9 AM)</span>
+                        </label>
+                        <button
+                            type="button"
+                            onClick={() => setFlowNodes((prev) => [
+                                ...prev,
+                                { id: `n-${Date.now()}`, kind: 'Webhook', title: 'Custom HTTP Step', detail: 'POST JSON payload to external endpoint' }
+                            ])}
+                            className="px-3 py-1.5 rounded-xl bg-[#8B5CF6]/20 hover:bg-[#8B5CF6]/30 border border-[#8B5CF6]/40 text-xs font-bold text-purple-200"
+                        >
+                            + Add Webhook / Step
+                        </button>
+                    </div>
+                </div>
+                <div className="flex items-center gap-2 overflow-x-auto pb-1">
+                    {flowNodes.map((node, idx) => (
+                        <div key={node.id} className="flex items-center gap-2 shrink-0">
+                            <div className="w-56 bg-[#111318] border border-[#2D333B] rounded-xl p-3 space-y-1">
+                                <span className="text-[10px] font-black uppercase tracking-wider text-[#8B5CF6]">{node.kind}</span>
+                                <p className="text-xs font-bold text-white truncate">{node.title}</p>
+                                <p className="text-[11px] text-slate-400 truncate">{node.detail}</p>
+                            </div>
+                            {idx < flowNodes.length - 1 && (
+                                <ArrowUpRight className="w-4 h-4 text-slate-500 rotate-45 shrink-0" />
+                            )}
+                        </div>
+                    ))}
+                </div>
+            </div>
+
             {/* Top Navigation & Header */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#2D333B] pb-6">
                 <div>

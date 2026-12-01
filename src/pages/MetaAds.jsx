@@ -21,6 +21,8 @@ import {
 } from 'lucide-react';
 import { FaFacebook, FaGoogle } from 'react-icons/fa';
 import { toast } from '../components/ui/Toast';
+import useAppStore, { normalizeRoleKey } from '../store/useStore';
+import { resolveScopedCustomerId } from '../lib/crmUtils';
 
 const INITIAL_CAMPAIGNS = [
     {
@@ -74,7 +76,33 @@ const INITIAL_CAMPAIGNS = [
 ];
 
 const MetaAds = () => {
-    const [campaigns, setCampaigns] = useState(INITIAL_CAMPAIGNS);
+    const { role, user, selectedAccount, metaAdsByCustomer, updateMetaAdsWorkspace } = useAppStore();
+    const scopedTenantId = resolveScopedCustomerId(role, selectedAccount, 'cust-001', user);
+    const workspaceAds = metaAdsByCustomer?.[scopedTenantId] || {
+        connected: false,
+        adAccountId: '',
+        pageName: '',
+        dailySpendCap: 100,
+        leadForms: [],
+        campaigns: INITIAL_CAMPAIGNS,
+    };
+
+    const normalizeCampaign = (c) => ({
+        ...c,
+        platformIcon: c.platformIcon || (String(c.platform || '').toLowerCase().includes('google') ? FaGoogle : FaFacebook),
+        dailyBudget: Number(c.dailyBudget ?? 45),
+        spendCap: Number(c.spendCap ?? c.budgetCap ?? 1000),
+        spent: Number(c.spent ?? c.spend ?? 0),
+        leads: Number(c.leads ?? 0),
+        cpl: Number(c.cpl ?? 0),
+        replies: Number(c.replies ?? 0),
+        bookings: Number(c.bookings ?? 0),
+        template: c.template || 'early_bird_service_offer',
+    });
+
+    const [campaigns, setCampaigns] = useState(
+        (workspaceAds.campaigns?.length ? workspaceAds.campaigns : INITIAL_CAMPAIGNS).map(normalizeCampaign)
+    );
     const [selectedCampaignForBudget, setSelectedCampaignForBudget] = useState(null);
     const [newBudget, setNewBudget] = useState('');
     const [newSpendCap, setNewSpendCap] = useState('');
@@ -82,6 +110,17 @@ const MetaAds = () => {
 
     // Attribution & Conversion Feedback State (AD-4)
     const [conversionFeedbackEnabled, setConversionFeedbackEnabled] = useState(true);
+
+    const handleToggleAdsOAuth = () => {
+        const nextConnected = !workspaceAds.connected;
+        updateMetaAdsWorkspace(scopedTenantId, {
+            connected: nextConnected,
+            adAccountId: nextConnected ? (workspaceAds.adAccountId || `act_${Date.now().toString().slice(-8)}`) : workspaceAds.adAccountId,
+        });
+        toast[nextConnected ? 'success' : 'info'](
+            nextConnected ? 'Meta & Google Ads OAuth connected (Sandbox).' : 'Ad Account disconnected.'
+        );
+    };
 
     const toggleCampaignStatus = (id) => {
         setCampaigns((prev) =>

@@ -6,11 +6,13 @@
 export const initialWhatsAppCampaigns = [
     {
         id: 'camp-101',
+        customerId: 'cust-001',
+        channel: 'WhatsApp',
         name: 'Q4 Product Upgrade Priority Broadcast',
         description: 'Targeted broadcast to Enterprise Leads regarding priority feature rollout.',
         type: 'Bulk',
         status: 'Completed',
-        templateId: 'tpl-102',
+        templateId: 'tmpl-102',
         templateName: 'appointment_reminder',
         templateCategory: 'Utility',
         templateSnapshot: {
@@ -107,11 +109,13 @@ export const initialWhatsAppCampaigns = [
     },
     {
         id: 'camp-102',
+        customerId: 'cust-001',
+        channel: 'WhatsApp',
         name: 'Urgent Invoice Payment Due Reminder',
         description: 'Payment milestone notification for active enterprise accounts.',
         type: 'Manual',
         status: 'Paused',
-        templateId: 'tpl-105',
+        templateId: 'tmpl-105',
         templateName: 'payment_reminder',
         templateCategory: 'Utility',
         templateSnapshot: {
@@ -198,11 +202,13 @@ export const initialWhatsAppCampaigns = [
     },
     {
         id: 'camp-103',
-        name: 'Product Automation Onboarding Webinar',
-        description: 'Invitation to upcoming live walkthrough on WhatsApp Cloud API workflows.',
+        customerId: 'cust-002',
+        channel: 'WhatsApp',
+        name: 'NovaRetail Autumn VIP Launch',
+        description: 'VIP early access launch campaign for NovaRetail opted-in buyers.',
         type: 'Bulk',
         status: 'Scheduled',
-        templateId: 'tpl-101',
+        templateId: 'tmpl-101',
         templateName: 'promotional_offer',
         templateCategory: 'Marketing',
         templateSnapshot: {
@@ -242,11 +248,13 @@ export const initialWhatsAppCampaigns = [
     },
     {
         id: 'camp-104',
-        name: 'Festival Greetings & Support Holiday Notice',
-        description: 'Seasonal holiday wishes and updated support hours announcement.',
+        customerId: 'cust-001',
+        channel: 'Telegram',
+        name: 'Telegram Bot Subscribers — Holiday Notice',
+        description: 'Seasonal holiday wishes and updated support hours sent to opted-in Telegram subscribers.',
         type: 'Bulk',
         status: 'Draft',
-        templateId: 'tpl-108',
+        templateId: 'tmpl-108',
         templateName: 'festival_greetings',
         templateCategory: 'Marketing',
         templateSnapshot: {

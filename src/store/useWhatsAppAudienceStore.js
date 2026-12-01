@@ -38,12 +38,14 @@ const useWhatsAppAudienceStore = create((set, get) => ({
     addCustomer: (customer) => {
         const newCustomer = {
             id: `aud-${Date.now()}-${Math.random().toString(36).substr(2, 4)}`,
+            customerId: customer.customerId || 'cust-001',
             name: customer.name || 'Unknown Contact',
             phone: customer.phone,
             dob: customer.dob || '',
             email: customer.email || '',
-            group: customer.group || 'Admissions Inquiries',
+            group: customer.group || 'General Inquiries',
             city: customer.city || '',
+            consentStatus: customer.consentStatus || 'Opted In',
             importSource: customer.importSource || 'MANUAL',
             createdAt: new Date().toISOString()
         };

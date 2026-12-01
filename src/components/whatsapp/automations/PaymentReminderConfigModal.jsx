@@ -14,6 +14,7 @@ const PaymentReminderConfigModal = () => {
         closePaymentReminderConfigModal, 
         paymentRules, 
         updatePaymentRules,
+        automations,
         executeAutomation
     } = useWhatsAppAutomationStore();
 
@@ -81,7 +82,8 @@ const PaymentReminderConfigModal = () => {
     };
 
     const handleTestRun = () => {
-        const result = executeAutomation('auto-004', {
+        const paymentRuleId = (automations || []).find((a) => a.type === 'payment_reminder')?.id || 'auto-103';
+        const result = executeAutomation(paymentRuleId, {
             isTest: true,
             targetRecipient: { name: 'Aarav Patel (Demo Test)', phone: '+91 98765 43210' },
             occurrenceKey: `test-${Date.now()}`,

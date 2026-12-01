@@ -31,8 +31,15 @@ const SalesAgent = () => {
         setActivitySearchQuery,
         setActivityFilter,
         simulateConnectionTest,
+        updateConfig,
+        addKnowledgeItem,
+        removeKnowledgeItem,
         getDashboardStats
     } = useWhatsAppSalesAgentStore();
+
+    const [kbTitle, setKbTitle] = useState('');
+    const [kbType, setKbType] = useState('FAQ');
+    const [kbContent, setKbContent] = useState('');
 
     const [userInput, setUserInput] = useState('');
     const [actionNotice, setActionNotice] = useState(null);
@@ -201,6 +208,100 @@ const SalesAgent = () => {
                     <span className="text-[10px] text-slate-500 truncate block">{config.responseTone?.split(' ')[0]}</span>
                 </div>
                 */}
+            </div>
+
+            {/* AI Resilience, Monthly Spend Cap, Disclosures & Knowledge Base (AI-1..AI-5) */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                <div className="lg:col-span-5 bg-[#16181D] border border-[#2D333B] rounded-2xl p-4 space-y-3">
+                    <h3 className="text-xs font-black uppercase tracking-widest text-white">Failover, Cap &amp; Disclosures (AI-1 / AI-5)</h3>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                        <label className="flex items-center gap-2 p-2.5 rounded-xl bg-[#111318] border border-[#2D333B] text-slate-200 cursor-pointer">
+                            <input
+                                type="checkbox"
+                                checked={Boolean(config.autoFallbackEnabled)}
+                                onChange={(e) => updateConfig({ autoFallbackEnabled: e.target.checked })}
+                                className="accent-[#8B5CF6]"
+                            />
+                            <span>Auto-Failover (GPT ↔ Kimi)</span>
+                        </label>
+                        <label className="flex items-center gap-2 p-2.5 rounded-xl bg-[#111318] border border-[#2D333B] text-slate-200 cursor-pointer">
+                            <input
+                                type="checkbox"
+                                checked={Boolean(config.simulateOutage)}
+                                onChange={(e) => updateConfig({ simulateOutage: e.target.checked })}
+                                className="accent-rose-500"
+                            />
+                            <span>Simulate Primary Outage</span>
+                        </label>
+                    </div>
+                    <div className="flex items-center justify-between gap-3 text-xs bg-[#111318] border border-[#2D333B] rounded-xl p-2.5">
+                        <span className="text-slate-400 font-semibold">Monthly AI Spend Cap ($USD):</span>
+                        <input
+                            type="number"
+                            min="10"
+                            value={config.monthlySpendCapUsd ?? 250}
+                            onChange={(e) => updateConfig({ monthlySpendCapUsd: Number(e.target.value) })}
+                            className="w-24 bg-[#1C1F26] border border-[#2D333B] rounded-lg px-2 py-1 text-xs font-bold text-white text-right"
+                        />
+                    </div>
+                    <div className="text-[11px] bg-amber-500/10 border border-amber-500/25 rounded-xl p-2.5 text-amber-200">
+                        {config.disclosureBannerText || 'AI Disclosure: Automated assistant active. Complex medical/legal inquiries escalate to human specialists.'}
+                    </div>
+                </div>
+
+                <div className="lg:col-span-7 bg-[#16181D] border border-[#2D333B] rounded-2xl p-4 space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                        <h3 className="text-xs font-black uppercase tracking-widest text-white">Knowledge Base (FAQs / PDFs / URLs — AI-2)</h3>
+                        <span className="text-[11px] text-slate-400">{(config.knowledgeBase || []).length} sources</span>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                        <select
+                            aria-label="Knowledge source type"
+                            value={kbType}
+                            onChange={(e) => setKbType(e.target.value)}
+                            className="sm:col-span-2 bg-[#111318] border border-[#2D333B] rounded-xl px-2.5 py-2 text-xs text-white"
+                        >
+                            <option value="FAQ">FAQ</option>
+                            <option value="PDF">PDF</option>
+                            <option value="URL">URL</option>
+                        </select>
+                        <input
+                            type="text"
+                            value={kbTitle}
+                            onChange={(e) => setKbTitle(e.target.value)}
+                            placeholder="Title or URL / filename..."
+                            className="sm:col-span-4 bg-[#111318] border border-[#2D333B] rounded-xl px-3 py-2 text-xs text-white"
+                        />
+                        <input
+                            type="text"
+                            value={kbContent}
+                            onChange={(e) => setKbContent(e.target.value)}
+                            placeholder="Answer / summary text..."
+                            className="sm:col-span-4 bg-[#111318] border border-[#2D333B] rounded-xl px-3 py-2 text-xs text-white"
+                        />
+                        <button
+                            type="button"
+                            onClick={() => {
+                                if (!kbTitle.trim() || !kbContent.trim()) return;
+                                addKnowledgeItem({ type: kbType, title: kbTitle, content: kbContent });
+                                setKbTitle('');
+                                setKbContent('');
+                            }}
+                            className="sm:col-span-2 bg-[#8B5CF6] hover:bg-[#7C3AED] text-white rounded-xl px-3 py-2 text-xs font-bold"
+                        >
+                            Add KB
+                        </button>
+                    </div>
+                    <div className="flex flex-wrap gap-2 max-h-24 overflow-y-auto">
+                        {(config.knowledgeBase || []).map((item) => (
+                            <div key={item.id} className="inline-flex items-center gap-2 bg-[#111318] border border-[#2D333B] rounded-xl px-2.5 py-1.5 text-[11px] text-slate-200">
+                                <span className="font-black text-[#8B5CF6]">{item.type}</span>
+                                <span className="truncate max-w-[180px]">{item.title}</span>
+                                <button type="button" onClick={() => removeKnowledgeItem(item.id)} className="text-slate-400 hover:text-rose-400">×</button>
+                            </div>
+                        ))}
+                    </div>
+                </div>
             </div>
 
             {/* Main Dual-Panel Content */}

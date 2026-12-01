@@ -15,7 +15,7 @@ export const prebuiltFestivalPresets = [
             '2027': '2027-10-29',
             '2028': '2028-10-17'
         },
-        suggestedGreeting: 'Wishing you and your family a luminous and joyous Diwali! May the festival of lights illuminate your academic goals.',
+        suggestedGreeting: 'Wishing you and your family a luminous and joyous Diwali! May the festival of lights bring warmth, joy, and business prosperity.',
         suggestedTemplateCategory: 'Marketing'
     },
     {
@@ -88,6 +88,7 @@ export const prebuiltFestivalPresets = [
 export const initialWhatsAppFestivals = [
     {
         id: 'fest-201',
+        customerId: 'cust-001',
         name: 'Diwali 2026 Festival of Lights Broadcast',
         festivalId: 'diwali',
         festivalName: 'Diwali (Festival of Lights)',
@@ -95,7 +96,7 @@ export const initialWhatsAppFestivals = [
         celebrationDate: '2026-11-08',
         audienceGroup: 'All Contacts',
         totalRecipients: 16,
-        templateId: 'tpl-108',
+        templateId: 'tmpl-108',
         templateName: 'festival_greetings',
         templateCategory: 'Marketing',
         templateSnapshot: {
@@ -121,6 +122,7 @@ export const initialWhatsAppFestivals = [
     },
     {
         id: 'fest-202',
+        customerId: 'cust-001',
         name: 'Dussehra 2026 Vijayadashami Greetings',
         festivalId: 'dussehra',
         festivalName: 'Dussehra (Vijayadashami)',
@@ -128,7 +130,7 @@ export const initialWhatsAppFestivals = [
         celebrationDate: '2026-10-20',
         audienceGroup: 'All Contacts',
         totalRecipients: 16,
-        templateId: 'tpl-108',
+        templateId: 'tmpl-108',
         templateName: 'festival_greetings',
         templateCategory: 'Marketing',
         templateSnapshot: {
@@ -153,6 +155,7 @@ export const initialWhatsAppFestivals = [
     },
     {
         id: 'fest-203',
+        customerId: 'cust-001',
         name: 'New Year 2027 Customer Greeting',
         festivalId: 'new_year',
         festivalName: 'New Year Celebration',
@@ -160,7 +163,7 @@ export const initialWhatsAppFestivals = [
         celebrationDate: '2027-01-01',
         audienceGroup: 'All Contacts',
         totalRecipients: 16,
-        templateId: 'tpl-108',
+        templateId: 'tmpl-108',
         templateName: 'festival_greetings',
         templateCategory: 'Marketing',
         templateSnapshot: {
@@ -185,6 +188,7 @@ export const initialWhatsAppFestivals = [
     },
     {
         id: 'fest-204',
+        customerId: 'cust-002',
         name: 'Holi 2027 Festival Campaign',
         festivalId: 'holi',
         festivalName: 'Holi (Festival of Colors)',
@@ -192,7 +196,7 @@ export const initialWhatsAppFestivals = [
         celebrationDate: '2027-03-23',
         audienceGroup: 'Product Inquiries',
         totalRecipients: 6,
-        templateId: 'tpl-108',
+        templateId: 'tmpl-108',
         templateName: 'festival_greetings',
         templateCategory: 'Marketing',
         templateSnapshot: {

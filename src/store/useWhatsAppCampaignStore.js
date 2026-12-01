@@ -1,7 +1,8 @@
 import { create } from 'zustand';
 import { initialWhatsAppCampaigns } from '../mock/whatsapp/mockWhatsAppCampaigns';
+import useAppStore from './useStore';
 
-const CAMPAIGNS_STORAGE_KEY = 'whatsapp_crm_campaigns_dev1_v1';
+const CAMPAIGNS_STORAGE_KEY = 'whatsapp_crm_campaigns_dev1_v2';
 
 const loadPersistedCampaigns = () => {
     try {
@@ -92,32 +93,69 @@ const useWhatsAppCampaignStore = create((set, get) => ({
 
     // Campaign CRUD & Execution
     createCampaign: (campaignData) => {
+        const appState = useAppStore.getState();
+        const customerId = campaignData.customerId || (
+            appState.selectedAccount?.id && appState.selectedAccount.id !== 'platform'
+                ? appState.selectedAccount.id
+                : 'cust-001'
+        );
+        const recipients = (campaignData.recipients || []).filter((r) => r.consentStatus !== 'Opted Out');
+        const category = campaignData.templateCategory || 'Marketing';
+        const channel = campaignData.channel || 'WhatsApp';
+        const unitPrice = channel === 'Telegram' ? 0 : (Number(appState.messagePricing?.[category]?.unitPrice) || 0.045);
+        const estimatedCost = Number((recipients.length * unitPrice).toFixed(2));
+
+        let requestedStatus = campaignData.status || (campaignData.scheduledFor ? 'Scheduled' : 'Draft');
+        let walletHoldInfo = null;
+        let pauseReason = null;
+
+        if (requestedStatus === 'Running' && estimatedCost > 0) {
+            const holdRes = appState.holdCustomerWalletBalance({
+                customerId,
+                campaignId: `camp-pending`,
+                amount: estimatedCost,
+                category,
+                note: `Pre-send hold for "${campaignData.name || 'Campaign'}" (${recipients.length} recipients)`,
+            });
+            if (!holdRes.ok) {
+                requestedStatus = 'Paused';
+                pauseReason = holdRes.error || 'Insufficient wallet balance — campaign automatically paused.';
+            } else {
+                walletHoldInfo = { heldAmount: estimatedCost, unitPrice };
+            }
+        }
+
         const newCampaign = {
             id: `camp-${Date.now()}`,
+            customerId,
+            channel,
             name: campaignData.name || 'Untitled Campaign',
             description: campaignData.description || '',
             type: campaignData.type || 'Bulk',
-            status: campaignData.status || (campaignData.scheduledFor ? 'Scheduled' : 'Draft'),
+            status: requestedStatus,
+            pauseReason,
+            walletHold: walletHoldInfo,
+            estimatedCost,
             templateId: campaignData.templateId,
             templateName: campaignData.templateName || 'WhatsApp Template',
-            templateCategory: campaignData.templateCategory || 'Marketing',
+            templateCategory: category,
             templateSnapshot: campaignData.templateSnapshot || null,
             variableMappings: campaignData.variableMappings || [],
             audienceSource: campaignData.audienceSource || 'CRM_GROUP',
             audienceGroupName: campaignData.audienceGroupName || 'Target Audience',
-            totalRecipients: campaignData.recipients ? campaignData.recipients.length : 0,
+            totalRecipients: recipients.length,
             stats: {
                 sent: 0,
                 delivered: 0,
                 read: 0,
                 failed: 0,
-                pending: campaignData.recipients ? campaignData.recipients.length : 0
+                pending: recipients.length
             },
             scheduledFor: campaignData.scheduledFor || null,
             timezone: campaignData.timezone || 'GMT+5:30 (IST)',
             createdAt: new Date().toISOString(),
             completedAt: null,
-            recipients: (campaignData.recipients || []).map((r, idx) => ({
+            recipients: recipients.map((r, idx) => ({
                 id: `rec-${Date.now()}-${idx}`,
                 name: r.name || `Recipient ${idx + 1}`,
                 phone: r.phone,
@@ -133,7 +171,18 @@ const useWhatsAppCampaignStore = create((set, get) => ({
         persistCampaigns(updated);
         set({ campaigns: updated });
 
-        // If launched immediately as Running, trigger simulation
+        if (newCampaign.status === 'Paused' && pauseReason) {
+            appState.addNotification({
+                customerId,
+                targetRole: 'ADMIN',
+                type: 'Alert',
+                title: 'Campaign Auto-Paused (Zero/Low Wallet)',
+                message: `${newCampaign.name} paused: ${pauseReason}`,
+                route: '/wallet',
+            });
+        }
+
+        // If launched immediately as Running, trigger simulation + settlement
         if (newCampaign.status === 'Running') {
             get().simulateCampaignDelivery(newCampaign.id);
         }
@@ -421,17 +470,36 @@ const useWhatsAppCampaignStore = create((set, get) => ({
                     return r;
                 });
 
+                const finalStats = {
+                    sent: readRecipients.filter(r => ['Sent', 'Delivered', 'Read'].includes(r.status)).length,
+                    delivered: readRecipients.filter(r => ['Delivered', 'Read'].includes(r.status)).length,
+                    read: readRecipients.filter(r => r.status === 'Read').length,
+                    failed: readRecipients.filter(r => r.status === 'Failed').length,
+                    pending: 0
+                };
+
+                // Settle Wallet Hold -> actual delivered debit + unused refund
+                const appState = useAppStore.getState();
+                const held = Number(latest.walletHold?.heldAmount) || 0;
+                const unitPrice = Number(latest.walletHold?.unitPrice) || Number(appState.messagePricing?.[latest.templateCategory]?.unitPrice) || 0.045;
+                if (held > 0 && latest.channel !== 'Telegram') {
+                    const spentAmount = Number((finalStats.delivered * unitPrice).toFixed(2));
+                    appState.releaseCustomerWalletHold({
+                        customerId: latest.customerId || 'cust-001',
+                        campaignId: latest.id,
+                        heldAmount: held,
+                        spentAmount,
+                        category: latest.templateCategory || 'Marketing',
+                        deliveredCount: finalStats.delivered,
+                        note: `Settlement for "${latest.name}": ${finalStats.delivered} delivered, ${finalStats.failed} failed`,
+                    });
+                }
+
                 get().updateCampaign(campaignId, {
                     status: 'Completed',
                     completedAt: new Date().toISOString(),
                     recipients: readRecipients,
-                    stats: {
-                        sent: readRecipients.filter(r => ['Sent', 'Delivered', 'Read'].includes(r.status)).length,
-                        delivered: readRecipients.filter(r => ['Delivered', 'Read'].includes(r.status)).length,
-                        read: readRecipients.filter(r => r.status === 'Read').length,
-                        failed: readRecipients.filter(r => r.status === 'Failed').length,
-                        pending: 0
-                    }
+                    stats: finalStats
                 });
             }, 1500);
         }, 1200);

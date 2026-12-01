@@ -635,8 +635,8 @@ const GoogleScraper = () => {
                 <div className="flex items-center gap-2.5">
                     <Info className="w-4 h-4 text-[#0085F5] shrink-0" />
                     <div>
-                        <span className="font-bold text-[#0085F5]">Simulation Mode:</span>{' '}
-                        <span className="font-medium text-[#182B36]">Operating with verified sample business records and local CRM synchronization.</span>
+                        <span className="font-bold text-[#0085F5]">Google Places API (LF-1..LF-4):</span>{' '}
+                        <span className="font-medium text-[#182B36]">Powered by Google Places data. Bulk CSV export is disabled pending legal sign-off; CRM import logs opt-in consent &amp; deducts Place Search quota from Workspace Wallet.</span>
                     </div>
                 </div>
                 <span className="text-[11px] text-[#486581] font-semibold">

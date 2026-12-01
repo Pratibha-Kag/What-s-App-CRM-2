@@ -10,6 +10,8 @@ import {
     FileText, Megaphone, Zap, Clock, ShieldAlert, Edit
 } from 'lucide-react';
 import useWhatsAppStore from '../store/useWhatsAppStore';
+import useAppStore, { normalizeRoleKey } from '../store/useStore';
+import { resolveScopedCustomerId } from '../lib/crmUtils';
 import WhatsAppConnectModal from '../components/whatsapp/WhatsAppConnectModal';
 import WhatsAppDisconnectModal from '../components/whatsapp/WhatsAppDisconnectModal';
 import WhatsAppStatsBar from '../components/whatsapp/WhatsAppStatsBar';
@@ -20,7 +22,23 @@ import { toast } from '../components/ui/Toast';
 
 const SimpleInbox = () => {
     const {
-        account,
+        role,
+        user,
+        selectedAccount,
+        users = [],
+        leads = [],
+        updateLeadConsent,
+        assignCrmLead,
+    } = useAppStore();
+
+    const normalizedRole = normalizeRoleKey(role);
+    const isSuperAdmin = normalizedRole === 'SUPER_ADMIN';
+    const isAgent = ['AGENT', 'CUSTOMER_SUPPORT', 'SUPPORT'].includes(normalizedRole);
+    const scopedTenantId = resolveScopedCustomerId(role, selectedAccount, 'All', user);
+
+    const {
+        account: defaultAccount,
+        getAccountForCustomer,
         conversations,
         messagesStore,
         selectedConvId,
@@ -41,33 +59,79 @@ const SimpleInbox = () => {
         sendMessage,
         retryMessage,
         simulateCustomerReply,
-        cycleMessageStatus
+        cycleMessageStatus,
+        assignConversation,
+        updateConversationTags,
+        updateConversationNotes,
+        toggleConversationOptOut,
+        toggleAiHandover,
+        openOrCreateConversationForLead,
     } = useWhatsAppStore();
+
+    const account = isSuperAdmin
+        ? defaultAccount
+        : getAccountForCustomer(scopedTenantId);
 
     const [newMessage, setNewMessage] = useState('');
     const [retryingMsgId, setRetryingMsgId] = useState(null);
     const [selectedChannel, setSelectedChannel] = useState('whatsapp'); // 'whatsapp' | 'telegram' (TG-3)
     const [inboxViewMode, setInboxViewMode] = useState('chat'); // 'chat' | 'notes' (WA-5)
-    const [optedOutMap, setOptedOutMap] = useState({ 'conv-107': true });
-    const [internalNotesMap, setInternalNotesMap] = useState({
-        'conv-101': ['Customer requested pricing for 10,000 monthly WhatsApp broadcast tier.', 'Decision maker follow-up call scheduled.'],
-        'conv-102': ['Interested in AI auto-reply feature. Connected Shopify store webhook.'],
-    });
     const [newInternalNote, setNewInternalNote] = useState('');
+    const [showEmojiPicker, setShowEmojiPicker] = useState(false);
+    const [newTagInput, setNewTagInput] = useState('');
     const [searchParams, setSearchParams] = useSearchParams();
     const messagesEndRef = useRef(null);
     const textareaRef = useRef(null);
 
     const tabParam = searchParams.get('tab') || searchParams.get('module') || 'inbox';
-    const activeModule = (
-        tabParam === 'templates' ? 'templates' :
-        tabParam === 'campaigns' ? 'campaigns' :
-        ['automations', 'birthday', 'festival', 'appointments', 'payments', 'rules', 'history'].includes(tabParam) ? 'automations' :
-        'inbox'
+    const activeModule = isAgent
+        ? 'inbox'
+        : (
+            tabParam === 'templates' ? 'templates' :
+            tabParam === 'campaigns' ? 'campaigns' :
+            ['automations', 'birthday', 'festival', 'appointments', 'payments', 'rules', 'history'].includes(tabParam) ? 'automations' :
+            'inbox'
+        );
+
+    // Tenant + Agent scoped conversations
+    const scopedConversations = conversations.filter((conv) => {
+        if (!isSuperAdmin && scopedTenantId !== 'All' && conv.customerId !== scopedTenantId) return false;
+        if (isAgent && conv.assigned_to !== user?.id) return false;
+        return true;
+    });
+
+    // Deep-link ?lead= or ?phone=
+    useEffect(() => {
+        const leadParam = searchParams.get('lead');
+        const phoneParam = searchParams.get('phone');
+        if (!leadParam && !phoneParam) return;
+        const matchedLead = (leads || []).find((l) =>
+            (leadParam && String(l.id) === String(leadParam)) ||
+            (phoneParam && String(l.phone || '').replace(/\D/g, '').slice(-9) === String(phoneParam).replace(/\D/g, '').slice(-9))
+        );
+        if (matchedLead) {
+            openOrCreateConversationForLead(matchedLead);
+        }
+    }, [searchParams, leads, openOrCreateConversationForLead]);
+
+    const selectedConv = scopedConversations.find(c => c.id === selectedConvId) || scopedConversations[0] || null;
+    const messages = selectedConv ? (messagesStore[selectedConv.id] || []) : [];
+
+    const workspaceAgents = (users || []).filter((u) =>
+        normalizeRoleKey(u.role) === 'AGENT' &&
+        u.status === 'Active' &&
+        (isSuperAdmin || u.customerId === scopedTenantId)
     );
 
-    const selectedConv = conversations.find(c => c.id === selectedConvId) || conversations[0];
-    const messages = selectedConv ? (messagesStore[selectedConv.id] || []) : [];
+    const getWindowRemainingLabel = (conv) => {
+        if (!conv?.lastInboundAt) return '24h Window: Active';
+        const elapsedMs = Date.now() - new Date(conv.lastInboundAt).getTime();
+        const remainingMs = 24 * 3600 * 1000 - elapsedMs;
+        if (remainingMs <= 0) return '24h Window Expired (Template Only)';
+        const hrs = Math.floor(remainingMs / (3600 * 1000));
+        const mins = Math.floor((remainingMs % (3600 * 1000)) / 60000);
+        return `24h Window: ${hrs}h ${mins}m`;
+    };
 
     // Scroll to bottom on message change or conversation select
     useEffect(() => {
@@ -117,8 +181,12 @@ const SimpleInbox = () => {
         toast.warning('Simulated failed message sent (Click retry on message to test recovery).');
     };
 
-    // Filter conversations by category tab, status filter, and search text
-    const filteredConvs = conversations.filter(conv => {
+    // Filter conversations by channel, category tab, status filter, and search text
+    const filteredConvs = scopedConversations.filter(conv => {
+        const convChannel = (conv.channel || 'WhatsApp').toLowerCase();
+        if (selectedChannel === 'telegram' && convChannel !== 'telegram') return false;
+        if (selectedChannel === 'whatsapp' && convChannel === 'telegram') return false;
+
         const matchesSearch = 
             (conv.lead_name || '').toLowerCase().includes(searchTerm.toLowerCase()) || 
             (conv.lead_phone || '').includes(searchTerm);
@@ -138,12 +206,12 @@ const SimpleInbox = () => {
     });
 
     // Counts for Category Tabs
-    const unrepliedCount = conversations.filter(c => c.unread_count > 0).length;
+    const unrepliedCount = scopedConversations.filter(c => c.unread_count > 0).length;
     const categoryTabs = [
-        { id: 'All Contacts', count: conversations.length, icon: UserSquare },
-        { id: 'Order Request', count: conversations.filter(c => c.tag?.toLowerCase().includes('order') || c.tag?.toLowerCase().includes('enterprise') || c.tag?.toLowerCase().includes('renewal') || c.tag?.toLowerCase().includes('demo')).length, icon: ShoppingBag },
+        { id: 'All Contacts', count: scopedConversations.length, icon: UserSquare },
+        { id: 'Order Request', count: scopedConversations.filter(c => c.tag?.toLowerCase().includes('order') || c.tag?.toLowerCase().includes('enterprise') || c.tag?.toLowerCase().includes('renewal') || c.tag?.toLowerCase().includes('demo')).length, icon: ShoppingBag },
         { id: 'Unreplied', count: unrepliedCount, icon: MessageSquareX },
-        { id: 'Tickets', count: 2, icon: Ticket },
+        { id: 'Tickets', count: scopedConversations.filter(c => c.tag?.toLowerCase().includes('ticket') || c.tag?.toLowerCase().includes('support') || c.tag?.toLowerCase().includes('urgent')).length, icon: Ticket },
     ];
 
     return (
@@ -164,6 +232,8 @@ const SimpleInbox = () => {
                         <MessageSquare size={13} />
                         <span>Live Inbox &amp; Tracking</span>
                     </button>
+                    {!isAgent && (
+                    <>
                     <button
                         type="button"
                         id="tab-btn-templates"
@@ -203,6 +273,8 @@ const SimpleInbox = () => {
                         <Zap size={13} />
                         <span>Trigger Automations</span>
                     </button>
+                    </>
+                    )}
                 </div>
             </div>
 
@@ -293,7 +365,7 @@ const SimpleInbox = () => {
                         Simulated Cloud API v20.0
                     </span>
 
-                    {account.connected ? (
+                    {!isAgent && (account.connected ? (
                         <button
                             onClick={() => setIsDisconnectModalOpen(true)}
                             className="max-sm:!text-xs text-xs font-bold px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg border border-rose-500/30 text-rose-400 hover:bg-rose-500/10 transition-colors flex items-center gap-1.5 active:scale-95 whitespace-nowrap"
@@ -304,7 +376,7 @@ const SimpleInbox = () => {
                     ) : (
                         <div className="flex items-center gap-1.5">
                             <button
-                                onClick={reconnectAccount}
+                                onClick={() => reconnectAccount(scopedTenantId)}
                                 className="max-sm:!text-xs text-xs font-bold px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition-colors flex items-center gap-1.5 active:scale-95 whitespace-nowrap"
                             >
                                 <RefreshCw size={13} /> Reconnect
@@ -316,7 +388,7 @@ const SimpleInbox = () => {
                                 <Link2 size={13} /> Settings
                             </button>
                         </div>
-                    )}
+                    ))}
                 </div>
             </div>
 
@@ -512,17 +584,35 @@ const SimpleInbox = () => {
                                             <span className="inline-block text-[10px] font-bold bg-[#8B5CF6]/15 text-[#A855F7] px-2 py-0.5 rounded-md border border-[#8B5CF6]/30 truncate max-w-[140px]">
                                                 {selectedConv.tag || 'Lead'}
                                             </span>
-                                            {/* 24-hour Customer Window Countdown Timer Badge */}
+                                            {/* Dynamic 24-hour Customer Window Countdown Timer Badge */}
                                             <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-300 border border-amber-500/25 whitespace-nowrap">
                                                 <Clock size={11} className="text-amber-400" />
-                                                <span>24h Window: 18h 42m</span>
+                                                <span>{getWindowRemainingLabel(selectedConv)}</span>
                                             </div>
                                         </div>
-                                        <p className="text-xs text-slate-400 font-mono flex items-center gap-1.5 truncate">
+                                        <div className="text-xs text-slate-400 font-mono flex items-center gap-2 flex-wrap mt-0.5">
                                             <span className="truncate">{selectedConv.lead_phone}</span>
-                                            <span className="inline">•</span>
-                                            <span className="inline text-emerald-400 font-medium">WhatsApp Online</span>
-                                        </p>
+                                            <span>•</span>
+                                            <span className="text-emerald-400 font-medium">{selectedConv.channel || 'WhatsApp'} Online</span>
+                                            {!isAgent && (
+                                                <select
+                                                    aria-label="Assign conversation to agent"
+                                                    value={selectedConv.assigned_to || ''}
+                                                    onChange={(e) => {
+                                                        const aid = e.target.value;
+                                                        assignConversation(selectedConv.id, aid);
+                                                        if (selectedConv.lead_id) assignCrmLead(selectedConv.lead_id, aid);
+                                                        toast.success('Conversation assigned to agent.');
+                                                    }}
+                                                    className="bg-[#111318] border border-[#2D333B] text-[11px] font-sans font-bold text-slate-200 rounded-lg px-2 py-0.5 outline-none focus:border-[#8B5CF6]"
+                                                >
+                                                    <option value="">Unassigned</option>
+                                                    {workspaceAgents.map((a) => (
+                                                        <option key={a.id} value={a.id}>{a.name}</option>
+                                                    ))}
+                                                </select>
+                                            )}
+                                        </div>
                                     </div>
                                 </div>
 
@@ -543,27 +633,49 @@ const SimpleInbox = () => {
                                         <span className="hidden sm:inline">{inboxViewMode === 'notes' ? 'Chat Thread' : 'Internal Notes'}</span>
                                     </button>
 
-                                    {/* Simulate STOP Opt-Out Toggle */}
+                                    {/* AI Handover / Release to AI Toggle (AI-4) */}
                                     <button
                                         type="button"
                                         onClick={() => {
-                                            const isCurrentlyOpted = Boolean(optedOutMap[selectedConv.id]);
-                                            setOptedOutMap(prev => ({ ...prev, [selectedConv.id]: !isCurrentlyOpted }));
-                                            if (!isCurrentlyOpted) {
-                                                toast.info('Customer sent STOP. Opt-out recorded.');
-                                            } else {
-                                                toast.success('Opt-out status cleared.');
-                                            }
+                                            const nextPaused = !selectedConv.aiPaused;
+                                            toggleAiHandover(selectedConv.id, nextPaused);
+                                            toast.info(nextPaused ? 'Human takeover active — AI auto-reply paused.' : 'Released back to AI Sales Agent.');
+                                        }}
+                                        className={`px-2 sm:px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1 border ${
+                                            selectedConv.aiPaused
+                                                ? 'bg-indigo-500/20 border-indigo-400 text-indigo-200'
+                                                : 'bg-[#111318] border-[#2D333B] text-slate-300 hover:text-white'
+                                        }`}
+                                        title="Pause AI for human agent takeover or release back to AI"
+                                    >
+                                        <Bot size={13} />
+                                        <span className="hidden md:inline">{selectedConv.aiPaused ? 'Human Takeover' : 'AI Active'}</span>
+                                    </button>
+
+                                    {/* Simulate STOP Opt-Out Toggle (Bidirectional Sync) */}
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            const nextOptOut = !selectedConv.optedOut;
+                                            toggleConversationOptOut(selectedConv.id, nextOptOut);
+                                            updateLeadConsent({
+                                                leadId: selectedConv.lead_id,
+                                                phone: selectedConv.lead_phone,
+                                                customerId: selectedConv.customerId,
+                                                consentStatus: nextOptOut ? 'Opted Out' : 'Opted In',
+                                                source: 'Shared Inbox STOP Toggle',
+                                            });
+                                            toast[nextOptOut ? 'info' : 'success'](nextOptOut ? 'Customer sent STOP. Opt-out synced to CRM.' : 'Opt-out cleared and synced to CRM.');
                                         }}
                                         className={`px-2 sm:px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1 active:scale-95 shadow-sm border ${
-                                            optedOutMap[selectedConv.id]
+                                            selectedConv.optedOut
                                                 ? 'bg-rose-500/20 border-rose-500 text-rose-300'
                                                 : 'bg-[#111318] border-[#2D333B] text-slate-400 hover:text-white'
                                         }`}
                                         title="Simulate customer sending STOP opt-out keyword"
                                     >
-                                        <ShieldAlert size={13} className={optedOutMap[selectedConv.id] ? 'text-rose-400' : 'text-slate-400'} />
-                                        <span className="hidden md:inline">{optedOutMap[selectedConv.id] ? 'Opted Out' : 'Simulate STOP'}</span>
+                                        <ShieldAlert size={13} className={selectedConv.optedOut ? 'text-rose-400' : 'text-slate-400'} />
+                                        <span className="hidden md:inline">{selectedConv.optedOut ? 'Opted Out' : 'Simulate STOP'}</span>
                                     </button>
 
                                     <button
@@ -591,7 +703,7 @@ const SimpleInbox = () => {
                             </div>
 
                             {/* Customer Opt-out Banner (WA-5) */}
-                            {optedOutMap[selectedConv.id] && (
+                            {selectedConv.optedOut && (
                                 <div className="bg-rose-500/15 border-b border-rose-500/30 px-4 py-2.5 flex items-center justify-between text-xs text-rose-300">
                                     <div className="flex items-center gap-2">
                                         <ShieldAlert size={15} className="text-rose-400 shrink-0" />
@@ -600,7 +712,14 @@ const SimpleInbox = () => {
                                     <button
                                         type="button"
                                         onClick={() => {
-                                            setOptedOutMap(prev => ({ ...prev, [selectedConv.id]: false }));
+                                            toggleConversationOptOut(selectedConv.id, false);
+                                            updateLeadConsent({
+                                                leadId: selectedConv.lead_id,
+                                                phone: selectedConv.lead_phone,
+                                                customerId: selectedConv.customerId,
+                                                consentStatus: 'Opted In',
+                                                source: 'Shared Inbox Opt-In Restore',
+                                            });
                                             toast.success('Customer opt-out cleared.');
                                         }}
                                         className="underline text-[11px] font-bold text-rose-200 hover:text-white shrink-0 ml-3"
@@ -639,11 +758,11 @@ const SimpleInbox = () => {
 
                                     {/* Existing Notes */}
                                     <div className="flex-1 space-y-2.5 overflow-y-auto">
-                                        {(internalNotesMap[selectedConv.id] || ['Initial contact inquiry received.', 'Contact consented to WhatsApp communications.']).map((note, idx) => (
+                                        {(selectedConv.notes ? selectedConv.notes.split('\n').filter(Boolean) : ['Initial contact inquiry received.']).map((note, idx) => (
                                             <div key={idx} className="bg-[#1C1F26] border border-[#2D333B] p-3.5 rounded-xl text-xs space-y-1">
                                                 <div className="flex items-center justify-between text-[10px] text-slate-500 font-bold uppercase tracking-wider">
                                                     <span>Agent Note #{idx + 1}</span>
-                                                    <span>Logged</span>
+                                                    <span>Persisted</span>
                                                 </div>
                                                 <p className="text-slate-200 leading-relaxed">{note}</p>
                                             </div>
@@ -660,12 +779,10 @@ const SimpleInbox = () => {
                                             className="flex-1 bg-[#1C1F26] border border-[#2D333B] rounded-xl px-4 py-2.5 text-xs text-white outline-none focus:border-amber-400"
                                             onKeyDown={(e) => {
                                                 if (e.key === 'Enter' && newInternalNote.trim()) {
-                                                    setInternalNotesMap(prev => ({
-                                                        ...prev,
-                                                        [selectedConv.id]: [...(prev[selectedConv.id] || []), newInternalNote.trim()]
-                                                    }));
+                                                    const updatedNotes = [selectedConv.notes, newInternalNote.trim()].filter(Boolean).join('\n');
+                                                    updateConversationNotes(selectedConv.id, updatedNotes);
                                                     setNewInternalNote('');
-                                                    toast.success('Internal note added.');
+                                                    toast.success('Internal note saved.');
                                                 }
                                             }}
                                         />
@@ -673,12 +790,10 @@ const SimpleInbox = () => {
                                             type="button"
                                             onClick={() => {
                                                 if (!newInternalNote.trim()) return;
-                                                setInternalNotesMap(prev => ({
-                                                    ...prev,
-                                                    [selectedConv.id]: [...(prev[selectedConv.id] || []), newInternalNote.trim()]
-                                                }));
+                                                const updatedNotes = [selectedConv.notes, newInternalNote.trim()].filter(Boolean).join('\n');
+                                                updateConversationNotes(selectedConv.id, updatedNotes);
                                                 setNewInternalNote('');
-                                                toast.success('Internal note added.');
+                                                toast.success('Internal note saved.');
                                             }}
                                             className="px-4 py-2 bg-amber-500 hover:bg-amber-400 text-slate-900 rounded-xl font-bold text-xs shadow transition-all active:scale-95"
                                         >
@@ -779,14 +894,14 @@ const SimpleInbox = () => {
                                         ref={textareaRef}
                                         rows={1}
                                         placeholder={
-                                            optedOutMap[selectedConv.id]
+                                            selectedConv.optedOut
                                                 ? "Customer has opted out (STOP received). Send approved template to re-engage."
                                                 : account.connected 
-                                                    ? "Type a WhatsApp message (Enter to send, Shift+Enter for new line)..." 
+                                                    ? `Type a ${selectedChannel === 'telegram' ? 'Telegram' : 'WhatsApp'} message (Enter to send, Shift+Enter for new line)...`
                                                     : "WhatsApp disconnected. Reconnect above to send."
                                         }
                                         value={newMessage}
-                                        disabled={!account.connected || Boolean(optedOutMap[selectedConv.id])}
+                                        disabled={!account.connected || Boolean(selectedConv.optedOut)}
                                         onChange={(e) => setNewMessage(e.target.value)}
                                         onKeyDown={handleKeyDown}
                                         className="w-full bg-[#1C1F26] border border-[#2D333B] text-white rounded-xl py-3 pl-4 pr-12 focus:outline-none focus:border-[#8B5CF6] transition-colors text-sm resize-none disabled:opacity-50 disabled:cursor-not-allowed"
@@ -794,7 +909,7 @@ const SimpleInbox = () => {
                                     />
                                     <button 
                                         type="submit"
-                                        disabled={!newMessage.trim() || !account.connected || Boolean(optedOutMap[selectedConv.id])}
+                                        disabled={!newMessage.trim() || !account.connected || Boolean(selectedConv.optedOut)}
                                         className="absolute right-2.5 top-1/2 -translate-y-1/2 p-2 bg-[#8B5CF6] hover:bg-[#7C3AED] text-white rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed shadow-md shadow-[#8B5CF6]/20 active:scale-95"
                                         title="Send message (Enter)"
                                     >
@@ -802,19 +917,59 @@ const SimpleInbox = () => {
                                     </button>
                                 </form>
 
+                                {showEmojiPicker && (
+                                    <div className="mt-2 p-2 rounded-xl bg-[#1C1F26] border border-[#2D333B] flex flex-wrap gap-2">
+                                        {['👋', '✅', '📅', '📄', '🎉', '🙏', '👍', '💬'].map((em) => (
+                                            <button
+                                                key={em}
+                                                type="button"
+                                                onClick={() => {
+                                                    setNewMessage((prev) => `${prev}${em}`);
+                                                    setShowEmojiPicker(false);
+                                                }}
+                                                className="px-2 py-1 rounded hover:bg-[#2D333B] text-base"
+                                            >
+                                                {em}
+                                            </button>
+                                        ))}
+                                    </div>
+                                )}
+
                                 {/* Action Shortcuts Bar */}
                                 <div className="flex flex-wrap items-center justify-between gap-2 mt-2 px-1 text-[11px] font-bold text-slate-400">
-                                    <div className="flex items-center gap-3">
-                                        <button className="flex items-center gap-1 hover:text-white transition-colors"><Smile size={13} /> Emoji</button>
-                                        <button className="flex items-center gap-1 hover:text-white transition-colors"><Paperclip size={13} /> Attach</button>
+                                    <div className="flex items-center gap-3 flex-wrap">
+                                        <button type="button" onClick={() => setShowEmojiPicker((v) => !v)} className="flex items-center gap-1 hover:text-white transition-colors"><Smile size={13} /> Emoji</button>
+                                        <label className="flex items-center gap-1 hover:text-white transition-colors cursor-pointer">
+                                            <Paperclip size={13} /> Attach
+                                            <input
+                                                type="file"
+                                                className="hidden"
+                                                onChange={(e) => {
+                                                    const file = e.target.files?.[0];
+                                                    if (file) {
+                                                        setNewMessage((prev) => `${prev ? prev + ' ' : ''}[Attachment: ${file.name}]`);
+                                                        toast.info(`Attached "${file.name}" (demo)`);
+                                                    }
+                                                }}
+                                            />
+                                        </label>
                                         <button 
                                             type="button"
                                             onClick={() => setNewMessage('Hello! Here is the updated information you requested.')}
-                                            disabled={Boolean(optedOutMap[selectedConv.id])}
+                                            disabled={Boolean(selectedConv.optedOut)}
                                             className="flex items-center gap-1 hover:text-white transition-colors text-[#8B5CF6] disabled:opacity-50"
                                         >
                                             Quick Reply
                                         </button>
+                                        {selectedChannel === 'telegram' && (
+                                            <button
+                                                type="button"
+                                                onClick={() => setNewMessage('/pricing [Inline Buttons: View Plans | Book Demo]')}
+                                                className="flex items-center gap-1 text-sky-400 hover:text-sky-300"
+                                            >
+                                                /bot-buttons
+                                            </button>
+                                        )}
                                     </div>
                                     <span className="text-[10px] text-slate-500 font-mono">
                                         Press Enter ↵ to Send

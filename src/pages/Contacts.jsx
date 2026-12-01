@@ -21,7 +21,8 @@ import {
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import useAppStore, { getRolePath, normalizeRoleKey } from '../store/useStore';
-import { exportRowsToCsv, resolveScopedCustomerId } from '../lib/crmUtils';
+import useWhatsAppStore from '../store/useWhatsAppStore';
+import { exportRowsToCsv, phonesMatch, resolveScopedCustomerId } from '../lib/crmUtils';
 import { toast } from '../components/ui/Toast';
 
 const CHANNEL_BADGES = {
@@ -35,10 +36,13 @@ const CHANNEL_BADGES = {
 
 const Contacts = () => {
     const navigate = useNavigate();
-    const { role, selectedAccount, contacts, customers } = useAppStore();
+    const { role, user, selectedAccount, contacts, leads, customers } = useAppStore();
+    const { openOrCreateConversationForLead } = useWhatsAppStore();
 
-    const isSuperAdmin = normalizeRoleKey(role) === 'SUPER_ADMIN';
-    const isCustomerAdmin = ['ADMIN', 'CUSTOMER_ADMIN'].includes(normalizeRoleKey(role));
+    const normalizedRole = normalizeRoleKey(role);
+    const isSuperAdmin = normalizedRole === 'SUPER_ADMIN';
+    const isCustomerAdmin = ['ADMIN', 'CUSTOMER_ADMIN'].includes(normalizedRole);
+    const isAgent = ['AGENT', 'CUSTOMER_SUPPORT', 'SUPPORT'].includes(normalizedRole);
 
     const [searchQuery, setSearchQuery] = useState('');
     const [showFilters, setShowFilters] = useState(false);
@@ -60,12 +64,25 @@ const Contacts = () => {
     const [selectedContact, setSelectedContact] = useState(null);
     const [activeTab, setActiveTab] = useState('Profile');
 
-    const scopedCustomerId = resolveScopedCustomerId(role, selectedAccount, customerFilter);
+    const scopedCustomerId = resolveScopedCustomerId(role, selectedAccount, customerFilter, user);
 
     const scopedBaseContacts = useMemo(() => {
-        if (scopedCustomerId === 'All') return contacts;
-        return contacts.filter((c) => c.customerId === scopedCustomerId);
-    }, [contacts, scopedCustomerId]);
+        if (scopedCustomerId === '__unassigned__') return [];
+        const byTenant = scopedCustomerId === 'All'
+            ? contacts
+            : contacts.filter((c) => c.customerId === scopedCustomerId);
+
+        if (!isAgent) return byTenant;
+
+        // Agents only view contacts assigned directly to them (or matching one of their assigned leads in this tenant)
+        const myAssignedLeads = (leads || []).filter(
+            (l) => l.customerId === scopedCustomerId && l.assigned_to === user?.id
+        );
+        return byTenant.filter((c) => {
+            if (c.assigned_to && c.assigned_to === user?.id) return true;
+            return myAssignedLeads.some((l) => phonesMatch(l.phone, c.phone));
+        });
+    }, [contacts, leads, scopedCustomerId, isAgent, user?.id]);
 
     const channelOptions = useMemo(
         () => ['All', ...new Set(scopedBaseContacts.map((c) => c.channel).filter(Boolean))],
@@ -138,19 +155,23 @@ const Contacts = () => {
                     <div className="min-w-0">
                         <h1 className="text-[24px] sm:text-[30px] font-extrabold text-[#182B36] tracking-tight">Contacts</h1>
                         <p className="text-xs sm:text-[13px] font-semibold text-[#486581] mt-0.5">
-                            {isCustomerAdmin && selectedAccount?.companyName
+                            {isAgent
+                                ? `${selectedAccount?.companyName || 'Workspace'} — My Assigned Contacts (Read-Only)`
+                                : isCustomerAdmin && selectedAccount?.companyName
                                 ? `${selectedAccount.companyName} customer contact directory`
                                 : 'Unified multi-channel CRM contact directory'}
                         </p>
                     </div>
-                    <button
-                        type="button"
-                        onClick={handleExportContacts}
-                        className="glass-btn-secondary px-4 sm:px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider inline-flex items-center justify-center gap-2 w-full sm:w-auto shrink-0 shadow-sm"
-                    >
-                        <Download size={15} />
-                        <span>Export Contact</span>
-                    </button>
+                    {!isAgent && (
+                        <button
+                            type="button"
+                            onClick={handleExportContacts}
+                            className="glass-btn-secondary px-4 sm:px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider inline-flex items-center justify-center gap-2 w-full sm:w-auto shrink-0 shadow-sm"
+                        >
+                            <Download size={15} />
+                            <span>Export Contact</span>
+                        </button>
+                    )}
                 </div>
 
                 {/* Toolbar */}
@@ -658,6 +679,14 @@ const Contacts = () => {
                             <button
                                 type="button"
                                 onClick={() => {
+                                    openOrCreateConversationForLead({
+                                        name: selectedContact.name,
+                                        phone: selectedContact.phone,
+                                        customerId: selectedContact.customerId,
+                                        assigned_to: selectedContact.assigned_to,
+                                        source: selectedContact.channel,
+                                        consentStatus: selectedContact.consentStatus,
+                                    });
                                     setSelectedContact(null);
                                     navigate(roleInboxPath);
                                 }}

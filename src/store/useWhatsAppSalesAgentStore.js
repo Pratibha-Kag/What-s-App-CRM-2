@@ -6,10 +6,33 @@ import {
     initialSalesAgentActivities,
     generateSimulatedAIResponse 
 } from '../mock/whatsapp/mockWhatsAppSalesAgent';
+import useAppStore from './useStore';
 
-const CONFIG_STORAGE_KEY = 'whatsapp_crm_sales_agent_dev1_v1';
+const CONFIG_STORAGE_KEY = 'whatsapp_crm_sales_agent_dev1_v2';
+const PROVIDERS_STORAGE_KEY = 'whatsapp_crm_sales_agent_providers_v2';
 const ACTIVITY_STORAGE_KEY = 'whatsapp_crm_sales_agent_activity_dev1_v1';
 const CHAT_STORAGE_KEY = 'whatsapp_crm_sales_agent_chat_dev1_v1';
+
+const loadPersistedProviders = () => {
+    try {
+        const item = localStorage.getItem(PROVIDERS_STORAGE_KEY);
+        if (item) {
+            const parsed = JSON.parse(item);
+            if (parsed && typeof parsed === 'object') return parsed;
+        }
+    } catch (err) {
+        console.warn('[SalesAgentStore] Failed to load providers:', err);
+    }
+    return initialSalesAgentProviders;
+};
+
+const persistProviders = (providers) => {
+    try {
+        localStorage.setItem(PROVIDERS_STORAGE_KEY, JSON.stringify(providers));
+    } catch (err) {
+        console.warn('[SalesAgentStore] Failed to persist providers:', err);
+    }
+};
 
 const loadPersistedConfig = () => {
     try {
@@ -78,7 +101,7 @@ let pendingResponseTimeout = null;
 
 const useWhatsAppSalesAgentStore = create((set, get) => ({
     config: loadPersistedConfig(),
-    providers: initialSalesAgentProviders,
+    providers: loadPersistedProviders(),
     chatMessages: loadPersistedChat(),
     activityHistory: loadPersistedActivities(),
 
@@ -162,7 +185,36 @@ const useWhatsAppSalesAgentStore = create((set, get) => ({
                 selectedModel: modelId
             }
         };
+        persistProviders(updated);
         set({ providers: updated });
+    },
+
+    addKnowledgeItem: (item) => {
+        const current = get().config;
+        const nextItem = {
+            id: `kb-${Date.now()}`,
+            type: item.type || 'FAQ',
+            title: String(item.title || 'Untitled Source').trim(),
+            content: String(item.content || '').trim(),
+            updatedAt: new Date().toISOString().split('T')[0],
+        };
+        const updated = {
+            ...current,
+            knowledgeBase: [nextItem, ...(current.knowledgeBase || [])],
+        };
+        persistConfig(updated);
+        set({ config: updated });
+        return nextItem;
+    },
+
+    removeKnowledgeItem: (kbId) => {
+        const current = get().config;
+        const updated = {
+            ...current,
+            knowledgeBase: (current.knowledgeBase || []).filter((k) => k.id !== kbId),
+        };
+        persistConfig(updated);
+        set({ config: updated });
     },
 
     updateConfig: (partial) => {
@@ -259,12 +311,58 @@ const useWhatsAppSalesAgentStore = create((set, get) => ({
 
         pendingResponseTimeout = setTimeout(() => {
             pendingResponseTimeout = null;
-            const replyText = generateSimulatedAIResponse(clean, config, provider);
+            const appState = useAppStore.getState();
+            const tenantId = appState.selectedAccount?.id && appState.selectedAccount.id !== 'platform'
+                ? appState.selectedAccount.id
+                : 'cust-001';
+
+            // Failover handling if primary outage simulation is toggled on
+            let activeProvider = provider;
+            let failoverUsed = false;
+            if (config.simulateOutage && config.autoFallbackEnabled) {
+                const fallbackId = config.selectedProvider === 'chatgpt' ? 'kimi' : 'chatgpt';
+                activeProvider = get().providers[fallbackId] || provider;
+                failoverUsed = true;
+            }
+
+            // Tool simulation against live tenant CRM leads & KB
+            const tenantLeads = (appState.leads || []).filter((l) => l.customerId === tenantId);
+            const kbHit = (config.knowledgeBase || []).find((k) =>
+                clean.toLowerCase().split(/\s+/).some((word) => word.length > 3 && `${k.title} ${k.content}`.toLowerCase().includes(word))
+            );
+            const lowerQ = clean.toLowerCase();
+            const matchedTool = lowerQ.includes('appointment') || lowerQ.includes('slot') || lowerQ.includes('meeting')
+                ? `CRM Tool: check_appointments(${tenantId}) -> ${tenantLeads.length} workspace leads active`
+                : (lowerQ.includes('invoice') || lowerQ.includes('payment') || lowerQ.includes('fee'))
+                ? `CRM Tool: check_invoices(${tenantId}) -> Payment reminder flow synced`
+                : lowerQ.includes('human') || lowerQ.includes('agent') || lowerQ.includes('support')
+                ? 'CRM Tool: escalate_to_human_agent -> Handover queued in Shared Inbox'
+                : null;
+
+            let replyText = generateSimulatedAIResponse(clean, config, activeProvider);
+            if (kbHit) {
+                replyText = `${kbHit.content} (Source: Knowledge Base "${kbHit.title}")`;
+            }
+            if (matchedTool && (lowerQ.includes('human') || lowerQ.includes('agent'))) {
+                replyText = 'I have flagged your request for immediate human agent takeover. A workspace specialist will continue right here in the Shared Inbox.';
+            }
+
+            // Deduct simulated AI chat token usage from workspace wallet if balance permits
+            if (tenantId) {
+                appState.simulateMessageDeduction({
+                    customerId: tenantId,
+                    category: 'AI_Chat',
+                    quantity: 1,
+                    note: `AI Sales Agent reply via ${activeProvider.selectedModel}`,
+                });
+            }
+
             const aiMsg = {
                 id: `msg-ai-${Date.now()}`,
                 sender: 'ai',
                 senderName: `${config.agentDisplayName || 'AI Assistant'}`,
-                provider: `${provider.name} · ${provider.selectedModel}`,
+                provider: `${activeProvider.name} · ${activeProvider.selectedModel}${failoverUsed ? ' (Failover)' : ''}`,
+                toolTrace: matchedTool || (kbHit ? `RAG Knowledge Hit: ${kbHit.type} · ${kbHit.title}` : null),
                 text: replyText,
                 timestamp: new Date().toISOString()
             };
@@ -276,9 +374,9 @@ const useWhatsAppSalesAgentStore = create((set, get) => ({
             // Log activity
             get().logActivity({
                 conversationName: `Demo Lead Inquiry ("${clean.slice(0, 30)}...")`,
-                provider: provider.name,
-                activityType: 'Simulated Reply',
-                details: `Dispatched AI response using model ${provider.selectedModel} (${config.responseTone}).`,
+                provider: activeProvider.name,
+                activityType: matchedTool ? 'Tool & CRM Reply' : 'Simulated Reply',
+                details: `${failoverUsed ? '[Auto-Failover] ' : ''}Dispatched AI response using ${activeProvider.selectedModel}.${matchedTool ? ` Tool executed: ${matchedTool}.` : ''}`,
                 status: 'Success'
             });
         }, 750);

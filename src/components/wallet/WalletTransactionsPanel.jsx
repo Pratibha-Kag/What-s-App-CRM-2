@@ -156,6 +156,8 @@ const WalletTransactionsPanel = ({
                         <option value="All">All Types</option>
                         <option value="Recharge">Recharge</option>
                         <option value="Deduction">Deduction</option>
+                        <option value="Hold">Campaign Hold</option>
+                        <option value="Release">Hold Release / Refund</option>
                         <option value="Credit">Manual Credit</option>
                         <option value="Debit">Manual Debit</option>
                     </select>
@@ -171,6 +173,8 @@ const WalletTransactionsPanel = ({
                     >
                         <option value="All">All Status</option>
                         <option value="Success">Success</option>
+                        <option value="Held">Held</option>
+                        <option value="Released">Released</option>
                         <option value="Failed">Failed</option>
                     </select>
 
@@ -188,6 +192,8 @@ const WalletTransactionsPanel = ({
                         <option value="Utility">Utility</option>
                         <option value="Authentication">Authentication</option>
                         <option value="Service">Service</option>
+                        <option value="AI_Chat">AI Chat</option>
+                        <option value="LeadFinder_Search">Lead Finder</option>
                     </select>
 
                     <div className="sm:col-span-2 lg:col-span-2 flex flex-col min-[380px]:flex-row items-stretch min-[380px]:items-center gap-2 min-w-0">

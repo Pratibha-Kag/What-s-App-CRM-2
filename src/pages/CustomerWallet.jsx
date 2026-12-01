@@ -54,6 +54,7 @@ const CustomerWallet = () => {
         messagePricing,
         rechargeCustomerWallet,
         simulateMessageDeduction,
+        updateWalletAutomationSettings,
     } = useAppStore();
 
     const roleKey = normalizeRoleKey(role);
@@ -621,6 +622,77 @@ const CustomerWallet = () => {
                             <span>Apply Simulated Usage Deduction</span>
                         </button>
                     </form>
+                </div>
+            </div>
+
+            {/* Auto-Recharge Mandate & Monthly Spend Cap (WL-6) */}
+            <div className="glass-panel p-5 sm:p-6 space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h2 className="text-[16px] font-extrabold text-[#182B36]">
+                            Auto-Recharge Mandate &amp; Monthly Spend Cap (WL-6)
+                        </h2>
+                        <p className="text-xs font-medium text-[#486581]">
+                            Automatically replenish wallet credits below threshold and enforce monthly budget ceilings. Held Campaign Reserve: {formatCurrency(customer.reservedBalance || 0)}.
+                        </p>
+                    </div>
+                    <label className="inline-flex items-center gap-2 cursor-pointer text-xs font-bold text-[#182B36] glass-pill px-3.5 py-2 rounded-xl">
+                        <input
+                            type="checkbox"
+                            checked={Boolean(customer.autoRechargeEnabled)}
+                            onChange={(e) => {
+                                updateWalletAutomationSettings({
+                                    customerId: customer.id,
+                                    autoRechargeEnabled: e.target.checked,
+                                });
+                                toast.success(`Auto-Recharge ${e.target.checked ? 'enabled' : 'disabled'} for ${customer.companyName}.`);
+                            }}
+                            className="accent-[#0085F5]"
+                        />
+                        <span>Auto-Recharge Mandate Active</span>
+                    </label>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label htmlFor="wl-threshold" className="text-[10px] font-bold uppercase tracking-wider text-[#486581] block mb-1">
+                            Trigger Threshold ({mockWalletConfig.currencyCode})
+                        </label>
+                        <input
+                            id="wl-threshold"
+                            type="number"
+                            min="10"
+                            value={customer.autoRechargeThreshold ?? 100}
+                            onChange={(e) => updateWalletAutomationSettings({ customerId: customer.id, autoRechargeThreshold: Number(e.target.value) })}
+                            className="w-full glass-input rounded-xl px-3 py-2 text-xs font-bold text-[#182B36]"
+                        />
+                    </div>
+                    <div>
+                        <label htmlFor="wl-topup-amt" className="text-[10px] font-bold uppercase tracking-wider text-[#486581] block mb-1">
+                            Auto Top-Up Amount ({mockWalletConfig.currencyCode})
+                        </label>
+                        <input
+                            id="wl-topup-amt"
+                            type="number"
+                            min="10"
+                            value={customer.autoRechargeAmount ?? 250}
+                            onChange={(e) => updateWalletAutomationSettings({ customerId: customer.id, autoRechargeAmount: Number(e.target.value) })}
+                            className="w-full glass-input rounded-xl px-3 py-2 text-xs font-bold text-[#182B36]"
+                        />
+                    </div>
+                    <div>
+                        <label htmlFor="wl-spend-cap" className="text-[10px] font-bold uppercase tracking-wider text-[#486581] block mb-1">
+                            Monthly Spend Cap ({mockWalletConfig.currencyCode})
+                        </label>
+                        <input
+                            id="wl-spend-cap"
+                            type="number"
+                            min="50"
+                            value={customer.monthlySpendCap ?? 2000}
+                            onChange={(e) => updateWalletAutomationSettings({ customerId: customer.id, monthlySpendCap: Number(e.target.value) })}
+                            className="w-full glass-input rounded-xl px-3 py-2 text-xs font-bold text-[#182B36]"
+                        />
+                    </div>
                 </div>
             </div>
 

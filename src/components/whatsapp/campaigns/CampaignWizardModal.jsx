@@ -10,6 +10,8 @@ import useWhatsAppTemplateStore from '../../../store/useWhatsAppTemplateStore';
 import WhatsAppTemplateSelector from '../templates/WhatsAppTemplateSelector';
 import WhatsAppTemplatePreview from '../templates/WhatsAppTemplatePreview';
 import CsvCustomerImporter from './CsvCustomerImporter';
+import useAppStore from '../../../store/useStore';
+import { toast } from '../../ui/Toast';
 
 const TIMEZONE_OPTIONS = [
     'GMT+5:30 (IST - India)',
@@ -31,6 +33,7 @@ const CampaignWizardModal = () => {
 
     const { audiences, groups } = useWhatsAppAudienceStore();
     const { templates } = useWhatsAppTemplateStore();
+    const { messagePricing } = useAppStore();
 
     // Wizard Step: 1 = Details, 2 = Audience, 3 = Template & Mapping, 4 = Schedule, 5 = Review
     const [currentStep, setCurrentStep] = useState(1);
@@ -1002,18 +1005,18 @@ const CampaignWizardModal = () => {
                                         </div>
                                     </div>
 
-                                    {/* Broadcast Cost Estimation Banner (WA-4) */}
+                                    {/* Broadcast Cost Estimation Banner (WL-4 Centralized Pricing) */}
                                     <div className="bg-[#1C1F26] p-4 rounded-xl border border-sky-500/30 text-xs space-y-2">
                                         <div className="flex items-center justify-between">
                                             <span className="font-bold text-sky-300 flex items-center gap-1.5">
                                                 <DollarSign className="w-4 h-4 text-sky-400" /> Estimated Broadcast Cost
                                             </span>
                                             <span className="font-mono text-sm font-black text-white">
-                                                ${(selectedRecipients.length * (activeTemplate?.category === 'Utility' ? 0.005 : 0.008)).toFixed(2)} USD
+                                                ${(selectedRecipients.length * (Number(messagePricing?.[activeTemplate?.category || 'Marketing']?.unitPrice) || 0.045)).toFixed(2)} USD
                                             </span>
                                         </div>
                                         <p className="text-[11px] text-slate-400">
-                                            Calculation: {selectedRecipients.length} recipients &times; {activeTemplate?.category === 'Utility' ? '$0.005' : '$0.008'} per message ({activeTemplate?.category || 'Marketing'}). Deducted from Customer Wallet on dispatch.
+                                            Calculation: {selectedRecipients.length} recipients &times; ${(Number(messagePricing?.[activeTemplate?.category || 'Marketing']?.unitPrice) || 0.045).toFixed(3)} per message ({activeTemplate?.category || 'Marketing'}). Held from Customer Wallet on launch &amp; settled on delivery.
                                         </p>
                                     </div>
 

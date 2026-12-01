@@ -1,9 +1,17 @@
 import React, { useState } from 'react';
 import { Facebook, MessageCircle, Instagram, Link2, Send, QrCode, Sliders, ShieldCheck, Copy, Check, ExternalLink, X, RefreshCw } from 'lucide-react';
+import { QRCodeSVG } from 'qrcode.react';
+import useWhatsAppStore from '../store/useWhatsAppStore';
+import useAppStore from '../store/useStore';
+import { resolveScopedCustomerId } from '../lib/crmUtils';
 import { toast } from '../components/ui/Toast';
 
 const Integrations = () => {
-    const [waConnected, setWaConnected] = useState(false);
+    const { role, user, selectedAccount } = useAppStore();
+    const { getAccountForCustomer, connectAccount, disconnectAccount } = useWhatsAppStore();
+    const scopedTenantId = resolveScopedCustomerId(role, selectedAccount, 'cust-001', user);
+    const waAccount = getAccountForCustomer(scopedTenantId);
+    const waConnected = Boolean(waAccount?.connected);
 
     // Telegram Bot State (F5: TG-1 to TG-4)
     const [tgConnected, setTgConnected] = useState(true);
@@ -70,7 +78,10 @@ const Integrations = () => {
                                 <span className="text-[13px] font-bold text-slate-200">+1 (555) 019-2834</span>
                             </div>
                             <button
-                                onClick={() => setWaConnected(false)}
+                                onClick={() => {
+                                    disconnectAccount(scopedTenantId);
+                                    toast.info('WhatsApp Business Account disconnected.');
+                                }}
                                 className="h-11 w-full bg-transparent text-white rounded-xl text-[11px] font-bold uppercase tracking-widest hover:bg-[#2D333B] transition-colors border border-[#2D333B] flex items-center justify-center gap-2"
                             >
                                 <Link2 size={14} />
@@ -80,13 +91,17 @@ const Integrations = () => {
                     ) : (
                         <button 
                             onClick={() => {
-                                setWaConnected(true);
-                                toast.success('WhatsApp Business Account connected.');
+                                connectAccount({
+                                    businessName: selectedAccount?.companyName || 'WhatsApp Business Cloud',
+                                    phone: selectedAccount?.whatsappNumber || '+1 (555) 210-8840',
+                                    channelType: 'WhatsApp Cloud API (Embedded Signup)',
+                                }, scopedTenantId);
+                                toast.success('WhatsApp Business Account connected via Embedded Signup.');
                             }}
                             className="h-11 w-full bg-[#0085F5] text-white rounded-xl text-[11px] font-bold uppercase tracking-widest hover:bg-[#0070D0] transition-colors flex items-center justify-center gap-2 mt-auto shadow-sm"
                         >
                             <Link2 size={14} />
-                            Connect WhatsApp
+                            Connect via Embedded Signup
                         </button>
                     )}
                 </div>
@@ -242,12 +257,10 @@ const Integrations = () => {
                         </div>
                         <p className="text-xs text-slate-400">Scan QR to initiate Telegram chat and map to contact.</p>
                         
-                        <div className="bg-white p-4 rounded-2xl flex items-center justify-center shadow-inner">
-                            <div className="w-48 h-48 border-4 border-dashed border-[#229ED9] rounded-xl flex flex-col items-center justify-center text-[#182B36] p-2 text-center">
-                                <Send size={36} className="text-[#229ED9] mb-2" />
-                                <span className="font-bold text-xs">{tgBotUsername}</span>
-                                <span className="text-[10px] text-slate-500 mt-1">Scan with Telegram Camera</span>
-                            </div>
+                        <div className="bg-white p-4 rounded-2xl flex flex-col items-center justify-center shadow-inner gap-2">
+                            <QRCodeSVG value={optInLink} size={172} level="M" includeMargin={false} />
+                            <span className="font-bold text-xs text-[#182B36]">{tgBotUsername}</span>
+                            <span className="text-[10px] text-slate-500">Scan with Telegram Camera</span>
                         </div>
 
                         <div className="text-center">

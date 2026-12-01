@@ -5,7 +5,7 @@ import { DEFAULT_BRANDING, getContrastTextColor, isValidHexColor } from '../../l
 import {
     LayoutDashboard, MessageSquare, LogOut,
     ChevronLeft, ChevronRight, Link2, Bot,
-    UserSquare, MessageCircle, Megaphone, Settings, X, Building2, Users as UsersIcon, Wallet, Target, Globe, Layers, Compass, Award
+    UserSquare, MessageCircle, Megaphone, Settings, X, Building2, Users as UsersIcon, Wallet, Target, Globe, Layers, Compass, Award, BarChart3
 } from 'lucide-react';
 
 const Sidebar = () => {
@@ -70,6 +70,12 @@ const Sidebar = () => {
             roles: ['SUPER_ADMIN', 'ADMIN', 'CUSTOMER_ADMIN']
         },
         {
+            path: '/comments',
+            label: 'Social Comments',
+            icon: MessageCircle,
+            roles: ['SUPER_ADMIN', 'ADMIN', 'CUSTOMER_ADMIN']
+        },
+        {
             path: '/external-integrations',
             label: 'External Software',
             icon: Layers,
@@ -106,6 +112,12 @@ const Sidebar = () => {
             roles: ['ADMIN', 'CUSTOMER_ADMIN']
         },
         {
+            path: '/reports',
+            label: 'Reports',
+            icon: BarChart3,
+            roles: ['SUPER_ADMIN', 'ADMIN', 'CUSTOMER_ADMIN', 'AGENT', 'CUSTOMER_SUPPORT', 'SUPPORT']
+        },
+        {
             path: '/users',
             label: 'Users',
             icon: UsersIcon,
@@ -115,7 +127,7 @@ const Sidebar = () => {
             path: '/settings',
             label: 'Settings',
             icon: Settings,
-            roles: ['SUPER_ADMIN']
+            roles: ['SUPER_ADMIN', 'ADMIN', 'CUSTOMER_ADMIN', 'AGENT', 'CUSTOMER_SUPPORT', 'SUPPORT']
         }
     ];
 

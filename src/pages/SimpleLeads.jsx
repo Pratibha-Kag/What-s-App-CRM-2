@@ -18,10 +18,13 @@ import {
     Bot,
     Calendar,
     ChevronDown,
+    MessageSquare,
+    UserCheck,
 } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { FaWhatsapp, FaFacebook, FaGoogle } from 'react-icons/fa';
-import { mockUsers } from '../mock/mockData';
-import useAppStore, { normalizeRoleKey } from '../store/useStore';
+import useAppStore, { getRolePath, normalizeRoleKey } from '../store/useStore';
+import useWhatsAppStore from '../store/useWhatsAppStore';
 import { exportRowsToCsv, resolveScopedCustomerId } from '../lib/crmUtils';
 import { toast } from '../components/ui/Toast';
 import DuplicateReviewModal from '../components/crm/DuplicateReviewModal';
@@ -33,7 +36,6 @@ const LEAD_SOURCE_OPTIONS = [
     'Meta Ads',
     'Google Ads',
     'Google Sheets',
-    /* 'Website', */
     'Facebook',
     'AI_CHAT',
     'Manual',
@@ -105,6 +107,7 @@ const AdvancedLeadModal = ({
         country: lead?.country || lead?.interested_country || '',
         companyName: lead?.companyName || lead?.organization || '',
         consentStatus: lead?.consentStatus || 'Opted In',
+        next_followup_date: lead?.next_followup_date ? String(lead.next_followup_date).slice(0, 10) : '',
         source: lead?.source || 'WhatsApp',
         customerId: lead?.customerId || defaultCustomerId,
     });
@@ -309,6 +312,19 @@ const AdvancedLeadModal = ({
                                         <option value="Opted Out">Opted Out (STOP Received / Do Not Contact)</option>
                                     </select>
                                 </div>
+                                <div>
+                                    <label htmlFor="lead-followup" className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5 ml-1">
+                                        Next Follow-Up Date
+                                    </label>
+                                    <input
+                                        id="lead-followup"
+                                        type="date"
+                                        name="next_followup_date"
+                                        value={formData.next_followup_date}
+                                        onChange={handleChange}
+                                        className="w-full px-4 py-2.5 bg-[#111318] border border-[#2D333B] rounded-xl text-sm font-medium text-white focus:outline-none focus:border-emerald-500 transition-all"
+                                    />
+                                </div>
                             </div>
                         </form>
                     </div>
@@ -336,17 +352,20 @@ const AdvancedLeadModal = ({
 };
 
 const SimpleLeads = () => {
+    const navigate = useNavigate();
     const {
         role,
         user,
         selectedAccount,
         customers,
+        users = [],
         leads,
         addCrmLead,
         updateCrmLead,
         assignCrmLead,
         mergeDuplicateLead,
     } = useAppStore();
+    const { openOrCreateConversationForLead } = useWhatsAppStore();
 
     const normalizedRole = normalizeRoleKey(role);
     const isSuperAdmin = normalizedRole === 'SUPER_ADMIN';
@@ -366,23 +385,31 @@ const SimpleLeads = () => {
     const [editingLead, setEditingLead] = useState(null);
     const [duplicateReview, setDuplicateReview] = useState(null); // { match, incomingLead }
 
-    const counselors = mockUsers.filter((u) =>
-        ['AGENT', 'Agent'].includes(u.role)
-    );
+    const workspaceAgents = useMemo(() => {
+        return (users || []).filter((u) => {
+            if (normalizeRoleKey(u.role) !== 'AGENT' || u.status !== 'Active') return false;
+            if (isSuperAdmin) {
+                if (filterCustomer && filterCustomer !== 'All') return u.customerId === filterCustomer;
+                return true;
+            }
+            return u.customerId === defaultCustomerId;
+        });
+    }, [users, isSuperAdmin, filterCustomer, defaultCustomerId]);
 
-    const activeCustomerScope = resolveScopedCustomerId(role, selectedAccount, filterCustomer);
+    const activeCustomerScope = resolveScopedCustomerId(role, selectedAccount, filterCustomer, user);
 
     const filteredLeads = useMemo(() => {
+        if (activeCustomerScope === '__unassigned__') return [];
         return leads.filter((l) => {
             if (activeCustomerScope !== 'All' && l.customerId !== activeCustomerScope) return false;
 
             // Tenant Isolation & Agent Access Restrictions
             if (isAgent) {
-                const currentAgentId = user?.id || 'usr-007';
-                const currentAgentName = (user?.name || 'Michael Chang').toLowerCase();
+                const currentAgentId = user?.id || '';
+                const currentAgentName = (user?.name || '').toLowerCase();
                 const isAssignedToAgent = 
                     l.assigned_to === currentAgentId || 
-                    (l.assigned_name && l.assigned_name.toLowerCase() === currentAgentName);
+                    (currentAgentName && l.assigned_name && l.assigned_name.toLowerCase() === currentAgentName);
                 const isUnassigned = !l.assigned_to || l.assigned_to === '' || l.assigned_name === 'System Handled';
 
                 if (filterAssigned === 'mine') {
@@ -419,9 +446,20 @@ const SimpleLeads = () => {
         toast.success(`Lead stage updated to ${newStage}`);
     };
 
-    const handleAssignmentChange = (id, counselorId) => {
-        assignCrmLead(id, counselorId);
+    const handleAssignmentChange = (id, agentId) => {
+        assignCrmLead(id, agentId);
         toast.success('Lead assigned successfully!');
+    };
+
+    const handleClaimLead = (lead) => {
+        if (!user?.id) return;
+        assignCrmLead(lead.id, user.id);
+        toast.success(`Claimed "${lead.name}" into your assigned leads.`);
+    };
+
+    const handleOpenLeadChat = (lead) => {
+        openOrCreateConversationForLead(lead);
+        navigate(`/${getRolePath(role)}/inbox?lead=${lead.id}&phone=${encodeURIComponent(lead.phone || '')}`);
     };
 
     const handleSaveProfile = (formData) => {
@@ -566,8 +604,8 @@ const SimpleLeads = () => {
                                 customerId: defaultCustomerId,
                                 ...(isAgent
                                     ? {
-                                          assigned_to: user?.id || 'usr-007',
-                                          assigned_name: user?.name || 'Michael Chang',
+                                          assigned_to: user?.id || '',
+                                          assigned_name: user?.name || 'Agent',
                                       }
                                     : {}),
                             })
@@ -576,13 +614,15 @@ const SimpleLeads = () => {
                     >
                         <UserPlus size={16} /> Add Lead
                     </button>
-                    <button
-                        type="button"
-                        onClick={exportToCSV}
-                        className="h-10 sm:h-11 px-3 sm:px-5 bg-[#1C1F26] border border-[#2D333B] hover:border-[#8B5CF6] text-white rounded-xl text-xs font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2"
-                    >
-                        <Download size={16} /> Export Intel
-                    </button>
+                    {!isAgent && (
+                        <button
+                            type="button"
+                            onClick={exportToCSV}
+                            className="h-10 sm:h-11 px-3 sm:px-5 bg-[#1C1F26] border border-[#2D333B] hover:border-[#8B5CF6] text-white rounded-xl text-xs font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2"
+                        >
+                            <Download size={16} /> Export Intel
+                        </button>
+                    )}
                 </div>
             </div>
 
@@ -662,7 +702,7 @@ const SimpleLeads = () => {
                             ) : (
                                 <>
                                     <option value="">All Agents</option>
-                                    {counselors.map((c) => (
+                                    {workspaceAgents.map((c) => (
                                         <option key={c.id} value={c.id}>
                                             {c.name}
                                         </option>
@@ -804,7 +844,7 @@ const SimpleLeads = () => {
                                                     className="appearance-none w-full text-xs font-bold text-white bg-[#111318] border border-[#2D333B] hover:border-[#8B5CF6] rounded-lg py-2 pl-3 pr-8 outline-none cursor-pointer truncate"
                                                 >
                                                     <option value="">System Handled</option>
-                                                    {counselors.map((c) => (
+                                                    {workspaceAgents.map((c) => (
                                                         <option key={c.id} value={c.id}>
                                                             {c.name}
                                                         </option>
@@ -821,15 +861,38 @@ const SimpleLeads = () => {
                                     </td>
 
                                     <td className="py-3 px-3.5 sm:py-4 sm:px-5 text-right">
-                                        <button
-                                            type="button"
-                                            onClick={() => setEditingLead(lead)}
-                                            aria-label={`Edit ${lead.name}`}
-                                            className="h-9 w-9 inline-flex items-center justify-center text-slate-400 hover:text-white hover:bg-[#111318] border border-transparent hover:border-[#2D333B] rounded-xl transition-all"
-                                            title="Edit Lead"
-                                        >
-                                            <FileEdit size={16} />
-                                        </button>
+                                        <div className="inline-flex items-center justify-end gap-1.5">
+                                            {isAgent && (!lead.assigned_to || lead.assigned_name === 'System Handled') && (
+                                                <button
+                                                    type="button"
+                                                    onClick={() => handleClaimLead(lead)}
+                                                    className="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold flex items-center gap-1 transition-all"
+                                                    title="Claim lead before editing"
+                                                >
+                                                    <UserCheck size={13} /> Claim
+                                                </button>
+                                            )}
+                                            <button
+                                                type="button"
+                                                onClick={() => handleOpenLeadChat(lead)}
+                                                aria-label={`Chat with ${lead.name}`}
+                                                className="h-9 w-9 inline-flex items-center justify-center text-sky-400 hover:text-white hover:bg-sky-500/20 border border-transparent hover:border-sky-500/30 rounded-xl transition-all"
+                                                title="Open Shared Inbox Chat"
+                                            >
+                                                <MessageSquare size={15} />
+                                            </button>
+                                            {(!isAgent || lead.assigned_to === user?.id) && (
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setEditingLead(lead)}
+                                                    aria-label={`Edit ${lead.name}`}
+                                                    className="h-9 w-9 inline-flex items-center justify-center text-slate-400 hover:text-white hover:bg-[#111318] border border-transparent hover:border-[#2D333B] rounded-xl transition-all"
+                                                    title="Edit Lead"
+                                                >
+                                                    <FileEdit size={16} />
+                                                </button>
+                                            )}
+                                        </div>
                                     </td>
                                 </tr>
                             ))}

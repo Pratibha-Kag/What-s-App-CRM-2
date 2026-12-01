@@ -530,10 +530,14 @@ const useWhatsAppAutomationStore = create((set, get) => ({
         if (recipientsToProcess.length === 0) {
             recipientsToProcess = [{
                 id: 'aud-fallback',
-                name: 'Sample Applicant',
+                name: 'Sample Contact',
                 phone: '+91 98765 43210'
             }];
         }
+
+        // Enforce Quiet Hours (9 PM - 9 AM) if enabled on live sends
+        const nowHour = new Date().getHours();
+        const inQuietHours = automation.quietHours?.enabled && (nowHour >= 21 || nowHour < 9);
 
         const newRecords = [];
         let successCount = 0;
@@ -542,7 +546,8 @@ const useWhatsAppAutomationStore = create((set, get) => ({
 
         recipientsToProcess.forEach((recipient, idx) => {
             const recipientPhone = recipient.phone || '';
-            const recipientName = recipient.name || `Applicant ${idx + 1}`;
+            const recipientName = recipient.name || `Contact ${idx + 1}`;
+            const isOptedOut = recipient.consentStatus === 'Opted Out' || recipient.optedOut === true;
 
             const duplicateCheck = get().checkDuplicate(automation.id, recipientPhone, occurrenceKey);
 
@@ -553,6 +558,14 @@ const useWhatsAppAutomationStore = create((set, get) => ({
                 status = 'Failed';
                 reason = 'Automation template is unapproved, modified, or not found in template registry';
                 failedCount++;
+            } else if (!isTest && isOptedOut) {
+                status = 'Skipped';
+                reason = 'Skipped: Contact has Opted Out (STOP)';
+                skippedCount++;
+            } else if (!isTest && inQuietHours && automation.triggerType !== 'EXTERNAL_EVENT') {
+                status = 'Skipped';
+                reason = 'Deferred: Quiet Hours active (9:00 PM - 9:00 AM)';
+                skippedCount++;
             } else if (!isTest && duplicateCheck.isDuplicate) {
                 status = 'Skipped';
                 reason = duplicateCheck.reason;
@@ -740,12 +753,24 @@ const useWhatsAppAutomationStore = create((set, get) => ({
         let failed = 0;
 
         recipients.forEach((r, idx) => {
+            const dup = get().checkDuplicate(target.id, r.phone, occurrenceKey);
+            const isOptedOut = r.consentStatus === 'Opted Out';
             const isInvalid = r.phone?.includes('000') || (r.phone?.replace(/\D/g, '').length < 7);
-            const status = isInvalid ? 'Failed' : 'Success';
-            const reason = isInvalid ? 'Invalid phone number format' : 'Delivered via festival broadcast sandbox';
-
-            if (status === 'Success') success++;
-            else failed++;
+            let status = 'Success';
+            let reason = 'Delivered via festival broadcast sandbox';
+            if (isOptedOut) {
+                status = 'Skipped';
+                reason = 'Skipped: Contact opted out (STOP)';
+            } else if (dup.isDuplicate) {
+                status = 'Skipped';
+                reason = dup.reason;
+            } else if (isInvalid) {
+                status = 'Failed';
+                reason = 'Invalid phone number format';
+                failed++;
+            } else {
+                success++;
+            }
 
             records.push({
                 id: `exec-fest-${Date.now()}-${idx}`,
@@ -760,7 +785,7 @@ const useWhatsAppAutomationStore = create((set, get) => ({
                 reason,
                 executedAt: new Date().toISOString(),
                 isTest: false,
-                duplicateKey: `${target.id}:${r.phone}:${occurrenceKey}`
+                duplicateKey: dup.duplicateKey
             });
         });
 
@@ -868,6 +893,7 @@ const useWhatsAppAutomationStore = create((set, get) => ({
                     previousTime,
                     scheduledDate: newDate,
                     scheduledTime: newTime,
+                    remindersSent: [], // Reset countdown reminders for new slot
                     reminderStatus: 'Reschedule Notice Sent',
                     rescheduleReason: reason,
                     updatedAt: new Date().toISOString() 
@@ -940,7 +966,7 @@ const useWhatsAppAutomationStore = create((set, get) => ({
         }
 
         const rule = get().automations.find(a => a.type === 'appointment_reminder') || get().automations[0];
-        const occurrenceKey = `${appt.id}_${reminderType}`;
+        const occurrenceKey = `${appt.id}_${reminderType}_${appt.scheduledDate || 'slot'}`;
 
         const records = get().executeAutomation(rule.id, {
             isTest: false,

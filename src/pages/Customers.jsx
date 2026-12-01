@@ -233,8 +233,8 @@ const Customers = () => {
             assignedSoftware: formData.assignedSoftware,
             planTier: formData.planTier,
             monthlyQuotaCount: Number(formData.monthlyQuotaCount),
-            walletBalance: Number(formData.walletBalance),
             status: formData.status,
+            ...(!editingCustomer ? { walletBalance: Number(formData.walletBalance) } : {}),
         };
 
         if (editingCustomer) {
@@ -703,20 +703,26 @@ const Customers = () => {
 
                                 <div>
                                     <label htmlFor="cust-wallet" className="text-[11px] font-black uppercase tracking-widest text-[#486581] block mb-1.5">
-                                        Wallet Balance (USD • Display Only)
+                                        {editingCustomer ? 'Wallet Balance (Ledger Managed)' : 'Initial Wallet Balance (USD)'}
                                     </label>
                                     <input
                                         id="cust-wallet"
                                         type="number"
                                         step="0.01"
                                         min="0"
+                                        disabled={Boolean(editingCustomer)}
                                         value={formData.walletBalance}
                                         onChange={(e) => {
                                              setFormData({ ...formData, walletBalance: e.target.value });
                                              setFormErrors((prev) => ({ ...prev, walletBalance: undefined }));
                                         }}
-                                        className="w-full min-h-[42px] bg-white border border-[#BAE3FF] rounded-xl px-3.5 py-2 text-sm text-[#182B36] outline-none focus:border-[#0085F5]"
+                                        className="w-full min-h-[42px] bg-white disabled:bg-slate-100 disabled:text-slate-500 border border-[#BAE3FF] rounded-xl px-3.5 py-2 text-sm text-[#182B36] outline-none focus:border-[#0085F5]"
                                     />
+                                    {editingCustomer && (
+                                        <p className="text-[11px] text-[#486581] mt-1">
+                                            Direct balance overrides are locked to preserve ledger integrity. Use Wallet &amp; Billing → Adjust.
+                                        </p>
+                                    )}
                                     {formErrors.walletBalance && <p className="text-xs text-rose-500 mt-1">{formErrors.walletBalance}</p>}
                                 </div>
                             </div>

@@ -54,7 +54,7 @@ const demoAccounts = [
 ]
 
 const LoginPage = () => {
-    const { login, branding, customers } = useAppStore()
+    const { login, branding, customers, users } = useAppStore()
     const navigate = useNavigate()
 
     const activeBranding = { ...DEFAULT_BRANDING, ...(branding || {}) }
@@ -163,7 +163,8 @@ const LoginPage = () => {
                 return
             }
 
-            const existingProfile = mockUsers.find(
+            const userPool = users && users.length > 0 ? users : mockUsers
+            const existingProfile = userPool.find(
                 (u) => u.email.toLowerCase() === normalizedEmail
             )
 

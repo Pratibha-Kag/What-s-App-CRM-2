@@ -5,7 +5,15 @@ import {
     initialWhatsAppMessages 
 } from '../mock/whatsapp/mockWhatsAppConversations';
 
-const STORAGE_KEY = 'whatsapp_crm_dev1_store_v1';
+const STORAGE_KEY = 'whatsapp_crm_dev1_store_v2';
+
+const buildInitialAccountsByCustomer = () => ({
+    'cust-001': { ...initialWhatsAppAccount, customerId: 'cust-001', businessName: 'Apex Digital Official', phone: '+1 (555) 210-8840', connected: true, status: 'connected', qualityRating: 'High (Green)', messagingLimit: '100K/day' },
+    'cust-002': { ...initialWhatsAppAccount, customerId: 'cust-002', businessName: 'NovaRetail Official Store', phone: '+44 20 7946 0921', connected: true, status: 'connected', qualityRating: 'High (Green)', messagingLimit: '50K/day' },
+    'cust-003': { ...initialWhatsAppAccount, customerId: 'cust-003', businessName: 'Crescent Health Desk', phone: '+971 4 321 9900', connected: true, status: 'connected', qualityRating: 'High (Green)', messagingLimit: '100K/day' },
+    'cust-004': { ...initialWhatsAppAccount, customerId: 'cust-004', businessName: 'Horizon Commerce Support', phone: '+91 22 4000 7788', connected: true, status: 'connected', qualityRating: 'Medium (Yellow)', messagingLimit: '10K/day' },
+    'cust-007': { connected: false, status: 'disconnected', businessName: 'BlankCanvas Trial Co', phone: '', verified: false, qualityRating: 'Unverified', messagingLimit: '250/day', channelType: 'Not Connected', lastSynced: 'Never' },
+});
 
 // Helper to load persisted state from localStorage safely
 const loadPersistedState = () => {
@@ -15,6 +23,7 @@ const loadPersistedState = () => {
             const parsed = JSON.parse(item);
             return {
                 account: parsed.account || initialWhatsAppAccount,
+                accountsByCustomer: parsed.accountsByCustomer || buildInitialAccountsByCustomer(),
                 conversations: parsed.conversations || initialWhatsAppConversations,
                 messagesStore: parsed.messagesStore || initialWhatsAppMessages,
                 selectedConvId: parsed.selectedConvId || initialWhatsAppConversations[0]?.id || null,
@@ -25,6 +34,7 @@ const loadPersistedState = () => {
     }
     return {
         account: initialWhatsAppAccount,
+        accountsByCustomer: buildInitialAccountsByCustomer(),
         conversations: initialWhatsAppConversations,
         messagesStore: initialWhatsAppMessages,
         selectedConvId: initialWhatsAppConversations[0]?.id || null,
@@ -36,6 +46,7 @@ const persistState = (state) => {
     try {
         const payload = {
             account: state.account,
+            accountsByCustomer: state.accountsByCustomer,
             conversations: state.conversations,
             messagesStore: state.messagesStore,
             selectedConvId: state.selectedConvId,
@@ -50,11 +61,13 @@ const initialData = loadPersistedState();
 
 const useWhatsAppStore = create((set, get) => ({
     account: initialData.account,
+    accountsByCustomer: initialData.accountsByCustomer,
     conversations: initialData.conversations,
     messagesStore: initialData.messagesStore,
     selectedConvId: initialData.selectedConvId,
     searchTerm: '',
     filterTab: 'all', // 'all' | 'unread' | 'read'
+    channelFilter: 'all', // 'all' | 'WhatsApp' | 'Telegram'
     categoryTab: 'All Contacts', // 'All Contacts' | 'Order Request' | 'Unreplied' | 'Tickets'
     isStatsOpen: true,
     isConnectModalOpen: false,
@@ -81,26 +94,54 @@ const useWhatsAppStore = create((set, get) => ({
     setMobileView: (view) => set({ mobileView: view }),
     setSearchTerm: (term) => set({ searchTerm: term }),
     setFilterTab: (tab) => set({ filterTab: tab }),
+    setChannelFilter: (channelFilter) => set({ channelFilter }),
     setCategoryTab: (tab) => set({ categoryTab: tab }),
     setIsStatsOpen: (open) => set({ isStatsOpen: open }),
     setIsConnectModalOpen: (open) => set({ isConnectModalOpen: open }),
     setIsDisconnectModalOpen: (open) => set({ isDisconnectModalOpen: open }),
 
-    // Account Actions
-    connectAccount: (customData = {}) => {
+    getAccountForCustomer: (customerId) => {
+        const state = get();
+        if (!customerId || customerId === 'platform' || customerId === 'All') {
+            return state.account;
+        }
+        return state.accountsByCustomer?.[customerId] || {
+            connected: false,
+            status: 'disconnected',
+            businessName: 'Not Connected',
+            phone: '',
+            verified: false,
+            qualityRating: 'Unverified',
+            messagingLimit: '250/day',
+            channelType: 'WhatsApp Cloud API',
+            lastSynced: 'Never',
+        };
+    },
+
+    // Account Actions (per-tenant aware)
+    connectAccount: (customData = {}, customerId = null) => {
         set((state) => {
+            const targetCid = customerId || customData.customerId || 'cust-001';
+            const prevAcc = state.accountsByCustomer?.[targetCid] || state.account;
             const nextAccount = {
-                ...state.account,
+                ...prevAcc,
+                customerId: targetCid,
                 connected: true,
                 status: 'connected',
-                businessName: customData.businessName || state.account.businessName || 'WhatsApp CRM Official',
-                phone: customData.phone || state.account.phone || '+1 (555) 019-2834',
+                verified: true,
+                businessName: customData.businessName || prevAcc.businessName || 'WhatsApp Business Cloud',
+                phone: customData.phone || prevAcc.phone || '+1 (555) 019-2834',
+                wabaId: customData.wabaId || prevAcc.wabaId || `WABA-${targetCid.toUpperCase()}-901`,
+                channelType: customData.channelType || 'WhatsApp Cloud API (Embedded Signup)',
                 lastSynced: 'Just now',
                 qualityRating: 'High (Green)',
+                messagingLimit: customData.messagingLimit || '10K/day',
             };
+            const nextMap = { ...state.accountsByCustomer, [targetCid]: nextAccount };
             const nextState = {
                 ...state,
-                account: nextAccount,
+                account: targetCid === 'cust-001' ? nextAccount : state.account,
+                accountsByCustomer: nextMap,
                 isConnectModalOpen: false,
             };
             persistState(nextState);
@@ -108,26 +149,31 @@ const useWhatsAppStore = create((set, get) => ({
         });
     },
 
-    setAccountStatus: (status) => {
+    setAccountStatus: (status, customerId = 'cust-001') => {
         set((state) => {
-            const nextAccount = { ...state.account, status };
-            const nextState = { ...state, account: nextAccount };
+            const prevAcc = state.accountsByCustomer?.[customerId] || state.account;
+            const nextAccount = { ...prevAcc, status };
+            const nextMap = { ...state.accountsByCustomer, [customerId]: nextAccount };
+            const nextState = { ...state, account: customerId === 'cust-001' ? nextAccount : state.account, accountsByCustomer: nextMap };
             persistState(nextState);
             return nextState;
         });
     },
 
-    disconnectAccount: () => {
+    disconnectAccount: (customerId = 'cust-001') => {
         set((state) => {
+            const prevAcc = state.accountsByCustomer?.[customerId] || state.account;
             const nextAccount = {
-                ...state.account,
+                ...prevAcc,
                 connected: false,
                 status: 'disconnected',
                 lastSynced: 'Disconnected',
             };
+            const nextMap = { ...state.accountsByCustomer, [customerId]: nextAccount };
             const nextState = {
                 ...state,
-                account: nextAccount,
+                account: customerId === 'cust-001' ? nextAccount : state.account,
+                accountsByCustomer: nextMap,
                 isDisconnectModalOpen: false,
             };
             persistState(nextState);
@@ -135,18 +181,123 @@ const useWhatsAppStore = create((set, get) => ({
         });
     },
 
-    reconnectAccount: () => {
+    reconnectAccount: (customerId = 'cust-001') => {
         set((state) => {
+            const prevAcc = state.accountsByCustomer?.[customerId] || state.account;
             const nextAccount = {
-                ...state.account,
+                ...prevAcc,
                 connected: true,
                 status: 'connected',
                 lastSynced: 'Just now',
             };
-            const nextState = { ...state, account: nextAccount };
+            const nextMap = { ...state.accountsByCustomer, [customerId]: nextAccount };
+            const nextState = { ...state, account: customerId === 'cust-001' ? nextAccount : state.account, accountsByCustomer: nextMap };
             persistState(nextState);
             return nextState;
         });
+    },
+
+    assignConversation: (convId, assigneeId) => {
+        set((state) => {
+            const nextConversations = state.conversations.map((c) =>
+                c.id === convId ? { ...c, assigned_to: assigneeId || '' } : c
+            );
+            const nextState = { ...state, conversations: nextConversations };
+            persistState(nextState);
+            return nextState;
+        });
+    },
+
+    updateConversationTags: (convId, tags = []) => {
+        set((state) => {
+            const nextConversations = state.conversations.map((c) =>
+                c.id === convId ? { ...c, tags, tag: tags[0] || c.tag } : c
+            );
+            const nextState = { ...state, conversations: nextConversations };
+            persistState(nextState);
+            return nextState;
+        });
+    },
+
+    updateConversationNotes: (convId, notes = '') => {
+        set((state) => {
+            const nextConversations = state.conversations.map((c) =>
+                c.id === convId ? { ...c, notes } : c
+            );
+            const nextState = { ...state, conversations: nextConversations };
+            persistState(nextState);
+            return nextState;
+        });
+    },
+
+    toggleConversationOptOut: (convId, optedOut) => {
+        set((state) => {
+            const nextConversations = state.conversations.map((c) =>
+                c.id === convId ? { ...c, optedOut: Boolean(optedOut) } : c
+            );
+            const nextState = { ...state, conversations: nextConversations };
+            persistState(nextState);
+            return nextState;
+        });
+    },
+
+    toggleAiHandover: (convId, aiPaused) => {
+        set((state) => {
+            const nextConversations = state.conversations.map((c) =>
+                c.id === convId ? { ...c, aiPaused: Boolean(aiPaused) } : c
+            );
+            const nextState = { ...state, conversations: nextConversations };
+            persistState(nextState);
+            return nextState;
+        });
+    },
+
+    openOrCreateConversationForLead: (lead) => {
+        if (!lead) return null;
+        const state = get();
+        const leadPhoneTail = String(lead.phone || '').replace(/\D/g, '').slice(-9);
+        const existing = state.conversations.find((c) => {
+            if (lead.customerId && c.customerId !== lead.customerId) return false;
+            if (lead.id && String(c.lead_id) === String(lead.id)) return true;
+            const cTail = String(c.lead_phone || '').replace(/\D/g, '').slice(-9);
+            return leadPhoneTail.length >= 7 && cTail === leadPhoneTail;
+        });
+        if (existing) {
+            get().setSelectedConvId(existing.id);
+            return existing.id;
+        }
+        const newConvId = `conv-${Date.now()}`;
+        const newConv = {
+            id: newConvId,
+            customerId: lead.customerId || 'cust-001',
+            assigned_to: lead.assigned_to || '',
+            lead_id: lead.id || null,
+            lead_name: lead.name || 'New Contact',
+            lead_phone: lead.phone || '',
+            unread_count: 0,
+            channel: lead.source === 'Telegram' ? 'Telegram' : 'WhatsApp',
+            tag: lead.stage || 'New Lead',
+            tags: [lead.stage || 'New Lead'],
+            notes: '',
+            optedOut: lead.consentStatus === 'Opted Out',
+            aiPaused: false,
+            lastInboundAt: new Date().toISOString(),
+            last_message: 'Started direct CRM conversation thread',
+            last_message_time: new Date().toISOString(),
+            last_message_status: 'sent',
+        };
+        const nextConversations = [newConv, ...state.conversations];
+        const nextMessagesStore = { ...state.messagesStore, [newConvId]: [] };
+        const nextState = {
+            ...state,
+            conversations: nextConversations,
+            messagesStore: nextMessagesStore,
+            selectedConvId: newConvId,
+            mobileView: 'chat',
+        };
+        persistState(nextState);
+        set(nextState);
+        return newConvId;
     },
 
     // Send Outgoing Message with Predictable Status Progression
@@ -286,10 +437,10 @@ const useWhatsAppStore = create((set, get) => ({
 
         const repliesPool = [
             'Thank you for confirming! I will check and get back to you shortly.',
-            'Could you please share more information regarding the scholarship requirements?',
+            'Could you please share more information regarding the enterprise plan tiers?',
             'Sounds great. I am ready to schedule the consultation call.',
             'Yes, that works perfectly for my schedule. Thanks for the quick update!',
-            'Got it! What are the primary documents needed for submission?'
+            'Got it! What are the primary steps needed for onboarding?'
         ];
 
         const text = customText || repliesPool[Math.floor(Math.random() * repliesPool.length)];
@@ -308,6 +459,7 @@ const useWhatsAppStore = create((set, get) => ({
         set((state) => {
             const isCurrentlySelected = state.selectedConvId === targetConvId;
             const convMessages = state.messagesStore[targetConvId] || [];
+            const isStopKeyword = /^\s*(stop|unsubscribe|optout|opt-out)\s*$/i.test(text);
 
             const nextMessagesStore = {
                 ...state.messagesStore,
@@ -318,6 +470,8 @@ const useWhatsAppStore = create((set, get) => ({
                 c.id === targetConvId
                     ? {
                           ...c,
+                          optedOut: isStopKeyword ? true : c.optedOut,
+                          lastInboundAt: timestamp,
                           last_message: text,
                           last_message_time: timestamp,
                           last_message_status: null,

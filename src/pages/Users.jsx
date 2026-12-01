@@ -1,73 +1,41 @@
 import React, { useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { UserCog, Mail, ShieldCheck, AlertCircle, Plus, X, Building2 } from 'lucide-react';
-import { mockUsers, mockDemoCredentials } from '../mock/mockData';
+import { UserCog, Mail, ShieldCheck, AlertCircle, Plus, X, Building2, Edit3, Power } from 'lucide-react';
 import useAppStore, { normalizeRoleKey } from '../store/useStore';
+import { resolveScopedCustomerId } from '../lib/crmUtils';
 import { toast } from '../components/ui/Toast';
 
-const DEFAULT_USER_ACCOUNT_MAP = {
-    'usr-001': 'platform',
-    'usr-002': 'cust-001',
-    'usr-003': 'cust-001',
-    'usr-004': 'cust-004',
-    'usr-005': 'cust-004',
-    'usr-006': 'cust-002',
-    'usr-007': 'cust-001',
-    'usr-008': 'cust-003',
-    'usr-102': 'cust-002',
-    'usr-103': 'cust-003',
-    'usr-104': 'cust-004',
-};
-
 const Users = () => {
-    const { role, selectedAccount, customers } = useAppStore();
+    const {
+        role,
+        user,
+        selectedAccount,
+        customers,
+        users = [],
+        addUser,
+        updateUserRecord,
+        toggleUserStatus,
+    } = useAppStore();
     const roleKey = normalizeRoleKey(role);
     const isSuperAdmin = roleKey === 'SUPER_ADMIN';
     const isCustomerAdmin = ['ADMIN', 'CUSTOMER_ADMIN'].includes(roleKey);
     const canView = isSuperAdmin || isCustomerAdmin;
 
-    const activeCustomerId =
-        selectedAccount?.id && selectedAccount.id !== 'platform'
-            ? selectedAccount.id
-            : customers?.[0]?.id || 'cust-001';
-
-    // Combine base mockUsers and customer workspace admins with workspace associations
-    const initialUsersList = useMemo(() => {
-        const byId = new Map();
-        mockUsers.forEach((u) => {
-            byId.set(u.id, {
-                ...u,
-                accountId: u.accountId || DEFAULT_USER_ACCOUNT_MAP[u.id] || 'cust-001',
-            });
-        });
-        mockDemoCredentials.forEach((cred) => {
-            if (cred.role === 'ADMIN' && !byId.has(cred.userId)) {
-                byId.set(cred.userId, {
-                    id: cred.userId,
-                    name: cred.name,
-                    email: cred.email,
-                    role: cred.role,
-                    status: 'Active',
-                    country: 'Global',
-                    accountId: cred.accountId || DEFAULT_USER_ACCOUNT_MAP[cred.userId] || 'cust-001',
-                });
-            }
-        });
-        return Array.from(byId.values());
-    }, []);
+    const activeCustomerId = resolveScopedCustomerId(role, selectedAccount, 'cust-001', user);
 
     const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+    const [editingUser, setEditingUser] = useState(null);
     const [isSubmitting, setIsSubmitting] = useState(false);
-    const [users, setUsers] = useState(initialUsersList);
     const [formData, setFormData] = useState({
         name: '',
         email: '',
         password: '',
         role: 'AGENT',
-        accountId: activeCustomerId,
+        customerId: activeCustomerId,
     });
 
     const getWorkspaceName = (accountId) => {
+        if (accountId === 'platform') return 'Platform Global';
         const match = (customers || []).find((c) => c.id === accountId);
         return match?.companyName || 'Workspace';
     };
@@ -76,27 +44,39 @@ const Users = () => {
         e.preventDefault();
         setIsSubmitting(true);
         const assignedRole = isCustomerAdmin ? 'AGENT' : (formData.role === 'ADMIN' ? 'ADMIN' : 'AGENT');
-        const assignedAccountId = isCustomerAdmin ? activeCustomerId : (formData.accountId || activeCustomerId);
+        const assignedCustomerId = isCustomerAdmin
+            ? activeCustomerId
+            : (formData.customerId || activeCustomerId);
 
-        const newUser = {
-            id: 'usr-' + String(users.length + 10).padStart(3, '0'),
-            name: formData.name.trim(),
-            email: formData.email.trim(),
-            role: assignedRole,
-            status: 'Active',
-            country: 'Global',
-            accountId: assignedAccountId,
-        };
-        setUsers((prev) => [...prev, newUser]);
-        toast.success(isCustomerAdmin ? 'Agent added to workspace!' : 'User added successfully!');
+        if (editingUser) {
+            updateUserRecord(editingUser.id, {
+                name: formData.name.trim(),
+                email: formData.email.trim().toLowerCase(),
+                role: assignedRole,
+                customerId: assignedCustomerId,
+            });
+            toast.success('Updated user details!');
+        } else {
+            addUser({
+                name: formData.name.trim(),
+                email: formData.email.trim().toLowerCase(),
+                role: assignedRole,
+                status: 'Active',
+                country: 'Global',
+                customerId: assignedCustomerId,
+            });
+            toast.success(isCustomerAdmin ? 'Agent added to workspace!' : 'User added successfully!');
+        }
+
         setIsSubmitting(false);
         setIsAddModalOpen(false);
+        setEditingUser(null);
         setFormData({
             name: '',
             email: '',
             password: '',
             role: 'AGENT',
-            accountId: activeCustomerId,
+            customerId: activeCustomerId,
         });
     };
 
@@ -122,7 +102,7 @@ const Users = () => {
             return users.filter((u) => ['ADMIN', 'CUSTOMER_ADMIN', 'AGENT'].includes(normalizeRoleKey(u.role)));
         }
         return users.filter(
-            (u) => normalizeRoleKey(u.role) === 'AGENT' && u.accountId === activeCustomerId
+            (u) => normalizeRoleKey(u.role) === 'AGENT' && (u.customerId || u.accountId) === activeCustomerId
         );
     }, [users, isSuperAdmin, activeCustomerId]);
 
@@ -144,12 +124,13 @@ const Users = () => {
                     <button
                         type="button"
                         onClick={() => {
+                            setEditingUser(null);
                             setFormData({
                                 name: '',
                                 email: '',
                                 password: '',
                                 role: 'AGENT',
-                                accountId: activeCustomerId,
+                                customerId: activeCustomerId,
                             });
                             setIsAddModalOpen(true);
                         }}
@@ -181,12 +162,13 @@ const Users = () => {
                                     <th className="p-4 text-[10px] font-black uppercase tracking-widest text-slate-400">Workspace</th>
                                     <th className="p-4 text-[10px] font-black uppercase tracking-widest text-slate-400">Email</th>
                                     <th className="p-4 text-[10px] font-black uppercase tracking-widest text-slate-400 text-center">Status</th>
+                                    <th className="p-4 text-[10px] font-black uppercase tracking-widest text-slate-400 text-right">Actions</th>
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-[#2D333B]/60">
                                 {visibleUsers.length === 0 ? (
                                     <tr>
-                                        <td colSpan={5} className="p-12 text-center text-slate-400">
+                                        <td colSpan={6} className="p-12 text-center text-slate-400">
                                             <p className="text-xs font-black uppercase tracking-widest">
                                                 No {isCustomerAdmin ? 'agents' : 'users'} found in this workspace.
                                             </p>
@@ -218,7 +200,7 @@ const Users = () => {
                                             <td className="p-4">
                                                 <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300">
                                                     <Building2 size={13} className="text-slate-400 shrink-0" />
-                                                    <span>{getWorkspaceName(usr.accountId)}</span>
+                                                    <span>{getWorkspaceName(usr.customerId || usr.accountId)}</span>
                                                 </div>
                                             </td>
                                             <td className="p-4">
@@ -235,6 +217,45 @@ const Users = () => {
                                                     <div className={`w-1.5 h-1.5 rounded-full ${usr?.status === 'Active' ? 'bg-emerald-500 animate-pulse' : 'bg-rose-500'}`} />
                                                     {usr?.status || 'Unknown'}
                                                 </span>
+                                            </td>
+                                            <td className="p-4 text-right">
+                                                <div className="inline-flex items-center justify-end gap-1.5">
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => {
+                                                            setEditingUser(usr);
+                                                            setFormData({
+                                                                name: usr.name || '',
+                                                                email: usr.email || '',
+                                                                password: '',
+                                                                role: normalizeRoleKey(usr.role) === 'ADMIN' ? 'ADMIN' : 'AGENT',
+                                                                customerId: usr.customerId || usr.accountId || activeCustomerId,
+                                                            });
+                                                            setIsAddModalOpen(true);
+                                                        }}
+                                                        aria-label={`Edit ${usr.name}`}
+                                                        className="p-2 rounded-lg bg-[#111318] border border-[#2D333B] text-slate-300 hover:text-white hover:border-[#8B5CF6] transition-all"
+                                                        title="Edit User"
+                                                    >
+                                                        <Edit3 size={14} />
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => {
+                                                            toggleUserStatus(usr.id);
+                                                            toast.info(`${usr.name} status updated.`);
+                                                        }}
+                                                        aria-label={`Toggle status for ${usr.name}`}
+                                                        className={`p-2 rounded-lg border transition-all ${
+                                                            usr.status === 'Active'
+                                                                ? 'bg-amber-500/10 border-amber-500/30 text-amber-300 hover:bg-amber-500/20'
+                                                                : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/20'
+                                                        }`}
+                                                        title={usr.status === 'Active' ? 'Deactivate' : 'Activate'}
+                                                    >
+                                                        <Power size={14} />
+                                                    </button>
+                                                </div>
                                             </td>
                                         </tr>
                                     ))
@@ -261,7 +282,7 @@ const Users = () => {
                         >
                             <div className="p-6 border-b border-[#2D333B] flex justify-between items-center bg-[#16181D]">
                                 <h3 className="text-sm font-black uppercase tracking-widest text-white">
-                                    {isCustomerAdmin ? 'Add Workspace Agent' : 'Add Workspace User'}
+                                    {editingUser ? 'Edit Workspace User' : isCustomerAdmin ? 'Add Workspace Agent' : 'Add Workspace User'}
                                 </h3>
                                 <button
                                     type="button"
@@ -293,23 +314,25 @@ const Users = () => {
                                         className="w-full min-h-[42px] bg-[#111318] border border-[#2D333B] rounded-xl px-4 py-2.5 text-sm font-semibold text-white focus:border-[#8B5CF6] outline-none transition-all"
                                     />
                                 </div>
-                                <div>
-                                    <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 block mb-2">Password</label>
-                                    <input
-                                        type="password"
-                                        required
-                                        minLength={6}
-                                        value={formData.password}
-                                        onChange={e => setFormData({...formData, password: e.target.value})}
-                                        className="w-full min-h-[42px] bg-[#111318] border border-[#2D333B] rounded-xl px-4 py-2.5 text-sm font-semibold text-white focus:border-[#8B5CF6] outline-none transition-all"
-                                    />
-                                </div>
+                                {!editingUser && (
+                                    <div>
+                                        <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 block mb-2">Initial Password (Demo)</label>
+                                        <input
+                                            type="password"
+                                            required
+                                            minLength={6}
+                                            value={formData.password}
+                                            onChange={e => setFormData({...formData, password: e.target.value})}
+                                            className="w-full min-h-[42px] bg-[#111318] border border-[#2D333B] rounded-xl px-4 py-2.5 text-sm font-semibold text-white focus:border-[#8B5CF6] outline-none transition-all"
+                                        />
+                                    </div>
+                                )}
                                 {isSuperAdmin && (
                                     <div>
                                         <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 block mb-2">Customer Workspace</label>
                                         <select
-                                            value={formData.accountId}
-                                            onChange={e => setFormData({...formData, accountId: e.target.value})}
+                                            value={formData.customerId}
+                                            onChange={e => setFormData({...formData, customerId: e.target.value})}
                                             className="w-full min-h-[42px] bg-[#111318] border border-[#2D333B] rounded-xl px-4 py-2.5 text-sm font-semibold text-white focus:border-[#8B5CF6] outline-none transition-all cursor-pointer"
                                         >
                                             {(customers || []).map((c) => (
@@ -338,7 +361,7 @@ const Users = () => {
                                         disabled={isSubmitting}
                                         className="w-full min-h-[44px] bg-[#8B5CF6] hover:bg-[#7C3AED] text-white rounded-xl py-3 text-xs font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2 disabled:opacity-50"
                                     >
-                                        {isSubmitting ? 'Creating...' : isCustomerAdmin ? 'Create Agent' : 'Create User'}
+                                        {isSubmitting ? 'Saving...' : editingUser ? 'Save Changes' : isCustomerAdmin ? 'Create Agent' : 'Create User'}
                                     </button>
                                 </div>
                             </form>

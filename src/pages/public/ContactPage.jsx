@@ -1,14 +1,16 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Send, MapPin, Phone, Mail, Loader2, CheckCircle2 } from 'lucide-react';
+import useAppStore from '../../store/useStore';
 
 const ContactPage = () => {
+    const { addCrmLead } = useAppStore();
     const [formData, setFormData] = useState({
         name: '',
         phone: '',
         email: '',
         interested_country: '',
-        academic_background: ''
+        service_interest: ''
     });
     const [status, setStatus] = useState('idle'); // idle, loading, success, error
 
@@ -20,10 +22,20 @@ const ContactPage = () => {
         e.preventDefault();
         setStatus('loading');
         try {
-            // Simulate smooth submission delay
-            await new Promise(resolve => setTimeout(resolve, 500));
+            await new Promise(resolve => setTimeout(resolve, 350));
+            addCrmLead({
+                customerId: 'cust-001',
+                name: formData.name,
+                phone: formData.phone,
+                email: formData.email,
+                country: formData.interested_country || 'Global',
+                qualification: formData.service_interest || 'Website Inquiry',
+                source: 'Website',
+                stage: 'New',
+                consentStatus: 'Opted In',
+            }, { forceCreate: true });
             setStatus('success');
-            setFormData({ name: '', phone: '', email: '', interested_country: '', academic_background: '' });
+            setFormData({ name: '', phone: '', email: '', interested_country: '', service_interest: '' });
             setTimeout(() => setStatus('idle'), 5000);
         } catch (error) {
             console.error('Submission failed', error);
