@@ -303,7 +303,7 @@ const Customers = () => {
     };
 
     return (
-        <div className="super-admin-glass-root p-4 sm:p-6 md:p-8 space-y-6 max-w-[1600px] mx-auto pb-20 text-[#182B36] min-w-0 relative">
+        <div className="super-admin-glass-root p-4 sm:p-6 md:p-8 space-y-6 w-full max-w-[1600px] mx-auto pb-20 text-[#182B36] min-w-0 overflow-x-hidden relative">
             {/* Ambient Background Glows */}
             <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
                 <div className="absolute top-10 left-10 w-[450px] h-[350px] bg-white/70 rounded-full blur-[90px]" />
@@ -311,7 +311,7 @@ const Customers = () => {
                 <div className="absolute bottom-20 left-1/3 w-[600px] h-[300px] bg-[#82CCFC]/15 rounded-full blur-[100px]" />
             </div>
 
-            <div className="relative z-10 space-y-6">
+            <div className="relative z-10 space-y-6 w-full min-w-0">
                 {/* Header */}
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                     <div>
@@ -347,7 +347,7 @@ const Customers = () => {
                         />
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-2.5">
+                    <div className="flex flex-wrap items-center gap-2.5 w-full lg:w-auto min-w-0">
                         <select
                             aria-label="Filter customers by status"
                             value={statusFilter}
@@ -355,7 +355,7 @@ const Customers = () => {
                                 setStatusFilter(e.target.value);
                                 setCurrentPage(1);
                             }}
-                            className="min-h-[42px] bg-white/90 border border-[#BAE3FF] rounded-xl px-3.5 py-2 text-xs text-[#182B36] focus:outline-none focus:border-[#0085F5] cursor-pointer"
+                            className="flex-1 min-[420px]:flex-initial min-w-0 max-w-full min-h-[42px] bg-white/90 border border-[#BAE3FF] rounded-xl px-3.5 py-2 text-xs text-[#182B36] focus:outline-none focus:border-[#0085F5] cursor-pointer"
                         >
                             <option value="All">All Statuses</option>
                             <option value="Active">Active</option>
@@ -370,7 +370,7 @@ const Customers = () => {
                                 setSoftwareFilter(e.target.value);
                                 setCurrentPage(1);
                             }}
-                            className="min-h-[42px] bg-white/90 border border-[#BAE3FF] rounded-xl px-3.5 py-2 text-xs text-[#182B36] focus:outline-none focus:border-[#0085F5] cursor-pointer max-w-[210px]"
+                            className="flex-1 min-[420px]:flex-initial min-w-0 max-w-full sm:max-w-[210px] min-h-[42px] bg-white/90 border border-[#BAE3FF] rounded-xl px-3.5 py-2 text-xs text-[#182B36] focus:outline-none focus:border-[#0085F5] cursor-pointer"
                         >
                             {softwareOptions.map((sw) => (
                                 <option key={sw} value={sw}>
@@ -386,7 +386,7 @@ const Customers = () => {
                                 setPerPage(Number(e.target.value));
                                 setCurrentPage(1);
                             }}
-                            className="min-h-[42px] bg-white/90 border border-[#BAE3FF] rounded-xl px-3 py-2 text-xs text-[#182B36] focus:outline-none focus:border-[#0085F5] cursor-pointer"
+                            className="flex-1 min-[420px]:flex-initial min-w-0 max-w-full min-h-[42px] bg-white/90 border border-[#BAE3FF] rounded-xl px-3 py-2 text-xs text-[#182B36] focus:outline-none focus:border-[#0085F5] cursor-pointer"
                         >
                             <option value={5}>5 / page</option>
                             <option value={10}>10 / page</option>

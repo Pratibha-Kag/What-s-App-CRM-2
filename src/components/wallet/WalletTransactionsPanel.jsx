@@ -190,7 +190,7 @@ const WalletTransactionsPanel = ({
                         <option value="Service">Service</option>
                     </select>
 
-                    <div className="sm:col-span-2 lg:col-span-2 flex items-center gap-2">
+                    <div className="sm:col-span-2 lg:col-span-2 flex flex-col min-[380px]:flex-row items-stretch min-[380px]:items-center gap-2 min-w-0">
                         <input
                             type="date"
                             aria-label="From date"
@@ -199,7 +199,7 @@ const WalletTransactionsPanel = ({
                                 setDateFrom(e.target.value);
                                 setPage(1);
                             }}
-                            className="w-full min-h-[40px] bg-[#111318] border border-[#2D333B] rounded-xl px-2.5 py-2 text-xs text-white focus:outline-none focus:border-[#8B5CF6]"
+                            className="w-full min-w-0 flex-1 min-h-[40px] bg-[#111318] border border-[#2D333B] rounded-xl px-2.5 py-2 text-xs text-white focus:outline-none focus:border-[#8B5CF6]"
                         />
                         <input
                             type="date"
@@ -209,7 +209,7 @@ const WalletTransactionsPanel = ({
                                 setDateTo(e.target.value);
                                 setPage(1);
                             }}
-                            className="w-full min-h-[40px] bg-[#111318] border border-[#2D333B] rounded-xl px-2.5 py-2 text-xs text-white focus:outline-none focus:border-[#8B5CF6]"
+                            className="w-full min-w-0 flex-1 min-h-[40px] bg-[#111318] border border-[#2D333B] rounded-xl px-2.5 py-2 text-xs text-white focus:outline-none focus:border-[#8B5CF6]"
                         />
                     </div>
                 </div>

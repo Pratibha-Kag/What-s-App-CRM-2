@@ -46,7 +46,7 @@ const HomePage = () => {
     return (
         <div className="w-full text-[#182B36] overflow-hidden font-sans selection:bg-[#0085F5]/20">
             {/* --- HERO SECTION --- */}
-            <section className="relative min-h-0 xl:min-h-[820px] pt-6 sm:pt-10 lg:pt-14 xl:pt-16 pb-10 lg:pb-12 flex items-start xl:items-center justify-center overflow-hidden">
+            <section className="relative min-h-0 xl:min-h-[820px] pt-6 sm:pt-10 md:pt-14 xl:pt-16 pb-10 lg:pb-12 flex items-start xl:items-center justify-center overflow-hidden">
                 <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
                     <div className="grid grid-cols-1 xl:grid-cols-2 gap-12 items-center">
                         

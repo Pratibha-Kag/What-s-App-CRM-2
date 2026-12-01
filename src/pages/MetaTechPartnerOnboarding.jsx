@@ -399,7 +399,7 @@ const MetaTechPartnerOnboarding = () => {
                                                 ) : (
                                                     <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
                                                 )}
-                                                <div>
+                                                <div className="min-w-0 flex-1">
                                                     <span className="font-semibold text-white block">{item.label}</span>
                                                     <span className="text-[11px] text-gray-400">
                                                         {item.mandatory ? 'Mandatory Requirement' : 'Optional Documentation'}
@@ -407,7 +407,7 @@ const MetaTechPartnerOnboarding = () => {
                                                 </div>
                                             </div>
 
-                                            <div className="flex items-center gap-2">
+                                            <div className="flex flex-wrap items-center gap-2 shrink-0">
                                                 <span
                                                     className={`px-2.5 py-0.5 rounded-full font-semibold text-[11px] ${
                                                         isVerified

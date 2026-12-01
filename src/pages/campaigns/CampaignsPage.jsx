@@ -70,10 +70,10 @@ const CampaignsPage = () => {
     }, [filteredCampaigns, currentPage, pageSize]);
 
     return (
-        <div className="min-h-screen bg-[#111318] text-white p-4 sm:p-6 lg:p-8 space-y-6">
+        <div className="w-full max-w-full min-w-0 overflow-x-hidden min-h-screen bg-[#111318] text-white p-4 sm:p-6 lg:p-8 space-y-6">
             {/* Top Navigation & Header */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#2D333B] pb-6">
-                <div>
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#2D333B] pb-6 w-full min-w-0">
+                <div className="min-w-0">
                     <div className="flex items-center gap-2 mb-1">
                         <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#8B5CF6]/15 text-[#8B5CF6] border border-[#8B5CF6]/30 flex items-center gap-1.5">
                             <Sparkles className="w-3 h-3" />
@@ -168,8 +168,8 @@ const CampaignsPage = () => {
             </div>
 
             {/* Filter and Search Bar */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-[#16181D] p-4 rounded-2xl border border-[#2D333B]">
-                <div className="relative flex-1 max-w-md">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-[#16181D] p-4 rounded-2xl border border-[#2D333B] w-full min-w-0">
+                <div className="relative flex-1 min-w-0 w-full sm:max-w-md">
                     <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
                     <input
                         type="text"
@@ -189,14 +189,15 @@ const CampaignsPage = () => {
                     )}
                 </div>
 
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-3 w-full md:w-auto">
                     {/* Status Filter */}
-                    <div className="flex items-center gap-1.5">
-                        <span className="text-xs text-slate-400">Status:</span>
+                    <div className="flex items-center gap-1.5 flex-1 sm:flex-initial min-w-0">
+                        <span className="text-xs text-slate-400 shrink-0">Status:</span>
                         <select
+                            aria-label="Filter campaigns by status"
                             value={statusFilter}
                             onChange={(e) => setStatusFilter(e.target.value)}
-                            className="bg-[#111318] border border-[#2D333B] text-slate-300 text-xs rounded-xl px-3 py-2 outline-none focus:border-[#8B5CF6]"
+                            className="w-full sm:w-auto max-w-full min-w-0 bg-[#111318] border border-[#2D333B] text-slate-300 text-xs rounded-xl px-3 py-2 outline-none focus:border-[#8B5CF6]"
                         >
                             <option value="All">All Statuses</option>
                             <option value="Running">Running</option>
@@ -209,12 +210,13 @@ const CampaignsPage = () => {
                     </div>
 
                     {/* Type Filter */}
-                    <div className="flex items-center gap-1.5">
-                        <span className="text-xs text-slate-400">Type:</span>
+                    <div className="flex items-center gap-1.5 flex-1 sm:flex-initial min-w-0">
+                        <span className="text-xs text-slate-400 shrink-0">Type:</span>
                         <select
+                            aria-label="Filter campaigns by type"
                             value={typeFilter}
                             onChange={(e) => setTypeFilter(e.target.value)}
-                            className="bg-[#111318] border border-[#2D333B] text-slate-300 text-xs rounded-xl px-3 py-2 outline-none focus:border-[#8B5CF6]"
+                            className="w-full sm:w-auto max-w-full min-w-0 bg-[#111318] border border-[#2D333B] text-slate-300 text-xs rounded-xl px-3 py-2 outline-none focus:border-[#8B5CF6]"
                         >
                             <option value="All">All Types</option>
                             <option value="Bulk">Bulk Broadcast</option>
@@ -225,8 +227,8 @@ const CampaignsPage = () => {
             </div>
 
             {/* Campaign Listing Table */}
-            <div className="bg-[#16181D] border border-[#2D333B] rounded-2xl overflow-hidden shadow-xl">
-                <div className="overflow-x-auto">
+            <div className="bg-[#16181D] border border-[#2D333B] rounded-2xl overflow-hidden shadow-xl w-full min-w-0">
+                <div className="overflow-x-auto w-full min-w-0">
                     <table className="w-full text-left text-xs">
                         <thead className="bg-[#111318] text-slate-400 border-b border-[#2D333B] text-[11px]">
                             <tr>
@@ -298,7 +300,7 @@ const CampaignsPage = () => {
                                             {/* 1. Campaign Name & Type */}
                                             <td className="py-3.5 px-4 max-w-xs">
                                                 <div className="space-y-1">
-                                                    <div className="flex items-center gap-2">
+                                                    <div className="flex flex-wrap items-center justify-center gap-2">
                                                         <span className="font-bold text-white text-xs hover:text-[#8B5CF6] transition-colors cursor-pointer" onClick={() => openDetailsModal(camp)}>
                                                             {name}
                                                         </span>
@@ -332,7 +334,7 @@ const CampaignsPage = () => {
 
                                             {/* 3. Target Audience */}
                                             <td className="py-3.5 px-4 whitespace-nowrap">
-                                                <div className="flex items-center gap-2">
+                                                <div className="flex flex-wrap items-center justify-center gap-2">
                                                     <Users className="w-3.5 h-3.5 text-slate-500" />
                                                     <span className="font-medium text-white">{audienceGroupName}</span>
                                                     <span className="text-[11px] text-slate-400">({totalRecipients})</span>
@@ -500,7 +502,7 @@ const CampaignsPage = () => {
                             <strong className="text-white">{filteredCampaigns.length}</strong> campaigns
                         </div>
 
-                        <div className="flex items-center gap-2">
+                        <div className="flex flex-wrap items-center justify-center gap-2">
                             <button
                                 type="button"
                                 onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}

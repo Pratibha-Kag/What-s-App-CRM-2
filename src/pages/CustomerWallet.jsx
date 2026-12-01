@@ -555,7 +555,7 @@ const CustomerWallet = () => {
                             </span>
                         </div>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                        <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 min-w-0">
                             <select
                                 aria-label="Message category"
                                 value={simCategory}
@@ -563,7 +563,7 @@ const CustomerWallet = () => {
                                     setSimCategory(e.target.value);
                                     setSimFeedback(null);
                                 }}
-                                className="sm:col-span-4 min-h-[40px] glass-input rounded-xl px-3 py-2 text-xs font-bold text-[#182B36]"
+                                className="sm:col-span-4 w-full max-w-full min-w-0 min-h-[40px] glass-input rounded-xl px-3 py-2 text-xs font-bold text-[#182B36]"
                             >
                                 {Object.keys(mockMessagePricing).map((cat) => (
                                     <option key={cat} value={cat}>

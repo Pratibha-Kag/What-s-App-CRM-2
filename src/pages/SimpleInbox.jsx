@@ -208,19 +208,19 @@ const SimpleInbox = () => {
 
             {/* Sub-module Views */}
             {activeModule === 'templates' && (
-                <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden">
+                <div className="flex-1 w-full min-w-0 min-h-0 overflow-y-auto overflow-x-hidden">
                     <TemplatesLibrary />
                 </div>
             )}
 
             {activeModule === 'campaigns' && (
-                <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden">
+                <div className="flex-1 w-full min-w-0 min-h-0 overflow-y-auto overflow-x-hidden">
                     <CampaignsPage />
                 </div>
             )}
 
             {activeModule === 'automations' && (
-                <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden">
+                <div className="flex-1 w-full min-w-0 min-h-0 overflow-y-auto overflow-x-hidden">
                     <AutomationsPage />
                 </div>
             )}
@@ -230,7 +230,7 @@ const SimpleInbox = () => {
                     {/* 1. TOP ACCOUNT & CONNECTION BANNER */}
                     <div className="bg-[#16181D] border-b border-[#1E232B] px-2.5 sm:px-4 py-1.5 sm:py-2 flex flex-wrap items-center justify-between gap-1.5 sm:gap-3 shrink-0 w-full min-w-0">
                 {/* Account Status Info */}
-                <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1 sm:flex-none">
+                <div className="flex items-center gap-2 sm:gap-3 min-w-[160px] flex-1 sm:flex-none">
                     <div className="flex items-center gap-2 min-w-0">
                         <div className="relative shrink-0">
                             <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-[#25D366]/10 border border-[#25D366]/20 flex items-center justify-center text-[#25D366]">
@@ -289,7 +289,7 @@ const SimpleInbox = () => {
 
                 {/* Connection Controls & Sandbox Notice */}
                 <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 shrink-0">
-                    <span className="hidden sm:inline-flex text-[10px] font-bold text-slate-400 bg-[#111318] border border-[#2D333B] px-2.5 py-1 rounded-lg">
+                    <span className="inline-flex text-[10px] font-bold text-slate-400 bg-[#111318] border border-[#2D333B] px-2.5 py-1 rounded-lg">
                         Simulated Cloud API v20.0
                     </span>
 
@@ -486,8 +486,8 @@ const SimpleInbox = () => {
                     {selectedConv ? (
                         <>
                             {/* Chat Header */}
-                            <div className="min-h-[64px] sm:h-[72px] py-2 sm:py-0 bg-[#1C1F26] border-b border-[#1E232B] px-3 sm:px-4 md:px-6 flex items-center justify-between gap-2 shrink-0 z-10 w-full min-w-0">
-                                <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+                            <div className="min-h-[64px] sm:min-h-[72px] py-2 bg-[#1C1F26] border-b border-[#1E232B] px-3 sm:px-4 md:px-6 flex flex-wrap 2xl:flex-nowrap items-center justify-between gap-2 shrink-0 z-10 w-full min-w-0">
+                                <div className="flex items-center gap-2 sm:gap-3 min-w-[200px] flex-1">
                                     {/* Mobile Back Button */}
                                     <button
                                         onClick={() => setMobileView('list')}
@@ -509,25 +509,25 @@ const SimpleInbox = () => {
                                     <div className="min-w-0 flex-1">
                                         <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
                                             <h2 className="text-sm font-bold text-white tracking-tight truncate max-w-[140px] sm:max-w-none">{selectedConv.lead_name}</h2>
-                                            <span className="hidden sm:inline-block text-[10px] font-bold bg-[#8B5CF6]/15 text-[#A855F7] px-2 py-0.5 rounded-md border border-[#8B5CF6]/30 truncate max-w-[140px]">
+                                            <span className="inline-block text-[10px] font-bold bg-[#8B5CF6]/15 text-[#A855F7] px-2 py-0.5 rounded-md border border-[#8B5CF6]/30 truncate max-w-[140px]">
                                                 {selectedConv.tag || 'Lead'}
                                             </span>
                                             {/* 24-hour Customer Window Countdown Timer Badge */}
-                                            <div className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-300 border border-amber-500/25">
+                                            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-300 border border-amber-500/25 whitespace-nowrap">
                                                 <Clock size={11} className="text-amber-400" />
                                                 <span>24h Window: 18h 42m</span>
                                             </div>
                                         </div>
                                         <p className="text-xs text-slate-400 font-mono flex items-center gap-1.5 truncate">
                                             <span className="truncate">{selectedConv.lead_phone}</span>
-                                            <span className="hidden sm:inline">•</span>
-                                            <span className="hidden sm:inline text-emerald-400 font-medium">WhatsApp Online</span>
+                                            <span className="inline">•</span>
+                                            <span className="inline text-emerald-400 font-medium">WhatsApp Online</span>
                                         </p>
                                     </div>
                                 </div>
 
                                 {/* Header Demo Action Controls */}
-                                <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                                <div className="flex flex-wrap xl:flex-nowrap items-center justify-end gap-1.5 sm:gap-2 max-w-full w-full sm:w-auto">
                                     {/* Internal Notes Toggle */}
                                     <button
                                         type="button"
@@ -580,11 +580,12 @@ const SimpleInbox = () => {
 
                                     <button
                                         onClick={handleSendTestFailed}
-                                        className="bg-[#111318] border border-[#2D333B] hover:border-rose-500/50 text-xs font-bold text-rose-300 px-3 py-1.5 rounded-xl transition-all hidden md:flex items-center gap-1.5 active:scale-95"
+                                        className="bg-[#111318] border border-[#2D333B] hover:border-rose-500/50 text-xs font-bold text-rose-300 px-2 sm:px-3 py-1.5 rounded-xl transition-all flex items-center gap-1.5 active:scale-95"
                                         title="Trigger an outgoing failed message to test retry"
+                                        aria-label="Test Failed Msg"
                                     >
                                         <AlertCircle size={14} className="text-rose-400" />
-                                        <span>Test Failed Msg</span>
+                                        <span className="hidden sm:inline">Test Failed Msg</span>
                                     </button>
                                 </div>
                             </div>
@@ -807,9 +808,10 @@ const SimpleInbox = () => {
                                         <button className="flex items-center gap-1 hover:text-white transition-colors"><Smile size={13} /> Emoji</button>
                                         <button className="flex items-center gap-1 hover:text-white transition-colors"><Paperclip size={13} /> Attach</button>
                                         <button 
+                                            type="button"
                                             onClick={() => setNewMessage('Hello! Here is the updated information you requested.')}
                                             disabled={Boolean(optedOutMap[selectedConv.id])}
-                                            className="hidden sm:flex items-center gap-1 hover:text-white transition-colors text-[#8B5CF6] disabled:opacity-50"
+                                            className="flex items-center gap-1 hover:text-white transition-colors text-[#8B5CF6] disabled:opacity-50"
                                         >
                                             Quick Reply
                                         </button>

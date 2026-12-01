@@ -106,7 +106,7 @@ const CustomerAdminDashboard = () => {
     ];
 
     return (
-        <div className="p-4 sm:p-6 md:p-8 space-y-6 max-w-[1600px] mx-auto pb-20 text-[#182B36] min-w-0">
+        <div className="p-4 sm:p-6 md:p-8 space-y-6 w-full max-w-[1600px] mx-auto pb-20 text-[#182B36] min-w-0 overflow-x-hidden">
             {/* Customer Workspace Header */}
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
                 <div className="min-w-0">
@@ -185,7 +185,7 @@ const CustomerAdminDashboard = () => {
                                 6-month trend for {customer.companyName}
                             </p>
                         </div>
-                        <div className="inline-flex glass-pill p-1 rounded-xl">
+                        <div className="inline-flex flex-wrap glass-pill p-1 rounded-xl max-w-full">
                             <button
                                 type="button"
                                 onClick={() => setChartMode('conversions')}
@@ -471,11 +471,11 @@ const CustomerAdminDashboard = () => {
                 </div>
 
                 <div className="xl:col-span-5 glass-panel p-5 sm:p-6 min-w-0">
-                    <div className="flex items-center gap-3 mb-4">
+                    <div className="flex flex-wrap items-center gap-3 mb-4">
                         <div className="h-9 w-9 rounded-xl bg-[#0085F5]/10 text-[#0085F5] flex items-center justify-center border border-[#0085F5]/20 shrink-0 shadow-sm">
                             <Activity size={18} />
                         </div>
-                        <h2 className="text-[17px] font-extrabold text-[#182B36]">Recent Lead & Workspace Activity</h2>
+                        <h2 className="text-[17px] font-extrabold text-[#182B36] min-w-0">Recent Lead & Workspace Activity</h2>
                     </div>
 
                     <div className="space-y-3">

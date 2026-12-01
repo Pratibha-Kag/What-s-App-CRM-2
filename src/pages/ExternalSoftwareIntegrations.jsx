@@ -259,7 +259,7 @@ const ExternalSoftwareIntegrations = () => {
                                 setSelectedCustomerId(e.target.value);
                                 setLastSyncBanner(null);
                             }}
-                            className="min-h-[42px] bg-[#1C1F26] border border-[#2D333B] rounded-xl px-3.5 py-2 text-xs font-bold text-white focus:outline-none focus:border-[#8B5CF6]"
+                            className="w-full sm:w-auto max-w-full min-w-0 min-h-[42px] bg-[#1C1F26] border border-[#2D333B] rounded-xl px-3.5 py-2 text-xs font-bold text-white focus:outline-none focus:border-[#8B5CF6]"
                         >
                             {customers.map((c) => (
                                 <option key={c.id} value={c.id}>
@@ -298,28 +298,28 @@ const ExternalSoftwareIntegrations = () => {
                     </div>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 min-w-0">
                     {/* Scoped API Key */}
-                    <div className="bg-[#111318] p-3.5 rounded-xl border border-[#2D333B] space-y-2">
-                        <div className="flex items-center justify-between">
+                    <div className="bg-[#111318] p-3.5 rounded-xl border border-[#2D333B] space-y-2 min-w-0">
+                        <div className="flex items-center justify-between gap-2">
                             <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Scoped Customer Key</span>
                             <button
                                 type="button"
                                 onClick={handleRotateApiKey}
-                                className="text-[10px] font-bold text-[#0085F5] hover:underline"
+                                className="text-[10px] font-bold text-[#0085F5] hover:underline shrink-0"
                             >
                                 Rotate Key
                             </button>
                         </div>
-                        <div className="flex items-center justify-between bg-[#1C1F26] p-2 rounded-lg border border-[#2D333B]">
-                            <code className="text-xs text-indigo-300 font-mono truncate">{apiKey}</code>
+                        <div className="flex items-center justify-between bg-[#1C1F26] p-2 rounded-lg border border-[#2D333B] min-w-0">
+                            <code className="text-xs text-indigo-300 font-mono truncate min-w-0">{apiKey}</code>
                             <button
                                 type="button"
                                 onClick={() => {
                                     navigator.clipboard.writeText(apiKey);
                                     toast.success('API Key copied to clipboard');
                                 }}
-                                className="text-slate-400 hover:text-white ml-2"
+                                className="text-slate-400 hover:text-white ml-2 shrink-0"
                                 title="Copy Key"
                             >
                                 <Copy size={13} />
@@ -329,22 +329,22 @@ const ExternalSoftwareIntegrations = () => {
                     </div>
 
                     {/* Signed Webhooks */}
-                    <div className="bg-[#111318] p-3.5 rounded-xl border border-[#2D333B] space-y-2">
-                        <div className="flex items-center justify-between">
+                    <div className="bg-[#111318] p-3.5 rounded-xl border border-[#2D333B] space-y-2 min-w-0">
+                        <div className="flex items-center justify-between gap-2">
                             <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Inbound Webhooks</span>
-                            <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded">HMAC SHA-256</span>
+                            <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded shrink-0">HMAC SHA-256</span>
                         </div>
-                        <div className="flex items-center justify-between bg-[#1C1F26] p-2 rounded-lg border border-[#2D333B]">
-                            <code className="text-[11px] text-slate-300 font-mono truncate">/v1/webhooks/{activeCustomerId}</code>
-                            <span className="text-[10px] text-slate-400">Active</span>
+                        <div className="flex items-center justify-between gap-2 bg-[#1C1F26] p-2 rounded-lg border border-[#2D333B] min-w-0">
+                            <code className="text-[11px] text-slate-300 font-mono truncate min-w-0">/v1/webhooks/{activeCustomerId}</code>
+                            <span className="text-[10px] text-slate-400 shrink-0">Active</span>
                         </div>
                         <p className="text-[10px] text-slate-400">Events: <code className="text-indigo-300">created</code>, <code className="text-indigo-300">updated</code>, <code className="text-indigo-300">cancelled</code>, <code className="text-indigo-300">paid</code></p>
                     </div>
 
                     {/* Reconciliation & Backfill */}
-                    <div className="bg-[#111318] p-3.5 rounded-xl border border-[#2D333B] space-y-2">
+                    <div className="bg-[#111318] p-3.5 rounded-xl border border-[#2D333B] space-y-2 min-w-0">
                         <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Reconciliation & Backfill</span>
-                        <div className="flex gap-2">
+                        <div className="flex flex-wrap sm:flex-nowrap gap-2">
                             <button
                                 type="button"
                                 disabled={isReconciling}
@@ -562,7 +562,7 @@ const ExternalSoftwareIntegrations = () => {
                                     </div>
                                 </div>
 
-                                <div className="grid grid-cols-3 gap-2">
+                                <div className="grid grid-cols-1 min-[360px]:grid-cols-3 gap-2">
                                     <button
                                         type="button"
                                         onClick={() => setConfigModalTarget(sw)}
@@ -609,7 +609,7 @@ const ExternalSoftwareIntegrations = () => {
                                 Sample customer, appointment & payment records for {activeCustomer?.companyName}
                             </p>
                         </div>
-                        <div className="inline-flex bg-[#111318] p-1 rounded-xl border border-[#2D333B] gap-1 w-full">
+                        <div className="flex flex-wrap sm:flex-nowrap bg-[#111318] p-1 rounded-xl border border-[#2D333B] gap-1 w-full">
                             {[
                                 { id: 'customers', label: 'Customers', icon: Users },
                                 { id: 'appointments', label: 'Appointments', icon: Calendar },
@@ -619,7 +619,7 @@ const ExternalSoftwareIntegrations = () => {
                                     key={t.id}
                                     type="button"
                                     onClick={() => setPreviewTab(t.id)}
-                                    className={`flex-1 py-2 px-2 rounded-lg text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors ${previewTab === t.id
+                                    className={`flex-1 min-w-[96px] py-2 px-2 rounded-lg text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors ${previewTab === t.id
                                             ? 'bg-[#8B5CF6] text-white'
                                             : 'text-slate-400 hover:text-white'
                                         }`}
@@ -712,20 +712,20 @@ const ExternalSoftwareIntegrations = () => {
                                 <option value="Success">Success</option>
                                 <option value="Failed">Failed</option>
                             </select>
-                            <div className="sm:col-span-4 flex items-center gap-1.5">
+                            <div className="sm:col-span-4 flex flex-col min-[380px]:flex-row items-stretch min-[380px]:items-center gap-1.5 min-w-0">
                                 <input
                                     type="date"
                                     aria-label="Logs from date"
                                     value={logDateFrom}
                                     onChange={(e) => setLogDateFrom(e.target.value)}
-                                    className="w-full min-h-[38px] bg-[#111318] border border-[#2D333B] rounded-xl px-2 py-1.5 text-xs text-white"
+                                    className="w-full min-w-0 flex-1 min-h-[38px] bg-[#111318] border border-[#2D333B] rounded-xl px-2 py-1.5 text-xs text-white"
                                 />
                                 <input
                                     type="date"
                                     aria-label="Logs to date"
                                     value={logDateTo}
                                     onChange={(e) => setLogDateTo(e.target.value)}
-                                    className="w-full min-h-[38px] bg-[#111318] border border-[#2D333B] rounded-xl px-2 py-1.5 text-xs text-white"
+                                    className="w-full min-w-0 flex-1 min-h-[38px] bg-[#111318] border border-[#2D333B] rounded-xl px-2 py-1.5 text-xs text-white"
                                 />
                             </div>
                         </div>

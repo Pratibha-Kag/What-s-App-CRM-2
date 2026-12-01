@@ -56,43 +56,43 @@ const Reports = () => {
 
     if (!canView) {
         return (
-            <div className="flex-1 p-8 flex items-center justify-center bg-slate-50 min-h-screen">
-                <div className="text-center p-8 bg-white rounded-3xl shadow-xl shadow-slate-200/50 border border-slate-100 max-w-md w-full">
-                    <div className="w-16 h-16 bg-rose-50 text-rose-500 rounded-2xl flex items-center justify-center mx-auto mb-6">
+            <div className="flex-1 p-8 flex items-center justify-center bg-transparent min-h-screen">
+                <div className="text-center p-8 glass-card rounded-3xl max-w-md w-full">
+                    <div className="w-16 h-16 bg-rose-500/12 border border-rose-500/25 text-rose-500 rounded-2xl flex items-center justify-center mx-auto mb-6">
                         <AlertCircle size={32} />
                     </div>
-                    <h2 className="text-xl font-black text-slate-900 tracking-tight mb-2">Access Denied</h2>
-                    <p className="text-sm font-medium text-slate-500 mb-6">You do not have the required permissions to view system reports.</p>
+                    <h2 className="text-xl font-black text-[#182B36] tracking-tight mb-2">Access Denied</h2>
+                    <p className="text-sm font-medium text-[#486581] mb-6">You do not have the required permissions to view system reports.</p>
                 </div>
             </div>
         );
     }
 
     return (
-        <div className="flex-1 p-6 md:p-8 bg-slate-50 min-h-screen">
+        <div className="flex-1 w-full min-w-0 overflow-x-hidden p-4 sm:p-6 md:p-8 bg-transparent min-h-screen">
             {/* Header Area */}
             <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 mb-8">
-                <div>
-                    <h1 className="text-2xl font-black text-slate-900 tracking-tight mb-1">Performance Reports</h1>
-                    <p className="text-xs font-bold uppercase tracking-widest text-slate-500">Daily Agent Activity & Metrics</p>
+                <div className="min-w-0">
+                    <h1 className="text-2xl font-black text-[#182B36] tracking-tight mb-1">Performance Reports</h1>
+                    <p className="text-xs font-bold uppercase tracking-widest text-[#486581]">Daily Agent Activity & Metrics</p>
                 </div>
                 
-                <div className="flex items-center gap-3 w-full md:w-auto">
-                    <div className="relative flex-1 md:flex-none">
-                        <CalendarIcon size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 w-full md:w-auto min-w-0">
+                    <div className="relative flex-1 min-w-[160px] md:flex-none">
+                        <CalendarIcon size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#486581] pointer-events-none" />
                         <input 
                             type="date"
                             value={selectedDate}
                             onChange={(e) => setSelectedDate(e.target.value)}
                             max={todayStr}
-                            className="w-full md:w-48 pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all cursor-pointer"
+                            className="w-full md:w-48 pl-10 pr-4 py-2.5 glass-input rounded-xl text-sm font-bold text-[#182B36] focus:outline-none transition-all cursor-pointer"
                         />
                     </div>
                     
                     <button 
                         onClick={exportToCSV}
                         disabled={!reportData || reportData.length === 0}
-                        className="px-5 py-2.5 bg-indigo-600 text-white rounded-xl text-sm font-black uppercase tracking-widest hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-600/30 flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed shrink-0"
+                        className="w-full sm:w-auto justify-center px-5 py-2.5 glass-btn-primary text-white rounded-xl text-sm font-black uppercase tracking-widest transition-all flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed shrink-0"
                     >
                         <Download size={16} /> Export CSV
                     </button>
@@ -102,23 +102,23 @@ const Reports = () => {
             {/* KPI Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
                 {[
-                    { label: "Assigned Leads", value: totals.leads, icon: <Users size={20} />, color: "text-blue-600", bg: "bg-blue-50", ring: "ring-blue-100" },
-                    { label: "Messages Sent", value: totals.messages, icon: <MessageSquare size={20} />, color: "text-indigo-600", bg: "bg-indigo-50", ring: "ring-indigo-100" },
-                    { label: "Follow-ups Done", value: totals.followups, icon: <TrendingUp size={20} />, color: "text-emerald-600", bg: "bg-emerald-50", ring: "ring-emerald-100" },
-                    { label: "Conversions", value: totals.conversions, icon: <Target size={20} />, color: "text-purple-600", bg: "bg-purple-50", ring: "ring-purple-100" }
+                    { label: "Assigned Leads", value: totals.leads, icon: <Users size={20} />, color: "text-[#0085F5]", bg: "bg-[#0085F5]/12", border: "border-[#0085F5]/25" },
+                    { label: "Messages Sent", value: totals.messages, icon: <MessageSquare size={20} />, color: "text-indigo-600", bg: "bg-indigo-500/12", border: "border-indigo-500/25" },
+                    { label: "Follow-ups Done", value: totals.followups, icon: <TrendingUp size={20} />, color: "text-emerald-600", bg: "bg-emerald-500/12", border: "border-emerald-500/25" },
+                    { label: "Conversions", value: totals.conversions, icon: <Target size={20} />, color: "text-purple-600", bg: "bg-purple-500/12", border: "border-purple-500/25" }
                 ].map((stat, i) => (
                     <motion.div 
                         initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.1 }}
                         key={i} 
-                        className="bg-white p-6 rounded-3xl border border-slate-100 shadow-xl shadow-slate-200/40 relative overflow-hidden group"
+                        className="glass-card p-6 rounded-3xl relative overflow-hidden group"
                     >
                         <div className="flex justify-between items-start mb-4 relative z-10">
-                            <div className={`w-12 h-12 rounded-2xl ${stat.bg} ${stat.color} flex items-center justify-center ring-4 ${stat.ring}`}>
+                            <div className={`w-12 h-12 rounded-2xl ${stat.bg} ${stat.color} border ${stat.border} flex items-center justify-center shadow-sm`}>
                                 {stat.icon}
                             </div>
                         </div>
-                        <h3 className="text-3xl font-black text-slate-900 tracking-tighter mb-1 relative z-10">{isLoading ? '-' : stat.value}</h3>
-                        <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 relative z-10">{stat.label}</p>
+                        <h3 className="text-3xl font-black text-[#182B36] tracking-tighter mb-1 relative z-10">{isLoading ? '-' : stat.value}</h3>
+                        <p className="text-[10px] font-black uppercase tracking-widest text-[#486581] relative z-10">{stat.label}</p>
                         
                         {/* Decorative Background Glow */}
                         <div className={`absolute -right-8 -bottom-8 w-32 h-32 ${stat.bg} rounded-full blur-3xl opacity-50 group-hover:opacity-100 transition-opacity duration-500`} />
@@ -129,29 +129,29 @@ const Reports = () => {
             {/* Main Report Table */}
             <motion.div 
                 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}
-                className="bg-white rounded-3xl border border-slate-100 shadow-xl shadow-slate-200/40 overflow-hidden"
+                className="glass-card rounded-3xl overflow-hidden"
             >
-                <div className="p-6 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
-                    <h2 className="text-sm font-black uppercase tracking-widest text-slate-800">Agent Performance Board</h2>
+                <div className="p-6 border-b border-white/60 flex justify-between items-center bg-white/25 backdrop-blur-md">
+                    <h2 className="text-sm font-black uppercase tracking-widest text-[#182B36]">Agent Performance Board</h2>
                 </div>
 
                 <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse whitespace-nowrap min-w-[600px]">
                         <thead>
-                            <tr className="bg-slate-50 border-b border-slate-100">
-                                <th className="p-4 text-[10px] font-black uppercase tracking-widest text-slate-400">Agent Details</th>
-                                <th className="p-4 text-[10px] font-black uppercase tracking-widest text-slate-400 text-center">Assigned Leads</th>
-                                <th className="p-4 text-[10px] font-black uppercase tracking-widest text-slate-400 text-center">Messages Sent</th>
-                                <th className="p-4 text-[10px] font-black uppercase tracking-widest text-slate-400 text-center">Follow-ups</th>
-                                <th className="p-4 text-[10px] font-black uppercase tracking-widest text-slate-400 text-center">Conversions</th>
+                            <tr className="bg-white/30 backdrop-blur-md border-b border-white/60">
+                                <th className="p-4 text-[10px] font-black uppercase tracking-widest text-[#486581]">Agent Details</th>
+                                <th className="p-4 text-[10px] font-black uppercase tracking-widest text-[#486581] text-center">Assigned Leads</th>
+                                <th className="p-4 text-[10px] font-black uppercase tracking-widest text-[#486581] text-center">Messages Sent</th>
+                                <th className="p-4 text-[10px] font-black uppercase tracking-widest text-[#486581] text-center">Follow-ups</th>
+                                <th className="p-4 text-[10px] font-black uppercase tracking-widest text-[#486581] text-center">Conversions</th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-100">
+                        <tbody className="divide-y divide-sky-200/40">
                             {isLoading ? (
                                 <tr>
                                     <td colSpan="5" className="p-12 text-center">
-                                        <Loader2 className="animate-spin text-indigo-600 mx-auto mb-4" size={32} />
-                                        <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Compiling Report Data...</p>
+                                        <Loader2 className="animate-spin text-[#0085F5] mx-auto mb-4" size={32} />
+                                        <p className="text-[10px] font-black uppercase tracking-widest text-[#486581]">Compiling Report Data...</p>
                                     </td>
                                 </tr>
                             ) : isError ? (
@@ -163,42 +163,42 @@ const Reports = () => {
                                 </tr>
                             ) : reportData?.length === 0 ? (
                                 <tr>
-                                    <td colSpan="5" className="p-12 text-center text-slate-400">
+                                    <td colSpan="5" className="p-12 text-center text-[#486581]">
                                         <CalendarIcon className="mx-auto mb-4 opacity-50" size={32} />
                                         <p className="text-[10px] font-black uppercase tracking-widest">No activity recorded for this date.</p>
                                     </td>
                                 </tr>
                             ) : (
                                 reportData.map((agent) => (
-                                    <tr key={agent.agentId} className="hover:bg-slate-50/80 transition-colors group">
+                                    <tr key={agent.agentId} className="hover:bg-white/35 transition-colors group">
                                         <td className="p-4">
                                             <div className="flex items-center gap-3">
-                                                <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-black text-sm">
+                                                <div className="w-10 h-10 rounded-xl bg-indigo-500/12 border border-indigo-500/20 text-indigo-600 flex items-center justify-center font-black text-sm">
                                                     {(agent.agentName || 'U').charAt(0).toUpperCase()}
                                                 </div>
                                                 <div>
-                                                    <p className="text-sm font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">{agent.agentName}</p>
-                                                    <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 mt-0.5">{agent.role.replace('_', ' ')}</p>
+                                                    <p className="text-sm font-bold text-[#182B36] group-hover:text-[#0085F5] transition-colors">{agent.agentName}</p>
+                                                    <p className="text-[10px] font-black uppercase tracking-widest text-[#486581] mt-0.5">{agent.role.replace('_', ' ')}</p>
                                                 </div>
                                             </div>
                                         </td>
                                         <td className="p-4 text-center">
-                                            <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-blue-50 text-blue-600 font-bold text-xs">
+                                            <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#0085F5]/12 text-[#0085F5] border border-[#0085F5]/20 font-bold text-xs">
                                                 {agent.assignedLeads}
                                             </span>
                                         </td>
                                         <td className="p-4 text-center">
-                                            <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 font-bold text-xs">
+                                            <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-500/12 text-indigo-600 border border-indigo-500/20 font-bold text-xs">
                                                 {agent.replyCount}
                                             </span>
                                         </td>
                                         <td className="p-4 text-center">
-                                            <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 font-bold text-xs">
+                                            <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-500/12 text-emerald-600 border border-emerald-500/20 font-bold text-xs">
                                                 {agent.followupsCompleted}
                                             </span>
                                         </td>
                                         <td className="p-4 text-center">
-                                            <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-purple-50 text-purple-600 font-bold text-xs">
+                                            <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-purple-500/12 text-purple-600 border border-purple-500/20 font-bold text-xs">
                                                 {agent.conversions}
                                             </span>
                                         </td>

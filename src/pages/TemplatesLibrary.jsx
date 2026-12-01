@@ -139,8 +139,8 @@ const TemplatesLibrary = () => {
     const languagesList = ['All', 'English (US)', 'English (UK)', 'Spanish', 'Hindi', 'Arabic'];
 
     return (
-        <div className="flex-1 p-4 md:p-8 bg-[#111318] min-h-screen text-white font-sans pb-24 overflow-x-hidden">
-            <div className="max-w-[1500px] mx-auto space-y-6">
+        <div className="flex-1 w-full max-w-full min-w-0 p-4 md:p-8 bg-[#111318] min-h-screen text-white font-sans pb-24 overflow-x-hidden">
+            <div className="max-w-[1500px] mx-auto space-y-6 w-full min-w-0">
                 {/* 1. HEADER & ACTION BAR */}
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#1E232B] pb-6">
                     <div>
@@ -160,7 +160,7 @@ const TemplatesLibrary = () => {
                         </p>
                     </div>
 
-                    <div className="flex items-center gap-2.5">
+                    <div className="flex flex-wrap items-center gap-2.5 w-full md:w-auto">
                         <button
                             onClick={resetToDefaults}
                             className="bg-[#1C1F26] border border-[#2D333B] hover:border-slate-500 text-slate-300 hover:text-white px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5"
@@ -285,7 +285,7 @@ const TemplatesLibrary = () => {
                         </div>
 
                         {/* Filter Selectors */}
-                        <div className="flex flex-wrap items-center gap-2.5 w-full md:w-auto">
+                        <div className="flex flex-wrap items-center gap-2.5 w-full md:w-auto min-w-0">
                             {/* Category Filter */}
                             <select
                                 value={categoryFilter}
@@ -293,7 +293,7 @@ const TemplatesLibrary = () => {
                                     setCategoryFilter(e.target.value);
                                     setCurrentPage(1);
                                 }}
-                                className="bg-[#111318] border border-[#2D333B] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#8B5CF6] transition-colors cursor-pointer"
+                                className="flex-1 sm:flex-initial min-w-0 max-w-full bg-[#111318] border border-[#2D333B] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#8B5CF6] transition-colors cursor-pointer"
                             >
                                 {categoriesList.map((cat) => (
                                     <option key={cat} value={cat}>
@@ -309,7 +309,7 @@ const TemplatesLibrary = () => {
                                     setStatusFilter(e.target.value);
                                     setCurrentPage(1);
                                 }}
-                                className="bg-[#111318] border border-[#2D333B] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#8B5CF6] transition-colors cursor-pointer"
+                                className="flex-1 sm:flex-initial min-w-0 max-w-full bg-[#111318] border border-[#2D333B] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#8B5CF6] transition-colors cursor-pointer"
                             >
                                 {statusesList.map((st) => (
                                     <option key={st} value={st}>
@@ -325,7 +325,7 @@ const TemplatesLibrary = () => {
                                     setLanguageFilter(e.target.value);
                                     setCurrentPage(1);
                                 }}
-                                className="bg-[#111318] border border-[#2D333B] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#8B5CF6] transition-colors cursor-pointer"
+                                className="flex-1 sm:flex-initial min-w-0 max-w-full bg-[#111318] border border-[#2D333B] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#8B5CF6] transition-colors cursor-pointer"
                             >
                                 {languagesList.map((lang) => (
                                     <option key={lang} value={lang}>{lang}</option>
@@ -505,7 +505,7 @@ const TemplatesLibrary = () => {
 
                     {/* Pagination Bar */}
                     {totalPages > 1 && (
-                        <div className="p-4 border-t border-[#2D333B] bg-[#16181D] flex items-center justify-between text-xs text-slate-400">
+                        <div className="p-4 border-t border-[#2D333B] bg-[#16181D] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 text-xs text-slate-400">
                             <span>
                                 Showing {(currentPage - 1) * pageSize + 1} to {Math.min(currentPage * pageSize, filteredTemplates.length)} of {filteredTemplates.length} templates
                             </span>

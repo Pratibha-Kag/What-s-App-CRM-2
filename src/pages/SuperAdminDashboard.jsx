@@ -294,8 +294,8 @@ const SuperAdminDashboard = () => {
                                     <div className="h-8 w-8 rounded-lg bg-sky-50 text-[#0085F5] flex items-center justify-center border border-sky-200 shrink-0 shadow-sm">
                                         <Users size={16} />
                                     </div>
-                                    <div>
-                                        <h2 className="text-[16px] font-bold text-[#182B36]">Customer Performance & Wallet Overview</h2>
+                                    <div className="min-w-0 flex-1">
+                                        <h2 className="text-[16px] font-bold text-[#182B36] break-words">Customer Performance & Wallet Overview</h2>
                                         <p className="text-xs text-[#486581]">Live customer balances, message usage, and wallet health</p>
                                     </div>
                                 </div>
@@ -318,12 +318,12 @@ const SuperAdminDashboard = () => {
                                         className="w-full min-h-[40px] bg-white/90 border border-slate-200/90 rounded-xl pl-9 pr-3 py-2 text-xs text-[#182B36] font-medium placeholder:text-[#627D98] placeholder:font-bold focus:outline-none focus:border-[#0085F5] focus:ring-2 focus:ring-[#0085F5]/20 shadow-sm"
                                     />
                                 </div>
-                                <div className="flex gap-2">
+                                <div className="flex flex-wrap sm:flex-nowrap gap-2 w-full sm:w-auto">
                                     <select
                                         aria-label="Filter by customer status"
                                         value={statusFilter}
                                         onChange={(e) => setStatusFilter(e.target.value)}
-                                        className="min-h-[40px] bg-white/90 border border-slate-200/90 rounded-xl px-3 py-2 text-xs text-[#182B36] font-bold focus:outline-none focus:border-[#0085F5] focus:ring-2 focus:ring-[#0085F5]/20 cursor-pointer shadow-sm"
+                                        className="flex-1 sm:flex-initial min-w-0 max-w-full min-h-[40px] bg-white/90 border border-slate-200/90 rounded-xl px-3 py-2 text-xs text-[#182B36] font-bold focus:outline-none focus:border-[#0085F5] focus:ring-2 focus:ring-[#0085F5]/20 cursor-pointer shadow-sm"
                                     >
                                         <option value="All">All Status</option>
                                         <option value="Active">Active</option>
@@ -334,7 +334,7 @@ const SuperAdminDashboard = () => {
                                         aria-label="Filter by software product"
                                         value={softwareFilter}
                                         onChange={(e) => setSoftwareFilter(e.target.value)}
-                                        className="min-h-[40px] bg-white/90 border border-slate-200/90 rounded-xl px-3 py-2 text-xs text-[#182B36] font-bold focus:outline-none focus:border-[#0085F5] focus:ring-2 focus:ring-[#0085F5]/20 cursor-pointer max-w-[190px] shadow-sm"
+                                        className="flex-1 sm:flex-initial min-w-0 max-w-full sm:max-w-[190px] min-h-[40px] bg-white/90 border border-slate-200/90 rounded-xl px-3 py-2 text-xs text-[#182B36] font-bold focus:outline-none focus:border-[#0085F5] focus:ring-2 focus:ring-[#0085F5]/20 cursor-pointer shadow-sm"
                                     >
                                         {softwareOptions.map((sw) => (
                                             <option key={sw} value={sw}>

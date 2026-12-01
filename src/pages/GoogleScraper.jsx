@@ -596,9 +596,9 @@ const GoogleScraper = () => {
                 {/* Customer Selector for Super Admin or Scoped Account Info */}
                 <div className="flex items-center gap-3 flex-wrap">
                     {isSuperAdmin ? (
-                        <div className="flex items-center gap-2 bg-white/80 border border-[#BAE3FF]/80 shadow-sm px-3 py-1.5 rounded-xl text-xs text-[#182B36]">
-                            <Building2 className="w-4 h-4 text-[#0085F5]" />
-                            <span className="text-[#486581] font-medium">Customer Workspace:</span>
+                        <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 bg-white/80 border border-[#BAE3FF]/80 shadow-sm px-3 py-1.5 rounded-xl text-xs text-[#182B36] w-full sm:w-auto max-w-full min-w-0">
+                            <Building2 className="w-4 h-4 text-[#0085F5] shrink-0" />
+                            <span className="text-[#486581] font-medium shrink-0">Customer Workspace:</span>
                             <select
                                 value={activeCustomerId}
                                 onChange={(e) => {
@@ -606,7 +606,7 @@ const GoogleScraper = () => {
                                     setSelectedBusinessIds(new Set());
                                     setCurrentPage(1);
                                 }}
-                                className="bg-white/90 border border-slate-200/90 text-[#182B36] font-semibold rounded-lg px-2 py-1 text-xs focus:outline-none focus:border-[#0085F5]"
+                                className="w-full sm:w-auto max-w-full min-w-0 bg-white/90 border border-slate-200/90 text-[#182B36] font-semibold rounded-lg px-2 py-1 text-xs focus:outline-none focus:border-[#0085F5]"
                             >
                                 {customers.map((c) => (
                                     <option key={c.id} value={c.id}>
@@ -631,7 +631,7 @@ const GoogleScraper = () => {
             </div>
 
             {/* Compact Simulation Notice with audit-preserved F3 Specification Report */}
-            <div className="bg-sky-50/95 border border-sky-300 rounded-2xl p-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#102536] shadow-sm">
+            <div className="bg-white/35 backdrop-blur-xl border border-white/75 rounded-2xl p-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#102536] shadow-[0_8px_24px_rgba(24,98,148,0.06)]">
                 <div className="flex items-center gap-2.5">
                     <Info className="w-4 h-4 text-[#0085F5] shrink-0" />
                     <div>
@@ -969,8 +969,8 @@ const GoogleScraper = () => {
             </div>
 
             {/* SECTION 3: Tab Selector (Extracted Results vs. Execution History vs. Super Admin Matrix) */}
-            <div className="flex items-center justify-between border-b border-[#BAE3FF]/50 pb-3 gap-3 flex-wrap">
-                <div className="flex items-center gap-2">
+            <div className="flex items-center justify-between border-b border-[#BAE3FF]/50 pb-3 gap-3 flex-wrap min-w-0">
+                <div className="flex flex-wrap items-center gap-2 min-w-0">
                     <button
                         onClick={() => setActiveTab('results')}
                         className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition ${
@@ -1051,7 +1051,7 @@ const GoogleScraper = () => {
                                     setTableCategoryFilter(e.target.value);
                                     setCurrentPage(1);
                                 }}
-                                className="bg-white/90 border border-slate-200/90 rounded-xl px-3 py-2 text-xs text-[#182B36] focus:outline-none focus:border-[#0085F5] shadow-sm transition"
+                                className="w-full sm:w-auto max-w-full min-w-0 bg-white/90 border border-slate-200/90 rounded-xl px-3 py-2 text-xs text-[#182B36] focus:outline-none focus:border-[#0085F5] shadow-sm transition"
                             >
                                 <option value="All">All Categories</option>
                                 {mockScraperCategories.filter((c) => c !== 'All Categories').map((c) => (
@@ -1068,7 +1068,7 @@ const GoogleScraper = () => {
                                     setTableRatingFilter(e.target.value);
                                     setCurrentPage(1);
                                 }}
-                                className="bg-white/90 border border-slate-200/90 rounded-xl px-3 py-2 text-xs text-[#182B36] focus:outline-none focus:border-[#0085F5] shadow-sm transition"
+                                className="w-full sm:w-auto max-w-full min-w-0 bg-white/90 border border-slate-200/90 rounded-xl px-3 py-2 text-xs text-[#182B36] focus:outline-none focus:border-[#0085F5] shadow-sm transition"
                             >
                                 <option value="All">All Ratings</option>
                                 <option value="4.5+">4.5+ Stars</option>

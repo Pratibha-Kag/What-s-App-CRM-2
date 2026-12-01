@@ -134,8 +134,8 @@ const Users = () => {
     const addButtonLabel = isCustomerAdmin ? 'Add Agent' : 'Add User';
 
     return (
-        <div className="flex-1 p-4 sm:p-6 md:p-8 bg-[#111318] min-h-full text-white pb-20">
-            <div className="max-w-[1600px] mx-auto space-y-6">
+        <div className="flex-1 w-full min-w-0 overflow-x-hidden p-4 sm:p-6 md:p-8 bg-[#111318] min-h-full text-white pb-20">
+            <div className="max-w-[1600px] mx-auto space-y-6 w-full min-w-0">
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                     <div>
                         <h1 className="text-2xl font-bold text-white tracking-tight mb-1">{pageTitle}</h1>
@@ -161,7 +161,7 @@ const Users = () => {
 
                 <motion.div
                     initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
-                    className="bg-[#1C1F26] rounded-3xl border border-[#2D333B] overflow-hidden"
+                    className="bg-[#1C1F26] rounded-3xl border border-[#2D333B] overflow-hidden w-full min-w-0"
                 >
                     <div className="p-5 sm:p-6 border-b border-[#2D333B] bg-[#16181D] flex flex-wrap justify-between items-center gap-2">
                         <h2 className="text-sm font-black uppercase tracking-widest text-white flex items-center gap-2">

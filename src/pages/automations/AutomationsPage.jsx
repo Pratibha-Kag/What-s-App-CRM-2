@@ -86,7 +86,7 @@ const AutomationsPage = () => {
     };
 
     return (
-        <div className="min-h-screen bg-[#111318] text-white p-4 sm:p-6 lg:p-8 space-y-6">
+        <div className="w-full max-w-full min-w-0 overflow-x-hidden min-h-screen bg-[#111318] text-white p-4 sm:p-6 lg:p-8 space-y-6">
             {/* Top Navigation & Header */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#2D333B] pb-6">
                 <div>
@@ -310,8 +310,8 @@ const AutomationsPage = () => {
             {(activeTab === 'rules' || activeTab === 'automations') && (
                 <div className="space-y-4">
                     {/* Search & Filter Controls */}
-                    <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-[#16181D] p-4 rounded-2xl border border-[#2D333B]">
-                        <div className="relative flex-1 max-w-md">
+                    <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-[#16181D] p-4 rounded-2xl border border-[#2D333B] w-full min-w-0">
+                        <div className="relative flex-1 min-w-0 w-full sm:max-w-md">
                             <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
                             <input
                                 type="text"
@@ -331,13 +331,13 @@ const AutomationsPage = () => {
                             )}
                         </div>
 
-                        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-                            <div className="flex items-center gap-1.5">
-                                <span className="text-xs text-slate-400">Status:</span>
+                        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 w-full sm:w-auto min-w-0">
+                            <div className="flex items-center gap-1.5 flex-1 sm:flex-initial min-w-0">
+                                <span className="text-xs text-slate-400 shrink-0">Status:</span>
                                 <select
                                     value={statusFilter}
                                     onChange={(e) => setStatusFilter(e.target.value)}
-                                    className="bg-[#111318] border border-[#2D333B] text-slate-300 text-xs rounded-xl px-3 py-2 outline-none focus:border-[#8B5CF6]"
+                                    className="w-full sm:w-auto max-w-full min-w-0 bg-[#111318] border border-[#2D333B] text-slate-300 text-xs rounded-xl px-3 py-2 outline-none focus:border-[#8B5CF6]"
                                 >
                                     <option value="All">All Statuses</option>
                                     <option value="Active">Active</option>
@@ -347,12 +347,12 @@ const AutomationsPage = () => {
                                 </select>
                             </div>
 
-                            <div className="flex items-center gap-1.5">
-                                <span className="text-xs text-slate-400">Preset:</span>
+                            <div className="flex items-center gap-1.5 flex-1 sm:flex-initial min-w-0">
+                                <span className="text-xs text-slate-400 shrink-0">Preset:</span>
                                 <select
                                     value={typeFilter}
                                     onChange={(e) => setTypeFilter(e.target.value)}
-                                    className="bg-[#111318] border border-[#2D333B] text-slate-300 text-xs rounded-xl px-3 py-2 outline-none focus:border-[#8B5CF6] max-w-[150px] truncate"
+                                    className="w-full sm:w-auto max-w-full min-w-0 sm:max-w-[150px] bg-[#111318] border border-[#2D333B] text-slate-300 text-xs rounded-xl px-3 py-2 outline-none focus:border-[#8B5CF6] truncate"
                                 >
                                     <option value="All">All Presets</option>
                                     <option value="birthday">Birthday Wishes</option>

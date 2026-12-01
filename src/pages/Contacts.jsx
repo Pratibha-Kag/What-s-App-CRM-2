@@ -172,8 +172,8 @@ const Contacts = () => {
                                 />
                             </div>
 
-                            <div className="flex flex-wrap items-center justify-between sm:justify-start gap-2 w-full sm:w-auto">
-                                <div className="flex items-center gap-2">
+                            <div className="flex flex-wrap items-center justify-between sm:justify-start gap-2 w-full sm:w-auto min-w-0">
+                                <div className="flex flex-wrap items-center gap-2 min-w-0">
                                     <button
                                         type="button"
                                         onClick={() => setShowFilters((prev) => !prev)}
