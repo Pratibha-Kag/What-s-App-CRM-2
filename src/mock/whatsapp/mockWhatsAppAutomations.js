@@ -116,14 +116,14 @@ export const initialWhatsAppAutomations = [
         templateCategory: 'Marketing',
         templateSnapshot: {
             header: 'Happy Birthday!',
-            body: 'Happy Birthday {{1}}! 🎂 Wishing you a wonderful year ahead. Enjoy {{2}} off your university application fees with code {{3}}!',
-            footer: 'Global Study Admissions Team',
+            body: 'Happy Birthday {{1}}! 🎂 Wishing you a wonderful year ahead. Enjoy {{2}} off your next service renewal with code {{3}}!',
+            footer: 'Customer Care Team',
             buttons: [
-                { type: 'URL', text: 'Claim Birthday Waiver', url: 'https://university.portal/bday' }
+                { type: 'URL', text: 'Claim Birthday Offer', url: 'https://portal.business.org/bday' }
             ]
         },
         variableMappings: [
-            { key: '1', source: 'name', fallback: 'Valued Student' },
+            { key: '1', source: 'name', fallback: 'Valued Customer' },
             { key: '2', source: 'custom', customValue: '25% discount' },
             { key: '3', source: 'custom', customValue: 'BDAY2026' }
         ],
@@ -145,8 +145,8 @@ export const initialWhatsAppAutomations = [
     },
     {
         id: 'auto-102',
-        name: 'Admissions Counseling 24-Hour Reminder',
-        description: 'Sends automated counseling session reminders 24 hours prior to appointment slot.',
+        name: 'Consultation Appointment 24-Hour Reminder',
+        description: 'Sends automated consultation reminders 24 hours prior to appointment slot.',
         type: 'appointment_reminder',
         triggerType: 'EVENT_RELATIVE',
         conditions: {
@@ -158,26 +158,26 @@ export const initialWhatsAppAutomations = [
         },
         audienceConfig: {
             source: 'CRM_AUDIENCE',
-            group: 'Admissions Inquiries',
+            group: 'Product Inquiries',
             targetCount: 4
         },
         templateId: 'tpl-102',
         templateName: 'appointment_reminder',
         templateCategory: 'Utility',
         templateSnapshot: {
-            header: 'Admission Counseling Notice',
-            body: 'Hello {{1}}, this is a reminder for your upcoming session on {{2}} at {{3}} with our senior counselor {{4}}. Please be on time.',
-            footer: 'Global Study Abroad Consultancy',
+            header: 'Appointment Reminder Notice',
+            body: 'Hello {{1}}, this is a reminder for your upcoming session on {{2}} at {{3}} with our specialist {{4}}. Please be on time.',
+            footer: 'Customer Success Advisory',
             buttons: [
                 { type: 'QUICK_REPLY', text: 'Confirm Attendance' },
                 { type: 'QUICK_REPLY', text: 'Request Reschedule' }
             ]
         },
         variableMappings: [
-            { key: '1', source: 'name', fallback: 'Applicant' },
+            { key: '1', source: 'name', fallback: 'Customer' },
             { key: '2', source: 'custom', customValue: 'Tomorrow' },
             { key: '3', source: 'custom', customValue: '11:00 AM' },
-            { key: '4', source: 'custom', customValue: 'Admissions Officer' }
+            { key: '4', source: 'custom', customValue: 'Account Specialist' }
         ],
         schedule: {
             time: 'Hourly Evaluation',
@@ -197,8 +197,8 @@ export const initialWhatsAppAutomations = [
     },
     {
         id: 'auto-103',
-        name: 'Tuition Fee Milestone 3-Day Reminder',
-        description: 'Notifies enrolled candidates 3 days before payment milestone due date.',
+        name: 'Invoice Payment Milestone 3-Day Reminder',
+        description: 'Notifies active clients 3 days before invoice due date.',
         type: 'payment_reminder',
         triggerType: 'EVENT_RELATIVE',
         conditions: {
@@ -217,15 +217,15 @@ export const initialWhatsAppAutomations = [
         templateName: 'payment_reminder',
         templateCategory: 'Utility',
         templateSnapshot: {
-            header: 'Tuition Payment Notice',
-            body: 'Dear {{1}}, friendly reminder that invoice {{2}} of {{3}} is due on {{4}}. Please clear your outstanding dues to avoid visa delays.',
-            footer: 'Student Accounts Finance Office',
+            header: 'Payment Reminder Notice',
+            body: 'Dear {{1}}, friendly reminder that invoice {{2}} of {{3}} is due on {{4}}. Please settle your invoice to avoid service interruption.',
+            footer: 'Billing & Finance Office',
             buttons: [
-                { type: 'URL', text: 'Pay Online Now', url: 'https://university.portal/pay' }
+                { type: 'URL', text: 'Pay Online Now', url: 'https://portal.business.org/pay' }
             ]
         },
         variableMappings: [
-            { key: '1', source: 'name', fallback: 'Student' },
+            { key: '1', source: 'name', fallback: 'Customer' },
             { key: '2', source: 'custom', customValue: 'INV-2026-904' },
             { key: '3', source: 'custom', customValue: '$2,500' },
             { key: '4', source: 'custom', customValue: 'Dec 01, 2026' }
@@ -249,7 +249,7 @@ export const initialWhatsAppAutomations = [
     {
         id: 'auto-104',
         name: 'New Year 2027 Global Holiday Greeting',
-        description: 'Scheduled broadcast greeting on January 1st to all prospective students and alumni.',
+        description: 'Scheduled broadcast greeting on January 1st to all active contacts and clients.',
         type: 'festival',
         triggerType: 'SCHEDULE_ONCE',
         conditions: {
@@ -267,8 +267,8 @@ export const initialWhatsAppAutomations = [
         templateCategory: 'Marketing',
         templateSnapshot: {
             header: 'Happy New Year 2027!',
-            body: 'Wishing you and your family a joyful {{1}}! May this season bring warmth, success, and prosperity to your academic journey.',
-            footer: 'Admissions & Student Care Team'
+            body: 'Wishing you and your family a joyful {{1}}! May this season bring warmth, success, and prosperity to your business.',
+            footer: 'Customer Relations Team'
         },
         variableMappings: [
             { key: '1', source: 'custom', customValue: 'New Year 2027' }
@@ -291,8 +291,8 @@ export const initialWhatsAppAutomations = [
     },
     {
         id: 'auto-105',
-        name: 'Admissions Slot Rescheduling Instant Notification',
-        description: 'Instant notification dispatched when counselor or applicant moves meeting time.',
+        name: 'Appointment Rescheduling Instant Notification',
+        description: 'Instant notification dispatched when specialist or client moves meeting time.',
         type: 'appointment_reschedule',
         triggerType: 'EXTERNAL_EVENT',
         conditions: {
@@ -301,23 +301,23 @@ export const initialWhatsAppAutomations = [
         },
         audienceConfig: {
             source: 'CRM_AUDIENCE',
-            group: 'UK Applicants',
+            group: 'Enterprise Leads',
             targetCount: 3
         },
         templateId: 'tpl-103',
         templateName: 'appointment_rescheduling',
         templateCategory: 'Utility',
         templateSnapshot: {
-            header: 'Counseling Session Rescheduled',
-            body: 'Hello {{1}}, your counseling session originally set for {{2}} has been rescheduled to {{3}} at {{4}}. Please confirm if this works.',
-            footer: 'Global Study Academic Services',
+            header: 'Session Rescheduled',
+            body: 'Hello {{1}}, your consultation session originally set for {{2}} has been rescheduled to {{3}} at {{4}}. Please confirm if this works.',
+            footer: 'Customer Scheduling Services',
             buttons: [
                 { type: 'QUICK_REPLY', text: 'Confirm New Time' },
                 { type: 'QUICK_REPLY', text: 'Needs Change' }
             ]
         },
         variableMappings: [
-            { key: '1', source: 'name', fallback: 'Student' },
+            { key: '1', source: 'name', fallback: 'Customer' },
             { key: '2', source: 'custom', customValue: 'Yesterday' },
             { key: '3', source: 'custom', customValue: 'Friday, Nov 28' },
             { key: '4', source: 'custom', customValue: '04:00 PM' }
@@ -344,13 +344,13 @@ export const initialExecutionHistory = [
     {
         id: 'exec-801',
         automationId: 'auto-101',
-        automationName: 'Applicant Birthday Greeting Engine',
+        automationName: 'Customer Birthday Greeting Engine',
         triggerType: 'SCHEDULE_ANNUAL',
         recipientName: 'Carlos Mendoza',
         recipientPhone: '+1 (555) 234-5678',
         templateName: 'birthday_wishes',
         templateSnapshot: {
-            body: 'Happy Birthday Carlos Mendoza! 🎂 Wishing you a wonderful year ahead. Enjoy 25% discount off your university application fees with code BDAY2026!'
+            body: 'Happy Birthday Carlos Mendoza! 🎂 Wishing you a wonderful year ahead. Enjoy 25% off your next service renewal with code BDAY2026!'
         },
         status: 'Success', // 'Success' | 'Failed' | 'Skipped'
         reason: 'Delivered to active WhatsApp chat',
@@ -361,7 +361,7 @@ export const initialExecutionHistory = [
     {
         id: 'exec-802',
         automationId: 'auto-101',
-        automationName: 'Applicant Birthday Greeting Engine',
+        automationName: 'Customer Birthday Greeting Engine',
         triggerType: 'SCHEDULE_ANNUAL',
         recipientName: 'Carlos Mendoza',
         recipientPhone: '+1 (555) 234-5678',
@@ -378,16 +378,16 @@ export const initialExecutionHistory = [
     {
         id: 'exec-803',
         automationId: 'auto-102',
-        automationName: 'Admissions Counseling 24-Hour Reminder',
+        automationName: 'Consultation Appointment 24-Hour Reminder',
         triggerType: 'EVENT_RELATIVE',
         recipientName: 'Fatima Al-Zahra',
         recipientPhone: '+971 50 123 4567',
         templateName: 'appointment_reminder',
         templateSnapshot: {
-            body: 'Hello Fatima Al-Zahra, this is a reminder for your upcoming session on Tomorrow at 11:00 AM with our senior counselor Admissions Officer.'
+            body: 'Hello Fatima Al-Zahra, this is a reminder for your upcoming session on Tomorrow at 11:00 AM with our Account Specialist.'
         },
         status: 'Success',
-        reason: 'Delivered (Read by candidate)',
+        reason: 'Delivered (Read by client)',
         executedAt: '2026-11-27T10:00:22.000Z',
         isTest: false,
         duplicateKey: 'auto-102:+971501234567:appt-771'
@@ -395,7 +395,7 @@ export const initialExecutionHistory = [
     {
         id: 'exec-804',
         automationId: 'auto-102',
-        automationName: 'Admissions Counseling 24-Hour Reminder',
+        automationName: 'Consultation Appointment 24-Hour Reminder',
         triggerType: 'EVENT_RELATIVE',
         recipientName: 'Invalid Lead Entry',
         recipientPhone: '+1 (000) 000-0000',
@@ -412,7 +412,7 @@ export const initialExecutionHistory = [
     {
         id: 'exec-805',
         automationId: 'auto-103',
-        automationName: 'Tuition Fee Milestone 3-Day Reminder',
+        automationName: 'Invoice Payment Milestone 3-Day Reminder',
         triggerType: 'EVENT_RELATIVE',
         recipientName: 'Tariq Mahmoud',
         recipientPhone: '+20 100 555 1234',
@@ -429,13 +429,13 @@ export const initialExecutionHistory = [
     {
         id: 'exec-806',
         automationId: 'auto-101',
-        automationName: 'Applicant Birthday Greeting Engine',
+        automationName: 'Customer Birthday Greeting Engine',
         triggerType: 'SCHEDULE_ANNUAL',
         recipientName: 'Aarav Patel (Test)',
         recipientPhone: '+91 98765 43210',
         templateName: 'birthday_wishes',
         templateSnapshot: {
-            body: 'Happy Birthday Aarav Patel! 🎂 Wishing you a wonderful year ahead. Enjoy 25% discount off your university application fees with code BDAY2026!'
+            body: 'Happy Birthday Aarav Patel! 🎂 Wishing you a wonderful year ahead. Enjoy 25% off your next service renewal with code BDAY2026!'
         },
         status: 'Success',
         reason: 'Simulated Test Execution completed successfully',

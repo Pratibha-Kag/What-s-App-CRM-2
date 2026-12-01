@@ -27,9 +27,9 @@ const CRM_TARGET_FIELDS = [
     { value: 'phone', label: 'Phone / WhatsApp (E.164 Normalized phone)' },
     { value: 'email', label: 'Email Address (email)' },
     { value: 'country', label: 'Target Country (country)' },
-    { value: 'qualification', label: 'Qualification / Note (qualification)' },
-    { value: 'optInText', label: 'WhatsApp Opt-In Consent Text (LD-4)' },
-    { value: 'optInTimestamp', label: 'Opt-In Timestamp (LD-4)' },
+    { value: 'qualification', label: 'Requirement / Note (qualification)' },
+    { value: 'optInText', label: 'WhatsApp Opt-In Consent Text' },
+    { value: 'optInTimestamp', label: 'Opt-In Timestamp' },
 ];
 
 const SOURCE_VISUALS = {
@@ -45,10 +45,12 @@ const SOURCE_VISUALS = {
         icon: Table2,
         iconBg: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/25',
     },
+    /* Dedicated Website & Landing Forms commented out outside client-approved scope (generic REST API & Webhooks are in External Software):
     website_forms: {
         icon: Globe,
         iconBg: 'bg-purple-500/15 text-purple-300 border-purple-500/25',
     },
+    */
 };
 
 const CONFIG_LABELS = {
@@ -97,7 +99,9 @@ const LeadSourceHub = ({
             : customers[0]?.id || 'cust-001';
 
     const [activeSourceId, setActiveSourceId] = useState(initialSourceId);
-    const activeSource = leadSources.find((s) => s.id === activeSourceId) || leadSources[0];
+    // Website & Landing Forms excluded from visible sources (outside current client-approved scope)
+    const visibleSources = leadSources.filter((s) => s.id !== 'website_forms');
+    const activeSource = visibleSources.find((s) => s.id === activeSourceId) || visibleSources[0];
 
     const [configDraft, setConfigDraft] = useState(activeSource?.config || {});
     const [mappingDraft, setMappingDraft] = useState(activeSource?.fieldMapping || {});
@@ -189,12 +193,12 @@ const LeadSourceHub = ({
         }
     };
 
-    const totalReceived = leadSources.reduce((sum, s) => sum + (Number(s.receivedCount) || 0), 0);
-    const connectedCount = leadSources.filter((s) => s.connected && s.enabled).length;
-    const assignees = mockUsers.filter((u) => ['COUNSELOR', 'MANAGER', 'TEAM_LEADER'].includes(u.role));
+    const totalReceived = visibleSources.reduce((sum, s) => sum + (Number(s.receivedCount) || 0), 0);
+    const connectedCount = visibleSources.filter((s) => s.connected && s.enabled).length;
+    const assignees = mockUsers.filter((u) => ['AGENT', 'ADMIN'].includes(u.role));
 
     return (
-        <div className="p-4 sm:p-6 md:p-8 space-y-6 max-w-[1600px] mx-auto pb-20 text-white min-w-0">
+        <div className="p-3.5 sm:p-6 md:p-8 space-y-4 sm:space-y-6 max-w-[1600px] mx-auto pb-20 text-white w-full min-w-0">
             <DuplicateReviewModal
                 isOpen={Boolean(duplicateReview)}
                 duplicateMatch={duplicateReview?.match}
@@ -274,9 +278,9 @@ const LeadSourceHub = ({
                 <div className="bg-[#1C1F26] border border-[#2D333B] rounded-[20px] p-5">
                     <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Active Sources</p>
                     <p className="text-2xl font-black text-white mt-1">
-                        {connectedCount} / {leadSources.length}
+                        {connectedCount} / {visibleSources.length}
                     </p>
-                    <p className="text-xs text-slate-400 mt-0.5">Meta Ads, Google Ads, Sheets & Website</p>
+                    <p className="text-xs text-slate-400 mt-0.5">Meta Ads, Google Ads &amp; Google Sheets</p>
                 </div>
                 <div className="bg-[#1C1F26] border border-[#2D333B] rounded-[20px] p-5">
                     <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Total Leads Received</p>
@@ -292,9 +296,9 @@ const LeadSourceHub = ({
                 </div>
             </div>
 
-            {/* 4 Source Selector Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-                {leadSources.map((src) => {
+            {/* 3 Retained Source Selector Cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+                {visibleSources.map((src) => {
                     const visual = SOURCE_VISUALS[src.id] || {
                         icon: Megaphone,
                         iconBg: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/25',
@@ -382,22 +386,22 @@ const LeadSourceHub = ({
 
             {/* Detail Configuration + Simulator + Automation Link */}
             {activeSource && (
-                <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
+                <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 sm:gap-6">
                     {/* Left: Dummy Config Fields & Lead Field Mapping */}
                     <form
                         onSubmit={handleSaveConfig}
-                        className="xl:col-span-7 bg-[#1C1F26] border border-[#2D333B] rounded-[20px] p-5 sm:p-6 space-y-6"
+                        className="xl:col-span-7 bg-[#1C1F26] border border-[#2D333B] rounded-[20px] p-4 sm:p-6 space-y-4 sm:space-y-6"
                     >
-                        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#2D333B] pb-4">
-                            <div className="flex items-center gap-3">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#2D333B] pb-3.5 sm:pb-4">
+                            <div className="flex items-start sm:items-center gap-2.5 sm:gap-3 min-w-0">
                                 <div className="h-9 w-9 rounded-xl bg-[#8B5CF6]/15 text-[#8B5CF6] border border-[#8B5CF6]/25 flex items-center justify-center shrink-0">
                                     <Settings2 size={18} />
                                 </div>
-                                <div>
-                                    <h2 className="text-[16px] font-bold text-white">
-                                        {activeSource.name} Configuration & Field Mapping
+                                <div className="min-w-0">
+                                    <h2 className="text-[15px] sm:text-[16px] font-bold text-white leading-snug">
+                                        {activeSource.name} Configuration &amp; Field Mapping
                                     </h2>
-                                    <p className="text-xs text-slate-400">
+                                    <p className="text-xs text-slate-400 mt-0.5">
                                         Status: {activeSource.lastTestStatus} • Last sync {activeSource.lastSync}
                                     </p>
                                 </div>
@@ -407,7 +411,7 @@ const LeadSourceHub = ({
                                 type="button"
                                 onClick={handleTestConnection}
                                 disabled={testingId === activeSource.id}
-                                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#111318] border border-[#2D333B] hover:border-emerald-500 text-xs font-bold text-emerald-300 transition-colors"
+                                className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#111318] border border-[#2D333B] hover:border-emerald-500 text-xs font-bold text-emerald-300 transition-colors shrink-0"
                             >
                                 {testingId === activeSource.id ? (
                                     <Loader2 size={13} className="animate-spin" />
@@ -419,9 +423,9 @@ const LeadSourceHub = ({
                         </div>
 
                         {/* Dummy Config Inputs */}
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                             {Object.entries(configDraft).map(([key, val]) => (
-                                <div key={key} className="space-y-1.5">
+                                <div key={key} className="space-y-1">
                                     <label htmlFor={`cfg-${key}`} className="text-[10px] font-black uppercase tracking-widest text-slate-400 block">
                                         {CONFIG_LABELS[key] || key}
                                     </label>
@@ -439,18 +443,18 @@ const LeadSourceHub = ({
                         </div>
 
                         {/* Field Mapping */}
-                        <div className="space-y-3 pt-2 border-t border-[#2D333B]">
-                            <div className="flex items-center justify-between">
+                        <div className="space-y-2.5 sm:space-y-3 pt-2 border-t border-[#2D333B]">
+                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                                 <h3 className="text-xs font-black uppercase tracking-widest text-white">
                                     Lead Field Mapping
                                 </h3>
                                 <span className="text-[11px] text-slate-400">Source Payload Key → CRM Field</span>
                             </div>
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
                                 {Object.entries(mappingDraft).map(([sourceField, crmField]) => (
                                     <div
                                         key={sourceField}
-                                        className="p-3 rounded-xl bg-[#111318] border border-[#2D333B] space-y-1.5"
+                                        className="p-2.5 sm:p-3 rounded-xl bg-[#111318] border border-[#2D333B] space-y-1.5"
                                     >
                                         <p className="text-[11px] font-mono text-indigo-300">{sourceField}</p>
                                         <select
@@ -475,10 +479,10 @@ const LeadSourceHub = ({
                             </div>
                         </div>
 
-                        <div className="flex justify-end pt-2">
+                        <div className="flex flex-col sm:flex-row sm:justify-end pt-2">
                             <button
                                 type="submit"
-                                className="inline-flex items-center gap-2 min-h-[42px] px-5 py-2 rounded-xl bg-[#8B5CF6] hover:bg-[#7C3AED] text-xs font-black uppercase tracking-widest text-white transition-colors"
+                                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] sm:min-h-[42px] px-5 py-2.5 sm:py-2 rounded-xl bg-[#8B5CF6] hover:bg-[#7C3AED] text-xs font-black uppercase tracking-widest text-white transition-colors"
                             >
                                 <Save size={15} />
                                 <span>Save {activeSource.name} Config</span>
@@ -486,133 +490,28 @@ const LeadSourceHub = ({
                         </div>
                     </form>
 
-                    {/* Right Column: Simulated Incoming Lead + Automation Handoff Link */}
-                    <div className="xl:col-span-5 space-y-6">
-                        {/* Simulate Incoming Lead Demo */}
+                    {/* Right Column: New-Lead Automation Handoff Configuration */}
+                    <div className="xl:col-span-5 space-y-4 sm:space-y-6">
+                        {/* Client-facing incoming lead simulator & duplicate sample button commented out per client scope cleanup:
                         <form
                             onSubmit={handleSimulateIncoming}
                             className="bg-[#1C1F26] border border-[#2D333B] rounded-[20px] p-5 sm:p-6 space-y-4"
                         >
-                            <div className="flex items-start justify-between gap-2">
-                                <div>
-                                    <h2 className="text-[16px] font-bold text-white">
-                                        Simulate Incoming {activeSource.name} Lead
-                                    </h2>
-                                    <p className="text-xs text-slate-400">
-                                        Demonstrates field mapping, duplicate review & CRM sync
-                                    </p>
-                                </div>
-                                <button
-                                    type="button"
-                                    onClick={() =>
-                                        setIncomingForm({
-                                            name: 'Aarav Patel',
-                                            phone: '+91 98765 43210',
-                                            email: 'aarav.patel@gmail.com',
-                                            country: 'UK',
-                                            qualification: 'MSc AI (Duplicate Test)',
-                                        })
-                                    }
-                                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/25 text-[11px] font-bold text-amber-300 hover:bg-amber-500/20 shrink-0"
-                                >
-                                    <CopyCheck size={13} />
-                                    <span>Fill Duplicate Sample</span>
-                                </button>
-                            </div>
-
-                            {isSuperAdmin && (
-                                <div>
-                                    <label htmlFor="sim-target-customer" className="text-[10px] font-black uppercase tracking-widest text-slate-400 block mb-1">
-                                        Destination Customer Account
-                                    </label>
-                                    <select
-                                        id="sim-target-customer"
-                                        value={targetCustomerId}
-                                        onChange={(e) => setTargetCustomerId(e.target.value)}
-                                        className="w-full min-h-[40px] bg-[#111318] border border-[#2D333B] rounded-xl px-3 py-2 text-xs font-semibold text-white"
-                                    >
-                                        {customers.map((c) => (
-                                            <option key={c.id} value={c.id}>
-                                                {c.companyName}
-                                            </option>
-                                        ))}
-                                    </select>
-                                </div>
-                            )}
-
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <input
-                                    type="text"
-                                    aria-label="Simulated lead name"
-                                    value={incomingForm.name}
-                                    onChange={(e) => setIncomingForm((prev) => ({ ...prev, name: e.target.value }))}
-                                    placeholder="Lead Name"
-                                    className="min-h-[40px] bg-[#111318] border border-[#2D333B] rounded-xl px-3 py-2 text-xs text-white"
-                                />
-                                <input
-                                    type="text"
-                                    aria-label="Simulated lead phone"
-                                    value={incomingForm.phone}
-                                    onChange={(e) => setIncomingForm((prev) => ({ ...prev, phone: e.target.value }))}
-                                    placeholder="Phone Number"
-                                    className="min-h-[40px] bg-[#111318] border border-[#2D333B] rounded-xl px-3 py-2 text-xs text-white"
-                                />
-                                <input
-                                    type="email"
-                                    aria-label="Simulated lead email"
-                                    value={incomingForm.email}
-                                    onChange={(e) => setIncomingForm((prev) => ({ ...prev, email: e.target.value }))}
-                                    placeholder="Email Address"
-                                    className="min-h-[40px] bg-[#111318] border border-[#2D333B] rounded-xl px-3 py-2 text-xs text-white"
-                                />
-                                <input
-                                    type="text"
-                                    aria-label="Simulated lead country"
-                                    value={incomingForm.country}
-                                    onChange={(e) => setIncomingForm((prev) => ({ ...prev, country: e.target.value }))}
-                                    placeholder="Target Country"
-                                    className="min-h-[40px] bg-[#111318] border border-[#2D333B] rounded-xl px-3 py-2 text-xs text-white"
-                                />
-                            </div>
-
-                            <button
-                                type="submit"
-                                className="w-full min-h-[42px] py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-black uppercase tracking-widest text-white flex items-center justify-center gap-2 transition-colors"
-                            >
-                                <Send size={14} />
-                                <span>Simulate Incoming Lead</span>
-                            </button>
-
-                            {lastCapturedBanner && (
-                                <div role="status" className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-xs space-y-1">
-                                    <p className="font-bold text-emerald-300">
-                                        Synced "{lastCapturedBanner.leadName}" via {lastCapturedBanner.source}
-                                    </p>
-                                    <p className="text-slate-300">
-                                        Workspace: {lastCapturedBanner.customerName} • {lastCapturedBanner.automationNote}
-                                    </p>
-                                    <Link
-                                        to={`/${rolePath}/leads`}
-                                        className="inline-flex items-center gap-1 text-indigo-300 hover:underline font-bold pt-0.5"
-                                    >
-                                        <span>Inspect in Global Directory</span>
-                                        <ArrowUpRight size={12} />
-                                    </Link>
-                                </div>
-                            )}
+                            ...
                         </form>
+                        */}
 
-                        {/* New-Lead Automation Handoff Configuration (Linked to Developer 1 Sales Agent UI) */}
-                        <div className="bg-[#16181D] border border-[#2D333B] rounded-[20px] p-5 sm:p-6 space-y-4">
+                        {/* New-Lead Automation Handoff Configuration */}
+                        <div className="bg-[#16181D] border border-[#2D333B] rounded-[20px] p-4 sm:p-6 space-y-4">
                             <div className="flex items-start justify-between gap-3">
-                                <div className="flex items-center gap-3">
-                                    <div className="h-9 w-9 rounded-xl bg-indigo-500/15 text-indigo-300 border border-indigo-500/25 flex items-center justify-center shrink-0">
+                                <div className="flex items-start gap-2.5 sm:gap-3 min-w-0 flex-1">
+                                    <div className="h-9 w-9 rounded-xl bg-indigo-500/15 text-indigo-300 border border-indigo-500/25 flex items-center justify-center shrink-0 mt-0.5">
                                         <Bot size={18} />
                                     </div>
-                                    <div>
-                                        <h3 className="text-sm font-bold text-white">New-Lead Automation Handoff</h3>
-                                        <p className="text-[11px] text-slate-400">
-                                            Linked to Developer 1's Sales Agent automation interface
+                                    <div className="min-w-0 flex-1">
+                                        <h3 className="text-sm font-bold text-white leading-snug">New-Lead Automation Handoff</h3>
+                                        <p className="text-[11px] text-slate-400 leading-snug mt-0.5">
+                                            Automatic follow-up and agent assignment on incoming lead capture
                                         </p>
                                     </div>
                                 </div>
@@ -625,7 +524,7 @@ const LeadSourceHub = ({
                                         updateLeadAutomationConfig({ enabled: !leadAutomationConfig?.enabled });
                                         toast.success('New-lead automation handoff setting updated.');
                                     }}
-                                    className={`w-11 h-6 rounded-full transition-colors relative shrink-0 ${
+                                    className={`w-11 h-6 rounded-full transition-colors relative shrink-0 mt-0.5 ${
                                         leadAutomationConfig?.enabled ? 'bg-[#8B5CF6]' : 'bg-[#2D333B]'
                                     }`}
                                 >
@@ -673,14 +572,14 @@ const LeadSourceHub = ({
                                 </div>
                             </div>
 
-                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2 border-t border-[#2D333B]">
+                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-2 border-t border-[#2D333B]">
                                 <span className="text-[11px] text-slate-400 flex items-center gap-1.5">
-                                    <Zap size={12} className="text-amber-400" />
-                                    Handoff contract: <code className="text-slate-300">demo_lead_automation</code>
+                                    <Zap size={12} className="text-amber-400 shrink-0" />
+                                    E.164 normalization, consent logging &amp; deduplication active
                                 </span>
                                 <Link
                                     to={`/${rolePath}/sales-agent`}
-                                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1C1F26] border border-[#2D333B] hover:border-[#8B5CF6] text-xs font-bold text-indigo-300 transition-colors"
+                                    className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1C1F26] border border-[#2D333B] hover:border-[#8B5CF6] text-xs font-bold text-indigo-300 transition-colors shrink-0"
                                 >
                                     <span>Open Sales Agent UI</span>
                                     <ArrowUpRight size={13} />

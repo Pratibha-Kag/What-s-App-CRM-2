@@ -12,7 +12,7 @@ export const initialWhatsAppAudiences = [
         phone: '+91 98765 43210',
         dob: '2001-04-15',
         email: 'aarav.patel@gmail.com',
-        group: 'UK Applicants',
+        group: 'Enterprise Leads',
         city: 'Manchester',
         importSource: 'CRM_SYNC',
         createdAt: '2026-08-15T10:00:00.000Z'
@@ -23,7 +23,7 @@ export const initialWhatsAppAudiences = [
         phone: '+971 50 123 4567',
         dob: '1999-09-22',
         email: 'fatima.zahra@outlook.com',
-        group: 'Admissions Inquiries',
+        group: 'Product Inquiries',
         city: 'Dubai',
         importSource: 'CRM_SYNC',
         createdAt: '2026-08-16T11:30:00.000Z'
@@ -34,7 +34,7 @@ export const initialWhatsAppAudiences = [
         phone: '+1 (555) 234-5678',
         dob: '1997-12-05',
         email: 'carlos.mendoza@yahoo.com',
-        group: 'MBA Prospects',
+        group: 'SaaS Prospects',
         city: 'New York',
         importSource: 'CRM_SYNC',
         createdAt: '2026-08-17T09:20:00.000Z'
@@ -45,7 +45,7 @@ export const initialWhatsAppAudiences = [
         phone: '+1 (416) 789-0123',
         dob: '2002-03-18',
         email: 'zoe.chen@utoronto.ca',
-        group: 'Undergraduate STEM',
+        group: 'Growth Accounts',
         city: 'Toronto',
         importSource: 'CRM_SYNC',
         createdAt: '2026-08-18T14:15:00.000Z'
@@ -67,7 +67,7 @@ export const initialWhatsAppAudiences = [
         phone: '+49 151 23456789',
         dob: '2000-07-09',
         email: 'hannah.schmidt@web.de',
-        group: 'Admissions Inquiries',
+        group: 'Product Inquiries',
         city: 'Berlin',
         importSource: 'CRM_SYNC',
         createdAt: '2026-08-20T12:45:00.000Z'
@@ -78,7 +78,7 @@ export const initialWhatsAppAudiences = [
         phone: '+233 24 123 4567',
         dob: '1999-01-30',
         email: 'kwame.mensah@gmail.com',
-        group: 'Undergraduate STEM',
+        group: 'Growth Accounts',
         city: 'Accra',
         importSource: 'CRM_SYNC',
         createdAt: '2026-08-21T16:00:00.000Z'
@@ -100,7 +100,7 @@ export const initialWhatsAppAudiences = [
         phone: '+880 1718 369004',
         dob: '2000-08-14',
         email: 'rasel.ahmed@yahoo.com',
-        group: 'UK Applicants',
+        group: 'Enterprise Leads',
         city: 'Dhaka',
         importSource: 'CSV_IMPORT',
         createdAt: '2026-08-25T15:00:00.000Z'
@@ -111,7 +111,7 @@ export const initialWhatsAppAudiences = [
         phone: '+880 1948 724309',
         dob: '1998-05-23',
         email: 'amit.halder@gmail.com',
-        group: 'Admissions Inquiries',
+        group: 'Product Inquiries',
         city: 'Chittagong',
         importSource: 'CSV_IMPORT',
         createdAt: '2026-08-25T15:00:00.000Z'
@@ -122,7 +122,7 @@ export const initialWhatsAppAudiences = [
         phone: '+880 1749 616154',
         dob: '1999-10-12',
         email: 'sohel.rana@hotmail.com',
-        group: 'UK Applicants',
+        group: 'Enterprise Leads',
         city: 'Sylhet',
         importSource: 'CSV_IMPORT',
         createdAt: '2026-08-25T15:00:00.000Z'
@@ -133,7 +133,7 @@ export const initialWhatsAppAudiences = [
         phone: '+880 1761 653596',
         dob: '2001-02-19',
         email: 'ujjol.st@gmail.com',
-        group: 'MBA Prospects',
+        group: 'SaaS Prospects',
         city: 'Dhaka',
         importSource: 'CSV_IMPORT',
         createdAt: '2026-08-25T15:00:00.000Z'
@@ -144,7 +144,7 @@ export const initialWhatsAppAudiences = [
         phone: '+44 7911 123456',
         dob: '', // Missing DOB
         email: 'elena.rostova@oxford.ac.uk',
-        group: 'Admissions Inquiries',
+        group: 'Product Inquiries',
         city: 'London',
         importSource: 'CRM_SYNC',
         createdAt: '2026-08-26T10:00:00.000Z'
@@ -155,7 +155,7 @@ export const initialWhatsAppAudiences = [
         phone: '+353 87 123 4567',
         dob: 'invalid-date-format', // Invalid DOB
         email: 'liam.oconnor@tcd.ie',
-        group: 'UK Applicants',
+        group: 'Enterprise Leads',
         city: 'Dublin',
         importSource: 'CSV_IMPORT',
         createdAt: '2026-08-26T11:00:00.000Z'
@@ -177,7 +177,7 @@ export const initialWhatsAppAudiences = [
         phone: '+55 11 98765-4321',
         dob: '1999-12-02', // Upcoming in 5 days from Nov 27
         email: 'lucas.silva@usp.br',
-        group: 'Undergraduate STEM',
+        group: 'Growth Accounts',
         city: 'São Paulo',
         importSource: 'CRM_SYNC',
         createdAt: '2026-08-27T14:30:00.000Z'
@@ -186,19 +186,19 @@ export const initialWhatsAppAudiences = [
 
 export const initialAudienceGroups = [
     'All Contacts',
-    'Admissions Inquiries',
-    'UK Applicants',
+    'Product Inquiries',
+    'Enterprise Leads',
     'VIP Leads',
-    'Undergraduate STEM',
-    'MBA Prospects'
+    'Growth Accounts',
+    'SaaS Prospects'
 ];
 
 export const sampleCsvDownloadText = `Name,Phone,DOB,Email,Group,City
-Aarav Patel,+91 98765 43210,2001-04-15,aarav.patel@gmail.com,UK Applicants,Manchester
-Fatima Al-Zahra,+971 50 123 4567,1999-09-22,fatima.zahra@outlook.com,Admissions Inquiries,Dubai
-Carlos Mendoza,+1 (555) 234-5678,1997-12-05,carlos.mendoza@yahoo.com,MBA Prospects,New York
-Zoe Chen,+1 (416) 789-0123,2002-03-18,zoe.chen@utoronto.ca,Undergraduate STEM,Toronto
+Aarav Patel,+91 98765 43210,2001-04-15,aarav.patel@gmail.com,Enterprise Leads,Manchester
+Fatima Al-Zahra,+971 50 123 4567,1999-09-22,fatima.zahra@outlook.com,Product Inquiries,Dubai
+Carlos Mendoza,+1 (555) 234-5678,1997-12-05,carlos.mendoza@yahoo.com,SaaS Prospects,New York
+Zoe Chen,+1 (416) 789-0123,2002-03-18,zoe.chen@utoronto.ca,Growth Accounts,Toronto
 Tariq Mahmoud,+20 100 555 1234,1998-11-27,tariq.m@aucegypt.edu,VIP Leads,Cairo
-Hannah Schmidt,+49 151 23456789,2000-07-09,hannah.schmidt@web.de,Admissions Inquiries,Berlin
-Kwame Mensah,+233 24 123 4567,1999-01-30,kwame.mensah@gmail.com,Undergraduate STEM,Accra
+Hannah Schmidt,+49 151 23456789,2000-07-09,hannah.schmidt@web.de,Product Inquiries,Berlin
+Kwame Mensah,+233 24 123 4567,1999-01-30,kwame.mensah@gmail.com,Growth Accounts,Accra
 Ananya Deshmukh,+91 99887 76655,2001-11-27,ananya.d@gmail.com,VIP Leads,Mumbai`;

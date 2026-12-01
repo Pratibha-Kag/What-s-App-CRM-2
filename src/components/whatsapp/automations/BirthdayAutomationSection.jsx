@@ -37,8 +37,8 @@ const BirthdayAutomationSection = () => {
         templateCategory: 'Marketing',
         templateSnapshot: {
             header: 'Happy Birthday!',
-            body: 'Happy Birthday {{1}}! 🎂 Wishing you a wonderful year ahead. Enjoy 25% discount off your university application fees with code BDAY2026!',
-            footer: 'Global Study Admissions Team'
+            body: 'Happy Birthday {{1}}! 🎂 Wishing you a wonderful year ahead. Enjoy 25% off your next service renewal with code BDAY2026!',
+            footer: 'Customer Care Team'
         },
         schedule: {
             time: '09:00',

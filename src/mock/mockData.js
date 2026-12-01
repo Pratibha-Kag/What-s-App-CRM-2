@@ -255,7 +255,7 @@ export const mockConversations = [
         lead_phone: '+20 100 555 1234',
         unread_count: 1,
         channel: 'WhatsApp',
-        last_message: 'Do I need German B1 proficiency before applying for the Master program?',
+        last_message: 'Do we need API webhook approval before enabling multi-agent routing?',
         last_message_time: '2026-09-07T08:15:00.000Z',
     }
 ];
@@ -264,7 +264,7 @@ export const mockMessagesByConversation = {
     'conv-101': [
         { id: 'msg-1', sender_type: 'Customer', message: 'Hello! We are looking to automate our multi-channel marketing and customer communications.', created_at: '2026-09-06T09:00:00.000Z' },
         { id: 'msg-2', sender_type: 'Agent', message: 'Hi Aarav! We would be thrilled to help you scale. What channels are you planning to integrate with your CRM?', created_at: '2026-09-06T09:12:00.000Z' },
-        { id: 'msg-3', sender_type: 'Customer', message: 'We are looking to connect WhatsApp Cloud API, Telegram bots, and automated fee reminders.', created_at: '2026-09-06T09:25:00.000Z' },
+        { id: 'msg-3', sender_type: 'Customer', message: 'We are looking to connect WhatsApp Cloud API, Telegram bots, and automated invoice reminders.', created_at: '2026-09-06T09:25:00.000Z' },
         { id: 'msg-4', sender_type: 'Agent', message: 'Excellent! Those integrate seamlessly with our automation recipes. Please share your current monthly lead volume.', created_at: '2026-09-06T09:40:00.000Z' },
         { id: 'msg-5', sender_type: 'Customer', message: 'We process around 5,000 leads per month across Meta Ads and Google.', created_at: '2026-09-06T10:30:00.000Z' },
     ],
@@ -274,16 +274,16 @@ export const mockMessagesByConversation = {
         { id: 'msg-8', sender_type: 'Customer', message: 'Can you please confirm if we can connect our existing Shopify webhook?', created_at: '2026-09-07T06:45:00.000Z' },
     ],
     'conv-103': [
-        { id: 'msg-9', sender_type: 'Customer', message: 'Saw your Facebook ad about MBA programs with STEM designation.', created_at: '2026-09-05T14:00:00.000Z' },
-        { id: 'msg-10', sender_type: 'Agent', message: 'Hello Carlos! Yes, STEM MBAs offer a 3-year OPT extension in the US. Would you like a 15-minute consultation?', created_at: '2026-09-05T14:30:00.000Z' },
+        { id: 'msg-9', sender_type: 'Customer', message: 'Saw your Facebook ad about automated CRM workflows and Meta Cloud broadcasts.', created_at: '2026-09-05T14:00:00.000Z' },
+        { id: 'msg-10', sender_type: 'Agent', message: 'Hello Carlos! Yes, our workflow builder supports instant drip campaigns and webhook routing. Would you like a 15-minute product demo?', created_at: '2026-09-05T14:30:00.000Z' },
         { id: 'msg-11', sender_type: 'Customer', message: 'Sounds great. Let us schedule the call for Thursday afternoon.', created_at: '2026-09-05T15:20:00.000Z' },
     ],
     'conv-104': [
-        { id: 'msg-12', sender_type: 'Customer', message: 'Hi, I applied through your portal last month.', created_at: '2026-09-04T17:30:00.000Z' },
-        { id: 'msg-13', sender_type: 'Customer', message: 'Offer letter received! Thank you so much for your assistance.', created_at: '2026-09-04T18:00:00.000Z' },
+        { id: 'msg-12', sender_type: 'Customer', message: 'Hi, I submitted our onboarding request through your portal last month.', created_at: '2026-09-04T17:30:00.000Z' },
+        { id: 'msg-13', sender_type: 'Customer', message: 'Service proposal received! Thank you so much for your assistance.', created_at: '2026-09-04T18:00:00.000Z' },
     ],
     'conv-105': [
-        { id: 'msg-14', sender_type: 'Customer', message: 'Do I need German B1 proficiency before applying for the Master program?', created_at: '2026-09-07T08:15:00.000Z' }
+        { id: 'msg-14', sender_type: 'Customer', message: 'Do we need API webhook approval before enabling multi-agent routing?', created_at: '2026-09-07T08:15:00.000Z' }
     ]
 };
 
@@ -291,7 +291,7 @@ export const mockDailyReports = [
     {
         agentId: 'usr-005',
         agentName: 'Rahul Kapoor',
-        role: 'COUNSELOR',
+        role: 'AGENT',
         assignedLeads: 42,
         replyCount: 185,
         followupsCompleted: 24,
@@ -300,7 +300,7 @@ export const mockDailyReports = [
     {
         agentId: 'usr-006',
         agentName: 'Priya Sharma',
-        role: 'COUNSELOR',
+        role: 'AGENT',
         assignedLeads: 38,
         replyCount: 162,
         followupsCompleted: 21,
@@ -309,7 +309,7 @@ export const mockDailyReports = [
     {
         agentId: 'usr-008',
         agentName: 'Amina Al-Mansoor',
-        role: 'COUNSELOR',
+        role: 'AGENT',
         assignedLeads: 31,
         replyCount: 140,
         followupsCompleted: 19,
@@ -318,7 +318,7 @@ export const mockDailyReports = [
     {
         agentId: 'usr-004',
         agentName: 'Elena Rostova',
-        role: 'TEAM_LEADER',
+        role: 'AGENT',
         assignedLeads: 18,
         replyCount: 74,
         followupsCompleted: 15,
@@ -1169,7 +1169,7 @@ export const mockWalletTransactions = [
         paymentMethod: 'Wallet Balance',
         invoiceNumber: null,
         actor: 'Billing Engine (Demo)',
-        note: 'Inbound student visa FAQ responses',
+        note: 'Inbound customer support FAQ responses',
     },
 
     // cust-005: Vanguard Logistics Co (Balance: $120.00 — Low Balance)
@@ -1300,11 +1300,11 @@ export const mockContacts = [
         lastContacted: '2 hours ago',
         customerSince: '24 Jun 2026',
         orders: [
-            { id: 'ORD-401', item: 'UK University Counseling Plan', amount: '$450.00', date: '2026-11-18', status: 'Paid' },
+            { id: 'ORD-401', item: 'Growth Automation Plan', amount: '$450.00', date: '2026-11-18', status: 'Paid' },
         ],
         activities: [
-            { id: 'cact-1', title: 'WhatsApp reply received', time: '2 hours ago', detail: 'Uploaded academic transcript & IELTS 7.5 score sheet.' },
-            { id: 'cact-2', title: 'Assigned to Rahul Kapoor', time: '3 days ago', detail: 'Auto-routed via UK Inquiry rule.' },
+            { id: 'cact-1', title: 'WhatsApp reply received', time: '2 hours ago', detail: 'Uploaded signed service agreement & onboarding checklist.' },
+            { id: 'cact-2', title: 'Assigned to Rahul Kapoor', time: '3 days ago', detail: 'Auto-routed via Enterprise Inquiry rule.' },
         ],
     },
     {
@@ -1323,7 +1323,7 @@ export const mockContacts = [
             { id: 'ORD-408', item: 'Enterprise Onboarding Deposit', amount: '$1,200.00', date: '2026-11-26', status: 'Completed' },
         ],
         activities: [
-            { id: 'cact-3', title: 'Captured from Google Ads Campaign', time: 'Yesterday', detail: 'Campaign: Global Search Q4 — MBA Marketing.' },
+            { id: 'cact-3', title: 'Captured from Google Ads Campaign', time: 'Yesterday', detail: 'Campaign: Global Search Q4 — CRM Automation.' },
             { id: 'cact-4', title: 'AI Welcome Trigger Fired', time: 'Yesterday', detail: 'Initial WhatsApp greeting queued via Sales Agent config.' },
         ],
     },
@@ -1340,7 +1340,7 @@ export const mockContacts = [
         lastContacted: '15 mins ago',
         customerSince: '05 May 2026',
         orders: [
-            { id: 'ORD-392', item: 'Full Admission & Visa Concierge', amount: '$1,850.00', date: '2026-11-25', status: 'Paid' },
+            { id: 'ORD-392', item: 'Full CRM & API Integration Suite', amount: '$1,850.00', date: '2026-11-25', status: 'Paid' },
         ],
         activities: [
             { id: 'cact-5', title: 'Stage moved to Converted', time: '15 mins ago', detail: 'Agent Priya Sharma marked deal closed.' },
@@ -1361,7 +1361,7 @@ export const mockContacts = [
         orders: [],
         activities: [
             { id: 'cact-6', title: 'Synced from Meta Ads Form', time: '5 days ago', detail: 'Form: WA CRM Instant Lead Form.' },
-            { id: 'cact-7', title: 'Follow-up call scheduled', time: '1 day ago', detail: 'Requested tuition breakdown for US Business schools.' },
+            { id: 'cact-7', title: 'Follow-up call scheduled', time: '1 day ago', detail: 'Requested pricing breakdown for multi-agent workspace.' },
         ],
     },
     {

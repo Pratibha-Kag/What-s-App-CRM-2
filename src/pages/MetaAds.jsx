@@ -25,7 +25,7 @@ import { toast } from '../components/ui/Toast';
 const INITIAL_CAMPAIGNS = [
     {
         id: 'camp-001',
-        name: 'Fall Healthcare Admissions - WhatsApp Leads',
+        name: 'Q4 Product Demo - WhatsApp Leads',
         platform: 'Meta Ads',
         platformIcon: FaFacebook,
         status: 'Active',
@@ -36,7 +36,7 @@ const INITIAL_CAMPAIGNS = [
         cpl: 4.82,
         replies: 128,
         bookings: 38,
-        template: 'early_bird_admissions_offer',
+        template: 'early_bird_service_offer',
         attributionEnabled: true,
     },
     {
@@ -68,7 +68,7 @@ const INITIAL_CAMPAIGNS = [
         cpl: 4.51,
         replies: 39,
         bookings: 14,
-        template: 'counseling_appointment_reminder',
+        template: 'appointment_confirmation_reminder',
         attributionEnabled: false,
     },
 ];
@@ -136,31 +136,33 @@ const MetaAds = () => {
     const averageCpl = totals.leads > 0 ? (totals.spent / totals.leads).toFixed(2) : '0.00';
 
     return (
-        <div className="p-4 sm:p-6 md:p-8 space-y-6 max-w-[1600px] mx-auto pb-20 text-white min-w-0">
+        <div className="p-3.5 sm:p-6 md:p-8 space-y-5 sm:space-y-6 max-w-[1600px] mx-auto pb-20 text-white w-full min-w-0">
             {/* Header */}
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-                <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-2 mb-1.5">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3 sm:gap-4">
+                <div className="min-w-0 space-y-1.5">
+                    <div className="flex flex-wrap items-center gap-2">
+                        {/* Internal requirement architecture badge commented out per scope cleanup:
                         <span className="px-2.5 py-1 rounded-lg bg-blue-500/10 border border-blue-500/20 text-[10px] font-black uppercase tracking-widest text-blue-400">
                             F4: Meta & Google Ads Architecture
                         </span>
-                        <span className="px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-[10px] font-black uppercase tracking-widest text-emerald-400">
+                        */}
+                        <span className="inline-block px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 max-sm:!text-[11px] text-[10px] font-black uppercase tracking-wide sm:tracking-wider text-emerald-700 leading-snug">
                             Currency: USD • Timezone: Asia/Kolkata (UTC+05:30)
                         </span>
                     </div>
-                    <h1 className="text-[24px] sm:text-[28px] font-bold text-white tracking-tight">
-                        Meta & Google Ads Campaign Manager
+                    <h1 className="text-[22px] sm:text-[28px] font-bold text-white tracking-tight leading-tight">
+                        Meta &amp; Google Ads Campaign Manager
                     </h1>
-                    <p className="text-xs sm:text-[13px] font-bold text-slate-400 uppercase tracking-widest">
-                        OAuth Connect, Real-time Lead Form Capture, Attribution & Spend Controls (AD-1 to AD-5)
+                    <p className="max-sm:!text-xs text-xs sm:text-[13px] font-bold text-slate-400 uppercase tracking-wide sm:tracking-widest leading-snug">
+                        OAuth Connect, Real-time Lead Form Capture, Attribution &amp; Spend Controls
                     </p>
                 </div>
 
                 {/* Direct Billing Guardrail Badge */}
-                <div className="flex items-center gap-2 p-3 rounded-2xl bg-sky-500/10 border border-sky-500/20 text-xs text-sky-200">
-                    <Shield size={16} className="text-[#0085F5] shrink-0" />
-                    <span>
-                        <strong>Guardrail:</strong> Ad spend is billed directly by Meta or Google, never from customer wallet.
+                <div className="flex items-start sm:items-center gap-2.5 p-3 rounded-2xl bg-white/75 border border-sky-300/80 max-sm:!text-xs text-xs text-[#182B36] shadow-sm">
+                    <Shield size={16} className="text-[#0085F5] shrink-0 mt-0.5 sm:mt-0" />
+                    <span className="max-sm:!text-xs leading-snug text-[#182B36]">
+                        <strong className="text-[#0085F5]">Guardrail:</strong> Ad spend is billed directly by Meta or Google, never from customer wallet.
                     </span>
                 </div>
             </div>
@@ -174,13 +176,13 @@ const MetaAds = () => {
                             <FaFacebook size={20} />
                         </div>
                         <div>
-                            <div className="flex items-center gap-2">
+                            <div className="flex items-center gap-2 flex-wrap">
                                 <span className="font-bold text-sm text-white">Meta Ads Manager</span>
                                 <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
-                                    OAuth Connected (AD-1)
+                                    OAuth Connected (Simulated)
                                 </span>
                             </div>
-                            <p className="text-xs text-slate-400">Account: Apex Digital HQ (act_491823901) • Meta Instant Forms (LD-2)</p>
+                            <p className="text-xs text-slate-400">Account: Apex Digital HQ (act_491823901) • Meta Instant Forms</p>
                         </div>
                     </div>
                     <span className="text-xs text-slate-500 hidden sm:inline">Synced 2m ago</span>
@@ -193,13 +195,13 @@ const MetaAds = () => {
                             <FaGoogle size={20} />
                         </div>
                         <div>
-                            <div className="flex items-center gap-2">
+                            <div className="flex items-center gap-2 flex-wrap">
                                 <span className="font-bold text-sm text-white">Google Ads Manager</span>
                                 <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
-                                    OAuth Connected (AD-1)
+                                    OAuth Connected (Simulated)
                                 </span>
                             </div>
-                            <p className="text-xs text-slate-400">Customer CID: 481-902-1823 • Real-time Lead Forms (AD-2)</p>
+                            <p className="text-xs text-slate-400">Customer CID: 481-902-1823 • Real-time Lead Forms</p>
                         </div>
                     </div>
                     <span className="text-xs text-slate-500 hidden sm:inline">Synced 2m ago</span>
@@ -240,7 +242,7 @@ const MetaAds = () => {
                 <div className="space-y-1">
                     <div className="flex items-center gap-2">
                         <Zap size={16} className="text-[#0085F5]" />
-                        <span className="font-bold text-sm text-white">Click-to-WhatsApp Attribution & Conversion Feedback (AD-4)</span>
+                        <span className="font-bold text-sm text-white">Click-to-WhatsApp Attribution & Conversion Feedback</span>
                     </div>
                     <p className="text-xs text-slate-400">
                         Automatically attribute inbound chats to specific ads and post offline conversion milestones (Qualified, Booked) back to Meta CAPI and Google Ads.
@@ -260,11 +262,11 @@ const MetaAds = () => {
                 </label>
             </div>
 
-            {/* AD-5: Campaign Table with Spend Caps and Controls */}
+            {/* Campaign Table with Spend Caps and Controls */}
             <div className="bg-[#1C1F26] border border-[#2D333B] rounded-2xl overflow-hidden shadow-sm">
                 <div className="p-4 border-b border-[#2D333B] flex items-center justify-between">
                     <div>
-                        <h2 className="text-sm font-bold text-white">Active Campaigns & Budget Controls (AD-5)</h2>
+                        <h2 className="text-sm font-bold text-white">Active Campaigns & Budget Controls</h2>
                         <p className="text-xs text-slate-400">Pause, resume, or adjust daily budgets with spend cap confirmation.</p>
                     </div>
                 </div>
@@ -281,7 +283,7 @@ const MetaAds = () => {
                                 <th className="p-3.5 text-right">CPL</th>
                                 <th className="p-3.5 text-right">Replies</th>
                                 <th className="p-3.5 text-right">Bookings</th>
-                                <th className="p-3.5">Auto-Template (LD-2)</th>
+                                <th className="p-3.5">Auto-Template</th>
                                 <th className="p-3.5 text-right">Actions</th>
                             </tr>
                         </thead>
@@ -350,14 +352,14 @@ const MetaAds = () => {
                 </div>
             </div>
 
-            {/* AD-5: Budget & Spend Cap Modal */}
+            {/* Budget & Spend Cap Modal */}
             {selectedCampaignForBudget && (
-                <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-                    <div className="bg-[#1C1F26] border border-[#2D333B] rounded-3xl p-6 max-w-md w-full space-y-4 shadow-2xl text-white">
+                <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm overflow-y-auto">
+                    <div className="bg-[#1C1F26] border border-[#2D333B] rounded-3xl p-6 max-w-md w-full space-y-4 shadow-2xl text-white my-auto max-h-[92vh] overflow-y-auto">
                         <div className="flex items-center justify-between">
                             <h3 className="font-bold text-base flex items-center gap-2">
                                 <Sliders size={18} className="text-[#0085F5]" />
-                                Budget & Spend Cap (AD-5)
+                                Budget & Spend Cap
                             </h3>
                             <button onClick={() => setSelectedCampaignForBudget(null)} className="text-slate-400 hover:text-white p-1">
                                 <X size={18} />

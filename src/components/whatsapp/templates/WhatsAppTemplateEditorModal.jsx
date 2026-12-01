@@ -51,10 +51,10 @@ const WhatsAppTemplateEditorModal = () => {
             setLanguage('English (US)');
             setHeaderText('');
             setBody('Hello {{1}}, this is an update regarding {{2}}.');
-            setFooter('EduCorp Admissions Support');
+            setFooter('Official Customer Support');
             setVariables([
-                { key: '1', name: 'Student Name', sample: 'Aarav Patel' },
-                { key: '2', name: 'Subject / Service', sample: 'Document Verification' }
+                { key: '1', name: 'Customer Name', sample: 'Aarav Patel' },
+                { key: '2', name: 'Subject / Service', sample: 'Account Verification' }
             ]);
             setButtons([
                 { type: 'QUICK_REPLY', text: 'Confirm Received' }
@@ -114,7 +114,7 @@ const WhatsAppTemplateEditorModal = () => {
         if (type === 'QUICK_REPLY') {
             setButtons(prev => [...prev, { type: 'QUICK_REPLY', text: 'Quick Response' }]);
         } else {
-            setButtons(prev => [...prev, { type: 'URL', text: 'Visit Website', url: 'https://admissions.educorp.org' }]);
+            setButtons(prev => [...prev, { type: 'URL', text: 'Visit Website', url: 'https://portal.business.org' }]);
         }
     };
 
@@ -369,7 +369,7 @@ const WhatsAppTemplateEditorModal = () => {
                                                 <div className="sm:col-span-4">
                                                     <input
                                                         type="text"
-                                                        placeholder="Description (e.g. Student Name)"
+                                                        placeholder="Description (e.g. Customer Name)"
                                                         value={v.name}
                                                         onChange={(e) => handleVariableSampleChange(v.key, 'name', e.target.value)}
                                                         className="w-full bg-[#1C1F26] border border-[#2D333B] rounded-lg px-2.5 py-1 text-xs text-white focus:outline-none focus:border-[#8B5CF6]"
@@ -397,7 +397,7 @@ const WhatsAppTemplateEditorModal = () => {
                                 </label>
                                 <input
                                     type="text"
-                                    placeholder="e.g. Reply STOP to unsubscribe • EduCorp Official"
+                                    placeholder="e.g. Reply STOP to unsubscribe • Business CRM"
                                     value={footer}
                                     onChange={(e) => setFooter(e.target.value)}
                                     className="w-full bg-[#1C1F26] border border-[#2D333B] focus:border-[#8B5CF6] rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none transition-colors"

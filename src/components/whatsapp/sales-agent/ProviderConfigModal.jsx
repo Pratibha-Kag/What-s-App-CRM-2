@@ -97,7 +97,7 @@ const ProviderConfigModal = () => {
                     {/* Provider Select Cards */}
                     <div className="space-y-2">
                         <label className="text-xs font-semibold text-slate-300">Select AI Provider</label>
-                        <div className="grid grid-cols-2 gap-3">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             {/* ChatGPT Option */}
                             <button
                                 type="button"

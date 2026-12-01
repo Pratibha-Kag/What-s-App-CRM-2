@@ -204,7 +204,7 @@ const TemplatesLibrary = () => {
                         </div>
                     </div>
                     <div className="text-[11px] text-slate-500 font-mono">
-                        Auto-sync enabled • WA-1 / WA-2 Compliant
+                        Auto-sync enabled • Meta Cloud API Sync
                     </div>
                 </div>
 

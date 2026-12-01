@@ -431,7 +431,7 @@ const LoginPage = () => {
                         <h3 className="login-quick-demo-title text-[8px] font-black text-[#627D98] uppercase tracking-[0.2em] text-center">
                             Quick Access Demo
                         </h3>
-                        <div className="grid grid-cols-3 gap-2">
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                             {demoAccounts.map((account) => (
                                 <button
                                     key={account.roleKey}

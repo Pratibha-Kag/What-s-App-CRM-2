@@ -95,14 +95,13 @@ const AutomationsPage = () => {
                             <Sparkles className="w-3 h-3" />
                             Core Engine
                         </span>
-                        <span className="text-xs text-slate-500 font-mono">Developer 1 Module &bull; Phases 4–7 Ready</span>
                     </div>
                     <h1 className="text-2xl font-bold text-white tracking-tight flex items-center gap-2.5">
                         <Zap className="w-6 h-6 text-[#8B5CF6]" />
                         Omnichannel Automation &amp; Trigger Engine
                     </h1>
                     <p className="text-xs text-slate-400 mt-1 max-w-2xl">
-                        Universal event-driven and recurring workflow engine (WA-3 &amp; WA-6). Powers automated Birthday wishes, Appointment reminders, Fee Due notices, Renewal alerts, and Custom Reminders with webhook actions.
+                        Universal event-driven and recurring workflow engine. Powers automated Birthday wishes, Appointment reminders, Payment Due notices, Renewal alerts, and Custom Reminders with webhook actions.
                     </p>
                 </div>
 
@@ -125,14 +124,14 @@ const AutomationsPage = () => {
                                 </p>
                                 <button
                                     type="button"
-                                    onClick={() => handleSimulateExternalTrigger('crm.appointment_rescheduled', 'Counseling Rescheduled')}
+                                    onClick={() => handleSimulateExternalTrigger('crm.appointment_rescheduled', 'Appointment Rescheduled')}
                                     className="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-[#1C1F26] text-slate-300 hover:text-white transition-colors"
                                 >
                                     Appointment Rescheduled
                                 </button>
                                 <button
                                     type="button"
-                                    onClick={() => handleSimulateExternalTrigger('crm.appointment_cancelled', 'Counseling Cancelled')}
+                                    onClick={() => handleSimulateExternalTrigger('crm.appointment_cancelled', 'Appointment Cancelled')}
                                     className="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-[#1C1F26] text-slate-300 hover:text-white transition-colors"
                                 >
                                     Appointment Cancelled
@@ -142,7 +141,7 @@ const AutomationsPage = () => {
                                     onClick={() => handleSimulateExternalTrigger('crm.payment_received', 'Payment Received')}
                                     className="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-[#1C1F26] text-slate-300 hover:text-white transition-colors"
                                 >
-                                    Tuition Payment Received
+                                    Invoice Payment Received
                                 </button>
                             </div>
                         )}
@@ -332,7 +331,7 @@ const AutomationsPage = () => {
                             )}
                         </div>
 
-                        <div className="flex items-center gap-3">
+                        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
                             <div className="flex items-center gap-1.5">
                                 <span className="text-xs text-slate-400">Status:</span>
                                 <select

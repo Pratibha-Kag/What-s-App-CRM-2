@@ -2,16 +2,15 @@ import React, { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { Download, Calendar as CalendarIcon, TrendingUp, Users, MessageSquare, Target, Loader2, AlertCircle } from 'lucide-react';
 import { mockDailyReports } from '../mock/mockData';
-import useAppStore from '../store/useStore';
+import useAppStore, { normalizeRoleKey } from '../store/useStore';
 
 const Reports = () => {
     const { role } = useAppStore();
     const todayStr = new Date().toISOString().split('T')[0];
     const [selectedDate, setSelectedDate] = useState(todayStr);
 
-    // Allow all roles to view reports
-    const normalizedRole = (role || '').toUpperCase().replace(' ', '_');
-    const canView = ['SUPER_ADMIN', 'ADMIN', 'MANAGER', 'TEAM_LEADER', 'CUSTOMER_SUPPORT', 'COUNSELOR'].includes(normalizedRole);
+    const normalizedRole = normalizeRoleKey(role);
+    const canView = ['SUPER_ADMIN', 'ADMIN', 'CUSTOMER_ADMIN', 'AGENT'].includes(normalizedRole);
 
     const reportData = mockDailyReports;
     const isLoading = false;
@@ -137,7 +136,7 @@ const Reports = () => {
                 </div>
 
                 <div className="overflow-x-auto">
-                    <table className="w-full text-left border-collapse">
+                    <table className="w-full text-left border-collapse whitespace-nowrap min-w-[600px]">
                         <thead>
                             <tr className="bg-slate-50 border-b border-slate-100">
                                 <th className="p-4 text-[10px] font-black uppercase tracking-widest text-slate-400">Agent Details</th>

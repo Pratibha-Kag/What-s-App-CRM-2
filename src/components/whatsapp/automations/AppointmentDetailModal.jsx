@@ -69,13 +69,13 @@ const AppointmentDetailModal = () => {
 
                 <div className="p-6 space-y-4 text-xs">
                     {/* Primary Grid */}
-                    <div className="grid grid-cols-2 gap-3 bg-[#111318] p-4 rounded-xl border border-[#2D333B]">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-[#111318] p-4 rounded-xl border border-[#2D333B]">
                         <div>
                             <span className="text-[10px] text-slate-500 uppercase font-semibold">Service Type:</span>
                             <p className="font-semibold text-white mt-0.5">{appointmentType}</p>
                         </div>
                         <div>
-                            <span className="text-[10px] text-slate-500 uppercase font-semibold">Assigned Counselor:</span>
+                            <span className="text-[10px] text-slate-500 uppercase font-semibold">Assigned Specialist:</span>
                             <p className="font-semibold text-white mt-0.5">{counselorName}</p>
                         </div>
                         <div>

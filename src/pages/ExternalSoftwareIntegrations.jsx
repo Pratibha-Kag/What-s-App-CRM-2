@@ -163,14 +163,14 @@ const ExternalSoftwareIntegrations = () => {
         setIsReconciling(true);
         await new Promise((r) => setTimeout(r, 600));
         setIsReconciling(false);
-        toast.success('Nightly reconciliation completed (INT-3). All external records reconciled with zero missed events.');
+        toast.success('Nightly reconciliation completed. All external records reconciled with zero missed events.');
     };
 
     const handleRunBackfill = async () => {
         setIsBackfilling(true);
         await new Promise((r) => setTimeout(r, 700));
         setIsBackfilling(false);
-        toast.success('Initial backfill completed (INT-3). Historical records imported without sending WhatsApp messages.');
+        toast.success('Initial backfill completed. Historical records imported without sending WhatsApp messages.');
     };
 
     const handleTriggerSync = async (softwareId) => {
@@ -236,15 +236,17 @@ const ExternalSoftwareIntegrations = () => {
                             <Building2 size={13} />
                             {activeCustomer?.workspaceCode}
                         </span>
+                        {/* Internal F2 badge hidden per scope cleanup:
                         <span className="px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-[10px] font-black uppercase tracking-widest text-emerald-400">
                             F2: Connection With Your Own Software
                         </span>
+                        */}
                     </div>
                     <h1 className="text-[24px] sm:text-[28px] font-bold text-white tracking-tight break-words sm:truncate">
                         External Software & REST Integration
                     </h1>
                     <p className="text-xs sm:text-[13px] font-bold text-slate-400 uppercase tracking-widest">
-                        Common REST API, Webhooks, Reconciliation, Backfill & Two-Way Write-Back (INT-1 to INT-4)
+                        Common REST API, Webhooks, Reconciliation, Backfill & Two-Way Write-Back
                     </p>
                 </div>
 
@@ -279,12 +281,12 @@ const ExternalSoftwareIntegrations = () => {
                 </div>
             </div>
 
-            {/* F2 ARCHITECTURE CONTROL PANEL: REST API, WEBHOOKS, RECONCILIATION & WRITE-BACK */}
+            {/* ARCHITECTURE CONTROL PANEL: REST API, WEBHOOKS, RECONCILIATION & WRITE-BACK */}
             <div className="bg-[#1C1F26] border border-[#2D333B] rounded-[20px] p-5 space-y-4 shadow-sm">
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#2D333B]/70 pb-3">
                     <div className="flex items-center gap-2">
                         <Key size={18} className="text-[#0085F5]" />
-                        <h2 className="text-sm font-bold text-white">Common REST API & Inbound Webhooks Protocol (F2)</h2>
+                        <h2 className="text-sm font-bold text-white">Common REST API & Inbound Webhooks Protocol</h2>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
                         <span className="text-[11px] font-bold text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-md border border-emerald-500/20">
@@ -297,10 +299,10 @@ const ExternalSoftwareIntegrations = () => {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                    {/* INT-1: Scoped API Key */}
+                    {/* Scoped API Key */}
                     <div className="bg-[#111318] p-3.5 rounded-xl border border-[#2D333B] space-y-2">
                         <div className="flex items-center justify-between">
-                            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Scoped Customer Key (INT-1)</span>
+                            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Scoped Customer Key</span>
                             <button
                                 type="button"
                                 onClick={handleRotateApiKey}
@@ -326,10 +328,10 @@ const ExternalSoftwareIntegrations = () => {
                         <p className="text-[10px] text-slate-500">Idempotency header <code className="text-slate-400">X-Idempotency-Key</code> supported.</p>
                     </div>
 
-                    {/* INT-2: Signed Webhooks */}
+                    {/* Signed Webhooks */}
                     <div className="bg-[#111318] p-3.5 rounded-xl border border-[#2D333B] space-y-2">
                         <div className="flex items-center justify-between">
-                            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Inbound Webhooks (INT-2)</span>
+                            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Inbound Webhooks</span>
                             <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded">HMAC SHA-256</span>
                         </div>
                         <div className="flex items-center justify-between bg-[#1C1F26] p-2 rounded-lg border border-[#2D333B]">
@@ -339,9 +341,9 @@ const ExternalSoftwareIntegrations = () => {
                         <p className="text-[10px] text-slate-400">Events: <code className="text-indigo-300">created</code>, <code className="text-indigo-300">updated</code>, <code className="text-indigo-300">cancelled</code>, <code className="text-indigo-300">paid</code></p>
                     </div>
 
-                    {/* INT-3: Reconciliation & Backfill */}
+                    {/* Reconciliation & Backfill */}
                     <div className="bg-[#111318] p-3.5 rounded-xl border border-[#2D333B] space-y-2">
-                        <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Reconciliation & Backfill (INT-3)</span>
+                        <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Reconciliation & Backfill</span>
                         <div className="flex gap-2">
                             <button
                                 type="button"
@@ -365,10 +367,10 @@ const ExternalSoftwareIntegrations = () => {
                         <p className="text-[10px] text-slate-500">Nightly pull (02:00 AM) + backfill without sending.</p>
                     </div>
 
-                    {/* INT-4: Write-Back Status */}
+                    {/* Write-Back Status */}
                     <div className="bg-[#111318] p-3.5 rounded-xl border border-[#2D333B] space-y-2">
                         <div className="flex items-center justify-between">
-                            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Reply Write-Back (INT-4)</span>
+                            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Reply Write-Back</span>
                             <input
                                 type="checkbox"
                                 checked={writeBackEnabled}

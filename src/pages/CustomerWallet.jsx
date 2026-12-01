@@ -311,7 +311,7 @@ const CustomerWallet = () => {
                     <div className="flex items-start gap-3">
                         <AlertTriangle size={20} className="shrink-0 mt-0.5" />
                         <div>
-                            <p className="text-sm font-bold">{balanceHealth.label} Warning (WL-5)</p>
+                            <p className="text-sm font-bold">{balanceHealth.label} Warning</p>
                             <p className="text-xs opacity-90">{balanceHealth.hint} Broadcast campaigns automatically pause at zero balance.</p>
                         </div>
                     </div>
@@ -330,13 +330,13 @@ const CustomerWallet = () => {
                 </div>
             )}
 
-            {/* F6 Regulatory Guardrail & Prepaid Category Notice */}
+            {/* Regulatory Guardrail & Prepaid Category Notice */}
             <div className="rounded-2xl p-4 bg-sky-500/10 border border-sky-500/25 flex items-start gap-3 text-xs text-[#182B36] shadow-sm">
                 <ShieldCheck size={18} className="text-[#0085F5] shrink-0 mt-0.5" />
                 <div className="space-y-1">
-                    <span className="font-bold text-[#0085F5]">F6 Regulatory Guardrail (Closed-System Prepaid Category):</span>
+                    <span className="font-bold text-[#0085F5]">Prepaid Wallet Guardrail (Closed-System Prepaid Category):</span>
                     <p className="text-[#486581]">
-                        Wallet credits buy only platform messaging and automation services, with no cash withdrawal or transfer. Append-only ledger blocks overdraw and duplicate webhook credits (WL-1 to WL-3).
+                        Wallet credits buy only platform messaging and automation services, with no cash withdrawal or transfer. Append-only ledger blocks overdraw and duplicate webhook credits.
                     </p>
                 </div>
             </div>
@@ -467,7 +467,7 @@ const CustomerWallet = () => {
                             <div className="flex items-center gap-2">
                                 <Zap size={16} className="text-[#0085F5]" />
                                 <h3 className="text-xs font-black uppercase tracking-wider text-[#182B36]">
-                                    Auto-Recharge & Mandate (WL-6)
+                                    Auto-Recharge &amp; Mandate
                                 </h3>
                             </div>
                             <span className="text-[10px] font-bold text-emerald-700 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">

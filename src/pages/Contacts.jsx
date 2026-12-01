@@ -131,12 +131,12 @@ const Contacts = () => {
     const roleInboxPath = `/${getRolePath(role)}/inbox`;
 
     return (
-        <div className="min-h-full text-[#182B36] p-4 sm:p-6 md:p-8 relative">
-            <div className="max-w-[1500px] mx-auto flex flex-col">
+        <div className="min-h-full text-[#182B36] p-3 sm:p-6 md:p-8 relative w-full min-w-0">
+            <div className="w-full max-w-[1500px] mx-auto flex flex-col min-w-0">
                 {/* Header */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-                    <div>
-                        <h1 className="text-[26px] sm:text-[30px] font-extrabold text-[#182B36] tracking-tight">Contacts</h1>
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 mb-4 sm:mb-6">
+                    <div className="min-w-0">
+                        <h1 className="text-[24px] sm:text-[30px] font-extrabold text-[#182B36] tracking-tight">Contacts</h1>
                         <p className="text-xs sm:text-[13px] font-semibold text-[#486581] mt-0.5">
                             {isCustomerAdmin && selectedAccount?.companyName
                                 ? `${selectedAccount.companyName} customer contact directory`
@@ -146,7 +146,7 @@ const Contacts = () => {
                     <button
                         type="button"
                         onClick={handleExportContacts}
-                        className="glass-btn-secondary px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider inline-flex items-center justify-center gap-2 w-full sm:w-auto shadow-sm"
+                        className="glass-btn-secondary px-4 sm:px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider inline-flex items-center justify-center gap-2 w-full sm:w-auto shrink-0 shadow-sm"
                     >
                         <Download size={15} />
                         <span>Export Contact</span>
@@ -154,9 +154,9 @@ const Contacts = () => {
                 </div>
 
                 {/* Toolbar */}
-                <div className="glass-panel rounded-2xl p-4 sm:p-5 mb-5 space-y-3">
-                    <div className="flex flex-col md:flex-row justify-between md:items-center gap-3">
-                        <div className="flex flex-wrap items-center gap-2.5">
+                <div className="glass-panel rounded-2xl p-3 sm:p-5 mb-4 sm:mb-5 space-y-3 w-full min-w-0">
+                    <div className="flex flex-col md:flex-row justify-between md:items-center gap-2.5 sm:gap-3">
+                        <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2 sm:gap-2.5 w-full md:w-auto min-w-0">
                             <div className="relative w-full sm:w-auto sm:flex-none">
                                 <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#627D98]" size={16} />
                                 <input
@@ -172,60 +172,83 @@ const Contacts = () => {
                                 />
                             </div>
 
-                            <button
-                                type="button"
-                                onClick={() => setShowFilters((prev) => !prev)}
-                                className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 shadow-sm ${
-                                    showFilters
-                                        ? 'bg-[#0085F5] text-white'
-                                        : 'glass-btn-secondary text-[#182B36]'
-                                }`}
-                            >
-                                <Filter size={15} />
-                                <span>Filter</span>
-                            </button>
+                            <div className="flex flex-wrap items-center justify-between sm:justify-start gap-2 w-full sm:w-auto">
+                                <div className="flex items-center gap-2">
+                                    <button
+                                        type="button"
+                                        onClick={() => setShowFilters((prev) => !prev)}
+                                        className={`px-3 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 sm:gap-2 shadow-sm ${
+                                            showFilters
+                                                ? 'bg-[#0085F5] text-white'
+                                                : 'glass-btn-secondary text-[#182B36]'
+                                        }`}
+                                    >
+                                        <Filter size={15} />
+                                        <span>Filter</span>
+                                    </button>
 
-                            <div className="relative">
-                                <button
-                                    type="button"
-                                    onClick={() => setShowColumnsMenu((prev) => !prev)}
-                                    className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 shadow-sm ${
-                                        showColumnsMenu
-                                            ? 'bg-[#0085F5] text-white'
-                                            : 'glass-btn-secondary text-[#182B36]'
-                                    }`}
-                                >
-                                    <Columns size={15} />
-                                    <span>Columns</span>
-                                </button>
+                                    <div className="relative">
+                                        <button
+                                            type="button"
+                                            onClick={() => setShowColumnsMenu((prev) => !prev)}
+                                            className={`px-3 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 sm:gap-2 shadow-sm ${
+                                                showColumnsMenu
+                                                    ? 'bg-[#0085F5] text-white'
+                                                    : 'glass-btn-secondary text-[#182B36]'
+                                            }`}
+                                        >
+                                            <Columns size={15} />
+                                            <span>Columns</span>
+                                        </button>
 
-                                {showColumnsMenu && (
-                                    <div className="absolute left-0 mt-2 w-56 glass-modal-dialog border border-white/90 shadow-2xl p-4 z-30 space-y-2.5">
-                                        <p className="text-[10px] font-black uppercase tracking-widest text-[#486581]">
-                                            Visible Columns
-                                        </p>
-                                        {[
-                                            { key: 'channels', label: 'Channels' },
-                                            { key: 'contactDetails', label: 'Contact Details' },
-                                            { key: 'label', label: 'Label' },
-                                            { key: 'lastContacted', label: 'Last Contacted' },
-                                        ].map((col) => (
-                                            <label key={col.key} className="flex items-center gap-2.5 text-xs font-semibold text-[#182B36] cursor-pointer py-1 hover:text-[#0085F5]">
-                                                <input
-                                                    type="checkbox"
-                                                    checked={visibleCols[col.key]}
-                                                    onChange={() => toggleColumn(col.key)}
-                                                    className="accent-[#0085F5] rounded"
-                                                />
-                                                <span>{col.label}</span>
-                                            </label>
-                                        ))}
+                                        {showColumnsMenu && (
+                                            <div className="absolute right-0 sm:left-0 mt-2 w-56 max-w-[calc(100vw-32px)] glass-modal-dialog border border-white/90 shadow-2xl p-4 z-30 space-y-2.5">
+                                                <p className="text-[10px] font-black uppercase tracking-widest text-[#486581]">
+                                                    Visible Columns
+                                                </p>
+                                                {[
+                                                    { key: 'channels', label: 'Channels' },
+                                                    { key: 'contactDetails', label: 'Contact Details' },
+                                                    { key: 'label', label: 'Label' },
+                                                    { key: 'lastContacted', label: 'Last Contacted' },
+                                                ].map((col) => (
+                                                    <label key={col.key} className="flex items-center gap-2.5 text-xs font-semibold text-[#182B36] cursor-pointer py-1 hover:text-[#0085F5]">
+                                                        <input
+                                                            type="checkbox"
+                                                            checked={visibleCols[col.key]}
+                                                            onChange={() => toggleColumn(col.key)}
+                                                            className="accent-[#0085F5] rounded"
+                                                        />
+                                                        <span>{col.label}</span>
+                                                    </label>
+                                                ))}
+                                            </div>
+                                        )}
                                     </div>
-                                )}
+                                </div>
+
+                                <div className="flex md:hidden items-center gap-1.5 ml-auto shrink-0">
+                                    <span className="text-xs font-bold text-[#486581]">Rows:</span>
+                                    <select
+                                        aria-label="Contacts per page mobile"
+                                        value={pageSize}
+                                        onChange={(e) => {
+                                            setPageSize(Number(e.target.value));
+                                            setCurrentPage(1);
+                                        }}
+                                        className="glass-input rounded-xl px-2.5 py-1.5 text-xs font-bold text-[#182B36] cursor-pointer"
+                                    >
+                                        <option value={5}>5</option>
+                                        <option value={10}>10</option>
+                                        <option value={20}>20</option>
+                                        <option value={50}>50</option>
+                                        <option value={100}>100</option>
+                                    </select>
+                                </div>
                             </div>
                         </div>
 
-                        <div className="flex items-center justify-end gap-2">
+                        <div className="hidden md:flex items-center justify-end gap-2 shrink-0">
                             <span className="text-xs font-bold text-[#486581]">Rows:</span>
                             <select
                                 aria-label="Contacts per page"
@@ -303,18 +326,18 @@ const Contacts = () => {
                 </div>
 
                 {/* Table */}
-                <div className="glass-panel rounded-2xl overflow-hidden mb-5">
-                    <div className="overflow-x-auto">
-                        <table className="w-full text-left text-sm whitespace-nowrap">
+                <div className="glass-panel rounded-2xl overflow-hidden mb-4 sm:mb-5 w-full min-w-0">
+                    <div className="w-full max-w-full overflow-x-auto touch-pan-x" style={{ WebkitOverflowScrolling: 'touch' }}>
+                        <table className="w-full min-w-[760px] text-left text-sm whitespace-nowrap">
                             <thead className="bg-[#EEF7FE]/90 text-[#486581] font-bold border-b border-sky-100 sticky top-0 z-10">
                                 <tr>
-                                    <th className="px-6 py-4 w-16 text-[11px] font-black uppercase tracking-wider">#</th>
-                                    <th className="px-6 py-4 text-[11px] font-black uppercase tracking-wider">Full Name</th>
-                                    {visibleCols.channels && <th className="px-6 py-4 text-center text-[11px] font-black uppercase tracking-wider">Channels</th>}
-                                    {visibleCols.contactDetails && <th className="px-6 py-4 text-[11px] font-black uppercase tracking-wider">Contact Details</th>}
-                                    {visibleCols.label && <th className="px-6 py-4 text-[11px] font-black uppercase tracking-wider">Label</th>}
-                                    {visibleCols.lastContacted && <th className="px-6 py-4 text-[11px] font-black uppercase tracking-wider">Last Contacted</th>}
-                                    <th className="px-6 py-4 text-right text-[11px] font-black uppercase tracking-wider">Actions</th>
+                                    <th className="px-3.5 py-3 sm:px-6 sm:py-4 w-12 sm:w-16 text-[11px] font-black uppercase tracking-wider">#</th>
+                                    <th className="px-3.5 py-3 sm:px-6 sm:py-4 text-[11px] font-black uppercase tracking-wider">Full Name</th>
+                                    {visibleCols.channels && <th className="px-3.5 py-3 sm:px-6 sm:py-4 text-center text-[11px] font-black uppercase tracking-wider">Channels</th>}
+                                    {visibleCols.contactDetails && <th className="px-3.5 py-3 sm:px-6 sm:py-4 text-[11px] font-black uppercase tracking-wider">Contact Details</th>}
+                                    {visibleCols.label && <th className="px-3.5 py-3 sm:px-6 sm:py-4 text-[11px] font-black uppercase tracking-wider">Label</th>}
+                                    {visibleCols.lastContacted && <th className="px-3.5 py-3 sm:px-6 sm:py-4 text-[11px] font-black uppercase tracking-wider">Last Contacted</th>}
+                                    <th className="px-3.5 py-3 sm:px-6 sm:py-4 text-right text-[11px] font-black uppercase tracking-wider">Actions</th>
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-sky-100/50">
@@ -332,11 +355,11 @@ const Contacts = () => {
                                         };
                                         return (
                                             <tr key={contact.id} className="hover:bg-white/60 transition-colors group">
-                                                <td className="px-6 py-4 text-xs font-bold text-[#627D98]">
+                                                <td className="px-3.5 py-3 sm:px-6 sm:py-4 text-xs font-bold text-[#627D98]">
                                                     {(safePage - 1) * pageSize + index + 1}
                                                 </td>
-                                                <td className="px-6 py-4 font-medium">
-                                                    <div className="flex items-center gap-3">
+                                                <td className="px-3.5 py-3 sm:px-6 sm:py-4 font-medium">
+                                                    <div className="flex items-center gap-2.5 sm:gap-3">
                                                         <div className="w-8 h-8 rounded-full bg-sky-100 border border-white/90 flex items-center justify-center text-xs font-black text-[#0085F5] shadow-sm shrink-0">
                                                             {(contact.name || 'C').charAt(0).toUpperCase()}
                                                         </div>
@@ -349,36 +372,36 @@ const Contacts = () => {
                                                     </div>
                                                 </td>
                                                 {visibleCols.channels && (
-                                                    <td className="px-6 py-4 text-center">
+                                                    <td className="px-3.5 py-3 sm:px-6 sm:py-4 text-center">
                                                         <span className={`inline-flex items-center justify-center px-3 py-1 rounded-full text-xs font-bold border ${badge.bg}`}>
                                                             {contact.channel}
                                                         </span>
                                                     </td>
                                                 )}
                                                 {visibleCols.contactDetails && (
-                                                    <td className="px-6 py-4">
+                                                    <td className="px-3.5 py-3 sm:px-6 sm:py-4">
                                                         <div className="text-xs font-semibold text-[#182B36]">{contact.phone || 'Not available'}</div>
                                                         <div className="text-xs text-[#627D98]">{contact.email || 'Not available'}</div>
                                                     </td>
                                                 )}
                                                 {visibleCols.label && (
-                                                    <td className="px-6 py-4">
+                                                    <td className="px-3.5 py-3 sm:px-6 sm:py-4">
                                                         <span className="px-2.5 py-1 rounded-lg text-xs font-bold glass-pill text-[#182B36]">
                                                             {contact.label || 'Not available'}
                                                         </span>
                                                     </td>
                                                 )}
                                                 {visibleCols.lastContacted && (
-                                                    <td className="px-6 py-4 text-xs font-medium text-[#486581]">{contact.lastContacted}</td>
+                                                    <td className="px-3.5 py-3 sm:px-6 sm:py-4 text-xs font-medium text-[#486581]">{contact.lastContacted}</td>
                                                 )}
-                                                <td className="px-6 py-4 text-right">
+                                                <td className="px-3.5 py-3 sm:px-6 sm:py-4 text-right">
                                                     <button
                                                         type="button"
                                                         onClick={() => {
                                                             setSelectedContact(contact);
                                                             setActiveTab('Profile');
                                                         }}
-                                                        className="glass-btn-secondary px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all inline-flex items-center gap-1.5 ml-auto shadow-sm"
+                                                        className="glass-btn-secondary px-3 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all inline-flex items-center gap-1.5 ml-auto shadow-sm"
                                                     >
                                                         <Eye size={14} /> <span>View</span>
                                                     </button>
@@ -449,9 +472,9 @@ const Contacts = () => {
                     role="dialog"
                     aria-modal="true"
                     aria-label="Contact Details"
-                    className="fixed inset-0 bg-slate-900/40 backdrop-blur-md z-50 flex items-center justify-center p-4 animate-in fade-in duration-200"
+                    className="fixed inset-0 bg-slate-900/40 backdrop-blur-md z-50 flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-200"
                 >
-                    <div className="w-full max-w-[460px] glass-modal-dialog rounded-2xl flex flex-col overflow-hidden shadow-2xl">
+                    <div className="w-full max-w-[460px] max-h-[90dvh] glass-modal-dialog rounded-2xl flex flex-col overflow-hidden shadow-2xl">
                         {/* Header */}
                         <div className="relative p-6 pb-4 border-b border-sky-100/70">
                             <button

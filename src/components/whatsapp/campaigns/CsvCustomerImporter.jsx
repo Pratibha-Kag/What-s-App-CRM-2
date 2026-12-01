@@ -465,7 +465,7 @@ const CsvCustomerImporter = ({ onImportSuccess, className = '' }) => {
                             <div>
                                 <p className="font-semibold text-blue-200">Excel Simulation Notice</p>
                                 <p className="text-blue-300/80 text-[11px]">
-                                    Client frontend sandbox runs zero-dependency native CSV parsing. Excel (.xlsx) files are parsed into standardized student data rows. For raw parsing, export to .csv format.
+                                    Client frontend sandbox runs zero-dependency native CSV parsing. Excel (.xlsx) files are parsed into standardized contact data rows. For raw parsing, export to .csv format.
                                 </p>
                             </div>
                         </div>

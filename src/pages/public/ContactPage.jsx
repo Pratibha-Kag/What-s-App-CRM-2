@@ -65,7 +65,7 @@ const ContactPage = () => {
                                     </div>
                                     <div>
                                         <p className="text-[10px] font-black uppercase tracking-widest text-[#627D98] mb-1">Global Headquarters</p>
-                                        <p className="text-sm font-bold text-[#102536]">123 Education Boulevard,<br/>New York, NY 10001</p>
+                                        <p className="text-sm font-bold text-[#102536]">123 Business Park, Suite 400,<br/>New York, NY 10001</p>
                                     </div>
                                 </div>
                                 <div className="flex items-start gap-4">
@@ -125,6 +125,7 @@ const ContactPage = () => {
                                     />
                                 </div>
 
+                                {/* Education-specific Target Destination & Highest Qualification fields commented out for business CRM alignment:
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                     <div>
                                         <label className="block text-[10px] font-black uppercase tracking-widest text-[#486581] mb-2 ml-1">Target Destination</label>
@@ -153,6 +154,7 @@ const ContactPage = () => {
                                         </select>
                                     </div>
                                 </div>
+                                */}
 
                                 <button 
                                     type="submit" 

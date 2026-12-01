@@ -33,7 +33,7 @@ const LEAD_SOURCE_OPTIONS = [
     'Meta Ads',
     'Google Ads',
     'Google Sheets',
-    'Website',
+    /* 'Website', */
     'Facebook',
     'AI_CHAT',
     'Manual',
@@ -313,7 +313,7 @@ const AdvancedLeadModal = ({
                         </form>
                     </div>
 
-                    <div className="p-6 border-t border-[#2D333B] bg-[#16181D] flex justify-end gap-3 shrink-0">
+                    <div className="p-4 sm:p-6 border-t border-[#2D333B] bg-[#16181D] flex flex-wrap justify-end gap-3 shrink-0">
                         <button
                             type="button"
                             onClick={onClose}
@@ -367,7 +367,7 @@ const SimpleLeads = () => {
     const [duplicateReview, setDuplicateReview] = useState(null); // { match, incomingLead }
 
     const counselors = mockUsers.filter((u) =>
-        ['AGENT', 'Agent', 'COUNSELOR', 'CUSTOMER_SUPPORT'].includes(u.role)
+        ['AGENT', 'Agent'].includes(u.role)
     );
 
     const activeCustomerScope = resolveScopedCustomerId(role, selectedAccount, filterCustomer);
@@ -499,7 +499,7 @@ const SimpleLeads = () => {
     );
 
     return (
-        <div className="p-4 md:p-8 space-y-6 max-w-[1600px] mx-auto pb-20 text-white min-w-0">
+        <div className="p-3 sm:p-4 md:p-8 space-y-4 sm:space-y-6 max-w-[1600px] mx-auto pb-20 text-white w-full min-w-0">
             {editingLead && (
                 <AdvancedLeadModal
                     lead={editingLead}
@@ -544,8 +544,8 @@ const SimpleLeads = () => {
             />
 
             {/* Header Area */}
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-                <div>
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4">
+                <div className="min-w-0">
                     <h1 className="text-[24px] sm:text-[28px] font-black text-white tracking-tight mb-1">
                         {isAgent ? 'Assigned Leads Directory' : 'Global Directory'}
                     </h1>
@@ -558,7 +558,7 @@ const SimpleLeads = () => {
                     </p>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3">
+                <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 w-full md:w-auto shrink-0">
                     <button
                         type="button"
                         onClick={() =>
@@ -572,14 +572,14 @@ const SimpleLeads = () => {
                                     : {}),
                             })
                         }
-                        className="h-11 px-5 bg-[#8B5CF6] hover:bg-[#7C3AED] text-white rounded-xl text-xs font-black uppercase tracking-widest shadow-lg transition-all flex items-center gap-2"
+                        className="h-10 sm:h-11 px-3 sm:px-5 bg-[#8B5CF6] hover:bg-[#7C3AED] text-white rounded-xl text-xs font-black uppercase tracking-widest shadow-lg transition-all flex items-center justify-center gap-2"
                     >
                         <UserPlus size={16} /> Add Lead
                     </button>
                     <button
                         type="button"
                         onClick={exportToCSV}
-                        className="h-11 px-5 bg-[#1C1F26] border border-[#2D333B] hover:border-[#8B5CF6] text-white rounded-xl text-xs font-black uppercase tracking-widest transition-all flex items-center gap-2"
+                        className="h-10 sm:h-11 px-3 sm:px-5 bg-[#1C1F26] border border-[#2D333B] hover:border-[#8B5CF6] text-white rounded-xl text-xs font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2"
                     >
                         <Download size={16} /> Export Intel
                     </button>
@@ -587,19 +587,19 @@ const SimpleLeads = () => {
             </div>
 
             {/* Filters Area */}
-            <div className="bg-[#1C1F26] p-3 rounded-2xl border border-[#2D333B] flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-3">
-                <div className="flex flex-wrap items-center gap-2.5">
-                    <div className="flex items-center justify-center h-10 w-10 bg-[#111318] border border-[#2D333B] rounded-xl text-slate-400 shrink-0">
+            <div className="bg-[#1C1F26] p-3 rounded-2xl border border-[#2D333B] flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-2.5 sm:gap-3 w-full min-w-0">
+                <div className="grid grid-cols-1 min-[350px]:grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-2.5 w-full xl:w-auto">
+                    <div className="hidden sm:flex items-center justify-center h-10 w-10 bg-[#111318] border border-[#2D333B] rounded-xl text-slate-400 shrink-0">
                         <Filter size={17} />
                     </div>
 
                     {isSuperAdmin && (
-                        <div className="relative">
+                        <div className="relative w-full sm:w-auto">
                             <select
                                 aria-label="Filter leads by customer"
                                 value={filterCustomer}
                                 onChange={(e) => setFilterCustomer(e.target.value)}
-                                className="appearance-none pl-3.5 pr-9 py-2.5 bg-[#111318] border border-[#2D333B] rounded-xl text-xs font-bold text-white outline-none focus:border-[#8B5CF6] cursor-pointer"
+                                className="w-full sm:w-auto appearance-none pl-3.5 pr-9 py-2.5 bg-[#111318] border border-[#2D333B] rounded-xl text-xs font-bold text-white outline-none focus:border-[#8B5CF6] cursor-pointer"
                             >
                                 <option value="All">All Customers</option>
                                 {customers.map((c) => (
@@ -612,12 +612,12 @@ const SimpleLeads = () => {
                         </div>
                     )}
 
-                    <div className="relative">
+                    <div className="relative w-full sm:w-auto">
                         <select
                             aria-label="Filter leads by stage"
                             value={filterStage}
                             onChange={(e) => setFilterStage(e.target.value)}
-                            className="appearance-none pl-3.5 pr-9 py-2.5 bg-[#111318] border border-[#2D333B] rounded-xl text-xs font-bold text-white outline-none focus:border-[#8B5CF6] cursor-pointer"
+                            className="w-full sm:w-auto appearance-none pl-3.5 pr-9 py-2.5 bg-[#111318] border border-[#2D333B] rounded-xl text-xs font-bold text-white outline-none focus:border-[#8B5CF6] cursor-pointer"
                         >
                             <option value="">All Stages</option>
                             {['New', 'Follow-up', 'Qualified', 'Converted', 'Lost'].map((s) => (
@@ -629,12 +629,12 @@ const SimpleLeads = () => {
                         <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
                     </div>
 
-                    <div className="relative">
+                    <div className="relative w-full sm:w-auto">
                         <select
                             aria-label="Filter leads by source"
                             value={filterSource}
                             onChange={(e) => setFilterSource(e.target.value)}
-                            className="appearance-none pl-3.5 pr-9 py-2.5 bg-[#111318] border border-[#2D333B] rounded-xl text-xs font-bold text-white outline-none focus:border-[#8B5CF6] cursor-pointer"
+                            className="w-full sm:w-auto appearance-none pl-3.5 pr-9 py-2.5 bg-[#111318] border border-[#2D333B] rounded-xl text-xs font-bold text-white outline-none focus:border-[#8B5CF6] cursor-pointer"
                         >
                             <option value="">All Sources</option>
                             {LEAD_SOURCE_OPTIONS.map((src) => (
@@ -646,12 +646,12 @@ const SimpleLeads = () => {
                         <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
                     </div>
 
-                    <div className="relative">
+                    <div className="relative w-full sm:w-auto">
                         <select
                             aria-label="Filter leads by agent"
                             value={filterAssigned}
                             onChange={(e) => setFilterAssigned(e.target.value)}
-                            className="appearance-none pl-3.5 pr-9 py-2.5 bg-[#111318] border border-[#2D333B] rounded-xl text-xs font-bold text-white outline-none focus:border-[#8B5CF6] cursor-pointer"
+                            className="w-full sm:w-auto appearance-none pl-3.5 pr-9 py-2.5 bg-[#111318] border border-[#2D333B] rounded-xl text-xs font-bold text-white outline-none focus:border-[#8B5CF6] cursor-pointer"
                         >
                             {isAgent ? (
                                 <>
@@ -688,13 +688,13 @@ const SimpleLeads = () => {
             </div>
 
             {/* Data Table */}
-            <div className="bg-[#1C1F26] rounded-[20px] border border-[#2D333B] overflow-hidden">
-                <div className="overflow-x-auto">
-                    <table className="w-full text-left border-collapse whitespace-nowrap min-w-[920px]">
+            <div className="bg-[#1C1F26] rounded-[20px] border border-[#2D333B] overflow-hidden w-full min-w-0">
+                <div className="w-full max-w-full overflow-x-auto touch-pan-x" style={{ WebkitOverflowScrolling: 'touch' }}>
+                    <table className="w-full text-left border-collapse whitespace-nowrap min-w-[900px]">
                         <thead className="bg-[#16181D] border-b border-[#2D333B]">
                             <tr>
                                 {['Lead / Source / Received', 'Contact Info', 'Organization & Consent', 'Current Stage', 'Assigned To', ''].map((head, i) => (
-                                    <th key={i} className="py-4 px-5 text-[10px] font-black text-slate-400 uppercase tracking-widest">
+                                    <th key={i} className="py-3 px-3.5 sm:py-4 sm:px-5 text-[10px] font-black text-slate-400 uppercase tracking-widest">
                                         {head}
                                     </th>
                                 ))}
@@ -706,7 +706,7 @@ const SimpleLeads = () => {
                                     key={lead.id}
                                     className="border-b border-[#2D333B]/60 hover:bg-[#111318] transition-colors"
                                 >
-                                    <td className="py-4 px-5">
+                                    <td className="py-3 px-3.5 sm:py-4 sm:px-5">
                                         <div className="flex items-center gap-3">
                                             <div className="h-10 w-10 rounded-xl bg-[#111318] border border-[#2D333B] flex flex-col items-center justify-center shrink-0">
                                                 <span className="text-[8px] font-bold text-slate-500">#{lead.id}</span>
@@ -728,18 +728,18 @@ const SimpleLeads = () => {
                                         </div>
                                     </td>
 
-                                    <td className="py-4 px-5">
+                                    <td className="py-3 px-3.5 sm:py-4 sm:px-5">
                                         <div className="flex items-center gap-2 text-xs font-semibold text-slate-200 mb-1">
-                                            <Phone size={12} className="text-slate-500" /> {lead.phone || 'Not provided'}
+                                            <Phone size={12} className="text-slate-500 shrink-0" /> {lead.phone || 'Not provided'}
                                         </div>
                                         {lead.email && (
                                             <div className="flex items-center gap-2 text-xs text-slate-400">
-                                                <Mail size={12} className="text-slate-500" /> {lead.email}
+                                                <Mail size={12} className="text-slate-500 shrink-0" /> {lead.email}
                                             </div>
                                         )}
                                     </td>
 
-                                    <td className="py-4 px-5">
+                                    <td className="py-3 px-3.5 sm:py-4 sm:px-5">
                                         <div className="text-xs text-slate-300 space-y-1">
                                             <div className="flex items-center gap-1.5 text-indigo-300 font-semibold">
                                                 <Building2 size={12} />
@@ -761,7 +761,7 @@ const SimpleLeads = () => {
                                         </div>
                                     </td>
 
-                                    <td className="py-4 px-5">
+                                    <td className="py-3 px-3.5 sm:py-4 sm:px-5">
                                         <div className="flex flex-col items-start gap-1">
                                             <div className="relative">
                                                 <select
@@ -794,7 +794,7 @@ const SimpleLeads = () => {
                                         </div>
                                     </td>
 
-                                    <td className="py-4 px-5">
+                                    <td className="py-3 px-3.5 sm:py-4 sm:px-5">
                                         {canAssign ? (
                                             <div className="relative max-w-[175px]">
                                                 <select
@@ -820,7 +820,7 @@ const SimpleLeads = () => {
                                         )}
                                     </td>
 
-                                    <td className="py-4 px-5 text-right">
+                                    <td className="py-3 px-3.5 sm:py-4 sm:px-5 text-right">
                                         <button
                                             type="button"
                                             onClick={() => setEditingLead(lead)}

@@ -86,8 +86,8 @@ const AppointmentCancelModal = () => {
                             template={{
                                 header: 'Appointment Cancellation Notice',
                                 body: `Hello ${customerName}, your appointment for ${appointmentType} scheduled on ${scheduledDate} has been cancelled as requested. Reason: ${reason}. Click below whenever you are ready to book a new slot.`,
-                                footer: 'Global Study Academic Services',
-                                buttons: [{ type: 'URL', text: 'Book New Slot', url: 'https://university.portal/booking' }]
+                                footer: 'Customer Success & Scheduling Team',
+                                buttons: [{ type: 'URL', text: 'Book New Slot', url: 'https://crm.business/booking' }]
                             }}
                             showHeader={false}
                         />

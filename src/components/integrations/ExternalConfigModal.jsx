@@ -394,7 +394,7 @@ const ExternalConfigModal = ({
 
                             <div className="p-4 rounded-2xl bg-[#111318] border border-[#2D333B] space-y-2.5">
                                 <p className="text-xs font-black uppercase tracking-widest text-slate-300">
-                                    Entities Included in Sync (INT-1)
+                                    Entities Included in Sync
                                 </p>
                                 {[
                                     { key: 'syncCustomers', label: 'Synchronize Customer / Contact Records (using external ID)' },
@@ -421,10 +421,10 @@ const ExternalConfigModal = ({
                                 ))}
                             </div>
 
-                            {/* INT-4 Write-Back & INT-3 Nightly Reconciliation Options */}
+                            {/* Write-Back & Nightly Reconciliation Options */}
                             <div className="p-4 rounded-2xl bg-[#111318] border border-[#2D333B] space-y-3">
                                 <p className="text-xs font-black uppercase tracking-widest text-indigo-300">
-                                    F2 Protocol Settings
+                                    Sync &amp; Reconciliation Settings
                                 </p>
                                 <label className="flex items-start gap-2.5 text-xs text-slate-200 cursor-pointer">
                                     <input
@@ -442,7 +442,7 @@ const ExternalConfigModal = ({
                                         className="accent-[#8B5CF6] mt-0.5"
                                     />
                                     <div>
-                                        <span className="font-bold">Write Back Status & Replies (INT-4)</span>
+                                        <span className="font-bold">Write Back Status &amp; Replies</span>
                                         <p className="text-[11px] text-slate-400">Post delivery confirmations, read receipts, and customer replies (Confirm / Reschedule) back to external software.</p>
                                     </div>
                                 </label>
@@ -463,7 +463,7 @@ const ExternalConfigModal = ({
                                         className="accent-[#8B5CF6] mt-0.5"
                                     />
                                     <div>
-                                        <span className="font-bold">Nightly Pull Reconciliation (INT-3)</span>
+                                        <span className="font-bold">Nightly Pull Reconciliation</span>
                                         <p className="text-[11px] text-slate-400">Run automated nightly reconciliation at 02:00 AM UTC+05:30 to catch any missed webhook events.</p>
                                     </div>
                                 </label>

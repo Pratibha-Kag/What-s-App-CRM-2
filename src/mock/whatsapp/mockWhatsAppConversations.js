@@ -24,8 +24,8 @@ export const initialWhatsAppConversations = [
         unread_count: 0,
         channel: 'WhatsApp',
         avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&crop=faces',
-        tag: 'Student / UK Intake',
-        last_message: 'Thank you! I have uploaded my transcript and SOP draft.',
+        tag: 'Order / Enterprise Plan',
+        last_message: 'Thank you! I have uploaded the company verification brief.',
         last_message_time: '2026-09-06T10:30:00.000Z',
         last_message_status: 'read'
     },
@@ -37,8 +37,8 @@ export const initialWhatsAppConversations = [
         unread_count: 2,
         channel: 'WhatsApp',
         avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop&crop=faces',
-        tag: 'Biotechnology MSc',
-        last_message: 'Can you please confirm the scholarship deadline for January intake?',
+        tag: 'Support / Onboarding',
+        last_message: 'Can you please confirm the annual volume discount for Q1?',
         last_message_time: '2026-09-07T06:45:00.000Z',
         last_message_status: null // Incoming
     },
@@ -50,7 +50,7 @@ export const initialWhatsAppConversations = [
         unread_count: 0,
         channel: 'WhatsApp',
         avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=faces',
-        tag: 'STEM MBA / USA',
+        tag: 'Demo / Growth Plan',
         last_message: 'Sounds great. Let us schedule the call for Thursday afternoon.',
         last_message_time: '2026-09-05T15:20:00.000Z',
         last_message_status: 'delivered'
@@ -63,8 +63,8 @@ export const initialWhatsAppConversations = [
         unread_count: 0,
         channel: 'WhatsApp',
         avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&h=100&fit=crop&crop=faces',
-        tag: 'Undergraduate Australia',
-        last_message: 'Offer letter received! Thank you so much for your assistance.',
+        tag: 'Renewal / Paid',
+        last_message: 'Service proposal received! Thank you so much for your assistance.',
         last_message_time: '2026-09-04T18:00:00.000Z',
         last_message_status: 'read'
     },
@@ -89,8 +89,8 @@ export const initialWhatsAppConversations = [
         unread_count: 0,
         channel: 'WhatsApp',
         avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=faces',
-        tag: 'B.Pharm / Canada',
-        last_message: 'Your official document checklist has been generated.',
+        tag: 'Support / Urgent',
+        last_message: 'Your official account onboarding checklist has been generated.',
         last_message_time: '2026-09-07T11:20:00.000Z',
         last_message_status: 'failed' // Showcases retry UI!
     }
@@ -102,7 +102,7 @@ export const initialWhatsAppMessages = {
             id: 'msg-101-1',
             conversation_id: 'conv-101',
             sender_type: 'Customer',
-            message: 'Hello! I am looking for Master in Computer Science programs in the UK with September intake.',
+            message: 'Hello! I am looking to set up WhatsApp and Telegram automation for our regional sales team.',
             created_at: '2026-09-06T09:00:00.000Z',
             status: null
         },
@@ -110,7 +110,7 @@ export const initialWhatsAppMessages = {
             id: 'msg-101-2',
             conversation_id: 'conv-101',
             sender_type: 'Agent',
-            message: 'Hi Aarav! We would be thrilled to help you. Which universities are on your shortlist? Also, what is your IELTS score?',
+            message: 'Hi Aarav! We would be thrilled to help you scale. Which messaging channels are top priority, and what is your monthly lead volume?',
             created_at: '2026-09-06T09:12:00.000Z',
             status: 'read'
         },
@@ -118,7 +118,7 @@ export const initialWhatsAppMessages = {
             id: 'msg-101-3',
             conversation_id: 'conv-101',
             sender_type: 'Customer',
-            message: 'My IELTS overall band is 7.5. Shortlisted Manchester, Bristol, and Sheffield.',
+            message: 'We handle around 5,000 leads per month across WhatsApp Cloud API, Meta Ads, and Google Ads.',
             created_at: '2026-09-06T09:25:00.000Z',
             status: null
         },
@@ -126,7 +126,7 @@ export const initialWhatsAppMessages = {
             id: 'msg-101-4',
             conversation_id: 'conv-101',
             sender_type: 'Agent',
-            message: 'Excellent profile! Those align perfectly with your background. Please upload your graduation transcripts and current SOP.',
+            message: 'Excellent! Our Enterprise Plan aligns closely with that volume. Please share your company verification brief to proceed.',
             created_at: '2026-09-06T09:40:00.000Z',
             status: 'read'
         },
@@ -134,7 +134,7 @@ export const initialWhatsAppMessages = {
             id: 'msg-101-5',
             conversation_id: 'conv-101',
             sender_type: 'Customer',
-            message: 'Thank you! I have uploaded my transcript and SOP draft.',
+            message: 'Thank you! I have uploaded the company verification brief.',
             created_at: '2026-09-06T10:30:00.000Z',
             status: null
         },
@@ -142,7 +142,7 @@ export const initialWhatsAppMessages = {
             id: 'msg-101-6',
             conversation_id: 'conv-101',
             sender_type: 'Agent',
-            message: 'Received! Our counselor will review the SOP draft and get back to you within 24 hours.',
+            message: 'Received! Our onboarding specialist will review your brief and get back to you within 24 hours.',
             created_at: '2026-09-06T10:35:00.000Z',
             status: 'read'
         }
@@ -152,7 +152,7 @@ export const initialWhatsAppMessages = {
             id: 'msg-102-1',
             conversation_id: 'conv-102',
             sender_type: 'Customer',
-            message: 'Hi there, interested in studying biotechnology in Canada.',
+            message: 'Hi there, interested in setting up WhatsApp + Telegram automation for our regional team.',
             created_at: '2026-09-07T06:10:00.000Z',
             status: null
         },
@@ -160,7 +160,7 @@ export const initialWhatsAppMessages = {
             id: 'msg-102-2',
             conversation_id: 'conv-102',
             sender_type: 'Agent',
-            message: 'Welcome Fatima! McGill and UBC have world-class research institutes for biotechnology. Have you checked their prerequisite courses?',
+            message: 'Welcome Fatima! Our Enterprise and Growth plans support shared inboxes across both channels. Have you checked your expected monthly message volume?',
             created_at: '2026-09-07T06:22:00.000Z',
             status: 'read'
         },
@@ -168,7 +168,7 @@ export const initialWhatsAppMessages = {
             id: 'msg-102-3',
             conversation_id: 'conv-102',
             sender_type: 'Customer',
-            message: 'Yes, I meet the credit requirements. Can you please confirm the scholarship deadline for January intake?',
+            message: 'Yes, around 25,000 messages monthly. Can you please confirm the annual volume discount for Q1?',
             created_at: '2026-09-07T06:45:00.000Z',
             status: null
         }
@@ -178,7 +178,7 @@ export const initialWhatsAppMessages = {
             id: 'msg-103-1',
             conversation_id: 'conv-103',
             sender_type: 'Customer',
-            message: 'Saw your WhatsApp ad about MBA programs with STEM designation.',
+            message: 'Saw your WhatsApp ad about CRM workflow recipes and bulk broadcasts.',
             created_at: '2026-09-05T14:00:00.000Z',
             status: null
         },
@@ -186,7 +186,7 @@ export const initialWhatsAppMessages = {
             id: 'msg-103-2',
             conversation_id: 'conv-103',
             sender_type: 'Agent',
-            message: 'Hello Carlos! Yes, STEM MBAs offer a 3-year OPT extension in the US. Would you like a 15-minute consultation with our advisor?',
+            message: 'Hello Carlos! Yes, our workflow builder includes 5 prebuilt recipes plus custom webhook actions. Would you like a 15-minute consultation with our specialist?',
             created_at: '2026-09-05T14:30:00.000Z',
             status: 'delivered'
         },
@@ -212,7 +212,7 @@ export const initialWhatsAppMessages = {
             id: 'msg-104-1',
             conversation_id: 'conv-104',
             sender_type: 'Customer',
-            message: 'Hi, I applied through your portal last month.',
+            message: 'Hi, I submitted our onboarding request through your portal last month.',
             created_at: '2026-09-04T17:30:00.000Z',
             status: null
         },
@@ -220,7 +220,7 @@ export const initialWhatsAppMessages = {
             id: 'msg-104-2',
             conversation_id: 'conv-104',
             sender_type: 'Agent',
-            message: 'Hello Zoe! Checking your university portal status now.',
+            message: 'Hello Zoe! Checking your business account status now.',
             created_at: '2026-09-04T17:45:00.000Z',
             status: 'read'
         },

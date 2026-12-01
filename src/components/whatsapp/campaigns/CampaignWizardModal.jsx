@@ -169,7 +169,7 @@ const CampaignWizardModal = () => {
                         next[k] = {
                             source: k === '1' ? 'name' : 'custom',
                             customValue: '',
-                            fallback: k === '1' ? 'Student' : ''
+                            fallback: k === '1' ? 'Customer' : ''
                         };
                     }
                 });
@@ -776,7 +776,7 @@ const CampaignWizardModal = () => {
                                                                                     [k]: { ...prev[k], fallback: val }
                                                                                 }));
                                                                             }}
-                                                                            placeholder="e.g. Student"
+                                                                            placeholder="e.g. Customer"
                                                                             className="w-full bg-[#1C1F26] border border-[#2D333B] rounded-lg px-2.5 py-1.5 text-xs text-white outline-none"
                                                                         />
                                                                     </div>

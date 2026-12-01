@@ -19,7 +19,7 @@ const PublicLayout = () => {
     ];
 
     return (
-        <div className="glassmorphism-landing-root glassmorphism-page-bg text-[#182B36] font-sans flex flex-col selection:bg-[#0085F5]/20 relative overflow-x-hidden min-h-screen">
+        <div className="glassmorphism-landing-root glassmorphism-page-bg text-[#182B36] font-sans flex flex-col selection:bg-[#0085F5]/20 relative overflow-x-hidden min-h-[100dvh] pt-safe pb-safe">
             {/* Navigation Bar - Refined Pure Frosted Glass */}
             <header className="fixed top-0 left-0 right-0 glass-nav z-50 transition-all duration-300">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -114,7 +114,7 @@ const PublicLayout = () => {
             </main>
 
             {/* Footer - Translucent Frosted Glass */}
-            <footer className="bg-white/55 backdrop-blur-xl text-[#334E68] py-14 border-t border-white/80 mt-auto relative z-10">
+            <footer className="bg-white/55 backdrop-blur-xl text-[#334E68] pt-12 pb-20 sm:py-14 border-t border-white/80 mt-auto relative z-10">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-10 border-b border-white/70 pb-10">
                         <div className="col-span-1 md:col-span-2">

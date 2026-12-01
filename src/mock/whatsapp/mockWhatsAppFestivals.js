@@ -28,20 +28,20 @@ export const prebuiltFestivalPresets = [
             '2027': '2027-10-10',
             '2028': '2028-09-29'
         },
-        suggestedGreeting: 'Warmest wishes on the auspicious occasion of Dussehra! Wishing you triumph and success on your educational journey.',
+        suggestedGreeting: 'Warmest wishes on the auspicious occasion of Dussehra! Wishing you triumph and continued success in all your endeavors.',
         suggestedTemplateCategory: 'Marketing'
     },
     {
         id: 'new_year',
         name: 'New Year Celebration',
-        description: 'Global New Year greeting for prospective students and admitted applicants.',
+        description: 'Global New Year greeting for active customers and business contacts.',
         category: 'Global Holidays',
         yearlyDates: {
             '2026': '2026-01-01',
             '2027': '2027-01-01',
             '2028': '2028-01-01'
         },
-        suggestedGreeting: 'Wishing you a happy, prosperous, and successful New Year! May this year bring admission offers from your dream universities.',
+        suggestedGreeting: 'Wishing you a happy, prosperous, and successful New Year! May this year bring new milestones and growth to your business.',
         suggestedTemplateCategory: 'Marketing'
     },
     {
@@ -54,7 +54,7 @@ export const prebuiltFestivalPresets = [
             '2027': '2027-03-10',
             '2028': '2028-02-27'
         },
-        suggestedGreeting: 'Eid Mubarak! Wishing you and your loved ones peace, happiness, and prosperity in all your academic endeavors.',
+        suggestedGreeting: 'Eid Mubarak! Wishing you and your loved ones peace, happiness, and prosperity throughout the year ahead.',
         suggestedTemplateCategory: 'Marketing'
     },
     {
@@ -67,20 +67,20 @@ export const prebuiltFestivalPresets = [
             '2027': '2027-03-23',
             '2028': '2028-03-12'
         },
-        suggestedGreeting: 'Wishing you a vibrant and colorful Holi! May your path be brightened with joy, success, and academic achievements.',
+        suggestedGreeting: 'Wishing you a vibrant and colorful Holi! May your year be brightened with joy, success, and lasting partnerships.',
         suggestedTemplateCategory: 'Marketing'
     },
     {
         id: 'christmas',
         name: 'Christmas Holiday',
-        description: 'Annual holiday season and university winter recess greeting.',
+        description: 'Annual holiday season and year-end customer appreciation greeting.',
         category: 'Global Holidays',
         yearlyDates: {
             '2026': '2026-12-25',
             '2027': '2027-12-25',
             '2028': '2028-12-25'
         },
-        suggestedGreeting: 'Merry Christmas and season greetings from our admissions team! Wishing you peace, cheer, and happy holidays.',
+        suggestedGreeting: 'Merry Christmas and season greetings from our customer team! Wishing you peace, cheer, and happy holidays.',
         suggestedTemplateCategory: 'Marketing'
     }
 ];
@@ -100,8 +100,8 @@ export const initialWhatsAppFestivals = [
         templateCategory: 'Marketing',
         templateSnapshot: {
             header: 'Happy Diwali 2026!',
-            body: 'Wishing you and your family a joyful Diwali! May this season bring warmth, success, and prosperity to your academic journey.',
-            footer: 'Admissions & Student Care Team',
+            body: 'Wishing you and your family a joyful Diwali! May this season bring warmth, success, and prosperity to your business.',
+            footer: 'Customer Relations Team',
             buttons: [{ type: 'QUICK_REPLY', text: 'Thank you!' }]
         },
         variableMappings: [
@@ -133,8 +133,8 @@ export const initialWhatsAppFestivals = [
         templateCategory: 'Marketing',
         templateSnapshot: {
             header: 'Happy Dussehra!',
-            body: 'Wishing you and your family a joyful Dussehra! May this season bring warmth, success, and prosperity to your academic journey.',
-            footer: 'Global Study Advisory'
+            body: 'Wishing you and your family a joyful Dussehra! May this season bring warmth, success, and prosperity to your business.',
+            footer: 'Customer Advisory Desk'
         },
         variableMappings: [
             { key: '1', source: 'custom', customValue: 'Dussehra' }
@@ -153,7 +153,7 @@ export const initialWhatsAppFestivals = [
     },
     {
         id: 'fest-203',
-        name: 'New Year 2027 Global Admissions Greeting',
+        name: 'New Year 2027 Customer Greeting',
         festivalId: 'new_year',
         festivalName: 'New Year Celebration',
         year: '2027',
@@ -165,8 +165,8 @@ export const initialWhatsAppFestivals = [
         templateCategory: 'Marketing',
         templateSnapshot: {
             header: 'Happy New Year 2027!',
-            body: 'Wishing you and your family a joyful New Year 2027! May this season bring warmth, success, and prosperity to your academic journey.',
-            footer: 'Admissions & Student Care Team'
+            body: 'Wishing you and your family a joyful New Year 2027! May this season bring warmth, success, and prosperity to your business.',
+            footer: 'Customer Care Team'
         },
         variableMappings: [
             { key: '1', source: 'custom', customValue: 'New Year 2027' }
@@ -190,15 +190,15 @@ export const initialWhatsAppFestivals = [
         festivalName: 'Holi (Festival of Colors)',
         year: '2027',
         celebrationDate: '2027-03-23',
-        audienceGroup: 'Admissions Inquiries',
+        audienceGroup: 'Product Inquiries',
         totalRecipients: 6,
         templateId: 'tpl-108',
         templateName: 'festival_greetings',
         templateCategory: 'Marketing',
         templateSnapshot: {
             header: 'Happy Holi 2027!',
-            body: 'Wishing you and your family a joyful Holi! May this season bring warmth, success, and prosperity to your academic journey.',
-            footer: 'Admissions & Student Care Team'
+            body: 'Wishing you and your family a joyful Holi! May this season bring warmth, success, and prosperity to your business.',
+            footer: 'Customer Care Team'
         },
         variableMappings: [
             { key: '1', source: 'custom', customValue: 'Holi 2027' }

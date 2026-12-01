@@ -155,27 +155,29 @@ const MetaTechPartnerOnboarding = () => {
     };
 
     return (
-        <div className="space-y-6 text-white pb-16">
+        <div className="p-3.5 sm:p-6 md:p-8 space-y-5 sm:space-y-6 text-white pb-16 max-w-[1500px] mx-auto w-full min-w-0">
             {/* Page Header */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-sky-100 pb-5">
-                <div>
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-sky-100 pb-4 sm:pb-5">
+                <div className="min-w-0">
                     <div className="flex items-center gap-2 text-xs text-[#486581] mb-1">
                         <span>Settings</span>
                         <span>/</span>
                         <span className="text-[#0085F5] font-medium">Meta Tech Partner</span>
                     </div>
-                    <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-purple-600 flex items-center justify-center shadow-lg shadow-indigo-500/20">
+                    <div className="flex items-start sm:items-center gap-3">
+                        <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-purple-600 flex items-center justify-center shadow-lg shadow-indigo-500/20 shrink-0">
                             <Award className="w-5 h-5 text-white" />
                         </div>
-                        <div>
-                            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#182B36] flex items-center gap-2">
+                        <div className="min-w-0">
+                            <h1 className="text-lg sm:text-2xl font-bold tracking-tight text-[#182B36] flex items-center gap-2 flex-wrap">
                                 Meta Tech Partner Onboarding
+                                {/* Internal task badge hidden per client scope cleanup:
                                 <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
                                     D2-08
                                 </span>
+                                */}
                             </h1>
-                            <p className="text-xs sm:text-sm text-[#486581]">
+                            <p className="text-xs sm:text-sm text-[#486581] leading-relaxed">
                                 Super Admin interface for Meta Business Solution Provider verification, KYC documents, and Cloud API compliance.
                             </p>
                         </div>
@@ -184,20 +186,20 @@ const MetaTechPartnerOnboarding = () => {
 
                 <div className="flex items-center gap-2 flex-wrap">
                     <span className="px-3 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-800 text-xs font-bold flex items-center gap-1.5 shadow-sm">
-                        <Shield className="w-3.5 h-3.5 text-indigo-600" />
-                        Super Admin Access Only
+                        <Shield className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
+                        <span>Super Admin Access Only</span>
                     </span>
                     <span className="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold flex items-center gap-1.5 shadow-sm">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                        Interactive Lifecycle Demo
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                        <span>Interactive Lifecycle Demo</span>
                     </span>
                 </div>
             </div>
 
             {/* MANDATORY SIMULATED DISCLAIMER BANNER */}
-            <div className="bg-amber-50/95 border border-amber-300 rounded-2xl p-4 sm:p-5 flex items-start gap-3.5 shadow-sm">
+            <div className="bg-amber-50/95 border border-amber-300 rounded-2xl p-3.5 sm:p-5 flex items-start gap-3 sm:gap-3.5 shadow-sm">
                 <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
-                <div className="text-xs sm:text-sm text-amber-950 leading-relaxed font-medium">
+                <div className="text-xs sm:text-sm text-amber-950 leading-relaxed font-medium min-w-0">
                     <strong className="text-amber-900 block mb-0.5 font-black uppercase tracking-wider text-[11px]">
                         Simulated Partner Onboarding Notice — Demonstration Only
                     </strong>
@@ -206,10 +208,10 @@ const MetaTechPartnerOnboarding = () => {
             </div>
 
             {/* SECTION 1: Status & Application Progress Header Card */}
-            <div className="glass-card rounded-2xl p-5 shadow-xl space-y-4 border border-white/80">
+            <div className="glass-card rounded-2xl p-4 sm:p-5 shadow-xl space-y-4 border border-white/80">
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-sky-100 pb-4">
-                    <div>
-                        <div className="flex items-center gap-3 flex-wrap">
+                    <div className="min-w-0">
+                        <div className="flex items-center gap-2.5 sm:gap-3 flex-wrap">
                             <span className="text-xs font-mono text-[#486581]">
                                 App ID: <strong className="text-[#182B36]">{onboarding.applicationId || 'META-TP-2026-9812'}</strong>
                             </span>
@@ -218,37 +220,37 @@ const MetaTechPartnerOnboarding = () => {
                                 {currentStatusConfig.label}
                             </span>
                         </div>
-                        <h2 className="text-base sm:text-lg font-bold text-[#182B36] mt-1">
+                        <h2 className="text-base sm:text-lg font-bold text-[#182B36] mt-1.5 break-words">
                             {businessInfo.legalName || 'WhatsApp CRM Technologies Private Limited'}
                         </h2>
-                        <span className="text-xs text-[#0085F5] font-semibold">
+                        <span className="text-xs text-[#0085F5] font-semibold block">
                             Track: {onboarding.track || 'Technology Provider / Solution Partner'}
                         </span>
                     </div>
 
                     {/* Simulation Controls Toolbar */}
-                    <div className="flex items-center gap-2 flex-wrap">
+                    <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full lg:w-auto shrink-0">
                         <button
                             onClick={handleSaveDraft}
-                            className="px-3 py-2 rounded-xl text-xs font-bold bg-white/90 hover:bg-white text-[#182B36] hover:text-[#0085F5] border border-[#BAE3FF] shadow-sm transition"
+                            className="px-3 py-2 rounded-xl text-xs font-bold bg-white/90 hover:bg-white text-[#182B36] hover:text-[#0085F5] border border-[#BAE3FF] shadow-sm transition text-center justify-center flex items-center"
                         >
                             Save Draft
                         </button>
                         <button
                             onClick={handleSimulateSubmit}
-                            className="px-3 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white shadow-md shadow-blue-600/25 transition"
+                            className="px-3 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white shadow-md shadow-blue-600/25 transition text-center justify-center flex items-center"
                         >
                             Simulate Submit
                         </button>
                         <button
                             onClick={handleSimulateApproval}
-                            className="px-3 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-md shadow-emerald-600/25 transition"
+                            className="px-3 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-md shadow-emerald-600/25 transition text-center justify-center flex items-center"
                         >
                             Simulate Approval
                         </button>
                         <button
                             onClick={handleSimulateRejection}
-                            className="px-3 py-2 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-500 text-white shadow-md shadow-rose-600/25 transition"
+                            className="px-3 py-2 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-500 text-white shadow-md shadow-rose-600/25 transition text-center justify-center flex items-center"
                         >
                             Simulate Rejection
                         </button>
@@ -387,9 +389,9 @@ const MetaTechPartnerOnboarding = () => {
                                     return (
                                         <div
                                             key={item.id}
-                                            className="p-3.5 rounded-xl bg-[#111318] border border-[#2D333B] flex items-center justify-between gap-3 text-xs"
+                                            className="p-3.5 rounded-xl bg-[#111318] border border-[#2D333B] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 text-xs"
                                         >
-                                            <div className="flex items-center gap-3">
+                                            <div className="flex items-start sm:items-center gap-3 min-w-0">
                                                 {isVerified ? (
                                                     <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
                                                 ) : isPending ? (
@@ -444,7 +446,7 @@ const MetaTechPartnerOnboarding = () => {
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-gray-300">
                                 <div className="p-3 bg-[#111318] border border-[#2D333B] rounded-xl">
                                     <strong className="text-white block mb-1">Direct Cloud API Throughput</strong>
-                                    <p className="text-gray-400 text-[11px]">Enables 250+ messages/sec high concurrency for automated student admissions broadcast.</p>
+                                    <p className="text-gray-400 text-[11px]">Enables 250+ messages/sec high concurrency for automated business campaign broadcasts.</p>
                                 </div>
                                 <div className="p-3 bg-[#111318] border border-[#2D333B] rounded-xl">
                                     <strong className="text-white block mb-1">Embedded Signup Automation</strong>
@@ -456,7 +458,7 @@ const MetaTechPartnerOnboarding = () => {
                                 </div>
                                 <div className="p-3 bg-[#111318] border border-[#2D333B] rounded-xl">
                                     <strong className="text-white block mb-1">Verified Partner Directory Listing</strong>
-                                    <p className="text-gray-400 text-[11px]">Official listing in Meta Partner directory under Education & CRM Solutions.</p>
+                                    <p className="text-gray-400 text-[11px]">Official listing in Meta Partner directory under Business & CRM Solutions.</p>
                                 </div>
                             </div>
                         </div>
@@ -718,8 +720,8 @@ const MetaTechPartnerOnboarding = () => {
                             <span className="text-xs text-gray-400">Total: {onboarding.documents?.length || 0} Files</span>
                         </div>
 
-                        <div className="overflow-x-auto rounded-xl border border-[#2D333B]">
-                            <table className="w-full text-left text-xs">
+                        <div className="overflow-x-auto rounded-xl border border-[#2D333B] touch-pan-x" style={{ WebkitOverflowScrolling: 'touch' }}>
+                            <table className="w-full min-w-[680px] whitespace-nowrap text-left text-xs">
                                 <thead className="bg-[#111318] text-gray-400 border-b border-[#2D333B] uppercase text-[10px] tracking-wider">
                                     <tr>
                                         <th className="p-3 font-semibold">Document Title & Filename</th>
@@ -799,10 +801,10 @@ const MetaTechPartnerOnboarding = () => {
                         {onboarding.permissions?.map((perm) => (
                             <div
                                 key={perm.id}
-                                className="p-4 rounded-xl bg-[#111318] border border-[#2D333B] flex items-start justify-between gap-4 text-xs"
+                                className="p-3.5 sm:p-4 rounded-xl bg-[#111318] border border-[#2D333B] flex flex-col sm:flex-row sm:items-start justify-between gap-3 sm:gap-4 text-xs"
                             >
-                                <div className="space-y-1">
-                                    <div className="flex items-center gap-2">
+                                <div className="space-y-1.5 min-w-0">
+                                    <div className="flex flex-wrap items-center gap-2">
                                         <code className="text-indigo-400 font-mono font-bold text-xs bg-indigo-500/10 px-2 py-0.5 rounded border border-indigo-500/20">
                                             {perm.scope}
                                         </code>

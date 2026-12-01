@@ -6,7 +6,7 @@ import { mockAIReplies } from '../mock/mockData';
 const AIChatWidget = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [messages, setMessages] = useState([
-        { id: '1', role: 'assistant', content: "Hi! I'm your WhatsApp CRM AI assistant. How can I help you with your study abroad plans today?" }
+        { id: '1', role: 'assistant', content: "Hi! I'm your WhatsApp CRM AI assistant. How can I help you automate your business messaging today?" }
     ]);
     const [inputValue, setInputValue] = useState('');
     const [isLoading, setIsLoading] = useState(false);
@@ -38,13 +38,13 @@ const AIChatWidget = () => {
         try {
             await new Promise(resolve => setTimeout(resolve, 600));
             const lower = userMsg.toLowerCase();
-            let botReply = mockAIReplies.default;
-            if (lower.includes('uk') || lower.includes('london')) {
-                botReply = mockAIReplies.uk;
-            } else if (lower.includes('ielts') || lower.includes('toefl') || lower.includes('score')) {
-                botReply = mockAIReplies.ielts;
-            } else if (lower.includes('canada') || lower.includes('visa') || lower.includes('pr')) {
-                botReply = mockAIReplies.canada;
+            let botReply = mockAIReplies[0] || "Hello! I am your Business Automation Platform AI Assistant. How can I help you today?";
+            if (lower.includes('whatsapp') || lower.includes('telegram') || lower.includes('campaign') || lower.includes('automation')) {
+                botReply = mockAIReplies[1] || botReply;
+            } else if (lower.includes('demo') || lower.includes('contact') || lower.includes('apply') || lower.includes('plan')) {
+                botReply = mockAIReplies[2] || botReply;
+            } else if (lower.includes('limit') || lower.includes('webhook') || lower.includes('wallet') || lower.includes('price') || lower.includes('pricing')) {
+                botReply = mockAIReplies[3] || botReply;
             }
             setMessages(prev => [...prev, { id: (Date.now() + 1).toString(), role: 'assistant', content: botReply }]);
         } catch (error) {
@@ -60,7 +60,7 @@ const AIChatWidget = () => {
     };
 
     return (
-        <div className="fixed bottom-4 sm:bottom-6 right-4 sm:right-6 z-50 flex flex-col items-end pointer-events-auto max-w-[calc(100vw-32px)]">
+        <div className="fixed bottom-3 sm:bottom-6 right-3 sm:right-6 z-50 flex flex-col items-end pointer-events-auto max-w-[calc(100vw-24px)] sm:max-w-[calc(100vw-32px)]">
             <AnimatePresence>
                 {isOpen && (
                     <motion.div 
@@ -171,7 +171,7 @@ const AIChatWidget = () => {
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                     onClick={() => setIsOpen(!isOpen)}
-                    className="w-12 h-12 bg-[#0085F5] hover:bg-[#0072D6] text-white rounded-2xl flex items-center justify-center relative overflow-hidden group border border-white/60 transition-all"
+                    className="w-11 h-11 sm:w-12 sm:h-12 bg-[#0085F5] hover:bg-[#0072D6] text-white rounded-2xl flex items-center justify-center relative overflow-hidden group border border-white/60 transition-all shadow-lg"
                     aria-label="Open AI chat assistant"
                 >
                     {isOpen ? <X size={20} className="relative z-10" /> : <MessageSquare size={20} className="relative z-10 group-hover:scale-110 transition-transform" />}

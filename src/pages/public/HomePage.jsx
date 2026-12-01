@@ -46,14 +46,14 @@ const HomePage = () => {
     return (
         <div className="w-full text-[#182B36] overflow-hidden font-sans selection:bg-[#0085F5]/20">
             {/* --- HERO SECTION --- */}
-            <section className="relative min-h-[760px] lg:min-h-[820px] pt-16 pb-12 flex items-center justify-center overflow-hidden">
+            <section className="relative min-h-0 xl:min-h-[820px] pt-6 sm:pt-10 lg:pt-14 xl:pt-16 pb-10 lg:pb-12 flex items-start xl:items-center justify-center overflow-hidden">
                 <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
                     <div className="grid grid-cols-1 xl:grid-cols-2 gap-12 items-center">
                         
                         {/* LEFT COLUMN: Hero Content */}
                         <motion.div 
                             initial="hidden" animate="visible" variants={staggerContainer}
-                            className="text-left space-y-6 relative"
+                            className="text-left space-y-5 sm:space-y-6 relative"
                         >
                             {/* Floating New Lead Glass Pill */}
                             <motion.div 
@@ -77,7 +77,7 @@ const HomePage = () => {
                                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#0085F5] opacity-75"></span>
                                   <span className="relative inline-flex rounded-full h-2 w-2 bg-[#0085F5]"></span>
                                 </span>
-                                Omnichannel Automation Platform v3.0
+                                Omnichannel Automation Platform
                             </motion.div>
                             
                             {/* Clean Hero Headline (Zero Rectangular Box, Perfectly Unified Typography) */}
@@ -97,28 +97,29 @@ const HomePage = () => {
                             </motion.p>
                             
                             {/* Action Buttons */}
-                            <motion.div variants={fadeInUp} className="flex flex-wrap items-center gap-3.5 pt-1">
+                            <motion.div variants={fadeInUp} className="flex flex-col min-[380px]:flex-row flex-wrap items-stretch min-[380px]:items-center gap-3 pt-1">
                                 <button 
                                     onClick={() => navigate('/login')} 
-                                    className="glass-button-primary px-7 py-3 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-2.5 active:scale-95"
+                                    className="glass-button-primary px-6 sm:px-7 py-3 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2.5 active:scale-95"
                                 >
                                     Access Portal <ArrowRight size={16} />
                                 </button>
                                 <button 
                                     onClick={() => navigate('/contact')} 
-                                    className="glass-button-secondary px-7 py-3 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-2.5 active:scale-95"
+                                    className="glass-button-secondary px-6 sm:px-7 py-3 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2.5 active:scale-95"
                                 >
                                     <Bot size={16} className="text-[#0085F5]" /> Apply Now
                                 </button>
                             </motion.div>
 
-                            {/* Trust Metrics */}
+                            {/* Unverified uptime/reach/performance claims commented out per client scope cleanup:
                             <motion.div variants={fadeInUp} className="pt-6 border-t border-white/70 grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs font-semibold text-[#334E68]">
                                 <div className="flex flex-col gap-1"><CheckCircle2 size={15} className="text-[#10B981]" /> <span className="text-[#182B36] font-bold">99.9%</span> <span className="text-[10px] text-[#486581] uppercase font-bold tracking-wider">Uptime SLA</span></div>
                                 <div className="flex flex-col gap-1"><Globe2 size={15} className="text-[#0085F5]" /> <span className="text-[#182B36] font-bold">50+</span> <span className="text-[10px] text-[#486581] uppercase font-bold tracking-wider">Countries</span></div>
                                 <div className="flex flex-col gap-1"><Zap size={15} className="text-[#F59E0B]" /> <span className="text-[#182B36] font-bold">0.2s</span> <span className="text-[10px] text-[#486581] uppercase font-bold tracking-wider">Response</span></div>
                                 <div className="flex flex-col gap-1"><Shield size={15} className="text-[#8B5CF6]" /> <span className="text-[#182B36] font-bold">256-bit</span> <span className="text-[10px] text-[#486581] uppercase font-bold tracking-wider">Security</span></div>
                             </motion.div>
+                            */}
                         </motion.div>
 
                         {/* RIGHT COLUMN: Frosted Glass Dashboard Mockup matching Client Reference */}
@@ -152,10 +153,10 @@ const HomePage = () => {
                                     {/* Left Channel List */}
                                     <div className="col-span-1 space-y-2">
                                         {[
-                                            { name: "WhatsApp API", msg: "New inquiry from Dubai", icon: <Smartphone size={13} className="text-[#10B981]"/>, bg: "bg-[#EAF8F1]" },
+                                            { name: "WhatsApp API", msg: "New inquiry from customer", icon: <Smartphone size={13} className="text-[#10B981]"/>, bg: "bg-[#EAF8F1]" },
                                             { name: "Facebook Ads", msg: "Lead form submitted", icon: <Facebook size={13} className="text-[#0085F5]"/>, bg: "bg-[#EAF5FE]" },
-                                            { name: "AI Chatbot", msg: "Auto-qualified lead", icon: <Bot size={13} className="text-[#8B5CF6]"/>, bg: "bg-[#F3E8FF]" },
-                                            { name: "Website Form", msg: "MBA application details", icon: <Globe2 size={13} className="text-[#F59E0B]"/>, bg: "bg-[#FEF7EC]" }
+                                            { name: "AI Sales Agent", msg: "Auto-qualified lead", icon: <Bot size={13} className="text-[#8B5CF6]"/>, bg: "bg-[#F3E8FF]" },
+                                            { name: "Google Sheets", msg: "New row synced to CRM", icon: <Globe2 size={13} className="text-[#F59E0B]"/>, bg: "bg-[#FEF7EC]" }
                                         ].map((item, i) => (
                                             <div key={i} className="bg-white/75 border border-white/90 rounded-xl p-2.5 flex items-center gap-2.5 hover:bg-white transition-all cursor-pointer">
                                                 <div className={`w-7 h-7 rounded-lg ${item.bg} flex-shrink-0 flex items-center justify-center`}>
@@ -251,8 +252,8 @@ const HomePage = () => {
                                     <Bell size={15} />
                                 </div>
                                 <div>
-                                    <p className="text-[10px] font-bold text-[#0085F5] uppercase tracking-wider">Facebook Ad Lead</p>
-                                    <p className="text-xs font-semibold text-[#182B36] leading-tight mt-0.5">Priya submitted inquiry for MBA in UK</p>
+                                    <p className="text-[10px] font-bold text-[#0085F5] uppercase tracking-wider">Meta Ad Lead (Sample)</p>
+                                    <p className="text-xs font-semibold text-[#182B36] leading-tight mt-0.5">Priya requested product pricing details</p>
                                     <span className="inline-block mt-1.5 px-2 py-0.5 bg-[#EAF8F1] text-[#059669] text-[9px] rounded-md font-bold uppercase border border-[#10B981]/25">Auto-Replied</span>
                                 </div>
                             </motion.div>
@@ -279,7 +280,7 @@ const HomePage = () => {
                 </div>
             </section>
 
-            {/* --- TRUSTED INSTITUTIONS MARQUEE --- */}
+            {/* --- TRUSTED INSTITUTIONS MARQUEE (Commented out: unnecessary university branding / unverified affiliations) ---
             <div className="py-5 border-y border-white/70 bg-white/40 backdrop-blur-md overflow-hidden relative">
                 <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-[#D8EFFC] to-transparent z-10 pointer-events-none"></div>
                 <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-[#C6E8FB] to-transparent z-10 pointer-events-none"></div>
@@ -296,6 +297,7 @@ const HomePage = () => {
                     ))}
                 </div>
             </div>
+            */}
 
             {/* --- PIPELINE WORKFLOW SECTION --- */}
             {/* 100% visible guaranteed across all viewports and devices with 4-column layout */}
@@ -316,7 +318,7 @@ const HomePage = () => {
                     {/* All 4 cards visible immediately with balanced responsive grid */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                         {[
-                            { step: "01", title: "Multi-Channel Capture", desc: "Instantly capture leads from Meta Ads, Google Ads, and Website Forms. Zero manual entry.", icon: <Globe2 size={22} />, color: "text-[#0085F5]", bg: "bg-[#EAF5FE]" },
+                            { step: "01", title: "Multi-Channel Capture", desc: "Instantly capture leads from Meta Ads, Google Ads, and Google Sheets. Zero manual entry.", icon: <Globe2 size={22} />, color: "text-[#0085F5]", bg: "bg-[#EAF5FE]" },
                             { step: "02", title: "AI Auto-Screening", desc: "Our AI agent chats with leads 24/7, qualifies their requirements, and categorizes them automatically.", icon: <Bot size={22} />, color: "text-[#8B5CF6]", bg: "bg-[#F3E8FF]" },
                             { step: "03", title: "Agent Workspace", desc: "A unified shared inbox. Agents reply to WhatsApp & Telegram, send rich documents, and manage deals in one screen.", icon: <MessageSquare size={22} />, color: "text-[#0284C7]", bg: "bg-[#E0F2FE]" },
                             { step: "04", title: "Conversion & Analytics", desc: "Track lead stages, monitor wallet usage, and generate comprehensive ROI reports for your business.", icon: <Target size={22} />, color: "text-[#059669]", bg: "bg-[#EAF8F1]" }
@@ -356,21 +358,21 @@ const HomePage = () => {
                             </div>
                             
                             <h2 className="section-title font-bold text-[#182B36] tracking-tight leading-tight no-shadow">
-                                Built exclusively for <br/><span className="text-[#0085F5]">High-Volume</span> Agencies
+                                Built exclusively for <br/><span className="text-[#0085F5]">High-Volume</span> Businesses
                             </h2>
                             
                             <p className="text-[#334E68] text-sm leading-relaxed font-normal no-shadow">
-                                Replace fragmented tools (Excel, WhatsApp Web, standalone CRMs) with our all-in-one software. Perfect for consultancies handling thousands of student inquiries globally.
+                                Replace fragmented tools (Excel, WhatsApp Web, standalone CRMs) with our unified business automation platform for managing customer inquiries and omnichannel outreach.
                             </p>
                             
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
                                 {[
-                                    { icon: <BarChart3 size={18} className="text-[#0085F5]" />, title: "Real-time Reports", desc: "Live dashboard metrics" },
-                                    { icon: <Clock size={18} className="text-[#8B5CF6]" />, title: "Automated Workflows", desc: "Save 10+ hours a week" },
-                                    { icon: <Shield size={18} className="text-[#059669]" />, title: "Role-Based Access", desc: "Control agent permissions" },
-                                    { icon: <Sparkles size={18} className="text-[#F59E0B]" />, title: "Smart Analytics", desc: "AI predicted conversions" },
-                                    { icon: <Smartphone size={18} className="text-[#0284C7]" />, title: "WhatsApp API", desc: "Official meta integration" },
-                                    { icon: <Globe2 size={18} className="text-[#EF4444]" />, title: "Website Widget", desc: "Capture direct traffic" }
+                                    { icon: <BarChart3 size={18} className="text-[#0085F5]" />, title: "Campaign Analytics", desc: "Spend, CPL, replies & bookings" },
+                                    { icon: <Clock size={18} className="text-[#8B5CF6]" />, title: "Automated Workflows", desc: "Birthday, fee, appointment & renewal" },
+                                    { icon: <Shield size={18} className="text-[#059669]" />, title: "Role-Based Access", desc: "Control admin & agent permissions" },
+                                    { icon: <Sparkles size={18} className="text-[#F59E0B]" />, title: "AI Sales Agent", desc: "OpenAI & Kimi with human handoff" },
+                                    { icon: <Smartphone size={18} className="text-[#0284C7]" />, title: "WhatsApp & Telegram", desc: "Cloud API & Telegram Bot automation" },
+                                    { icon: <Globe2 size={18} className="text-[#EF4444]" />, title: "External Software Sync", desc: "REST API, webhooks & Sheets mapping" }
                                 ].map((f, i) => (
                                     <div key={i} className="glass-card rounded-xl p-3.5 flex items-start gap-3 transition-all cursor-pointer">
                                         <div className="p-2 bg-[#EAF5FE] rounded-lg border border-white shrink-0">{f.icon}</div>
@@ -387,11 +389,11 @@ const HomePage = () => {
                             <div className="glass-card rounded-[28px] p-7 relative">
                                 <div className="flex justify-between items-center mb-6 border-b border-white/60 pb-3.5">
                                     <div>
-                                        <h3 className="font-bold text-base text-[#182B36]">Pipeline Performance</h3>
-                                        <p className="text-[10px] text-[#486581] font-bold uppercase tracking-wider mt-0.5">Last 30 Days Data</p>
+                                        <h3 className="font-bold text-base text-[#182B36]">Pipeline Overview</h3>
+                                        <p className="text-[10px] text-[#486581] font-bold uppercase tracking-wider mt-0.5">Sample Workspace Preview</p>
                                     </div>
                                     <div className="px-2.5 py-1 bg-[#EAF8F1] text-[#059669] text-xs font-bold rounded-lg border border-[#10B981]/25 flex items-center gap-1.5">
-                                        <TrendingUp size={13}/> +42% Growth
+                                        <TrendingUp size={13}/> Simulated Preview
                                     </div>
                                 </div>
                                 <div className="space-y-4">
@@ -418,16 +420,16 @@ const HomePage = () => {
                                 
                                 <div className="mt-6 pt-5 border-t border-white/60 grid grid-cols-3 gap-3 text-center">
                                     <div>
-                                        <p className="text-[10px] text-[#486581] font-bold uppercase mb-0.5">Avg Cost/Lead</p>
-                                        <p className="text-base font-bold text-[#182B36]">$4.20</p>
+                                        <p className="text-[10px] text-[#486581] font-bold uppercase mb-0.5">Channels</p>
+                                        <p className="text-sm sm:text-base font-bold text-[#182B36]">WA &amp; TG</p>
                                     </div>
                                     <div className="border-x border-white/60">
-                                        <p className="text-[10px] text-[#486581] font-bold uppercase mb-0.5">Active Agents</p>
-                                        <p className="text-base font-bold text-[#182B36]">24</p>
+                                        <p className="text-[10px] text-[#486581] font-bold uppercase mb-0.5">Automation</p>
+                                        <p className="text-sm sm:text-base font-bold text-[#182B36]">5 Recipes</p>
                                     </div>
                                     <div>
-                                        <p className="text-[10px] text-[#486581] font-bold uppercase mb-0.5">Conversion Time</p>
-                                        <p className="text-base font-bold text-[#182B36]">12 Days</p>
+                                        <p className="text-[10px] text-[#486581] font-bold uppercase mb-0.5">Workspaces</p>
+                                        <p className="text-sm sm:text-base font-bold text-[#182B36]">3-Tier Role</p>
                                     </div>
                                 </div>
                             </div>
@@ -436,7 +438,7 @@ const HomePage = () => {
                 </div>
             </section>
 
-            {/* --- TESTIMONIALS SECTION --- */}
+            {/* --- TESTIMONIALS SECTION (Commented out: unverified marketing claims) ---
             <section className="py-20 relative overflow-hidden border-t border-white/70">
                 <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                     <div className="text-center mb-14 max-w-2xl mx-auto">
@@ -479,6 +481,7 @@ const HomePage = () => {
                     </div>
                 </div>
             </section>
+            */}
 
             {/* --- FAQ SECTION --- */}
             <section className="py-20 relative border-t border-white/70">
@@ -492,10 +495,10 @@ const HomePage = () => {
 
                     <div className="space-y-3.5">
                         {[
-                            { q: "How long does it take to setup?", a: "Most agencies are fully onboarded and capturing leads within 24 hours. Our team assists you with WhatsApp API and Facebook integration step-by-step." },
-                            { q: "Do you integrate with official WhatsApp API?", a: "Yes, we use the official WhatsApp Cloud API. This means your numbers won't get banned, and you can send approved template messages for follow-ups." },
-                            { q: "Is there a limit on the number of leads?", a: "Our enterprise plans offer scalable lead capture. You only pay based on the number of agent seats and active automated workflows." },
-                            { q: "Can we restrict what our agents see?", a: "Absolutely! The Customer Admin can assign specific roles and restrict agents so they only see their assigned leads and cannot export your entire database without permission." }
+                            { q: "How does onboarding work?", a: "Businesses can connect their WhatsApp Cloud API, Telegram Bot, and lead sources with guided setup and template approval sync." },
+                            { q: "Do you integrate with official WhatsApp API?", a: "Yes, the platform is designed for the official WhatsApp Cloud API with Embedded Signup, quality rating checks, and approved templates." },
+                            { q: "How are messaging charges managed?", a: "Each customer workspace maintains a prepaid wallet with category rate cards, balance alerts, and GST billing statements." },
+                            { q: "Can we restrict what our agents see?", a: "Yes. Customer Admins manage workspace agents so they only access assigned leads, authorized triage, and the shared inbox." }
                         ].map((faq, i) => (
                             <div 
                                 key={i}
@@ -543,11 +546,13 @@ const HomePage = () => {
                             </button>
                         </div>
                         
+                        {/* Unverified promotional trial/pricing badges commented out per client scope cleanup:
                         <div className="mt-7 flex flex-wrap items-center justify-center gap-5 text-[11px] text-[#334E68] font-semibold">
                             <span className="flex items-center gap-1.5"><CheckCircle2 size={13} className="text-[#10B981]"/> No Credit Card</span>
                             <span className="flex items-center gap-1.5"><CheckCircle2 size={13} className="text-[#10B981]"/> Free 14-Day Trial</span>
                             <span className="flex items-center gap-1.5"><CheckCircle2 size={13} className="text-[#10B981]"/> Free Setup</span>
                         </div>
+                        */}
                     </div>
                 </div>
             </section>

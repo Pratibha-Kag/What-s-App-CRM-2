@@ -92,7 +92,8 @@ const BillingStatementModal = ({
                     {/* Line Items */}
                     {isSingleInvoice ? (
                         <div className="rounded-2xl border border-[#2D333B] overflow-hidden">
-                            <table className="w-full text-left border-collapse">
+                            <div className="overflow-x-auto">
+                                <table className="w-full text-left border-collapse min-w-[440px]">
                                 <thead className="bg-[#111318]">
                                     <tr>
                                         <th className="py-3 px-4 text-[10px] font-black uppercase tracking-widest text-slate-400 border-b border-[#2D333B]">Description</th>
@@ -113,7 +114,8 @@ const BillingStatementModal = ({
                                     </tr>
                                 </tbody>
                             </table>
-                            {/* WL-5: GST Breakdown */}
+                            </div>
+                            {/* GST Breakdown */}
                             <div className="p-3.5 bg-[#14161D] border-t border-[#2D333B] text-[11px] text-slate-400 space-y-1">
                                 <div className="flex justify-between">
                                     <span>Base Value:</span>

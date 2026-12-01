@@ -190,7 +190,7 @@ const AutomationRuleBuilderModal = () => {
                         next[k] = {
                             source: k === '1' ? 'name' : 'custom',
                             customValue: '',
-                            fallback: k === '1' ? 'Student' : ''
+                            fallback: k === '1' ? 'Customer' : ''
                         };
                     }
                 });
@@ -617,9 +617,9 @@ const AutomationRuleBuilderModal = () => {
                                                 onChange={(e) => setRelativeEvent(e.target.value)}
                                                 className="w-full bg-[#1C1F26] border border-[#2D333B] rounded-lg px-3 py-1.5 text-white outline-none"
                                             >
-                                                <option value="appointment.datetime">Counseling / Interview Appointment Slot</option>
-                                                <option value="payment.due_date">Tuition Fee Invoice Due Date</option>
-                                                <option value="visa.submission_deadline">Visa Application Submission Deadline</option>
+                                                <option value="appointment.datetime">Consultation / Booking Appointment Slot</option>
+                                                <option value="payment.due_date">Invoice Payment Due Date</option>
+                                                <option value="visa.submission_deadline">Contract / Renewal Submission Deadline</option>
                                             </select>
                                         </div>
                                     </div>

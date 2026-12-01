@@ -305,7 +305,7 @@ export const initialWhatsAppPayments = [
         nextReminderAt: null,
         demoPaymentLink: 'https://pay.crm.io/inv-8807',
         items: [
-            { description: 'University Admissions Chatbot & Lead Importer', qty: 1, rate: 62000, amount: 62000 }
+            { description: 'Customer Support Chatbot & Lead Importer', qty: 1, rate: 62000, amount: 62000 }
         ],
         paymentsHistory: [
             { id: 'tx-04', amount: 62000, paymentMethod: 'Net Banking (HDFC)', referenceNote: 'Full Settlement on Invoice Issue', paidAt: '2026-11-12T09:45:00.000Z' }

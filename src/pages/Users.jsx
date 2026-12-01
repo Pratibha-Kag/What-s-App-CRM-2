@@ -1,35 +1,103 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { UserCog, Mail, ShieldCheck, AlertCircle, Plus, X } from 'lucide-react';
-import { mockUsers } from '../mock/mockData';
+import { UserCog, Mail, ShieldCheck, AlertCircle, Plus, X, Building2 } from 'lucide-react';
+import { mockUsers, mockDemoCredentials } from '../mock/mockData';
 import useAppStore, { normalizeRoleKey } from '../store/useStore';
 import { toast } from '../components/ui/Toast';
 
+const DEFAULT_USER_ACCOUNT_MAP = {
+    'usr-001': 'platform',
+    'usr-002': 'cust-001',
+    'usr-003': 'cust-001',
+    'usr-004': 'cust-004',
+    'usr-005': 'cust-004',
+    'usr-006': 'cust-002',
+    'usr-007': 'cust-001',
+    'usr-008': 'cust-003',
+    'usr-102': 'cust-002',
+    'usr-103': 'cust-003',
+    'usr-104': 'cust-004',
+};
+
 const Users = () => {
-    const { role } = useAppStore();
-    const canView = ['SUPER_ADMIN', 'ADMIN', 'CUSTOMER_ADMIN'].includes(normalizeRoleKey(role));
+    const { role, selectedAccount, customers } = useAppStore();
+    const roleKey = normalizeRoleKey(role);
+    const isSuperAdmin = roleKey === 'SUPER_ADMIN';
+    const isCustomerAdmin = ['ADMIN', 'CUSTOMER_ADMIN'].includes(roleKey);
+    const canView = isSuperAdmin || isCustomerAdmin;
+
+    const activeCustomerId =
+        selectedAccount?.id && selectedAccount.id !== 'platform'
+            ? selectedAccount.id
+            : customers?.[0]?.id || 'cust-001';
+
+    // Combine base mockUsers and customer workspace admins with workspace associations
+    const initialUsersList = useMemo(() => {
+        const byId = new Map();
+        mockUsers.forEach((u) => {
+            byId.set(u.id, {
+                ...u,
+                accountId: u.accountId || DEFAULT_USER_ACCOUNT_MAP[u.id] || 'cust-001',
+            });
+        });
+        mockDemoCredentials.forEach((cred) => {
+            if (cred.role === 'ADMIN' && !byId.has(cred.userId)) {
+                byId.set(cred.userId, {
+                    id: cred.userId,
+                    name: cred.name,
+                    email: cred.email,
+                    role: cred.role,
+                    status: 'Active',
+                    country: 'Global',
+                    accountId: cred.accountId || DEFAULT_USER_ACCOUNT_MAP[cred.userId] || 'cust-001',
+                });
+            }
+        });
+        return Array.from(byId.values());
+    }, []);
 
     const [isAddModalOpen, setIsAddModalOpen] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
-    const [formData, setFormData] = useState({ name: '', email: '', password: '', role: 'AGENT' });
-    const [users, setUsers] = useState(mockUsers);
+    const [users, setUsers] = useState(initialUsersList);
+    const [formData, setFormData] = useState({
+        name: '',
+        email: '',
+        password: '',
+        role: 'AGENT',
+        accountId: activeCustomerId,
+    });
+
+    const getWorkspaceName = (accountId) => {
+        const match = (customers || []).find((c) => c.id === accountId);
+        return match?.companyName || 'Workspace';
+    };
 
     const handleAddSubmit = (e) => {
         e.preventDefault();
         setIsSubmitting(true);
+        const assignedRole = isCustomerAdmin ? 'AGENT' : (formData.role === 'ADMIN' ? 'ADMIN' : 'AGENT');
+        const assignedAccountId = isCustomerAdmin ? activeCustomerId : (formData.accountId || activeCustomerId);
+
         const newUser = {
-            id: 'usr-' + String(users.length + 1).padStart(3, '0'),
+            id: 'usr-' + String(users.length + 10).padStart(3, '0'),
             name: formData.name.trim(),
             email: formData.email.trim(),
-            role: formData.role,
+            role: assignedRole,
             status: 'Active',
-            country: 'Global'
+            country: 'Global',
+            accountId: assignedAccountId,
         };
-        setUsers(prev => [...prev, newUser]);
-        toast.success("User added successfully!");
+        setUsers((prev) => [...prev, newUser]);
+        toast.success(isCustomerAdmin ? 'Agent added to workspace!' : 'User added successfully!');
         setIsSubmitting(false);
         setIsAddModalOpen(false);
-        setFormData({ name: '', email: '', password: '', role: 'AGENT' });
+        setFormData({
+            name: '',
+            email: '',
+            password: '',
+            role: 'AGENT',
+            accountId: activeCustomerId,
+        });
     };
 
     if (!canView) {
@@ -40,28 +108,54 @@ const Users = () => {
                         <AlertCircle size={32} />
                     </div>
                     <h2 className="text-xl font-black text-white tracking-tight mb-2">Access Denied</h2>
-                    <p className="text-sm font-medium text-slate-400">You do not have the required permissions to view system users.</p>
+                    <p className="text-sm font-medium text-slate-400">You do not have the required permissions to view users management.</p>
                 </div>
             </div>
         );
     }
 
-    const usersArray = users;
+    // Apply role & workspace restrictions:
+    // - Super Admin: Customer Admins and Agents across workspaces (exclude Super Admins)
+    // - Customer Admin: Only Agents belonging to the current customer workspace
+    const visibleUsers = useMemo(() => {
+        if (isSuperAdmin) {
+            return users.filter((u) => ['ADMIN', 'CUSTOMER_ADMIN', 'AGENT'].includes(normalizeRoleKey(u.role)));
+        }
+        return users.filter(
+            (u) => normalizeRoleKey(u.role) === 'AGENT' && u.accountId === activeCustomerId
+        );
+    }, [users, isSuperAdmin, activeCustomerId]);
+
+    const pageTitle = isCustomerAdmin ? 'Agent Management' : 'Users & Access Management';
+    const pageSubtitle = isCustomerAdmin
+        ? `${getWorkspaceName(activeCustomerId)} • Workspace Agents & Access Control`
+        : 'Customer Admins & Agents Across Customer Workspaces';
+    const cardHeading = isCustomerAdmin ? 'Workspace Agents' : 'Workspace Admins & Agents';
+    const addButtonLabel = isCustomerAdmin ? 'Add Agent' : 'Add User';
 
     return (
         <div className="flex-1 p-4 sm:p-6 md:p-8 bg-[#111318] min-h-full text-white pb-20">
             <div className="max-w-[1600px] mx-auto space-y-6">
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                     <div>
-                        <h1 className="text-2xl font-bold text-white tracking-tight mb-1">Global User Management</h1>
-                        <p className="text-xs font-bold uppercase tracking-widest text-slate-400">System Identities and Access Control</p>
+                        <h1 className="text-2xl font-bold text-white tracking-tight mb-1">{pageTitle}</h1>
+                        <p className="text-xs font-bold uppercase tracking-widest text-slate-400">{pageSubtitle}</p>
                     </div>
                     <button
                         type="button"
-                        onClick={() => setIsAddModalOpen(true)}
+                        onClick={() => {
+                            setFormData({
+                                name: '',
+                                email: '',
+                                password: '',
+                                role: 'AGENT',
+                                accountId: activeCustomerId,
+                            });
+                            setIsAddModalOpen(true);
+                        }}
                         className="flex items-center justify-center gap-2 min-h-[44px] bg-[#8B5CF6] hover:bg-[#7C3AED] text-white px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-colors shadow-lg w-full sm:w-auto"
                     >
-                        <Plus size={16} /> Add User
+                        <Plus size={16} /> {addButtonLabel}
                     </button>
                 </div>
 
@@ -69,67 +163,77 @@ const Users = () => {
                     initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
                     className="bg-[#1C1F26] rounded-3xl border border-[#2D333B] overflow-hidden"
                 >
-                    <div className="p-5 sm:p-6 border-b border-[#2D333B] bg-[#16181D] flex justify-between items-center">
+                    <div className="p-5 sm:p-6 border-b border-[#2D333B] bg-[#16181D] flex flex-wrap justify-between items-center gap-2">
                         <h2 className="text-sm font-black uppercase tracking-widest text-white flex items-center gap-2">
-                            <UserCog size={16} className="text-[#8B5CF6]" /> Active System Users
+                            <UserCog size={16} className="text-[#8B5CF6]" /> {cardHeading}
                         </h2>
-                        <span className="text-xs text-slate-400 font-semibold">{usersArray.length} users</span>
+                        <span className="text-xs text-slate-400 font-semibold">
+                            {visibleUsers.length} {isCustomerAdmin ? 'agents' : 'users'}
+                        </span>
                     </div>
 
                     <div className="overflow-x-auto">
-                        <table className="w-full text-left border-collapse whitespace-nowrap min-w-[640px]">
+                        <table className="w-full text-left border-collapse whitespace-nowrap min-w-[680px]">
                             <thead>
                                 <tr className="bg-[#111318] border-b border-[#2D333B]">
                                     <th className="p-4 text-[10px] font-black uppercase tracking-widest text-slate-400">User Details</th>
                                     <th className="p-4 text-[10px] font-black uppercase tracking-widest text-slate-400">Access Level</th>
-                                    <th className="p-4 text-[10px] font-black uppercase tracking-widest text-slate-400">Contact Protocol</th>
-                                    <th className="p-4 text-[10px] font-black uppercase tracking-widest text-slate-400 text-center">System Status</th>
+                                    <th className="p-4 text-[10px] font-black uppercase tracking-widest text-slate-400">Workspace</th>
+                                    <th className="p-4 text-[10px] font-black uppercase tracking-widest text-slate-400">Email</th>
+                                    <th className="p-4 text-[10px] font-black uppercase tracking-widest text-slate-400 text-center">Status</th>
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-[#2D333B]/60">
-                                {usersArray.length === 0 ? (
+                                {visibleUsers.length === 0 ? (
                                     <tr>
-                                        <td colSpan={4} className="p-12 text-center text-slate-400">
-                                            <p className="text-xs font-black uppercase tracking-widest">No users found.</p>
+                                        <td colSpan={5} className="p-12 text-center text-slate-400">
+                                            <p className="text-xs font-black uppercase tracking-widest">
+                                                No {isCustomerAdmin ? 'agents' : 'users'} found in this workspace.
+                                            </p>
                                         </td>
                                     </tr>
                                 ) : (
-                                    usersArray.map((user) => (
-                                        <tr key={user.id} className="hover:bg-[#111318]/80 transition-colors group">
+                                    visibleUsers.map((usr) => (
+                                        <tr key={usr.id} className="hover:bg-[#111318]/80 transition-colors group">
                                             <td className="p-4">
                                                 <div className="flex items-center gap-3">
                                                     <div className="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-300 flex items-center justify-center font-black text-sm border border-indigo-500/20 shrink-0">
-                                                        {(user?.name || 'U').charAt(0).toUpperCase()}
+                                                        {(usr?.name || 'U').charAt(0).toUpperCase()}
                                                     </div>
                                                     <div>
-                                                        <p className="text-sm font-bold text-white">{user?.name}</p>
-                                                        <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 mt-0.5">ID: {user?.id}</p>
+                                                        <p className="text-sm font-bold text-white">{usr?.name}</p>
+                                                        <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 mt-0.5">ID: {usr?.id}</p>
                                                     </div>
                                                 </div>
                                             </td>
                                             <td className="p-4">
                                                 <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[10px] font-black uppercase tracking-widest border ${
-                                                    user?.role === 'SUPER_ADMIN' ? 'bg-rose-500/10 text-rose-300 border-rose-500/20' :
-                                                    user?.role === 'ADMIN' ? 'bg-indigo-500/10 text-indigo-300 border-indigo-500/20' :
-                                                    'bg-slate-500/10 text-slate-300 border-slate-500/20'
+                                                    normalizeRoleKey(usr?.role) === 'ADMIN'
+                                                        ? 'bg-indigo-500/10 text-indigo-300 border-indigo-500/20'
+                                                        : 'bg-sky-500/10 text-sky-400 border-sky-500/20'
                                                 }`}>
-                                                    {user?.role === 'SUPER_ADMIN' && <ShieldCheck size={11} />}
-                                                    {(user?.role || '').replace('_', ' ')}
+                                                    {normalizeRoleKey(usr?.role) === 'ADMIN' ? 'Customer Admin' : 'Agent'}
                                                 </span>
                                             </td>
                                             <td className="p-4">
+                                                <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300">
+                                                    <Building2 size={13} className="text-slate-400 shrink-0" />
+                                                    <span>{getWorkspaceName(usr.accountId)}</span>
+                                                </div>
+                                            </td>
+                                            <td className="p-4">
                                                 <div className="flex items-center gap-2 text-xs font-semibold text-slate-300">
-                                                    <Mail size={13} className="text-slate-500" /> {user?.email}
+                                                    <Mail size={13} className="text-slate-500 shrink-0" /> {usr?.email}
                                                 </div>
                                             </td>
                                             <td className="p-4 text-center">
                                                 <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[10px] font-black uppercase tracking-widest border ${
-                                                    user?.status === 'Active'
+                                                    usr?.status === 'Active'
                                                         ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
                                                         : 'bg-rose-500/10 text-rose-400 border-rose-500/20'
                                                 }`}>
-                                                    <div className={`w-1.5 h-1.5 rounded-full ${user?.status === 'Active' ? 'bg-emerald-500 animate-pulse' : 'bg-rose-500'}`} />
-                                                    {user?.status || 'Unknown'}
+                                                    <div className={`w-1.5 h-1.5 rounded-full ${usr?.status === 'Active' ? 'bg-emerald-500 animate-pulse' : 'bg-rose-500'}`} />
+                                                    {usr?.status || 'Unknown'}
                                                 </span>
                                             </td>
                                         </tr>
@@ -141,11 +245,11 @@ const Users = () => {
                 </motion.div>
             </div>
 
-            {/* Add User Modal */}
+            {/* Add User / Agent Modal */}
             <AnimatePresence>
                 {isAddModalOpen && (
                     <div
-                        className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+                        className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm overflow-y-auto"
                         onClick={() => setIsAddModalOpen(false)}
                     >
                         <motion.div
@@ -153,10 +257,12 @@ const Users = () => {
                             animate={{ opacity: 1, scale: 1 }}
                             exit={{ opacity: 0, scale: 0.95 }}
                             onClick={(e) => e.stopPropagation()}
-                            className="bg-[#1C1F26] border border-[#2D333B] rounded-3xl w-full max-w-md overflow-hidden shadow-2xl"
+                            className="bg-[#1C1F26] border border-[#2D333B] rounded-3xl w-full max-w-md max-h-[92vh] overflow-y-auto shadow-2xl my-auto"
                         >
                             <div className="p-6 border-b border-[#2D333B] flex justify-between items-center bg-[#16181D]">
-                                <h3 className="text-sm font-black uppercase tracking-widest text-white">Add New User</h3>
+                                <h3 className="text-sm font-black uppercase tracking-widest text-white">
+                                    {isCustomerAdmin ? 'Add Workspace Agent' : 'Add Workspace User'}
+                                </h3>
                                 <button
                                     type="button"
                                     onClick={() => setIsAddModalOpen(false)}
@@ -198,15 +304,31 @@ const Users = () => {
                                         className="w-full min-h-[42px] bg-[#111318] border border-[#2D333B] rounded-xl px-4 py-2.5 text-sm font-semibold text-white focus:border-[#8B5CF6] outline-none transition-all"
                                     />
                                 </div>
+                                {isSuperAdmin && (
+                                    <div>
+                                        <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 block mb-2">Customer Workspace</label>
+                                        <select
+                                            value={formData.accountId}
+                                            onChange={e => setFormData({...formData, accountId: e.target.value})}
+                                            className="w-full min-h-[42px] bg-[#111318] border border-[#2D333B] rounded-xl px-4 py-2.5 text-sm font-semibold text-white focus:border-[#8B5CF6] outline-none transition-all cursor-pointer"
+                                        >
+                                            {(customers || []).map((c) => (
+                                                <option key={c.id} value={c.id}>
+                                                    {c.companyName} ({c.workspaceCode})
+                                                </option>
+                                            ))}
+                                        </select>
+                                    </div>
+                                )}
                                 <div>
-                                    <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 block mb-2">System Role</label>
+                                    <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 block mb-2">Role</label>
                                     <select
-                                        value={formData.role}
+                                        value={isCustomerAdmin ? 'AGENT' : formData.role}
                                         onChange={e => setFormData({...formData, role: e.target.value})}
-                                        className="w-full min-h-[42px] bg-[#111318] border border-[#2D333B] rounded-xl px-4 py-2.5 text-sm font-semibold text-white focus:border-[#8B5CF6] outline-none transition-all cursor-pointer"
+                                        disabled={isCustomerAdmin}
+                                        className="w-full min-h-[42px] bg-[#111318] border border-[#2D333B] rounded-xl px-4 py-2.5 text-sm font-semibold text-white focus:border-[#8B5CF6] outline-none transition-all cursor-pointer disabled:opacity-80"
                                     >
-                                        <option value="SUPER_ADMIN">Super Admin</option>
-                                        <option value="ADMIN">Customer Admin</option>
+                                        {!isCustomerAdmin && <option value="ADMIN">Customer Admin</option>}
                                         <option value="AGENT">Agent</option>
                                     </select>
                                 </div>
@@ -216,7 +338,7 @@ const Users = () => {
                                         disabled={isSubmitting}
                                         className="w-full min-h-[44px] bg-[#8B5CF6] hover:bg-[#7C3AED] text-white rounded-xl py-3 text-xs font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2 disabled:opacity-50"
                                     >
-                                        {isSubmitting ? 'Creating...' : 'Create User'}
+                                        {isSubmitting ? 'Creating...' : isCustomerAdmin ? 'Create Agent' : 'Create User'}
                                     </button>
                                 </div>
                             </form>

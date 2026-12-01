@@ -157,7 +157,7 @@ const WhatsAppConnectModal = () => {
                                         type="text"
                                         value={businessName}
                                         onChange={(e) => setBusinessName(e.target.value)}
-                                        placeholder="e.g. EduCorp WhatsApp Official"
+                                        placeholder="e.g. Apex Business WhatsApp Official"
                                         className="w-full bg-[#111318] border border-[#2D333B] focus:border-[#8B5CF6] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none transition-colors"
                                     />
                                 </div>

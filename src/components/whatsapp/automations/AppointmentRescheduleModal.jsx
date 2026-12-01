@@ -61,7 +61,7 @@ const AppointmentRescheduleModal = () => {
                         <div>
                             <span className="text-[10px] text-slate-500 uppercase font-semibold">Currently Scheduled:</span>
                             <p className="font-semibold text-slate-300 mt-0.5">
-                                {scheduledDate} at {scheduledTime} &bull; Counselor: {counselorName}
+                                {scheduledDate} at {scheduledTime} &bull; Specialist: {counselorName}
                             </p>
                         </div>
                         <span className="text-[10px] px-2 py-0.5 rounded bg-[#1C1F26] text-slate-400 border border-[#2D333B]">
@@ -70,7 +70,7 @@ const AppointmentRescheduleModal = () => {
                     </div>
 
                     {/* New Date and Time inputs */}
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
                             <label className="block text-slate-400 font-semibold mb-1">New Appointment Date <span className="text-rose-400">*</span></label>
                             <input

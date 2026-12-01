@@ -21,7 +21,7 @@ const AppointmentReminderConfigModal = () => {
     // Default reminder rule (auto-102)
     const rule = automations.find(a => a.type === 'appointment_reminder') || {
         id: 'auto-102',
-        name: 'Admissions Counseling 24-Hour Reminder',
+        name: 'Consultation Appointment 24-Hour Reminder',
         status: 'Active',
         templateId: 'tpl-102',
         templateName: 'appointment_reminder'

@@ -282,7 +282,7 @@ const CampaignDetailsModal = () => {
                                 template={templateSnapshot || {
                                     header: 'Broadcast Notice',
                                     body: 'Standard campaign broadcast template.',
-                                    footer: 'Admissions Office'
+                                    footer: 'Customer Relations Team'
                                 }}
                                 customVariables={renderedCustomVariables}
                                 showHeader={true}

@@ -29,10 +29,10 @@ const DEFAULT_KEYWORD_RULES = [
     },
     {
         id: 'rule-2',
-        keyword: 'ADMISSION',
+        keyword: 'SUPPORT',
         matchType: 'Contains',
-        publicReply: 'Admission details and prospectus have been sent to your DMs! 🎓',
-        privateReply: 'Hello! 2026 Admissions are open. Click here to chat with our academic counselor on WhatsApp: https://wa.me/15552108840?text=Hi%2C%20I%20need%20admission%20details',
+        publicReply: 'Our support details have been sent to your DMs!',
+        privateReply: 'Hello! Thanks for reaching out. Click here to chat with our customer support desk directly on WhatsApp: https://wa.me/15552108840?text=Hi%2C%20I%20need%20assistance',
         enabled: true,
         dispatchesCount: 92,
     },
@@ -52,7 +52,7 @@ const INITIAL_ACTIVITY_LOGS = [
         id: 'disp-101',
         commenter: '@priya_sharma_99',
         postId: 'reel_post_9821',
-        keyword: 'ADMISSION',
+        keyword: 'SUPPORT',
         replyTime: '10 mins ago',
         status: 'DM Sent with WhatsApp Link',
         guardrailExpires: 'In 7 days (Active)',
@@ -186,11 +186,14 @@ const Comments = () => {
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
                 <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                        {/* Internal requirement ID hidden per scope cleanup
                         <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-pink-500/10 border border-pink-500/20 text-[10px] font-black uppercase tracking-widest text-pink-400">
                             <Instagram size={13} />
                             F8: LD-3 Automation
                         </span>
-                        <span className="px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-[10px] font-black uppercase tracking-widest text-emerald-400">
+                        */}
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-[10px] font-black uppercase tracking-widest text-emerald-400">
+                            <Instagram size={13} />
                             Connected Account: @ApexDigitalHQ
                         </span>
                     </div>
@@ -198,7 +201,7 @@ const Comments = () => {
                         Instagram Comment & DM Keyword Automation
                     </h1>
                     <p className="text-xs sm:text-[13px] font-bold text-slate-400 uppercase tracking-widest">
-                        Reply to Instagram post comments & DMs with trackable WhatsApp links (LD-3)
+                        Reply to Instagram post comments & DMs with trackable WhatsApp links
                     </p>
                 </div>
 
@@ -212,11 +215,11 @@ const Comments = () => {
                 </button>
             </div>
 
-            {/* LD-3 Acceptance Guardrail Banner */}
+            {/* 7-Day Acceptance Guardrail Banner */}
             <div className="bg-sky-500/10 border border-sky-500/25 rounded-2xl p-4 flex items-start gap-3 text-xs sm:text-sm text-[#182B36] shadow-sm">
                 <ShieldCheck className="w-5 h-5 text-[#0085F5] shrink-0 mt-0.5" />
                 <div>
-                    <span className="font-bold text-[#0085F5]">7-Day Instagram Reply Guardrail (LD-3):</span>{' '}
+                    <span className="font-bold text-[#0085F5]">7-Day Instagram Reply Guardrail:</span>{' '}
                     An Instagram commenter receives only <strong>one private reply within 7 days</strong> unless they respond, preventing spam flags and preserving Meta account health. All private DMs include verified WhatsApp links.
                 </div>
             </div>
@@ -224,14 +227,14 @@ const Comments = () => {
             {/* Create New Rule Form (Expandable) */}
             {isCreatingRule && (
                 <div className="bg-[#1C1F26] border border-[#2D333B] rounded-2xl p-5 space-y-4 shadow-sm">
-                    <h3 className="text-sm font-bold text-white">Create Instagram Keyword Trigger Rule (LD-3)</h3>
+                    <h3 className="text-sm font-bold text-white">Create Instagram Keyword Trigger Rule</h3>
                     <form onSubmit={handleCreateRule} className="space-y-4">
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div className="space-y-1">
                                 <label className="text-[11px] font-bold uppercase text-slate-400 block">Trigger Keyword</label>
                                 <input
                                     type="text"
-                                    placeholder="e.g. PRICE, ADMISSION, COURSE"
+                                    placeholder="e.g. PRICE, SUPPORT, DEMO"
                                     value={newKeyword}
                                     onChange={(e) => setNewKeyword(e.target.value)}
                                     className="w-full bg-[#111318] border border-[#2D333B] rounded-xl px-3.5 py-2 text-xs font-mono text-white focus:outline-none focus:border-[#0085F5]"
@@ -348,7 +351,7 @@ const Comments = () => {
                     <div>
                         <h2 className="text-sm font-bold text-white flex items-center gap-2">
                             <Play size={16} className="text-[#0085F5]" />
-                            Instagram Keyword & Guardrail Simulator (LD-3)
+                            Instagram Keyword & Guardrail Simulator
                         </h2>
                         <p className="text-xs text-slate-400">
                             Test how an Instagram comment triggers a public reply, private DM with WhatsApp link, and 7-day rate-limiting.

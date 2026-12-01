@@ -101,24 +101,24 @@ const SalesAgent = () => {
     }, [activityHistory, activitySearchQuery, activityFilter]);
 
     return (
-        <div className="flex flex-col min-h-screen bg-[#111318] text-white p-6 space-y-6">
+        <div className="flex flex-col min-h-screen bg-[#111318] text-white p-4 sm:p-6 space-y-6">
             
             {/* Header */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#1E232B] pb-4">
                 <div>
-                    <h1 className="text-[22px] font-bold flex items-center gap-2">
+                    <h1 className="text-[22px] font-bold flex items-center gap-2 flex-wrap">
                         <Sparkles className="w-5 h-5 text-[#8B5CF6]" />
                         Sales Agent
                         <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#8B5CF6]/20 text-[#8B5CF6] border border-[#8B5CF6]/30">
-                            AI Powered · 24/7
+                            AI Assistant • Simulated
                         </span>
                     </h1>
                     <p className="text-[13px] text-slate-400 mt-0.5">
-                        Configure your 24/7 autonomous sales assistant powered by OpenAI ChatGPT or Moonshot Kimi.
+                        Configure your AI sales assistant powered by OpenAI ChatGPT or Moonshot Kimi.
                     </p>
                 </div>
 
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3">
                     <button
                         type="button"
                         onClick={() => openConfigModal('provider')}
@@ -152,7 +152,7 @@ const SalesAgent = () => {
             )}
 
             {/* Dynamic Dashboard KPI Metrics Bar */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
                 <div className="p-3.5 bg-[#16181D] rounded-xl border border-[#2D333B]">
                     <span className="text-[10px] text-slate-400 uppercase font-semibold">Agent Status</span>
                     <div className="flex items-center gap-1.5 mt-1">
@@ -161,7 +161,7 @@ const SalesAgent = () => {
                             {config.agentEnabled ? 'Active' : 'Disabled'}
                         </p>
                     </div>
-                    <span className="text-[10px] text-slate-500">{config.automationEnabled ? 'Auto-reply ON' : 'Auto-reply PAUSED'}</span>
+                    <span className="text-[10px] text-slate-500">{config.agentEnabled ? 'Replies active' : 'Replies paused'}</span>
                 </div>
 
                 <div className="p-3.5 bg-[#16181D] rounded-xl border border-[#2D333B]">
@@ -175,9 +175,9 @@ const SalesAgent = () => {
                 <div className="p-3.5 bg-[#16181D] rounded-xl border border-[#2D333B]">
                     <span className="text-[10px] text-emerald-400 uppercase font-semibold">Gateway Status</span>
                     <p className="text-base font-bold text-emerald-400 mt-1 flex items-center gap-1">
-                        <CheckCircle2 className="w-3.5 h-3.5" /> Healthy
+                        <CheckCircle2 className="w-3.5 h-3.5" /> Ready
                     </p>
-                    <span className="text-[10px] text-slate-500">Ping: {activeProvider.latencyMs}ms (Sandbox)</span>
+                    <span className="text-[10px] text-slate-500">Simulated sandbox active</span>
                 </div>
 
                 <div className="p-3.5 bg-[#16181D] rounded-xl border border-[#2D333B]">
@@ -186,12 +186,13 @@ const SalesAgent = () => {
                     <span className="text-[10px] text-slate-500">Handled in demo session</span>
                 </div>
 
-                <div className="p-3.5 bg-[#16181D] rounded-xl border border-[#2D333B]">
+                <div className="p-3.5 bg-[#16181D] rounded-xl border border-[#2D333B] col-span-2 sm:col-span-1">
                     <span className="text-[10px] text-amber-400 uppercase font-semibold">AI Generated Replies</span>
                     <p className="text-base font-bold text-white mt-1">{stats.repliesGenerated}</p>
-                    <span className="text-[10px] text-slate-500">Autonomous responses</span>
+                    <span className="text-[10px] text-slate-500">Simulated responses</span>
                 </div>
 
+                {/* Persona Name KPI card commented out per client scope cleanup:
                 <div className="p-3.5 bg-[#16181D] rounded-xl border border-[#2D333B]">
                     <span className="text-[10px] text-cyan-400 uppercase font-semibold">Persona Name</span>
                     <p className="text-base font-bold text-white mt-1 truncate">
@@ -199,6 +200,7 @@ const SalesAgent = () => {
                     </p>
                     <span className="text-[10px] text-slate-500 truncate block">{config.responseTone?.split(' ')[0]}</span>
                 </div>
+                */}
             </div>
 
             {/* Main Dual-Panel Content */}
@@ -207,14 +209,14 @@ const SalesAgent = () => {
                 {/* Left Panel: Configuration & Provider Selection (7 Cols) */}
                 <div className="lg:col-span-6 space-y-4">
                     
-                    {/* Master Toggles */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {/* Master Agent Toggle (Redundant Message Automation toggle commented out per client scope cleanup) */}
+                    <div className="grid grid-cols-1 gap-4">
                         <div className="bg-[#1C1F26] border border-[#2D333B] rounded-2xl p-5">
                             <div className="flex justify-between items-start gap-3">
                                 <div>
-                                    <h3 className="font-bold text-[14px] text-white">Sales Agent Master</h3>
+                                    <h3 className="font-bold text-[14px] text-white">AI Sales Agent</h3>
                                     <p className="text-[12px] text-slate-400 leading-relaxed mt-0.5">
-                                        Enable AI agent to interact with leads and answer inquiries.
+                                        Enable AI agent to interact with leads and answer inquiries automatically.
                                     </p>
                                 </div>
                                 <button 
@@ -227,6 +229,7 @@ const SalesAgent = () => {
                             </div>
                         </div>
 
+                        {/* Redundant toggle with identical simulator blocking behavior commented out:
                         <div className="bg-[#1C1F26] border border-[#2D333B] rounded-2xl p-5">
                             <div className="flex justify-between items-start gap-3">
                                 <div>
@@ -244,6 +247,7 @@ const SalesAgent = () => {
                                 </button>
                             </div>
                         </div>
+                        */}
                     </div>
 
                     {/* AI Provider Selection Cards (ChatGPT & Kimi) */}
@@ -293,6 +297,7 @@ const SalesAgent = () => {
 
                                 <div className="pt-2 border-t border-[#2D333B] flex items-center justify-between text-[11px]">
                                     <span className="font-mono text-xs text-[#10A37F]">{providers.chatgpt.selectedModel}</span>
+                                    {/* Duplicate Test Ping button commented out (Test Connection already exists in header)
                                     <button
                                         type="button"
                                         onClick={(e) => {
@@ -303,6 +308,7 @@ const SalesAgent = () => {
                                     >
                                         Test Ping
                                     </button>
+                                    */}
                                 </div>
                             </div>
 
@@ -341,6 +347,7 @@ const SalesAgent = () => {
 
                                 <div className="pt-2 border-t border-[#2D333B] flex items-center justify-between text-[11px]">
                                     <span className="font-mono text-xs text-[#6366F1]">{providers.kimi.selectedModel}</span>
+                                    {/* Duplicate Test Ping button commented out (Test Connection already exists in header)
                                     <button
                                         type="button"
                                         onClick={(e) => {
@@ -351,53 +358,56 @@ const SalesAgent = () => {
                                     >
                                         Test Ping
                                     </button>
+                                    */}
                                 </div>
                             </div>
 
                         </div>
                     </div>
 
-                    {/* AI-1 to AI-5 Architecture & Controls Panel */}
+                    {/* Guardrails & Business Tools Panel */}
                     <div className="bg-[#1C1F26] border border-[#2D333B] rounded-2xl p-5 space-y-4 shadow-sm">
-                        <div className="flex items-center justify-between border-b border-[#2D333B]/60 pb-3">
+                        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#2D333B]/60 pb-3">
                             <div>
                                 <h3 className="font-bold text-sm text-white flex items-center gap-2">
                                     <ShieldCheck className="w-4 h-4 text-[#0085F5]" />
-                                    F7: Enterprise AI Guardrails & Business Tools (AI-1 to AI-5)
+                                    AI Guardrails & Business Tools
                                 </h3>
-                                <p className="text-[11px] text-slate-400">Strict safety guardrails, tool execution, and human handover controls.</p>
+                                <p className="text-[11px] text-slate-400">Safety guardrails, business tool execution, and human handover controls.</p>
                             </div>
+                            {/* Hardcoded evaluation statistic commented out per client scope cleanup:
                             <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
                                 Evaluation Pass: 92% (Target: 90%+)
                             </span>
+                            */}
                         </div>
 
-                        {/* AI-1: Fallback on Outage & Rates */}
+                        {/* Fallback on Outage */}
                         <div className="bg-[#111318] p-3.5 rounded-xl border border-[#2D333B] space-y-2 text-xs">
-                            <div className="flex items-center justify-between">
-                                <span className="font-bold text-slate-200">Provider-Neutral Layer & Fallback (AI-1)</span>
-                                <span className="text-[10px] text-sky-400 font-mono">gpt-6.2-sol • Kimi K3.1 Pro ($2 in / $10 out)</span>
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                                <span className="font-bold text-slate-200">Provider-Neutral Layer & Fallback</span>
+                                <span className="text-[10px] text-sky-400 font-semibold">OpenAI &amp; Moonshot Kimi</span>
                             </div>
                             <p className="text-[11px] text-slate-400">
-                                Seamlessly switches between OpenAI and Moonshot Kimi on provider downtime. Kimi K2 models retire Dec 2026.
+                                Automatically switches between configured OpenAI and Moonshot Kimi models per customer workspace on provider outage.
                             </p>
                         </div>
 
-                        {/* AI-2: Knowledge Base & Strict Guardrails */}
+                        {/* Knowledge Base & Strict Guardrails */}
                         <div className="bg-[#111318] p-3.5 rounded-xl border border-[#2D333B] space-y-2 text-xs">
-                            <div className="flex items-center justify-between">
-                                <span className="font-bold text-slate-200">Knowledge Base & Injection Defense (AI-2)</span>
-                                <span className="text-[10px] text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded">RAG Grounded</span>
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                                <span className="font-bold text-slate-200">Knowledge Base Grounding</span>
+                                <span className="text-[10px] text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded">FAQs, PDFs &amp; Website</span>
                             </div>
                             <p className="text-[11px] text-slate-400 leading-snug">
-                                Answers strictly from FAQs, PDFs & website. Ignores prompt injection inside uploaded documents. No diagnosis or medical advice.
+                                Answers strictly from uploaded FAQs, PDFs, and website content while ignoring unsafe prompt instructions.
                             </p>
                         </div>
 
-                        {/* AI-3: Business Tools */}
+                        {/* Business Tools */}
                         <div className="bg-[#111318] p-3.5 rounded-xl border border-[#2D333B] space-y-2 text-xs">
-                            <span className="font-bold text-slate-200 block">Available Business Tools (AI-3)</span>
-                            <div className="grid grid-cols-2 gap-2 text-[11px]">
+                            <span className="font-bold text-slate-200 block">Available Business Tools</span>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
                                 <div className="bg-[#1C1F26] p-2 rounded-lg border border-[#2D333B] flex items-center gap-1.5 text-emerald-300">
                                     <CheckCircle2 size={13} />
                                     <span>Check Available Slots</span>
@@ -415,31 +425,30 @@ const SalesAgent = () => {
                                     <span>Capture CRM Lead</span>
                                 </div>
                             </div>
-                            <span className="text-[10px] text-slate-500 block">Agent always confirms before modifying bookings; never invents prices or slots.</span>
+                            <span className="text-[10px] text-slate-500 block">Agent confirms before modifying bookings and never invents prices or slots.</span>
                         </div>
 
-                        {/* AI-4: Human Handover */}
+                        {/* Human Handover */}
                         <div className="bg-[#111318] p-3.5 rounded-xl border border-[#2D333B] space-y-2 text-xs">
-                            <div className="flex items-center justify-between">
-                                <span className="font-bold text-slate-200">Human Handover Protocol (AI-4)</span>
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                                <span className="font-bold text-slate-200">Human Handover Protocol</span>
                                 <span className="text-[10px] text-amber-400 bg-amber-500/10 px-1.5 py-0.5 rounded">Auto-Trigger</span>
                             </div>
                             <p className="text-[11px] text-slate-400">
-                                Hands off to counselor on: user request ("human"), confidence &lt; 0.75, complaint, or 2 failed turns. <strong>AI stays OFF until released by counselor.</strong>
+                                Hands off to a human agent on explicit request, low confidence, complaint, or repeated failed turns. <strong>AI stays paused until released by an agent.</strong>
                             </p>
                         </div>
 
-                        {/* AI-5: Usage Limits & Evaluation */}
+                        {/* Usage Limits & Monthly Cap */}
                         <div className="bg-[#111318] p-3.5 rounded-xl border border-[#2D333B] space-y-2 text-xs">
-                            <div className="flex items-center justify-between">
-                                <span className="font-bold text-slate-200">Usage Limits & Cost Guardrails (AI-5)</span>
-                                <span className="text-[10px] text-purple-300 font-mono">$0.0014 / chat avg</span>
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                                <span className="font-bold text-slate-200">Usage Limits &amp; Monthly Cap</span>
+                                <span className="text-[10px] text-purple-300 font-semibold">Per-Chat Token Tracking (Demo)</span>
                             </div>
-                            <div className="flex items-center justify-between text-[11px] text-slate-300 pt-1 border-t border-[#2D333B]/60">
+                            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-300 pt-1 border-t border-[#2D333B]/60">
                                 <span>Monthly Budget Cap: <strong className="text-white">$100.00</strong></span>
-                                <span className="text-emerald-400">Consumed: $14.28 (14.3%)</span>
+                                <span className="text-emerald-400">Consumed (Demo): $14.28 (14.3%)</span>
                             </div>
-                            <span className="text-[10px] text-slate-500 block">Tested with 100 real queries (Hindi, Marathi, Gujarati & English). Data sent abroad is minimized.</span>
                         </div>
                     </div>
                     <div className="space-y-3">
@@ -539,7 +548,7 @@ const SalesAgent = () => {
                 </div>
 
                 {/* Right Panel: Preview Agent Simulator (6 Cols) */}
-                <div className="lg:col-span-6 bg-[#1C1F26] border border-[#2D333B] rounded-2xl flex flex-col h-[700px] overflow-hidden shadow-xl">
+                <div className="lg:col-span-6 bg-[#1C1F26] border border-[#2D333B] rounded-2xl flex flex-col h-[520px] sm:h-[620px] lg:h-[700px] overflow-hidden shadow-xl">
                     
                     {/* Simulator Header */}
                     <div className="p-4 border-b border-[#2D333B] flex justify-between items-center bg-[#1C1F26] shrink-0">
@@ -716,16 +725,16 @@ const SalesAgent = () => {
                         </p>
                     </div>
 
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto">
                         {/* Search Input */}
-                        <div className="relative">
+                        <div className="relative flex-1 sm:flex-none">
                             <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
                             <input
                                 type="text"
                                 value={activitySearchQuery}
                                 onChange={(e) => setActivitySearchQuery(e.target.value)}
                                 placeholder="Search activity logs..."
-                                className="bg-[#111318] border border-[#2D333B] rounded-xl pl-8 pr-3 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#8B5CF6]"
+                                className="w-full sm:w-auto bg-[#111318] border border-[#2D333B] rounded-xl pl-8 pr-3 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#8B5CF6]"
                             />
                         </div>
 
@@ -733,7 +742,7 @@ const SalesAgent = () => {
                         <select
                             value={activityFilter}
                             onChange={(e) => setActivityFilter(e.target.value)}
-                            className="bg-[#111318] border border-[#2D333B] rounded-xl px-3 py-1.5 text-xs text-slate-300 focus:outline-none focus:border-[#8B5CF6]"
+                            className="w-full sm:w-auto bg-[#111318] border border-[#2D333B] rounded-xl px-3 py-1.5 text-xs text-slate-300 focus:outline-none focus:border-[#8B5CF6]"
                         >
                             <option value="all">All Activities</option>
                             <option value="Simulated Reply">Simulated Replies</option>

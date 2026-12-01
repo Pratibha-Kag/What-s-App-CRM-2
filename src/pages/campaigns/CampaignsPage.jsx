@@ -79,14 +79,13 @@ const CampaignsPage = () => {
                             <Sparkles className="w-3 h-3" />
                             WhatsApp CRM Engine
                         </span>
-                        <span className="text-xs text-slate-500 font-mono">Developer 1 Module</span>
                     </div>
                     <h1 className="text-2xl font-bold text-white tracking-tight flex items-center gap-2.5">
                         <Send className="w-6 h-6 text-[#8B5CF6]" />
                         Manual &amp; Bulk Campaign Management
                     </h1>
                     <p className="text-xs text-slate-400 mt-1 max-w-2xl">
-                        Schedule and broadcast personalized WhatsApp messages to students and leads. Track delivery telemetry (Sent, Delivered, Read, Failed) in real time.
+                        Schedule and broadcast personalized WhatsApp messages to contacts and leads. Track delivery telemetry (Sent, Delivered, Read, Failed) in real time.
                     </p>
                 </div>
 

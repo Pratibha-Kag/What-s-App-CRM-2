@@ -6,7 +6,7 @@ const LeadSources = () => {
         <LeadSourceHub
             initialSourceId="meta_ads"
             pageTitle="Lead Source Integrations"
-            pageSubtitle="Connect Meta Ads, Google Ads, Google Sheets & Website forms into customer pipelines"
+            pageSubtitle="Connect Meta Ads, Google Ads & Google Sheets into customer CRM pipelines"
         />
     );
 };

@@ -251,7 +251,7 @@ const AppointmentAutomationSection = () => {
                         type="text"
                         value={appointmentSearchQuery}
                         onChange={(e) => setAppointmentSearchQuery(e.target.value)}
-                        placeholder="Search by customer name, phone, type, or counselor..."
+                        placeholder="Search by customer name, phone, type, or specialist..."
                         className="w-full bg-[#111318] border border-[#2D333B] focus:border-[#8B5CF6] rounded-xl pl-10 pr-4 py-2 text-xs text-white placeholder-slate-500 outline-none"
                     />
                     {appointmentSearchQuery && (
@@ -313,7 +313,7 @@ const AppointmentAutomationSection = () => {
                         <option value="Calendly Sync">Calendly Sync</option>
                         <option value="HubSpot Meeting">HubSpot Meeting</option>
                         <option value="Clinic Pro CRM">Clinic Pro CRM</option>
-                        <option value="Internal Admissions CRM">Internal CRM</option>
+                        <option value="Internal CRM">Internal CRM</option>
                     </select>
                 </div>
             </div>
@@ -326,7 +326,7 @@ const AppointmentAutomationSection = () => {
                             <tr>
                                 <th className="py-3.5 px-4 font-semibold">Appointment &amp; Source</th>
                                 <th className="py-3.5 px-4 font-semibold">Customer Details</th>
-                                <th className="py-3.5 px-4 font-semibold">Service Type &amp; Counselor</th>
+                                <th className="py-3.5 px-4 font-semibold">Service Type &amp; Specialist</th>
                                 <th className="py-3.5 px-4 font-semibold">Scheduled Date &amp; Time</th>
                                 <th className="py-3.5 px-4 font-semibold">Appointment Status</th>
                                 <th className="py-3.5 px-4 font-semibold">WhatsApp Reminder Status</th>
@@ -383,7 +383,7 @@ const AppointmentAutomationSection = () => {
                                             <td className="py-3.5 px-4 whitespace-nowrap">
                                                 <div className="space-y-0.5">
                                                     <span className="font-medium text-white block">{appointmentType}</span>
-                                                    <span className="text-[10px] text-slate-400">Counselor: {counselorName}</span>
+                                                    <span className="text-[10px] text-slate-400">Specialist: {counselorName}</span>
                                                 </div>
                                             </td>
 

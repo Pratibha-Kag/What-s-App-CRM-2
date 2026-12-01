@@ -31,10 +31,10 @@ const Integrations = () => {
     };
 
     return (
-        <div className="space-y-6 pb-20 p-6 max-w-[1400px] mx-auto">
+        <div className="space-y-6 pb-20 p-4 sm:p-6 max-w-[1400px] mx-auto">
             <div>
-                <h1 className="text-[32px] md:text-[40px] font-black text-white uppercase tracking-wider mb-2">Integrations</h1>
-                <p className="text-[13px] text-slate-400">Connect and manage your messaging channels across WhatsApp, Telegram, Facebook & Instagram.</p>
+                <h1 className="text-[28px] sm:text-[32px] md:text-[40px] font-black text-white uppercase tracking-wider mb-2">Integrations</h1>
+                <p className="text-[13px] text-slate-400">Connect and manage your messaging channels across WhatsApp, Telegram, Facebook &amp; Instagram.</p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -189,8 +189,9 @@ const Integrations = () => {
                             className="h-11 w-full bg-[#5D5FEF] text-white rounded-xl text-[11px] font-bold uppercase tracking-widest hover:bg-[#4F51E5] transition-colors flex items-center justify-center gap-2"
                         >
                             <Link2 size={14} />
-                            Connect with Page Access
+                            Connect Facebook Page
                         </button>
+                        {/* Duplicate Facebook connection button commented out per client scope cleanup:
                         <button 
                             onClick={() => window.open('https://www.facebook.com/login.php', '_blank')}
                             className="h-11 w-full bg-[#5D5FEF] text-white rounded-xl text-[11px] font-bold uppercase tracking-widest hover:bg-[#4F51E5] transition-colors flex items-center justify-center gap-2"
@@ -198,6 +199,7 @@ const Integrations = () => {
                             <Link2 size={14} />
                             Connect using Business
                         </button>
+                        */}
                     </div>
                 </div>
 
@@ -269,7 +271,7 @@ const Integrations = () => {
                         <div className="flex items-center justify-between">
                             <h3 className="font-bold text-base flex items-center gap-2">
                                 <Sliders size={18} className="text-indigo-400" />
-                                Telegram Queue & Rate Limits (TG-4)
+                                Telegram Queue &amp; Rate Limits
                             </h3>
                             <button onClick={() => setShowRateLimitModal(false)} className="text-slate-400 hover:text-white p-1">
                                 <X size={18} />

@@ -1,35 +1,35 @@
 /**
- * Developer 1 — WhatsApp Campaign Management Initial Mock Data
- * Realistic campaigns for educational consultancy & admissions workflow.
+ * WhatsApp Campaign Management Initial Mock Data
+ * Realistic campaigns for business communication & customer engagement workflows.
  */
 
 export const initialWhatsAppCampaigns = [
     {
         id: 'camp-101',
-        name: 'Fall 2026 Admissions Priority Broadcast',
-        description: 'Targeted broadcast to UK Applicants regarding priority scholarship deadlines.',
+        name: 'Q4 Product Upgrade Priority Broadcast',
+        description: 'Targeted broadcast to Enterprise Leads regarding priority feature rollout.',
         type: 'Bulk',
         status: 'Completed',
         templateId: 'tpl-102',
         templateName: 'appointment_reminder',
         templateCategory: 'Utility',
         templateSnapshot: {
-            header: 'Admission Counseling Notice',
-            body: 'Hello {{1}}, this is a reminder for your upcoming session on {{2}} at {{3}} with our senior counselor {{4}}. Please be on time.',
-            footer: 'Global Study Abroad Consultancy',
+            header: 'Consultation Appointment Notice',
+            body: 'Hello {{1}}, this is a reminder for your upcoming session on {{2}} at {{3}} with our specialist {{4}}. Please be on time.',
+            footer: 'Customer Success Advisory',
             buttons: [
                 { type: 'QUICK_REPLY', text: 'Confirm Attendance' },
                 { type: 'QUICK_REPLY', text: 'Request Reschedule' }
             ]
         },
         variableMappings: [
-            { key: '1', source: 'name', fallback: 'Student' },
+            { key: '1', source: 'name', fallback: 'Customer' },
             { key: '2', source: 'custom', customValue: 'Tomorrow, Oct 15' },
             { key: '3', source: 'custom', customValue: '03:00 PM' },
-            { key: '4', source: 'custom', customValue: 'Dr. Alistair Finch' }
+            { key: '4', source: 'custom', customValue: 'Alistair Finch' }
         ],
         audienceSource: 'CRM_GROUP',
-        audienceGroupName: 'UK Applicants',
+        audienceGroupName: 'Enterprise Leads',
         totalRecipients: 6,
         stats: {
             sent: 6,
@@ -107,24 +107,24 @@ export const initialWhatsAppCampaigns = [
     },
     {
         id: 'camp-102',
-        name: 'Urgent Tuition Fee Due Reminder',
-        description: 'Payment milestone notification for enrolled university candidates.',
+        name: 'Urgent Invoice Payment Due Reminder',
+        description: 'Payment milestone notification for active enterprise accounts.',
         type: 'Manual',
         status: 'Paused',
         templateId: 'tpl-105',
         templateName: 'payment_reminder',
         templateCategory: 'Utility',
         templateSnapshot: {
-            header: 'Tuition Payment Notice',
-            body: 'Dear {{1}}, friendly reminder that invoice {{2}} of {{3}} is due on {{4}}. Please clear your outstanding dues to avoid visa delays.',
-            footer: 'Student Accounts Finance Office',
+            header: 'Payment Reminder Notice',
+            body: 'Dear {{1}}, friendly reminder that invoice {{2}} of {{3}} is due on {{4}}. Please settle your balance to avoid service interruption.',
+            footer: 'Billing & Finance Office',
             buttons: [
-                { type: 'URL', text: 'Pay Online Now', url: 'https://university.portal/pay' },
+                { type: 'URL', text: 'Pay Online Now', url: 'https://portal.business.org/pay' },
                 { type: 'QUICK_REPLY', text: 'Sent Bank Transfer' }
             ]
         },
         variableMappings: [
-            { key: '1', source: 'name', fallback: 'Student' },
+            { key: '1', source: 'name', fallback: 'Customer' },
             { key: '2', source: 'custom', customValue: 'INV-2026-881' },
             { key: '3', source: 'custom', customValue: '$3,450.00' },
             { key: '4', source: 'custom', customValue: 'October 30, 2026' }
@@ -198,8 +198,8 @@ export const initialWhatsAppCampaigns = [
     },
     {
         id: 'camp-103',
-        name: 'UK Student Visa Briefing Webinar',
-        description: 'Invitation to upcoming interactive briefing on UK tier-4 student visa updates.',
+        name: 'Product Automation Onboarding Webinar',
+        description: 'Invitation to upcoming live walkthrough on WhatsApp Cloud API workflows.',
         type: 'Bulk',
         status: 'Scheduled',
         templateId: 'tpl-101',
@@ -207,16 +207,16 @@ export const initialWhatsAppCampaigns = [
         templateCategory: 'Marketing',
         templateSnapshot: {
             header: 'Exclusive Webinar Invitation',
-            body: 'Hello {{1}}, join our exclusive session {{2}}! Learn direct strategies and claim your waiver code {{3}} before {{4}}.',
-            footer: 'Global Study Network',
+            body: 'Hello {{1}}, join our exclusive session {{2}}! Learn workflow best practices and claim your promo code {{3}} before {{4}}.',
+            footer: 'Customer Success Network',
             buttons: [
-                { type: 'URL', text: 'Register Free', url: 'https://studyportal.com/webinar' }
+                { type: 'URL', text: 'Register Free', url: 'https://portal.business.org/webinar' }
             ]
         },
         variableMappings: [
-            { key: '1', source: 'name', fallback: 'Applicant' },
-            { key: '2', source: 'custom', customValue: 'UK Visa 2026 Masterclass' },
-            { key: '3', source: 'custom', customValue: 'VISA2026' },
+            { key: '1', source: 'name', fallback: 'Customer' },
+            { key: '2', source: 'custom', customValue: 'Automation 2026 Masterclass' },
+            { key: '3', source: 'custom', customValue: 'GROWTH2026' },
             { key: '4', source: 'custom', customValue: 'Nov 05' }
         ],
         audienceSource: 'CSV_IMPORT',
@@ -242,17 +242,17 @@ export const initialWhatsAppCampaigns = [
     },
     {
         id: 'camp-104',
-        name: 'Festival Greetings & Counseling Holiday Notice',
-        description: 'Seasonal holiday wishes and updated office hours announcement.',
+        name: 'Festival Greetings & Support Holiday Notice',
+        description: 'Seasonal holiday wishes and updated support hours announcement.',
         type: 'Bulk',
         status: 'Draft',
         templateId: 'tpl-108',
         templateName: 'festival_greetings',
         templateCategory: 'Marketing',
         templateSnapshot: {
-            header: 'Happy Holidays from Global Study',
-            body: 'Wishing you and your family a joyful {{1}}! May this season bring warmth, success, and prosperity to your academic journey.',
-            footer: 'Admissions & Student Care Team',
+            header: 'Happy Holidays from Apex Digital',
+            body: 'Wishing you and your family a joyful {{1}}! May this season bring warmth, success, and prosperity to your business.',
+            footer: 'Customer Care Team',
             buttons: [
                 { type: 'QUICK_REPLY', text: 'Thank you!' }
             ]
