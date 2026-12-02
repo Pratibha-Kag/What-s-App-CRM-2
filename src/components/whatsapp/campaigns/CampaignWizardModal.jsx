@@ -308,31 +308,40 @@ const CampaignWizardModal = () => {
     };
 
     return createPortal(
-        <div className="glassmorphism-admin-root fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-6 bg-[#0F2A4A]/18 backdrop-blur-md overflow-hidden">
-            <div className="glass-modal-dialog bg-[#16181D] border border-white/80 rounded-2xl w-full max-w-4xl shadow-2xl flex flex-col max-h-[90dvh] overflow-hidden text-[#182B36]">
+        <div
+            className="glassmorphism-admin-root fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-6 bg-[#0F2A4A]/35 sm:bg-[#0F2A4A]/18 backdrop-blur-md overflow-hidden"
+            onClick={closeWizard}
+        >
+            <div
+                role="dialog"
+                aria-modal="true"
+                onClick={(e) => e.stopPropagation()}
+                className="glass-modal-dialog bg-[#16181D] border border-white/80 rounded-2xl w-full max-w-4xl shadow-2xl flex flex-col max-h-[88dvh] sm:max-h-[90dvh] overflow-hidden text-[#182B36]"
+            >
                 {/* Header & Step Indicator */}
-                <div className="px-6 py-4 border-b border-[#2D333B] bg-[#111318] flex items-center justify-between">
-                    <div>
-                        <h2 className="text-base font-bold text-white flex items-center gap-2">
-                            <Sparkles className="w-5 h-5 text-[#8B5CF6]" />
-                            {editingCampaign ? 'Edit WhatsApp Campaign' : 'Create New WhatsApp Campaign'}
+                <div className="px-4 py-3.5 sm:px-6 sm:py-4 border-b border-[#2D333B] bg-[#111318] flex items-start sm:items-center justify-between gap-3 shrink-0">
+                    <div className="min-w-0 flex-1">
+                        <h2 className="text-[15px] sm:text-base font-bold text-white flex items-center gap-2 leading-snug">
+                            <Sparkles className="w-5 h-5 text-[#8B5CF6] shrink-0" />
+                            <span className="truncate">{editingCampaign ? 'Edit WhatsApp Campaign' : 'Create New WhatsApp Campaign'}</span>
                         </h2>
-                        <p className="text-xs text-slate-400">
+                        <p className="text-xs text-slate-400 mt-0.5 leading-snug">
                             Five-step wizard: Details &bull; Audience &bull; Template &bull; Schedule &bull; Review
                         </p>
                     </div>
                     <button
                         type="button"
                         onClick={closeWizard}
-                        className="w-8 h-8 rounded-lg bg-[#1C1F26] border border-[#2D333B] flex items-center justify-center text-slate-400 hover:text-white hover:border-slate-500 transition-colors"
+                        aria-label="Close campaign wizard"
+                        className="min-w-[40px] min-h-[40px] sm:min-w-0 sm:min-h-0 sm:w-8 sm:h-8 rounded-xl sm:rounded-lg bg-[#1C1F26] border border-[#2D333B] flex items-center justify-center text-slate-400 hover:text-white hover:border-slate-500 transition-colors shrink-0"
                     >
                         <X className="w-4 h-4" />
                     </button>
                 </div>
 
                 {/* Step Navigation Pill Stepper */}
-                <div className="px-6 py-3 bg-[#16181D] border-b border-[#2D333B] overflow-x-auto">
-                    <div className="flex items-center justify-between min-w-[550px]">
+                <div className="px-4 py-2.5 sm:px-6 sm:py-3 bg-[#16181D] border-b border-[#2D333B] overflow-x-auto overscroll-x-contain shrink-0">
+                    <div className="flex items-center justify-between gap-2 min-w-max sm:min-w-[550px]">
                         {[
                             { num: 1, label: 'Details' },
                             { num: 2, label: 'Audience' },
@@ -350,7 +359,7 @@ const CampaignWizardModal = () => {
                                             if (step.num < currentStep) setCurrentStep(step.num);
                                         }}
                                         disabled={step.num > currentStep}
-                                        className={`flex items-center gap-2 text-xs font-medium transition-colors ${
+                                        className={`flex items-center gap-1.5 sm:gap-2 py-1 text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
                                             isActive
                                                 ? 'text-[#8B5CF6] font-bold'
                                                 : isDone
@@ -358,7 +367,7 @@ const CampaignWizardModal = () => {
                                                     : 'text-slate-500 cursor-not-allowed'
                                         }`}
                                     >
-                                        <div className={`w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-bold border ${
+                                        <div className={`w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-bold border shrink-0 ${
                                             isActive
                                                 ? 'bg-[#8B5CF6] text-white border-[#8B5CF6]'
                                                 : isDone
@@ -370,7 +379,7 @@ const CampaignWizardModal = () => {
                                         <span>{step.label}</span>
                                     </button>
                                     {idx < 4 && (
-                                        <div className={`h-[2px] flex-1 mx-3 ${
+                                        <div className={`h-[2px] w-6 sm:w-auto sm:flex-1 sm:mx-3 shrink-0 ${
                                             currentStep > idx + 1 ? 'bg-emerald-500/40' : 'bg-[#2D333B]'
                                         }`} />
                                     )}
@@ -381,13 +390,13 @@ const CampaignWizardModal = () => {
                 </div>
 
                 {/* Body Content by Step */}
-                <div className="p-6 overflow-y-auto space-y-6 flex-1">
+                <div className="p-4 sm:p-6 overflow-y-auto overscroll-contain space-y-5 sm:space-y-6 flex-1 min-h-0">
                     {/* STEP 1: Campaign Details */}
                     {currentStep === 1 && (
-                        <div className="space-y-5 max-w-2xl mx-auto py-2">
+                        <div className="space-y-4 sm:space-y-5 max-w-2xl mx-auto py-1 sm:py-2">
                             <div>
                                 <h3 className="text-sm font-bold text-white mb-1">Step 1: Campaign Identification</h3>
-                                <p className="text-xs text-slate-400">Give your broadcast a clear name, choose channels, and select the campaign category.</p>
+                                <p className="text-xs text-slate-400 leading-relaxed">Give your broadcast a clear name, choose channels, and select the campaign category.</p>
                             </div>
 
                             {/* Omnichannel Channel Selector (WA-4 & TG-3) */}
@@ -395,20 +404,20 @@ const CampaignWizardModal = () => {
                                 <label className="block text-xs font-semibold text-slate-300 mb-1.5">
                                     Broadcast Channel
                                 </label>
-                                <div className="grid grid-cols-2 gap-3">
-                                    <div className="p-3 bg-[#111318] border border-emerald-500/40 rounded-xl flex items-center justify-between cursor-pointer">
-                                        <div className="flex items-center gap-2">
-                                            <div className="w-2.5 h-2.5 rounded-full bg-emerald-400"></div>
-                                            <span className="text-xs font-bold text-white">WhatsApp (Cloud API)</span>
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
+                                    <div className="min-h-[46px] p-3 bg-[#111318] border border-emerald-500/40 rounded-xl flex items-center justify-between gap-2 cursor-pointer">
+                                        <div className="flex items-center gap-2 min-w-0">
+                                            <div className="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></div>
+                                            <span className="text-xs font-bold text-white truncate">WhatsApp (Cloud API)</span>
                                         </div>
-                                        <span className="text-[10px] text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded font-bold">Primary</span>
+                                        <span className="text-[10px] text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded font-bold shrink-0">Primary</span>
                                     </div>
-                                    <div className="p-3 bg-[#111318] border border-sky-500/30 rounded-xl flex items-center justify-between cursor-pointer opacity-90 hover:opacity-100">
-                                        <div className="flex items-center gap-2">
-                                            <div className="w-2.5 h-2.5 rounded-full bg-sky-400"></div>
-                                            <span className="text-xs font-bold text-white">Telegram (Bot API)</span>
+                                    <div className="min-h-[46px] p-3 bg-[#111318] border border-sky-500/30 rounded-xl flex items-center justify-between gap-2 cursor-pointer opacity-90 hover:opacity-100">
+                                        <div className="flex items-center gap-2 min-w-0">
+                                            <div className="w-2.5 h-2.5 rounded-full bg-sky-400 shrink-0"></div>
+                                            <span className="text-xs font-bold text-white truncate">Telegram (Bot API)</span>
                                         </div>
-                                        <span className="text-[10px] text-sky-400 bg-sky-500/10 px-2 py-0.5 rounded font-bold">Channel</span>
+                                        <span className="text-[10px] text-sky-400 bg-sky-500/10 px-2 py-0.5 rounded font-bold shrink-0">Channel</span>
                                     </div>
                                 </div>
                             </div>
@@ -426,13 +435,13 @@ const CampaignWizardModal = () => {
                                         if (errors.name) setErrors(prev => ({ ...prev, name: null }));
                                     }}
                                     placeholder="e.g. Q4 Omnichannel Product Launch & Customer Broadcast"
-                                    className={`w-full bg-[#1C1F26] border rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 outline-none transition-all ${
+                                    className={`w-full min-h-[44px] sm:min-h-0 bg-[#1C1F26] border rounded-xl px-3.5 sm:px-4 py-2.5 text-sm sm:text-xs text-white placeholder-slate-500 outline-none transition-all ${
                                         errors.name ? 'border-rose-500 ring-1 ring-rose-500/30' : 'border-[#2D333B] focus:border-[#8B5CF6]'
                                     }`}
                                 />
                                 {errors.name && (
                                     <p className="text-rose-400 text-[11px] mt-1 flex items-center gap-1">
-                                        <AlertCircle className="w-3.5 h-3.5" /> {errors.name}
+                                        <AlertCircle className="w-3.5 h-3.5 shrink-0" /> {errors.name}
                                     </p>
                                 )}
                             </div>
@@ -447,7 +456,7 @@ const CampaignWizardModal = () => {
                                     onChange={(e) => setDescription(e.target.value)}
                                     rows={3}
                                     placeholder="Provide context on campaign objective, intended audience, or business milestones..."
-                                    className="w-full bg-[#1C1F26] border border-[#2D333B] focus:border-[#8B5CF6] rounded-xl px-4 py-2 text-xs text-white placeholder-slate-500 outline-none transition-all resize-none"
+                                    className="w-full bg-[#1C1F26] border border-[#2D333B] focus:border-[#8B5CF6] rounded-xl px-3.5 sm:px-4 py-2.5 sm:py-2 text-sm sm:text-xs text-white placeholder-slate-500 outline-none transition-all resize-none"
                                 />
                             </div>
 
@@ -1068,25 +1077,25 @@ const CampaignWizardModal = () => {
                 </div>
 
                 {/* Footer Controls */}
-                <div className="px-6 py-4 border-t border-[#2D333B] bg-[#111318] flex items-center justify-between">
-                    <div>
-                        {currentStep > 1 && (
-                            <button
-                                type="button"
-                                onClick={handleBack}
-                                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#1C1F26] border border-[#2D333B] hover:border-slate-500 text-xs font-semibold text-slate-300 hover:text-white transition-all"
-                            >
-                                <ChevronLeft className="w-4 h-4" />
-                                Back
-                            </button>
-                        )}
-                    </div>
+                <div className="px-4 py-3 sm:px-6 sm:py-4 border-t border-[#2D333B] bg-[#111318] flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 shrink-0">
+                    {currentStep > 1 ? (
+                        <button
+                            type="button"
+                            onClick={handleBack}
+                            className="min-h-[42px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl bg-[#1C1F26] border border-[#2D333B] hover:border-slate-500 text-xs font-semibold text-slate-300 hover:text-white whitespace-nowrap transition-all"
+                        >
+                            <ChevronLeft className="w-4 h-4 shrink-0" />
+                            Back
+                        </button>
+                    ) : (
+                        <div className="hidden sm:block" />
+                    )}
 
-                    <div className="flex items-center gap-3">
+                    <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-3 flex-1 sm:flex-initial justify-end">
                         <button
                             type="button"
                             onClick={() => handleSaveCampaign(true)}
-                            className="px-4 py-2 rounded-xl bg-[#1C1F26] border border-[#2D333B] hover:border-slate-500 text-xs font-semibold text-slate-300 hover:text-white transition-all"
+                            className="flex-1 sm:flex-initial min-h-[42px] sm:min-h-0 px-3.5 sm:px-4 py-2 rounded-xl bg-[#1C1F26] border border-[#2D333B] hover:border-slate-500 text-xs font-semibold text-slate-300 hover:text-white whitespace-nowrap text-center transition-all"
                         >
                             Save as Draft
                         </button>
@@ -1095,18 +1104,18 @@ const CampaignWizardModal = () => {
                             <button
                                 type="button"
                                 onClick={handleNext}
-                                className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[#8B5CF6] hover:bg-[#7C3AED] text-xs font-semibold text-white transition-all shadow-lg shadow-[#8B5CF6]/20"
+                                className="flex-1 sm:flex-initial min-h-[42px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-2 rounded-xl bg-[#8B5CF6] hover:bg-[#7C3AED] text-xs font-semibold text-white whitespace-nowrap transition-all shadow-lg shadow-[#8B5CF6]/20"
                             >
                                 Next Step
-                                <ChevronRight className="w-4 h-4" />
+                                <ChevronRight className="w-4 h-4 shrink-0" />
                             </button>
                         ) : (
                             <button
                                 type="button"
                                 onClick={() => handleSaveCampaign(false)}
-                                className="inline-flex items-center gap-2 px-6 py-2 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-xs font-bold text-white transition-all shadow-lg shadow-[#25D366]/20"
+                                className="w-full sm:w-auto min-h-[42px] sm:min-h-0 inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-xs font-bold text-white whitespace-nowrap transition-all shadow-lg shadow-[#25D366]/20"
                             >
-                                <Send className="w-4 h-4" />
+                                <Send className="w-4 h-4 shrink-0" />
                                 {scheduleType === 'SCHEDULED' ? 'Confirm & Schedule Campaign' : 'Confirm & Launch Campaign'}
                             </button>
                         )}

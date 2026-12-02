@@ -41,6 +41,7 @@ const Settings = () => {
 
     const normalizedRole = normalizeRoleKey(role);
     const isSuperAdmin = normalizedRole === 'SUPER_ADMIN';
+    const isCustomerAdmin = ['ADMIN', 'CUSTOMER_ADMIN'].includes(normalizedRole);
     const canView = ['SUPER_ADMIN', 'ADMIN', 'CUSTOMER_ADMIN', 'AGENT', 'CUSTOMER_SUPPORT', 'SUPPORT'].includes(normalizedRole);
     const logoInputRef = useRef(null);
 
@@ -268,10 +269,10 @@ const Settings = () => {
         brandingDraft.accentColor !== branding?.accentColor;
 
     return (
-        <div className="flex-1 w-full min-w-0 p-3 sm:p-6 md:p-8 bg-[#111318] min-h-full pb-20 text-white">
-            <div className="mb-5 sm:mb-8">
+        <div className={`flex-1 w-full min-w-0 ${isCustomerAdmin ? 'p-4 sm:p-6 md:p-8' : 'p-3 sm:p-6 md:p-8'} bg-[#111318] min-h-full pb-20 text-white`}>
+            <div className={isCustomerAdmin ? 'mb-4 sm:mb-8' : 'mb-5 sm:mb-8'}>
                 <h1 className="text-[22px] sm:text-[28px] font-bold text-white tracking-tight mb-1 leading-tight">System Configuration</h1>
-                <p className="text-[11px] sm:text-[13px] font-bold uppercase tracking-wider sm:tracking-widest text-slate-400">
+                <p className={`${isCustomerAdmin ? 'text-xs sm:text-[13px]' : 'text-[11px] sm:text-[13px]'} font-bold uppercase tracking-wider sm:tracking-widest text-slate-400`}>
                     Global Infrastructure & Preferences
                 </p>
             </div>
@@ -283,15 +284,15 @@ const Settings = () => {
                     noValidate
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="bg-[#1C1F26] p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-[#2D333B] lg:col-span-2 min-w-0"
+                    className={`bg-[#1C1F26] ${isCustomerAdmin ? 'p-3.5 sm:p-6' : 'p-4 sm:p-6'} rounded-2xl sm:rounded-3xl border border-[#2D333B] lg:col-span-2 min-w-0`}
                 >
-                    <div className="flex items-center gap-3 sm:gap-4 mb-4 sm:mb-6">
+                    <div className={`flex items-center gap-3 sm:gap-4 ${isCustomerAdmin ? 'mb-3.5 sm:mb-6' : 'mb-4 sm:mb-6'}`}>
                         <div className="w-10 h-10 sm:w-12 sm:h-12 bg-[#8B5CF6]/10 text-[#8B5CF6] rounded-xl sm:rounded-2xl flex items-center justify-center border border-[#8B5CF6]/20 shrink-0">
                             <User size={20} className="sm:w-6 sm:h-6" />
                         </div>
                         <div className="min-w-0">
                             <h2 className="text-sm sm:text-[16px] font-black text-white uppercase tracking-wider sm:tracking-widest">My Profile</h2>
-                            <p className="text-[10px] sm:text-[11px] font-bold text-slate-400 uppercase tracking-wider sm:tracking-widest mt-0.5">
+                            <p className={`${isCustomerAdmin ? 'text-xs sm:text-[11px] leading-snug' : 'text-[10px] sm:text-[11px]'} font-bold text-slate-400 uppercase tracking-wider sm:tracking-widest mt-0.5`}>
                                 Personal Account Settings
                             </p>
                         </div>
@@ -317,7 +318,7 @@ const Settings = () => {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
                         <div className="p-3 sm:p-4 bg-[#111318] rounded-xl sm:rounded-2xl border border-[#2D333B] min-w-0">
-                            <label htmlFor="profile-name" className="text-[11px] font-black uppercase tracking-widest text-slate-400 block mb-2">
+                            <label htmlFor="profile-name" className={`${isCustomerAdmin ? 'text-xs sm:text-[11px] tracking-wider sm:tracking-widest mb-1.5 sm:mb-2' : 'text-[11px] tracking-widest mb-2'} font-black uppercase text-slate-400 block`}>
                                 Full Name
                             </label>
                             <div className="relative">
@@ -330,7 +331,7 @@ const Settings = () => {
                                         setProfileData({ ...profileData, name: e.target.value });
                                         setProfileErrors((prev) => ({ ...prev, name: undefined }));
                                     }}
-                                    className="w-full min-h-[42px] bg-[#16181D] border border-[#2D333B] rounded-xl pl-10 pr-3.5 py-2.5 text-sm font-medium text-white outline-none focus:ring-2 focus:ring-[#8B5CF6]/40 focus:border-[#8B5CF6] transition-all"
+                                    className={`w-full ${isCustomerAdmin ? 'min-h-[44px] sm:min-h-[42px]' : 'min-h-[42px]'} bg-[#16181D] border border-[#2D333B] rounded-xl pl-10 pr-3.5 py-2.5 text-sm font-medium text-white outline-none focus:ring-2 focus:ring-[#8B5CF6]/40 focus:border-[#8B5CF6] transition-all`}
                                 />
                             </div>
                             {profileErrors.name && (
@@ -339,7 +340,7 @@ const Settings = () => {
                         </div>
 
                         <div className="p-3 sm:p-4 bg-[#111318] rounded-xl sm:rounded-2xl border border-[#2D333B] min-w-0">
-                            <label htmlFor="profile-email" className="text-[11px] font-black uppercase tracking-widest text-slate-400 block mb-2">
+                            <label htmlFor="profile-email" className={`${isCustomerAdmin ? 'text-xs sm:text-[11px] tracking-wider sm:tracking-widest mb-1.5 sm:mb-2' : 'text-[11px] tracking-widest mb-2'} font-black uppercase text-slate-400 block`}>
                                 Email Address
                             </label>
                             <div className="relative">
@@ -352,7 +353,7 @@ const Settings = () => {
                                         setProfileData({ ...profileData, email: e.target.value });
                                         setProfileErrors((prev) => ({ ...prev, email: undefined }));
                                     }}
-                                    className="w-full min-h-[42px] bg-[#16181D] border border-[#2D333B] rounded-xl pl-10 pr-3.5 py-2.5 text-sm font-medium text-white outline-none focus:ring-2 focus:ring-[#8B5CF6]/40 focus:border-[#8B5CF6] transition-all"
+                                    className={`w-full ${isCustomerAdmin ? 'min-h-[44px] sm:min-h-[42px]' : 'min-h-[42px]'} bg-[#16181D] border border-[#2D333B] rounded-xl pl-10 pr-3.5 py-2.5 text-sm font-medium text-white outline-none focus:ring-2 focus:ring-[#8B5CF6]/40 focus:border-[#8B5CF6] transition-all`}
                                 />
                             </div>
                             {profileErrors.email && (
@@ -363,7 +364,7 @@ const Settings = () => {
                         <div className="p-3 sm:p-4 bg-[#111318] rounded-xl sm:rounded-2xl border border-[#2D333B] md:col-span-2 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
                             <div className="min-w-0">
                                 <h3 className="text-sm font-bold text-white">Account Password</h3>
-                                <p className="text-[10px] sm:text-[11px] font-black uppercase tracking-wider sm:tracking-widest text-slate-500 mt-0.5 leading-snug">
+                                <p className={`${isCustomerAdmin ? 'text-xs sm:text-[11px] font-medium sm:font-black normal-case sm:uppercase tracking-normal sm:tracking-widest leading-relaxed sm:leading-snug mt-1 sm:mt-0.5' : 'text-[10px] sm:text-[11px] font-black uppercase tracking-wider sm:tracking-widest leading-snug mt-0.5'} text-slate-500`}>
                                     Change your login password (demo simulation)
                                 </p>
                             </div>
@@ -374,16 +375,16 @@ const Settings = () => {
                                     setPasswordErrors({});
                                     setShowPasswordModal(true);
                                 }}
-                                className="flex items-center justify-center gap-2 min-h-[42px] bg-[#1C1F26] border border-[#2D333B] hover:border-[#4B5563] text-white px-5 py-2 rounded-xl text-xs font-black uppercase tracking-widest transition-colors w-full sm:w-auto shrink-0"
+                                className={`flex items-center justify-center gap-2 ${isCustomerAdmin ? 'min-h-[44px] sm:min-h-[42px] py-2.5 sm:py-2' : 'min-h-[42px] py-2'} bg-[#1C1F26] border border-[#2D333B] hover:border-[#4B5563] text-white px-5 rounded-xl text-xs font-black uppercase tracking-widest transition-colors w-full sm:w-auto shrink-0`}
                             >
                                 <Lock size={14} /> Update
                             </button>
                         </div>
                     </div>
-                    <div className="mt-4 sm:mt-6 flex justify-end">
+                    <div className={`${isCustomerAdmin ? 'mt-3 sm:mt-6' : 'mt-4 sm:mt-6'} flex justify-end`}>
                         <button
                             type="submit"
-                            className="w-full sm:w-auto min-h-[42px] bg-[#8B5CF6] hover:bg-[#7C3AED] text-white px-8 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all shadow-[0_0_20px_rgba(139,92,246,0.3)]"
+                            className={`w-full sm:w-auto ${isCustomerAdmin ? 'min-h-[44px] sm:min-h-[42px] px-6 sm:px-8' : 'min-h-[42px] px-8'} bg-[#8B5CF6] hover:bg-[#7C3AED] text-white py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all shadow-[0_0_20px_rgba(139,92,246,0.3)] flex items-center justify-center`}
                         >
                             Save Changes
                         </button>
@@ -776,7 +777,7 @@ const Settings = () => {
                                 },
                             ].map((field) => (
                                 <div key={field.key} className="space-y-1.5">
-                                    <label className="text-[11px] font-black uppercase tracking-widest text-slate-400 block">
+                                    <label className={`${isCustomerAdmin ? 'text-xs sm:text-[11px]' : 'text-[11px]'} font-black uppercase tracking-widest text-slate-400 block`}>
                                         {field.label}
                                     </label>
                                     <div className="relative">
@@ -814,13 +815,13 @@ const Settings = () => {
                                 <button
                                     type="button"
                                     onClick={() => setShowPasswordModal(false)}
-                                    className="w-full sm:flex-1 min-h-[42px] rounded-xl border border-[#2D333B] text-xs font-bold uppercase tracking-wider text-slate-300 hover:bg-[#111318]"
+                                    className={`w-full sm:flex-1 ${isCustomerAdmin ? 'min-h-[44px] sm:min-h-[42px]' : 'min-h-[42px]'} rounded-xl border border-[#2D333B] text-xs font-bold uppercase tracking-wider text-slate-300 hover:bg-[#111318]`}
                                 >
                                     Cancel
                                 </button>
                                 <button
                                     type="submit"
-                                    className="w-full sm:flex-1 min-h-[42px] rounded-xl bg-[#8B5CF6] hover:bg-[#7C3AED] text-white text-xs font-black uppercase tracking-wider"
+                                    className={`w-full sm:flex-1 ${isCustomerAdmin ? 'min-h-[44px] sm:min-h-[42px]' : 'min-h-[42px]'} rounded-xl bg-[#8B5CF6] hover:bg-[#7C3AED] text-white text-xs font-black uppercase tracking-wider`}
                                 >
                                     Simulate Update
                                 </button>

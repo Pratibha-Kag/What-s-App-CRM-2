@@ -35,9 +35,13 @@ const Topbar = () => {
     const navigate = useNavigate();
     const searchInputRef = useRef(null);
     const profileMenuRef = useRef(null);
+    const notifMenuRef = useRef(null);
     const [showProfileMenu, setShowProfileMenu] = useState(false);
+    const [notifPanelMode, setNotifPanelMode] = useState('closed'); // 'closed' | 'dropdown' | 'all'
+    const [notifFilter, setNotifFilter] = useState('All');
     const [showPresenceMenu, setShowPresenceMenu] = useState(false);
     const [showSearchDropdown, setShowSearchDropdown] = useState(false);
+    const isNotifOpen = notifPanelMode !== 'closed';
     const {
         logout,
         user,
@@ -47,6 +51,8 @@ const Topbar = () => {
         leads,
         contacts,
         notifications,
+        markNotificationRead,
+        markAllNotificationsRead,
         userPresenceStatus,
         setUserPresenceStatus,
         searchTerm,
@@ -78,6 +84,8 @@ const Topbar = () => {
             } else if (e.key === 'Escape') {
                 setShowSearchDropdown(false);
                 setShowPresenceMenu(false);
+                setNotifPanelMode('closed');
+                setShowProfileMenu(false);
             }
         };
         window.addEventListener('keydown', onKey);
@@ -94,6 +102,21 @@ const Topbar = () => {
         document.addEventListener('mousedown', handleClickOutside);
         return () => document.removeEventListener('mousedown', handleClickOutside);
     }, [showProfileMenu]);
+
+    useEffect(() => {
+        if (!isNotifOpen) return undefined;
+        const handleClickOutside = (e) => {
+            if (notifMenuRef.current && !notifMenuRef.current.contains(e.target)) {
+                setNotifPanelMode('closed');
+            }
+        };
+        document.addEventListener('mousedown', handleClickOutside);
+        document.addEventListener('touchstart', handleClickOutside, { passive: true });
+        return () => {
+            document.removeEventListener('mousedown', handleClickOutside);
+            document.removeEventListener('touchstart', handleClickOutside);
+        };
+    }, [isNotifOpen]);
 
     const searchResults = useMemo(() => {
         const q = String(searchTerm || '').trim().toLowerCase();
@@ -125,15 +148,21 @@ const Topbar = () => {
         return { modules, leads: visibleLeads, contacts: visibleContacts };
     }, [searchTerm, role, rolePath, leads, contacts, isSuperAdmin, isAgent, scopedTenantId, user?.id]);
 
-    const unreadNotifCount = useMemo(() => {
+    const scopedNotifications = useMemo(() => {
+        if (!isSuperAdmin && scopedTenantId === '__unassigned__') return [];
         return (notifications || []).filter((n) => {
-            if (n.read) return false;
-            if (isSuperAdmin) return true;
-            if (n.customerId !== scopedTenantId && n.customerId !== 'platform') return false;
+            if (!isSuperAdmin && n.customerId !== scopedTenantId && n.customerId !== 'platform') return false;
             if (isAgent && n.userId && n.userId !== user?.id) return false;
+            if (!isSuperAdmin && n.targetRole === 'SUPER_ADMIN') return false;
+            if (isAgent && n.targetRole === 'ADMIN') return false;
             return true;
-        }).length;
+        });
     }, [notifications, isSuperAdmin, isAgent, scopedTenantId, user?.id]);
+
+    const unreadNotifCount = useMemo(
+        () => scopedNotifications.filter((n) => !n.read).length,
+        [scopedNotifications]
+    );
 
     const activeCompanyName =
         selectedAccount?.companyName ||
@@ -383,11 +412,11 @@ const Topbar = () => {
                     )}
                 </div>
 
-                {/* Bell Icon -> Notifications Page */}
+                {/* Bell Icon -> Desktop Notifications Page / Mobile Toggleable Dropdown */}
                 <Link
                     to={`/${rolePath}/notifications`}
                     aria-label="Open notifications"
-                    className={`relative h-10 w-10 flex items-center justify-center rounded-full transition-colors ${
+                    className={`hidden md:flex relative h-10 w-10 items-center justify-center rounded-full transition-colors ${
                         isGlassTopbar
                             ? 'glass-pill text-[#486581] hover:text-[#0085F5] hover:bg-white/80 border border-[#BAE3FF]'
                             : 'bg-transparent hover:bg-[#1C1F26]'
@@ -401,11 +430,215 @@ const Topbar = () => {
                     )}
                 </Link>
 
+                <div className="relative md:hidden" ref={notifMenuRef}>
+                    <button
+                        type="button"
+                        onClick={() => {
+                            setNotifPanelMode((prev) => (prev === 'closed' ? 'dropdown' : 'closed'));
+                            setShowProfileMenu(false);
+                            setShowPresenceMenu(false);
+                        }}
+                        aria-label="Toggle notifications"
+                        aria-expanded={isNotifOpen}
+                        className={`relative z-50 h-10 w-10 flex items-center justify-center rounded-full transition-colors ${
+                            isGlassTopbar
+                                ? 'glass-pill text-[#486581] hover:text-[#0085F5] hover:bg-white/80 border border-[#BAE3FF]'
+                                : 'bg-transparent hover:bg-[#1C1F26]'
+                        }`}
+                    >
+                        <Bell size={18} className={isGlassTopbar ? 'text-[#486581] hover:text-[#0085F5] transition-colors' : 'text-slate-400 hover:text-white transition-colors'} />
+                        {unreadNotifCount > 0 && (
+                            <span className="absolute -top-0.5 -right-0.5 min-w-[17px] h-[17px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center border border-white">
+                                {unreadNotifCount > 9 ? '9+' : unreadNotifCount}
+                            </span>
+                        )}
+                    </button>
+
+                    {notifPanelMode === 'dropdown' && (
+                        <div
+                            style={{ backgroundColor: '#FFFFFF' }}
+                            className={`fixed left-3 right-3 top-[68px] rounded-2xl overflow-hidden z-50 animate-in fade-in slide-in-from-top-2 duration-200 ${
+                                isGlassTopbar
+                                    ? 'glass-profile-dropdown glass-modal-dialog bg-white border border-sky-200/90 shadow-[0_20px_50px_-10px_rgba(15,42,74,0.25)]'
+                                    : 'bg-[#1C1F26] border border-[#2D333B] shadow-2xl'
+                            }`}
+                        >
+                            <div className={`px-4 py-3 flex items-center justify-between gap-2 ${
+                                isGlassTopbar ? 'border-b border-sky-100 bg-[#F0F7FF]/80' : 'border-b border-[#2D333B]'
+                            }`}>
+                                <div className="min-w-0">
+                                    <p className={`text-sm font-bold leading-snug ${isGlassTopbar ? 'text-[#182B36]' : 'text-white'}`}>
+                                        Notifications
+                                    </p>
+                                    <p className={`text-xs font-semibold ${isGlassTopbar ? 'text-[#486581]' : 'text-slate-400'}`}>
+                                        {unreadNotifCount} unread {unreadNotifCount === 1 ? 'alert' : 'alerts'}
+                                    </p>
+                                </div>
+                                {unreadNotifCount > 0 && (
+                                    <button
+                                        type="button"
+                                        onClick={() => markAllNotificationsRead?.(isSuperAdmin ? null : scopedTenantId)}
+                                        className="text-xs font-bold text-[#0085F5] hover:underline shrink-0 py-1 px-2"
+                                    >
+                                        Mark all read
+                                    </button>
+                                )}
+                            </div>
+
+                            <div className="max-h-[55dvh] overflow-y-auto divide-y divide-sky-100/70">
+                                {scopedNotifications.length === 0 ? (
+                                    <div className="p-6 text-center text-xs font-semibold text-[#627D98]">
+                                        No notifications in this workspace.
+                                    </div>
+                                ) : (
+                                    scopedNotifications.slice(0, 6).map((notif) => (
+                                        <button
+                                            key={notif.id}
+                                            type="button"
+                                            onClick={() => {
+                                                setNotifPanelMode('closed');
+                                                markNotificationRead?.(notif.id);
+                                                navigate(notif.route ? `/${rolePath}${notif.route}` : `/${rolePath}/notifications`);
+                                            }}
+                                            className={`w-full text-left px-4 py-3 transition-colors flex flex-col gap-1 ${
+                                                notif.read ? 'bg-white/40 hover:bg-sky-50/70' : 'bg-[#0085F5]/5 hover:bg-sky-50'
+                                            }`}
+                                        >
+                                            <div className="flex items-center justify-between gap-2">
+                                                <span className="text-xs font-bold text-[#182B36] truncate">{notif.title}</span>
+                                                {!notif.read && (
+                                                    <span className="h-2 w-2 rounded-full bg-[#0085F5] shrink-0" />
+                                                )}
+                                            </div>
+                                            <p className="text-xs text-[#486581] line-clamp-2 leading-snug">{notif.message}</p>
+                                            <span className="text-[11px] font-semibold text-[#627D98]">{notif.time}</span>
+                                        </button>
+                                    ))
+                                )}
+                            </div>
+
+                            <div className="border-t border-sky-100 bg-[#F0F7FF]/50">
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        setNotifFilter('All');
+                                        setNotifPanelMode('all');
+                                    }}
+                                    className="w-full min-h-[44px] px-4 py-2.5 text-xs font-bold text-[#0085F5] hover:bg-sky-50/80 transition-colors flex items-center justify-center gap-1.5"
+                                >
+                                    <span>View All Notifications</span>
+                                    <ArrowRight size={14} />
+                                </button>
+                            </div>
+                        </div>
+                    )}
+
+                    {notifPanelMode === 'all' && (
+                        <div
+                            style={{ backgroundColor: '#FFFFFF' }}
+                            className={`fixed left-3 right-3 top-[68px] rounded-2xl overflow-hidden z-50 animate-in fade-in slide-in-from-top-2 duration-200 ${
+                                isGlassTopbar
+                                    ? 'glass-profile-dropdown glass-modal-dialog bg-white border border-sky-200/90 shadow-[0_20px_50px_-10px_rgba(15,42,74,0.25)]'
+                                    : 'bg-[#1C1F26] border border-[#2D333B] shadow-2xl'
+                            }`}
+                        >
+                            <div className={`px-4 py-3 flex items-center justify-between gap-2 ${
+                                isGlassTopbar ? 'border-b border-sky-100 bg-[#F0F7FF]/80' : 'border-b border-[#2D333B]'
+                            }`}>
+                                <div className="min-w-0">
+                                    <p className={`text-sm font-bold leading-snug ${isGlassTopbar ? 'text-[#182B36]' : 'text-white'}`}>
+                                        All Notifications
+                                    </p>
+                                    <p className={`text-xs font-semibold ${isGlassTopbar ? 'text-[#486581]' : 'text-slate-400'}`}>
+                                        {unreadNotifCount} unread of {scopedNotifications.length}
+                                    </p>
+                                </div>
+                                {unreadNotifCount > 0 && (
+                                    <button
+                                        type="button"
+                                        onClick={() => markAllNotificationsRead?.(isSuperAdmin ? null : scopedTenantId)}
+                                        className="text-xs font-bold text-[#0085F5] hover:underline shrink-0 py-1 px-2"
+                                    >
+                                        Mark all read
+                                    </button>
+                                )}
+                            </div>
+
+                            <div className="px-4 py-2 border-b border-sky-100/70 bg-white/60 flex items-center gap-2">
+                                {['All', 'Unread'].map((tab) => (
+                                    <button
+                                        key={tab}
+                                        type="button"
+                                        onClick={() => setNotifFilter(tab)}
+                                        className={`px-3 py-1 rounded-lg text-xs font-bold transition-colors ${
+                                            notifFilter === tab
+                                                ? 'bg-[#0085F5] text-white'
+                                                : 'text-[#486581] hover:bg-sky-50'
+                                        }`}
+                                    >
+                                        {tab === 'All' ? `All (${scopedNotifications.length})` : `Unread (${unreadNotifCount})`}
+                                    </button>
+                                ))}
+                            </div>
+
+                            <div className="max-h-[62dvh] overflow-y-auto divide-y divide-sky-100/70">
+                                {scopedNotifications.filter((n) => (notifFilter === 'Unread' ? !n.read : true)).length === 0 ? (
+                                    <div className="p-6 text-center text-xs font-semibold text-[#627D98]">
+                                        No {notifFilter === 'Unread' ? 'unread ' : ''}notifications in this workspace.
+                                    </div>
+                                ) : (
+                                    scopedNotifications
+                                        .filter((n) => (notifFilter === 'Unread' ? !n.read : true))
+                                        .map((notif) => (
+                                            <button
+                                                key={notif.id}
+                                                type="button"
+                                                onClick={() => {
+                                                    setNotifPanelMode('closed');
+                                                    markNotificationRead?.(notif.id);
+                                                    navigate(notif.route ? `/${rolePath}${notif.route}` : `/${rolePath}/notifications`);
+                                                }}
+                                                className={`w-full text-left px-4 py-3 transition-colors flex flex-col gap-1 ${
+                                                    notif.read ? 'bg-white/40 hover:bg-sky-50/70' : 'bg-[#0085F5]/5 hover:bg-sky-50'
+                                                }`}
+                                            >
+                                                <div className="flex items-center justify-between gap-2">
+                                                    <div className="flex items-center gap-1.5 min-w-0">
+                                                        {notif.type && (
+                                                            <span className={`px-1.5 py-0.5 rounded text-[10px] font-black uppercase tracking-wider shrink-0 ${
+                                                                notif.type === 'Alert' || notif.type === 'Warning'
+                                                                    ? 'bg-amber-500/12 text-amber-700'
+                                                                    : notif.type === 'Success'
+                                                                    ? 'bg-emerald-500/12 text-emerald-700'
+                                                                    : 'bg-[#0085F5]/12 text-[#0085F5]'
+                                                            }`}>
+                                                                {notif.type}
+                                                            </span>
+                                                        )}
+                                                        <span className="text-xs font-bold text-[#182B36] truncate">{notif.title}</span>
+                                                    </div>
+                                                    {!notif.read && (
+                                                        <span className="h-2 w-2 rounded-full bg-[#0085F5] shrink-0" />
+                                                    )}
+                                                </div>
+                                                <p className="text-xs text-[#486581] leading-snug">{notif.message}</p>
+                                                <span className="text-[11px] font-semibold text-[#627D98]">{notif.time}</span>
+                                            </button>
+                                        ))
+                                )}
+                            </div>
+                        </div>
+                    )}
+                </div>
+
                 {/* Profile Dropdown */}
                 <div className="relative" ref={profileMenuRef}>
                     <button
                         type="button"
-                        onClick={() => setShowProfileMenu(!showProfileMenu)}
+                        onClick={() => {
+                            setNotifPanelMode('closed');
+                            setShowProfileMenu((prev) => !prev);
+                        }}
                         aria-label="Open session menu"
                         aria-expanded={showProfileMenu}
                         className={`h-10 w-10 rounded-full flex items-center justify-center text-[13px] font-bold text-white cursor-pointer relative hover:brightness-110 transition-all ${
@@ -431,32 +664,32 @@ const Topbar = () => {
                             />
                             <div
                                 style={{ backgroundColor: '#FFFFFF' }}
-                                className={`absolute right-0 mt-2 w-64 max-w-[calc(100vw-24px)] rounded-2xl py-2 z-50 animate-in fade-in slide-in-from-top-2 duration-200 ${
+                                className={`absolute right-0 mt-2 w-64 max-w-[calc(100vw-24px)] rounded-2xl py-1.5 sm:py-2 overflow-hidden z-50 animate-in fade-in slide-in-from-top-2 duration-200 ${
                                     isGlassTopbar
                                         ? 'glass-profile-dropdown glass-modal-dialog bg-white border border-sky-200/90 shadow-[0_20px_50px_-10px_rgba(15,42,74,0.25)]'
                                         : 'bg-[#1C1F26] border border-[#2D333B] shadow-2xl'
                                 }`}
                             >
-                                <div className={`px-4 py-2.5 space-y-1 ${
+                                <div className={`px-4 py-3 sm:py-2.5 space-y-1 ${
                                     isGlassTopbar ? 'border-b border-sky-100 bg-[#F0F7FF]/70' : 'border-b border-[#2D333B]'
                                 }`}>
-                                    <p className={`text-xs font-bold truncate ${isGlassTopbar ? 'text-[#182B36]' : 'text-white'}`}>{user?.name || 'Demo User'}</p>
-                                    <p className={`text-[11px] font-semibold truncate ${isGlassTopbar ? 'text-[#0085F5]' : 'text-[#8B5CF6]'}`}>{role}</p>
-                                    <div className={`flex items-center gap-1.5 pt-1 text-[11px] ${isGlassTopbar ? 'text-[#486581]' : 'text-slate-400'}`}>
-                                        <Building2 size={12} className={`shrink-0 ${isGlassTopbar ? 'text-[#486581]' : 'text-slate-400'}`} />
-                                        <span className="truncate">{activeCompanyName}</span>
+                                    <p className={`text-sm sm:text-xs font-bold leading-snug truncate ${isGlassTopbar ? 'text-[#182B36]' : 'text-white'}`}>{user?.name || 'Demo User'}</p>
+                                    <p className={`text-xs sm:text-[11px] font-semibold leading-snug truncate ${isGlassTopbar ? 'text-[#0085F5]' : 'text-[#8B5CF6]'}`}>{role}</p>
+                                    <div className={`flex items-center gap-1.5 pt-1 text-xs sm:text-[11px] ${isGlassTopbar ? 'text-[#486581]' : 'text-slate-400'}`}>
+                                        <Building2 size={13} className={`shrink-0 sm:w-3 sm:h-3 ${isGlassTopbar ? 'text-[#486581]' : 'text-slate-400'}`} />
+                                        <span className="truncate text-xs sm:text-[11px] font-medium">{activeCompanyName}</span>
                                     </div>
                                 </div>
                                 <Link
                                     to={`/${rolePath}/settings`}
                                     onClick={() => setShowProfileMenu(false)}
-                                    className={`flex items-center gap-3 px-4 py-2.5 text-[13px] font-medium transition-colors ${
+                                    className={`min-h-[44px] sm:min-h-0 flex items-center gap-3 px-4 py-3 sm:py-2.5 text-sm sm:text-[13px] font-medium transition-colors ${
                                         isGlassTopbar
                                             ? 'text-[#182B36] hover:bg-sky-50/80 hover:text-[#0085F5]'
                                             : 'text-slate-300 hover:bg-[#111318] hover:text-white'
                                     }`}
                                 >
-                                    <User size={16} className={isGlassTopbar ? 'text-[#486581]' : 'text-slate-400'} />
+                                    <User size={16} className={`shrink-0 ${isGlassTopbar ? 'text-[#486581]' : 'text-slate-400'}`} />
                                     Profile Settings
                                 </Link>
                                 <div className={`h-px my-1 mx-2 ${isGlassTopbar ? 'bg-sky-100' : 'bg-[#2D333B]'}`} />
@@ -466,9 +699,9 @@ const Topbar = () => {
                                         setShowProfileMenu(false);
                                         logout();
                                     }}
-                                    className="w-full flex items-center gap-3 px-4 py-2.5 text-[13px] font-medium text-rose-600 hover:bg-rose-500/10 transition-colors"
+                                    className="w-full min-h-[44px] sm:min-h-0 flex items-center gap-3 px-4 py-3 sm:py-2.5 text-sm sm:text-[13px] font-medium text-rose-600 hover:bg-rose-500/10 transition-colors"
                                 >
-                                    <LogOut size={16} />
+                                    <LogOut size={16} className="shrink-0" />
                                     Logout
                                 </button>
                             </div>

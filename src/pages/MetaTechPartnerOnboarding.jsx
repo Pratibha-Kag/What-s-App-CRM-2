@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { createPortal } from 'react-dom';
 import {
     Award,
     Shield,
@@ -155,21 +156,21 @@ const MetaTechPartnerOnboarding = () => {
     };
 
     return (
-        <div className="p-3.5 sm:p-6 md:p-8 space-y-5 sm:space-y-6 text-white pb-16 max-w-[1500px] mx-auto w-full min-w-0">
+        <div className="p-3.5 sm:p-6 md:p-8 space-y-4 sm:space-y-6 text-white pb-16 max-w-[1500px] mx-auto w-full min-w-0">
             {/* Page Header */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-sky-100 pb-4 sm:pb-5">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4 border-b border-sky-100 pb-3.5 sm:pb-5">
                 <div className="min-w-0">
-                    <div className="flex items-center gap-2 text-xs text-[#486581] mb-1">
+                    <div className="flex items-center gap-2 text-xs font-medium text-[#486581] mb-1.5 sm:mb-1">
                         <span>Settings</span>
                         <span>/</span>
-                        <span className="text-[#0085F5] font-medium">Meta Tech Partner</span>
+                        <span className="text-[#0085F5] font-semibold sm:font-medium">Meta Tech Partner</span>
                     </div>
                     <div className="flex items-start sm:items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-purple-600 flex items-center justify-center shadow-lg shadow-indigo-500/20 shrink-0">
+                        <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-purple-600 flex items-center justify-center shadow-lg shadow-indigo-500/20 shrink-0 mt-0.5 sm:mt-0">
                             <Award className="w-5 h-5 text-white" />
                         </div>
                         <div className="min-w-0">
-                            <h1 className="text-lg sm:text-2xl font-bold tracking-tight text-[#182B36] flex items-center gap-2 flex-wrap">
+                            <h1 className="text-[20px] sm:text-2xl font-bold tracking-tight leading-snug text-[#182B36] flex items-center gap-2 flex-wrap">
                                 Meta Tech Partner Onboarding
                                 {/* Internal task badge hidden per client scope cleanup:
                                 <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
@@ -177,7 +178,7 @@ const MetaTechPartnerOnboarding = () => {
                                 </span>
                                 */}
                             </h1>
-                            <p className="text-xs sm:text-sm text-[#486581] leading-relaxed">
+                            <p className="text-[13px] sm:text-sm text-[#334E68] sm:text-[#486581] leading-relaxed mt-1 sm:mt-0.5">
                                 Super Admin interface for Meta Business Solution Provider verification, KYC documents, and Cloud API compliance.
                             </p>
                         </div>
@@ -200,7 +201,7 @@ const MetaTechPartnerOnboarding = () => {
             <div className="bg-amber-50/95 border border-amber-300 rounded-2xl p-3.5 sm:p-5 flex items-start gap-3 sm:gap-3.5 shadow-sm">
                 <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
                 <div className="text-xs sm:text-sm text-amber-950 leading-relaxed font-medium min-w-0">
-                    <strong className="text-amber-900 block mb-0.5 font-black uppercase tracking-wider text-[11px]">
+                    <strong className="text-amber-900 block mb-1 sm:mb-0.5 font-black uppercase tracking-wider text-xs sm:text-[11px]">
                         Simulated Partner Onboarding Notice — Demonstration Only
                     </strong>
                     All verification checklists, KYC documents, API permissions, and approval lifecycles shown in this interface are <strong className="text-amber-950 font-bold">simulated demonstrations</strong> using local state. This module does not perform real network requests to Meta Business Manager, submit actual legal documents, or constitute official Meta Partner accreditation.
@@ -208,11 +209,11 @@ const MetaTechPartnerOnboarding = () => {
             </div>
 
             {/* SECTION 1: Status & Application Progress Header Card */}
-            <div className="glass-card rounded-2xl p-4 sm:p-5 shadow-xl space-y-4 border border-white/80">
-                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-sky-100 pb-4">
+            <div className="glass-card rounded-2xl p-4 sm:p-5 shadow-xl space-y-3.5 sm:space-y-4 border border-white/80">
+                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 sm:gap-4 border-b border-sky-100 pb-3.5 sm:pb-4">
                     <div className="min-w-0">
-                        <div className="flex items-center gap-2.5 sm:gap-3 flex-wrap">
-                            <span className="text-xs font-mono text-[#486581]">
+                        <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
+                            <span className="text-xs font-mono text-[#334E68] sm:text-[#486581]">
                                 App ID: <strong className="text-[#182B36]">{onboarding.applicationId || 'META-TP-2026-9812'}</strong>
                             </span>
                             <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border ${currentStatusConfig.color}`}>
@@ -220,10 +221,10 @@ const MetaTechPartnerOnboarding = () => {
                                 {currentStatusConfig.label}
                             </span>
                         </div>
-                        <h2 className="text-base sm:text-lg font-bold text-[#182B36] mt-1.5 break-words">
+                        <h2 className="text-base sm:text-lg font-bold text-[#182B36] mt-1.5 leading-snug break-words">
                             {businessInfo.legalName || 'WhatsApp CRM Technologies Private Limited'}
                         </h2>
-                        <span className="text-xs text-[#0085F5] font-semibold block">
+                        <span className="text-xs text-[#0085F5] font-semibold block mt-0.5">
                             Track: {onboarding.track || 'Technology Provider / Solution Partner'}
                         </span>
                     </div>
@@ -232,25 +233,25 @@ const MetaTechPartnerOnboarding = () => {
                     <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full lg:w-auto shrink-0">
                         <button
                             onClick={handleSaveDraft}
-                            className="px-3 py-2 rounded-xl text-xs font-bold bg-white/90 hover:bg-white text-[#182B36] hover:text-[#0085F5] border border-[#BAE3FF] shadow-sm transition text-center justify-center flex items-center"
+                            className="min-h-[40px] sm:min-h-0 px-3 py-2 rounded-xl text-xs font-bold bg-white/90 hover:bg-white text-[#182B36] hover:text-[#0085F5] border border-[#BAE3FF] shadow-sm transition text-center justify-center flex items-center"
                         >
                             Save Draft
                         </button>
                         <button
                             onClick={handleSimulateSubmit}
-                            className="px-3 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white shadow-md shadow-blue-600/25 transition text-center justify-center flex items-center"
+                            className="min-h-[40px] sm:min-h-0 px-3 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white shadow-md shadow-blue-600/25 transition text-center justify-center flex items-center"
                         >
                             Simulate Submit
                         </button>
                         <button
                             onClick={handleSimulateApproval}
-                            className="px-3 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-md shadow-emerald-600/25 transition text-center justify-center flex items-center"
+                            className="min-h-[40px] sm:min-h-0 px-3 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-md shadow-emerald-600/25 transition text-center justify-center flex items-center"
                         >
                             Simulate Approval
                         </button>
                         <button
                             onClick={handleSimulateRejection}
-                            className="px-3 py-2 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-500 text-white shadow-md shadow-rose-600/25 transition text-center justify-center flex items-center"
+                            className="min-h-[40px] sm:min-h-0 px-3 py-2 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-500 text-white shadow-md shadow-rose-600/25 transition text-center justify-center flex items-center"
                         >
                             Simulate Rejection
                         </button>
@@ -259,25 +260,25 @@ const MetaTechPartnerOnboarding = () => {
 
                 {/* Rejection Notice & Resubmission Box */}
                 {status === 'Rejected' && (
-                    <div className="bg-rose-500/15 border border-rose-500/30 rounded-xl p-4 text-xs space-y-3">
+                    <div className="bg-rose-500/15 border border-rose-500/30 rounded-xl p-3.5 sm:p-4 text-xs space-y-3">
                         <div className="flex items-start gap-2.5">
-                            <XCircle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
-                            <div>
-                                <strong className="text-rose-200 block font-bold text-sm">
+                            <XCircle className="w-5 h-5 text-rose-600 sm:text-rose-400 shrink-0 mt-0.5" />
+                            <div className="min-w-0">
+                                <strong className="text-rose-800 sm:text-rose-200 block font-bold text-sm">
                                     Simulated Application Rejection
                                 </strong>
-                                <p className="text-rose-300/90 mt-0.5">
+                                <p className="text-rose-900 sm:text-rose-300/90 mt-0.5 leading-relaxed">
                                     <strong>Flagged Reason:</strong> {onboarding.rejectionReason || 'Address verification document blurry or mismatched with corporate registry.'}
                                 </p>
                             </div>
                         </div>
                         <div className="flex items-center justify-between pt-2 border-t border-rose-500/20 flex-wrap gap-2">
-                            <span className="text-gray-300">
+                            <span className="text-[#334E68] sm:text-gray-300 leading-relaxed">
                                 Remedy: Upload a clear municipal utility bill or commercial lease matching registered CIN address.
                             </span>
                             <button
                                 onClick={handleResubmit}
-                                className="px-4 py-1.5 rounded-lg text-xs font-bold bg-rose-600 hover:bg-rose-500 text-white transition shadow"
+                                className="min-h-[40px] sm:min-h-0 px-4 py-2 sm:py-1.5 rounded-xl sm:rounded-lg text-xs font-bold bg-rose-600 hover:bg-rose-500 text-white transition shadow w-full sm:w-auto"
                             >
                                 Resubmit Application
                             </button>
@@ -288,8 +289,8 @@ const MetaTechPartnerOnboarding = () => {
                 {/* Progress Bar */}
                 <div className="space-y-1.5">
                     <div className="flex items-center justify-between text-xs">
-                        <span className="text-gray-400">Onboarding Completion Progress</span>
-                        <span className="font-mono font-bold text-white">{onboarding.progressPercentage || 75}%</span>
+                        <span className="font-medium text-[#486581] sm:text-gray-400">Onboarding Completion Progress</span>
+                        <span className="font-mono font-bold text-[#182B36] sm:text-white">{onboarding.progressPercentage || 75}%</span>
                     </div>
                     <div className="w-full h-2 rounded-full bg-[#111318] overflow-hidden">
                         <div
@@ -301,10 +302,10 @@ const MetaTechPartnerOnboarding = () => {
             </div>
 
             {/* SECTION 2: Navigation Tabs */}
-            <div className="flex items-center gap-2 border-b border-[#2D333B] pb-3 overflow-x-auto">
+            <div className="flex items-center gap-2 border-b border-[#2D333B] pb-3 overflow-x-auto overscroll-x-contain">
                 <button
                     onClick={() => setActiveTab('overview')}
-                    className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
+                    className={`min-h-[40px] sm:min-h-0 px-3.5 py-2 sm:py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
                         activeTab === 'overview'
                             ? 'bg-blue-600 text-white shadow-md shadow-blue-500/20'
                             : 'bg-[#1C1F26] text-gray-400 hover:text-white border border-[#2D333B]'
@@ -314,7 +315,7 @@ const MetaTechPartnerOnboarding = () => {
                 </button>
                 <button
                     onClick={() => setActiveTab('businessInfo')}
-                    className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
+                    className={`min-h-[40px] sm:min-h-0 px-3.5 py-2 sm:py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
                         activeTab === 'businessInfo'
                             ? 'bg-blue-600 text-white shadow-md shadow-blue-500/20'
                             : 'bg-[#1C1F26] text-gray-400 hover:text-white border border-[#2D333B]'
@@ -324,7 +325,7 @@ const MetaTechPartnerOnboarding = () => {
                 </button>
                 <button
                     onClick={() => setActiveTab('documents')}
-                    className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
+                    className={`min-h-[40px] sm:min-h-0 px-3.5 py-2 sm:py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
                         activeTab === 'documents'
                             ? 'bg-blue-600 text-white shadow-md shadow-blue-500/20'
                             : 'bg-[#1C1F26] text-gray-400 hover:text-white border border-[#2D333B]'
@@ -334,7 +335,7 @@ const MetaTechPartnerOnboarding = () => {
                 </button>
                 <button
                     onClick={() => setActiveTab('permissions')}
-                    className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
+                    className={`min-h-[40px] sm:min-h-0 px-3.5 py-2 sm:py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
                         activeTab === 'permissions'
                             ? 'bg-blue-600 text-white shadow-md shadow-blue-500/20'
                             : 'bg-[#1C1F26] text-gray-400 hover:text-white border border-[#2D333B]'
@@ -344,7 +345,7 @@ const MetaTechPartnerOnboarding = () => {
                 </button>
                 <button
                     onClick={() => setActiveTab('history')}
-                    className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
+                    className={`min-h-[40px] sm:min-h-0 px-3.5 py-2 sm:py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
                         activeTab === 'history'
                             ? 'bg-blue-600 text-white shadow-md shadow-blue-500/20'
                             : 'bg-[#1C1F26] text-gray-400 hover:text-white border border-[#2D333B]'
@@ -354,7 +355,7 @@ const MetaTechPartnerOnboarding = () => {
                 </button>
                 <button
                     onClick={() => setActiveTab('providers')}
-                    className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
+                    className={`min-h-[40px] sm:min-h-0 px-3.5 py-2 sm:py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
                         activeTab === 'providers'
                             ? 'bg-blue-600 text-white shadow-md shadow-blue-500/20'
                             : 'bg-[#1C1F26] text-gray-400 hover:text-white border border-[#2D333B]'
@@ -366,23 +367,23 @@ const MetaTechPartnerOnboarding = () => {
 
             {/* TAB 1: Overview & Verification Checklist */}
             {activeTab === 'overview' && (
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
                     {/* Left Column: Verification Checklist */}
-                    <div className="lg:col-span-2 space-y-5">
-                        <div className="bg-[#1C1F26] border border-[#2D333B] rounded-2xl p-5 shadow-xl space-y-4">
+                    <div className="lg:col-span-2 space-y-4 sm:space-y-5">
+                        <div className="bg-[#1C1F26] border border-[#2D333B] rounded-2xl p-4 sm:p-5 shadow-xl space-y-3.5 sm:space-y-4">
                             <div className="flex items-center justify-between border-b border-[#2D333B]/60 pb-3">
-                                <div>
-                                    <h3 className="text-base font-bold text-white flex items-center gap-2">
-                                        <FileCheck className="w-4 h-4 text-emerald-400" />
-                                        Meta Business Verification Checklist
+                                <div className="min-w-0">
+                                    <h3 className="text-[15px] sm:text-base font-bold text-white flex items-center gap-2 leading-snug">
+                                        <FileCheck className="w-4 h-4 text-emerald-500 sm:text-emerald-400 shrink-0" />
+                                        <span>Meta Business Verification Checklist</span>
                                     </h3>
-                                    <p className="text-xs text-gray-400">
+                                    <p className="text-xs text-[#486581] sm:text-gray-400 leading-relaxed mt-0.5">
                                         Mandatory corporate documents required to pass automated Meta Business Manager verification.
                                     </p>
                                 </div>
                             </div>
 
-                            <div className="space-y-3">
+                            <div className="space-y-2.5 sm:space-y-3">
                                 {onboarding.verificationChecklist?.map((item) => {
                                     const isVerified = item.status === 'Verified';
                                     const isPending = item.status === 'Pending Review';
@@ -391,42 +392,43 @@ const MetaTechPartnerOnboarding = () => {
                                             key={item.id}
                                             className="p-3.5 rounded-xl bg-[#111318] border border-[#2D333B] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 text-xs"
                                         >
-                                            <div className="flex items-start sm:items-center gap-3 min-w-0">
+                                            <div className="flex items-start sm:items-center gap-2.5 sm:gap-3 min-w-0">
                                                 {isVerified ? (
-                                                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                                                    <CheckCircle2 className="w-4 h-4 text-emerald-500 sm:text-emerald-400 shrink-0 mt-0.5 sm:mt-0" />
                                                 ) : isPending ? (
-                                                    <Clock className="w-4 h-4 text-amber-400 shrink-0" />
+                                                    <Clock className="w-4 h-4 text-amber-500 sm:text-amber-400 shrink-0 mt-0.5 sm:mt-0" />
                                                 ) : (
-                                                    <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
+                                                    <AlertCircle className="w-4 h-4 text-rose-500 sm:text-rose-400 shrink-0 mt-0.5 sm:mt-0" />
                                                 )}
                                                 <div className="min-w-0 flex-1">
-                                                    <span className="font-semibold text-white block">{item.label}</span>
-                                                    <span className="text-[11px] text-gray-400">
+                                                    <span className="text-[13px] sm:text-xs font-semibold text-[#182B36] sm:text-white block leading-snug">{item.label}</span>
+                                                    <span className="text-xs sm:text-[11px] font-medium text-[#486581] sm:text-gray-400 block mt-0.5">
                                                         {item.mandatory ? 'Mandatory Requirement' : 'Optional Documentation'}
                                                     </span>
                                                 </div>
                                             </div>
 
-                                            <div className="flex flex-wrap items-center gap-2 shrink-0">
+                                            <div className="flex items-center justify-between sm:justify-end gap-2 shrink-0 pt-0.5 sm:pt-0">
                                                 <span
-                                                    className={`px-2.5 py-0.5 rounded-full font-semibold text-[11px] ${
+                                                    className={`px-2.5 py-1 sm:py-0.5 rounded-full font-semibold text-xs sm:text-[11px] ${
                                                         isVerified
-                                                            ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
+                                                            ? 'bg-emerald-500/15 text-emerald-700 sm:text-emerald-400 border border-emerald-500/30'
                                                             : isPending
-                                                            ? 'bg-amber-500/15 text-amber-400 border border-amber-500/30'
-                                                            : 'bg-rose-500/15 text-rose-400 border border-rose-500/30'
+                                                            ? 'bg-amber-500/15 text-amber-700 sm:text-amber-400 border border-amber-500/30'
+                                                            : 'bg-rose-500/15 text-rose-700 sm:text-rose-400 border border-rose-500/30'
                                                     }`}
                                                 >
                                                     {item.status}
                                                 </span>
                                                 <button
+                                                    type="button"
                                                     onClick={() =>
                                                         updateMetaVerificationChecklist(
                                                             item.id,
                                                             isVerified ? 'Pending Review' : 'Verified'
                                                         )
                                                     }
-                                                    className="px-2.5 py-1 rounded-lg bg-white/90 hover:bg-white text-[#182B36] hover:text-[#0085F5] border border-[#BAE3FF] text-[11px] font-bold shadow-sm transition"
+                                                    className="min-h-[40px] sm:min-h-0 min-w-[76px] sm:min-w-0 px-3.5 py-1.5 sm:px-2.5 sm:py-1 rounded-xl sm:rounded-lg inline-flex items-center justify-center bg-white/90 hover:bg-white text-[#182B36] hover:text-[#0085F5] border border-[#BAE3FF] text-xs sm:text-[11px] font-bold shadow-sm transition"
                                                 >
                                                     Toggle
                                                 </button>
@@ -438,69 +440,69 @@ const MetaTechPartnerOnboarding = () => {
                         </div>
 
                         {/* Program Requirements & Benefits */}
-                        <div className="bg-[#1C1F26] border border-[#2D333B] rounded-2xl p-5 shadow-xl space-y-3 text-xs">
-                            <h3 className="text-base font-bold text-white flex items-center gap-2">
-                                <Award className="w-4 h-4 text-indigo-400" />
-                                Meta Tech Partner Tier Benefits
+                        <div className="bg-[#1C1F26] border border-[#2D333B] rounded-2xl p-4 sm:p-5 shadow-xl space-y-3 text-xs">
+                            <h3 className="text-[15px] sm:text-base font-bold text-white flex items-center gap-2">
+                                <Award className="w-4 h-4 text-indigo-500 sm:text-indigo-400 shrink-0" />
+                                <span>Meta Tech Partner Tier Benefits</span>
                             </h3>
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-gray-300">
-                                <div className="p-3 bg-[#111318] border border-[#2D333B] rounded-xl">
-                                    <strong className="text-white block mb-1">Direct Cloud API Throughput</strong>
-                                    <p className="text-gray-400 text-[11px]">Enables 250+ messages/sec high concurrency for automated business campaign broadcasts.</p>
+                                <div className="p-3.5 sm:p-3 bg-[#111318] border border-[#2D333B] rounded-xl">
+                                    <strong className="text-[13px] sm:text-xs text-[#182B36] sm:text-white block mb-1">Direct Cloud API Throughput</strong>
+                                    <p className="text-xs sm:text-[11px] text-[#486581] sm:text-gray-400 leading-relaxed">Enables 250+ messages/sec high concurrency for automated business campaign broadcasts.</p>
                                 </div>
-                                <div className="p-3 bg-[#111318] border border-[#2D333B] rounded-xl">
-                                    <strong className="text-white block mb-1">Embedded Signup Automation</strong>
-                                    <p className="text-gray-400 text-[11px]">Allows new customer organizations to onboard WABAs in under 2 minutes within the CRM.</p>
+                                <div className="p-3.5 sm:p-3 bg-[#111318] border border-[#2D333B] rounded-xl">
+                                    <strong className="text-[13px] sm:text-xs text-[#182B36] sm:text-white block mb-1">Embedded Signup Automation</strong>
+                                    <p className="text-xs sm:text-[11px] text-[#486581] sm:text-gray-400 leading-relaxed">Allows new customer organizations to onboard WABAs in under 2 minutes within the CRM.</p>
                                 </div>
-                                <div className="p-3 bg-[#111318] border border-[#2D333B] rounded-xl">
-                                    <strong className="text-white block mb-1">Pass-Through Meta Billing</strong>
-                                    <p className="text-gray-400 text-[11px]">Direct currency settlement with Meta without compulsory intermediary markup fees.</p>
+                                <div className="p-3.5 sm:p-3 bg-[#111318] border border-[#2D333B] rounded-xl">
+                                    <strong className="text-[13px] sm:text-xs text-[#182B36] sm:text-white block mb-1">Pass-Through Meta Billing</strong>
+                                    <p className="text-xs sm:text-[11px] text-[#486581] sm:text-gray-400 leading-relaxed">Direct currency settlement with Meta without compulsory intermediary markup fees.</p>
                                 </div>
-                                <div className="p-3 bg-[#111318] border border-[#2D333B] rounded-xl">
-                                    <strong className="text-white block mb-1">Verified Partner Directory Listing</strong>
-                                    <p className="text-gray-400 text-[11px]">Official listing in Meta Partner directory under Business & CRM Solutions.</p>
+                                <div className="p-3.5 sm:p-3 bg-[#111318] border border-[#2D333B] rounded-xl">
+                                    <strong className="text-[13px] sm:text-xs text-[#182B36] sm:text-white block mb-1">Verified Partner Directory Listing</strong>
+                                    <p className="text-xs sm:text-[11px] text-[#486581] sm:text-gray-400 leading-relaxed">Official listing in Meta Partner directory under Business & CRM Solutions.</p>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     {/* Right Column: Quick Metadata Overview */}
-                    <div className="space-y-5">
-                        <div className="bg-[#1C1F26] border border-[#2D333B] rounded-2xl p-5 shadow-xl space-y-3.5 text-xs">
-                            <h3 className="font-bold text-white text-sm">Key Onboarding Identifiers</h3>
+                    <div className="space-y-4 sm:space-y-5">
+                        <div className="bg-[#1C1F26] border border-[#2D333B] rounded-2xl p-4 sm:p-5 shadow-xl space-y-3.5 text-xs">
+                            <h3 className="font-bold text-white text-[15px] sm:text-sm">Key Onboarding Identifiers</h3>
                             <div className="space-y-3">
                                 <div>
-                                    <span className="text-gray-400 block mb-0.5">Corporate Legal Name</span>
-                                    <strong className="text-white block">{businessInfo.legalName}</strong>
+                                    <span className="text-xs font-semibold text-[#486581] sm:text-gray-400 block mb-0.5">Corporate Legal Name</span>
+                                    <strong className="text-[13px] sm:text-xs text-[#182B36] sm:text-white block break-words leading-snug">{businessInfo.legalName}</strong>
                                 </div>
                                 <div>
-                                    <span className="text-gray-400 block mb-0.5">CIN / Incorporation ID</span>
-                                    <code className="text-indigo-400 font-mono text-[11px] block">{businessInfo.cin}</code>
+                                    <span className="text-xs font-semibold text-[#486581] sm:text-gray-400 block mb-0.5">CIN / Incorporation ID</span>
+                                    <code className="text-indigo-700 sm:text-indigo-400 font-mono font-semibold sm:font-normal text-xs sm:text-[11px] block break-all">{businessInfo.cin}</code>
                                 </div>
                                 <div>
-                                    <span className="text-gray-400 block mb-0.5">D-U-N-S® Number</span>
-                                    <code className="text-blue-400 font-mono text-[11px] block">{businessInfo.dunsNumber}</code>
+                                    <span className="text-xs font-semibold text-[#486581] sm:text-gray-400 block mb-0.5">D-U-N-S® Number</span>
+                                    <code className="text-blue-700 sm:text-blue-400 font-mono font-semibold sm:font-normal text-xs sm:text-[11px] block break-all">{businessInfo.dunsNumber}</code>
                                 </div>
                                 <div>
-                                    <span className="text-gray-400 block mb-0.5">Meta App ID</span>
-                                    <code className="text-gray-200 font-mono text-[11px] block">{businessInfo.metaAppId}</code>
+                                    <span className="text-xs font-semibold text-[#486581] sm:text-gray-400 block mb-0.5">Meta App ID</span>
+                                    <code className="text-[#182B36] sm:text-gray-200 font-mono font-semibold sm:font-normal text-xs sm:text-[11px] block break-all">{businessInfo.metaAppId}</code>
                                 </div>
                                 <div>
-                                    <span className="text-gray-400 block mb-0.5">Business Manager ID</span>
-                                    <code className="text-gray-200 font-mono text-[11px] block">{businessInfo.bmId}</code>
+                                    <span className="text-xs font-semibold text-[#486581] sm:text-gray-400 block mb-0.5">Business Manager ID</span>
+                                    <code className="text-[#182B36] sm:text-gray-200 font-mono font-semibold sm:font-normal text-xs sm:text-[11px] block break-all">{businessInfo.bmId}</code>
                                 </div>
                                 <div>
-                                    <span className="text-gray-400 block mb-0.5">Partner Operations Email</span>
-                                    <a href={`mailto:${businessInfo.contactEmail}`} className="text-indigo-400 hover:underline">
+                                    <span className="text-xs font-semibold text-[#486581] sm:text-gray-400 block mb-0.5">Partner Operations Email</span>
+                                    <a href={`mailto:${businessInfo.contactEmail}`} className="text-indigo-700 sm:text-indigo-400 font-semibold sm:font-normal text-xs hover:underline break-all">
                                         {businessInfo.contactEmail}
                                     </a>
                                 </div>
                             </div>
                         </div>
 
-                        <div className="bg-blue-500/10 border border-blue-500/20 rounded-2xl p-4 text-xs text-blue-200 space-y-2">
-                            <span className="font-bold text-blue-300 block">Fast-Track Resubmission</span>
-                            <p className="text-[11px] text-blue-200/80 leading-relaxed">
+                        <div className="bg-blue-500/10 border border-blue-400/40 sm:border-blue-500/20 rounded-2xl p-4 text-xs text-[#1E3A5F] space-y-2">
+                            <span className="font-bold text-[#0B4F8C] text-sm sm:text-xs block">Fast-Track Resubmission</span>
+                            <p className="text-xs sm:text-[11px] text-[#334E68] leading-relaxed">
                                 Need to test a specific compliance scenario? Use the quick simulation controls at the top to toggle between Approved, Rejected, and Under Review states.
                             </p>
                         </div>
@@ -510,141 +512,141 @@ const MetaTechPartnerOnboarding = () => {
 
             {/* TAB 2: Business Information Form */}
             {activeTab === 'businessInfo' && (
-                <div className="bg-[#1C1F26] border border-[#2D333B] rounded-2xl p-5 shadow-xl space-y-5">
-                    <div className="border-b border-[#2D333B]/60 pb-3 flex items-center justify-between">
-                        <div>
-                            <h3 className="text-base font-bold text-white">Business Information Form</h3>
-                            <p className="text-xs text-gray-400">
+                <div className="bg-[#1C1F26] border border-[#2D333B] rounded-2xl p-4 sm:p-5 shadow-xl space-y-4 sm:space-y-5">
+                    <div className="border-b border-[#2D333B]/60 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div className="min-w-0">
+                            <h3 className="text-[15px] sm:text-base font-bold text-white">Business Information Form</h3>
+                            <p className="text-xs text-[#486581] sm:text-gray-400 leading-relaxed mt-0.5">
                                 Corporate details matching official registry records submitted to Meta for verification.
                             </p>
                         </div>
                         <button
                             type="button"
                             onClick={handleSaveBusinessInfo}
-                            className="px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white transition shadow"
+                            className="w-full sm:w-auto min-h-[44px] sm:min-h-0 px-4 py-2.5 sm:py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white transition shadow shrink-0"
                         >
                             Save Changes
                         </button>
                     </div>
 
-                    <form onSubmit={handleSaveBusinessInfo} className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                    <form onSubmit={handleSaveBusinessInfo} className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 text-xs">
                         <div>
-                            <label className="block text-gray-400 font-medium mb-1">Legal Business Name</label>
+                            <label className="block text-xs font-semibold sm:font-medium text-[#486581] sm:text-gray-400 mb-1.5 sm:mb-1">Legal Business Name</label>
                             <input
                                 type="text"
                                 name="legalName"
                                 value={formData.legalName}
                                 onChange={handleFormChange}
-                                className="w-full bg-[#111318] border border-[#2D333B] rounded-xl px-3 py-2 text-white focus:outline-none focus:border-blue-500"
+                                className="w-full min-h-[44px] sm:min-h-0 bg-[#111318] border border-[#2D333B] rounded-xl px-3.5 sm:px-3 py-2.5 sm:py-2 text-sm sm:text-xs text-white focus:outline-none focus:border-blue-500"
                             />
                         </div>
 
                         <div>
-                            <label className="block text-gray-400 font-medium mb-1">Trade Name / DBA</label>
+                            <label className="block text-xs font-semibold sm:font-medium text-[#486581] sm:text-gray-400 mb-1.5 sm:mb-1">Trade Name / DBA</label>
                             <input
                                 type="text"
                                 name="tradeName"
                                 value={formData.tradeName}
                                 onChange={handleFormChange}
-                                className="w-full bg-[#111318] border border-[#2D333B] rounded-xl px-3 py-2 text-white focus:outline-none focus:border-blue-500"
+                                className="w-full min-h-[44px] sm:min-h-0 bg-[#111318] border border-[#2D333B] rounded-xl px-3.5 sm:px-3 py-2.5 sm:py-2 text-sm sm:text-xs text-white focus:outline-none focus:border-blue-500"
                             />
                         </div>
 
                         <div>
-                            <label className="block text-gray-400 font-medium mb-1">Corporate Registration / CIN</label>
+                            <label className="block text-xs font-semibold sm:font-medium text-[#486581] sm:text-gray-400 mb-1.5 sm:mb-1">Corporate Registration / CIN</label>
                             <input
                                 type="text"
                                 name="cin"
                                 value={formData.cin}
                                 onChange={handleFormChange}
-                                className="w-full bg-[#111318] border border-[#2D333B] rounded-xl px-3 py-2 text-white focus:outline-none focus:border-blue-500"
+                                className="w-full min-h-[44px] sm:min-h-0 bg-[#111318] border border-[#2D333B] rounded-xl px-3.5 sm:px-3 py-2.5 sm:py-2 text-sm sm:text-xs text-white focus:outline-none focus:border-blue-500"
                             />
                         </div>
 
                         <div>
-                            <label className="block text-gray-400 font-medium mb-1">D-U-N-S® Number</label>
+                            <label className="block text-xs font-semibold sm:font-medium text-[#486581] sm:text-gray-400 mb-1.5 sm:mb-1">D-U-N-S® Number</label>
                             <input
                                 type="text"
                                 name="dunsNumber"
                                 value={formData.dunsNumber}
                                 onChange={handleFormChange}
-                                className="w-full bg-[#111318] border border-[#2D333B] rounded-xl px-3 py-2 text-white focus:outline-none focus:border-blue-500"
+                                className="w-full min-h-[44px] sm:min-h-0 bg-[#111318] border border-[#2D333B] rounded-xl px-3.5 sm:px-3 py-2.5 sm:py-2 text-sm sm:text-xs text-white focus:outline-none focus:border-blue-500"
                             />
                         </div>
 
                         <div className="sm:col-span-2">
-                            <label className="block text-gray-400 font-medium mb-1">Official Registered Address</label>
+                            <label className="block text-xs font-semibold sm:font-medium text-[#486581] sm:text-gray-400 mb-1.5 sm:mb-1">Official Registered Address</label>
                             <input
                                 type="text"
                                 name="address"
                                 value={formData.address}
                                 onChange={handleFormChange}
-                                className="w-full bg-[#111318] border border-[#2D333B] rounded-xl px-3 py-2 text-white focus:outline-none focus:border-blue-500"
+                                className="w-full min-h-[44px] sm:min-h-0 bg-[#111318] border border-[#2D333B] rounded-xl px-3.5 sm:px-3 py-2.5 sm:py-2 text-sm sm:text-xs text-white focus:outline-none focus:border-blue-500"
                             />
                         </div>
 
                         <div>
-                            <label className="block text-gray-400 font-medium mb-1">Official Website URL</label>
+                            <label className="block text-xs font-semibold sm:font-medium text-[#486581] sm:text-gray-400 mb-1.5 sm:mb-1">Official Website URL</label>
                             <input
                                 type="url"
                                 name="website"
                                 value={formData.website}
                                 onChange={handleFormChange}
-                                className="w-full bg-[#111318] border border-[#2D333B] rounded-xl px-3 py-2 text-white focus:outline-none focus:border-blue-500"
+                                className="w-full min-h-[44px] sm:min-h-0 bg-[#111318] border border-[#2D333B] rounded-xl px-3.5 sm:px-3 py-2.5 sm:py-2 text-sm sm:text-xs text-white focus:outline-none focus:border-blue-500"
                             />
                         </div>
 
                         <div>
-                            <label className="block text-gray-400 font-medium mb-1">Primary Partner Email</label>
+                            <label className="block text-xs font-semibold sm:font-medium text-[#486581] sm:text-gray-400 mb-1.5 sm:mb-1">Primary Partner Email</label>
                             <input
                                 type="email"
                                 name="contactEmail"
                                 value={formData.contactEmail}
                                 onChange={handleFormChange}
-                                className="w-full bg-[#111318] border border-[#2D333B] rounded-xl px-3 py-2 text-white focus:outline-none focus:border-blue-500"
+                                className="w-full min-h-[44px] sm:min-h-0 bg-[#111318] border border-[#2D333B] rounded-xl px-3.5 sm:px-3 py-2.5 sm:py-2 text-sm sm:text-xs text-white focus:outline-none focus:border-blue-500"
                             />
                         </div>
 
                         <div>
-                            <label className="block text-gray-400 font-medium mb-1">Support Phone Hotline</label>
+                            <label className="block text-xs font-semibold sm:font-medium text-[#486581] sm:text-gray-400 mb-1.5 sm:mb-1">Support Phone Hotline</label>
                             <input
                                 type="text"
                                 name="contactPhone"
                                 value={formData.contactPhone}
                                 onChange={handleFormChange}
-                                className="w-full bg-[#111318] border border-[#2D333B] rounded-xl px-3 py-2 text-white focus:outline-none focus:border-blue-500"
+                                className="w-full min-h-[44px] sm:min-h-0 bg-[#111318] border border-[#2D333B] rounded-xl px-3.5 sm:px-3 py-2.5 sm:py-2 text-sm sm:text-xs text-white focus:outline-none focus:border-blue-500"
                             />
                         </div>
 
                         <div>
-                            <label className="block text-gray-400 font-medium mb-1">Meta App ID</label>
+                            <label className="block text-xs font-semibold sm:font-medium text-[#486581] sm:text-gray-400 mb-1.5 sm:mb-1">Meta App ID</label>
                             <input
                                 type="text"
                                 name="metaAppId"
                                 value={formData.metaAppId}
                                 onChange={handleFormChange}
-                                className="w-full bg-[#111318] border border-[#2D333B] rounded-xl px-3 py-2 text-white focus:outline-none focus:border-blue-500"
+                                className="w-full min-h-[44px] sm:min-h-0 bg-[#111318] border border-[#2D333B] rounded-xl px-3.5 sm:px-3 py-2.5 sm:py-2 text-sm sm:text-xs text-white focus:outline-none focus:border-blue-500"
                             />
                         </div>
 
                         <div>
-                            <label className="block text-gray-400 font-medium mb-1">Meta Business Manager ID</label>
+                            <label className="block text-xs font-semibold sm:font-medium text-[#486581] sm:text-gray-400 mb-1.5 sm:mb-1">Meta Business Manager ID</label>
                             <input
                                 type="text"
                                 name="bmId"
                                 value={formData.bmId}
                                 onChange={handleFormChange}
-                                className="w-full bg-[#111318] border border-[#2D333B] rounded-xl px-3 py-2 text-white focus:outline-none focus:border-blue-500"
+                                className="w-full min-h-[44px] sm:min-h-0 bg-[#111318] border border-[#2D333B] rounded-xl px-3.5 sm:px-3 py-2.5 sm:py-2 text-sm sm:text-xs text-white focus:outline-none focus:border-blue-500"
                             />
                         </div>
 
                         <div>
-                            <label className="block text-gray-400 font-medium mb-1">Partner Track</label>
+                            <label className="block text-xs font-semibold sm:font-medium text-[#486581] sm:text-gray-400 mb-1.5 sm:mb-1">Partner Track</label>
                             <select
                                 name="partnerTrack"
                                 value={formData.partnerTrack}
                                 onChange={handleFormChange}
-                                className="w-full bg-[#111318] border border-[#2D333B] rounded-xl px-3 py-2 text-white focus:outline-none focus:border-blue-500"
+                                className="w-full min-h-[44px] sm:min-h-0 bg-[#111318] border border-[#2D333B] rounded-xl px-3.5 sm:px-3 py-2.5 sm:py-2 text-sm sm:text-xs text-white focus:outline-none focus:border-blue-500"
                             >
                                 <option value="Solution Partner (Messaging & CRM)">Solution Partner (Messaging & CRM)</option>
                                 <option value="Tech Provider (Cloud API)">Tech Provider (Cloud API)</option>
@@ -657,16 +659,16 @@ const MetaTechPartnerOnboarding = () => {
 
             {/* TAB 3: KYC & Verification Documents */}
             {activeTab === 'documents' && (
-                <div className="space-y-6">
+                <div className="space-y-4 sm:space-y-6">
                     {/* Simulated Document Upload Dropzone */}
-                    <div className="bg-[#1C1F26] border border-[#2D333B] rounded-2xl p-5 shadow-xl space-y-4">
+                    <div className="bg-[#1C1F26] border border-[#2D333B] rounded-2xl p-4 sm:p-5 shadow-xl space-y-3.5 sm:space-y-4">
                         <div className="flex items-center justify-between border-b border-[#2D333B]/60 pb-3">
-                            <div>
-                                <h3 className="text-base font-bold text-white flex items-center gap-2">
-                                    <Upload className="w-4 h-4 text-blue-400" />
-                                    Simulate Local Document Upload
+                            <div className="min-w-0">
+                                <h3 className="text-[15px] sm:text-base font-bold text-white flex items-center gap-2">
+                                    <Upload className="w-4 h-4 text-blue-500 sm:text-blue-400 shrink-0" />
+                                    <span>Simulate Local Document Upload</span>
                                 </h3>
-                                <p className="text-xs text-gray-400">
+                                <p className="text-xs text-[#486581] sm:text-gray-400 leading-relaxed mt-0.5">
                                     Upload supporting PDF verification documents into the local simulation storage.
                                 </p>
                             </div>
@@ -674,14 +676,14 @@ const MetaTechPartnerOnboarding = () => {
 
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
                             <div>
-                                <label className="block text-gray-400 font-medium mb-1">Document Category</label>
+                                <label className="block text-xs font-semibold sm:font-medium text-[#486581] sm:text-gray-400 mb-1.5 sm:mb-1">Document Category</label>
                                 <select
                                     value={selectedDummyDocType}
                                     onChange={(e) => {
                                         setSelectedDummyDocType(e.target.value);
                                         setDummyUploadName(`${e.target.value.toLowerCase().replace(/[^a-z0-9]/g, '_')}_2026.pdf`);
                                     }}
-                                    className="w-full bg-[#111318] border border-[#2D333B] rounded-xl px-3 py-2 text-white focus:outline-none focus:border-blue-500"
+                                    className="w-full min-h-[44px] sm:min-h-0 bg-[#111318] border border-[#2D333B] rounded-xl px-3 py-2.5 sm:py-2 text-sm sm:text-xs text-white focus:outline-none focus:border-blue-500"
                                 >
                                     <option value="Certificate of Incorporation">Certificate of Incorporation</option>
                                     <option value="Address Verification Document (Utility / Lease)">Address Verification (Utility / Lease)</option>
@@ -692,19 +694,19 @@ const MetaTechPartnerOnboarding = () => {
                             </div>
 
                             <div>
-                                <label className="block text-gray-400 font-medium mb-1">Simulated File Name</label>
+                                <label className="block text-xs font-semibold sm:font-medium text-[#486581] sm:text-gray-400 mb-1.5 sm:mb-1">Simulated File Name</label>
                                 <input
                                     type="text"
                                     value={dummyUploadName}
                                     onChange={(e) => setDummyUploadName(e.target.value)}
-                                    className="w-full bg-[#111318] border border-[#2D333B] rounded-xl px-3 py-2 text-white focus:outline-none focus:border-blue-500"
+                                    className="w-full min-h-[44px] sm:min-h-0 bg-[#111318] border border-[#2D333B] rounded-xl px-3 py-2.5 sm:py-2 text-sm sm:text-xs text-white focus:outline-none focus:border-blue-500"
                                 />
                             </div>
 
                             <div className="flex items-end">
                                 <button
                                     onClick={handleAddSimulatedDocument}
-                                    className="w-full flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition shadow"
+                                    className="w-full min-h-[44px] sm:min-h-0 flex items-center justify-center gap-2 px-4 py-2.5 sm:py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition shadow"
                                 >
                                     <Plus className="w-4 h-4" />
                                     <span>Upload Simulated PDF</span>
@@ -714,15 +716,18 @@ const MetaTechPartnerOnboarding = () => {
                     </div>
 
                     {/* Document List Table */}
-                    <div className="bg-[#1C1F26] border border-[#2D333B] rounded-2xl p-5 shadow-xl space-y-4">
-                        <div className="flex items-center justify-between">
-                            <h3 className="text-base font-bold text-white">Uploaded Verification Documents</h3>
-                            <span className="text-xs text-gray-400">Total: {onboarding.documents?.length || 0} Files</span>
+                    <div className="bg-[#1C1F26] border border-[#2D333B] rounded-2xl p-4 sm:p-5 shadow-xl space-y-3.5 sm:space-y-4">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                            <h3 className="text-[15px] sm:text-base font-bold text-white">Uploaded Verification Documents</h3>
+                            <div className="flex items-center gap-2">
+                                <span className="sm:hidden text-[11px] font-semibold text-[#0085F5]">Swipe →</span>
+                                <span className="text-xs font-medium text-[#486581] sm:text-gray-400">Total: {onboarding.documents?.length || 0} Files</span>
+                            </div>
                         </div>
 
-                        <div className="overflow-x-auto rounded-xl border border-[#2D333B] touch-pan-x" style={{ WebkitOverflowScrolling: 'touch' }}>
+                        <div className="overflow-x-auto overscroll-x-contain rounded-xl border border-[#2D333B] touch-pan-x" style={{ WebkitOverflowScrolling: 'touch' }}>
                             <table className="w-full min-w-[680px] whitespace-nowrap text-left text-xs">
-                                <thead className="bg-[#111318] text-gray-400 border-b border-[#2D333B] uppercase text-[10px] tracking-wider">
+                                <thead className="bg-[#111318] text-gray-400 border-b border-[#2D333B] uppercase text-[11px] sm:text-[10px] tracking-wider">
                                     <tr>
                                         <th className="p-3 font-semibold">Document Title & Filename</th>
                                         <th className="p-3 font-semibold">Size & Type</th>
@@ -737,42 +742,46 @@ const MetaTechPartnerOnboarding = () => {
                                         <tr key={doc.id} className="hover:bg-[#252933] transition">
                                             <td className="p-3">
                                                 <div className="font-semibold text-white">{doc.title}</div>
-                                                <span className="text-[11px] text-gray-400 font-mono">{doc.filename}</span>
+                                                <span className="text-xs sm:text-[11px] text-[#486581] sm:text-gray-400 font-mono">{doc.filename}</span>
                                             </td>
                                             <td className="p-3">
                                                 <span className="text-gray-300">{doc.size}</span>
-                                                <span className="text-[10px] text-gray-500 block">{doc.mimeType}</span>
+                                                <span className="text-[11px] sm:text-[10px] text-[#486581] sm:text-gray-500 block">{doc.mimeType}</span>
                                             </td>
-                                            <td className="p-3 font-mono text-[11px] text-gray-400 max-w-[140px] truncate">
+                                            <td className="p-3 font-mono text-xs sm:text-[11px] text-[#486581] sm:text-gray-400 max-w-[140px] truncate">
                                                 {doc.hash}
                                             </td>
-                                            <td className="p-3 text-gray-400">{doc.uploadedAt}</td>
+                                            <td className="p-3 text-[#486581] sm:text-gray-400">{doc.uploadedAt}</td>
                                             <td className="p-3">
                                                 <span
-                                                    className={`px-2 py-0.5 rounded-full text-[10px] font-semibold ${
+                                                    className={`px-2 py-0.5 rounded-full text-[11px] sm:text-[10px] font-semibold ${
                                                         doc.status === 'Verified'
-                                                            ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
-                                                            : 'bg-amber-500/15 text-amber-400 border border-amber-500/30'
+                                                            ? 'bg-emerald-500/15 text-emerald-700 sm:text-emerald-400 border border-emerald-500/30'
+                                                            : 'bg-amber-500/15 text-amber-700 sm:text-amber-400 border border-amber-500/30'
                                                     }`}
                                                 >
                                                     {doc.status}
                                                 </span>
                                             </td>
                                             <td className="p-3 text-right">
-                                                <div className="flex items-center justify-end gap-1.5">
+                                                <div className="flex items-center justify-end gap-2 sm:gap-1.5">
                                                     <button
+                                                        type="button"
                                                         onClick={() => setPreviewDoc(doc)}
-                                                        className="p-1.5 rounded-lg bg-[#2D333B] hover:bg-[#383F4A] text-gray-300 hover:text-white transition"
+                                                        className="min-w-[40px] min-h-[40px] sm:min-w-0 sm:min-h-0 p-2 sm:p-1.5 inline-flex items-center justify-center rounded-lg bg-[#2D333B] hover:bg-[#383F4A] text-gray-300 hover:text-white transition"
                                                         title="Preview Document"
+                                                        aria-label={`Preview ${doc.title}`}
                                                     >
-                                                        <Eye className="w-3.5 h-3.5" />
+                                                        <Eye className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
                                                     </button>
                                                     <button
+                                                        type="button"
                                                         onClick={() => deleteMetaDocument(doc.id)}
-                                                        className="p-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 transition"
+                                                        className="min-w-[40px] min-h-[40px] sm:min-w-0 sm:min-h-0 p-2 sm:p-1.5 inline-flex items-center justify-center rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 sm:text-rose-300 transition"
                                                         title="Delete"
+                                                        aria-label={`Delete ${doc.title}`}
                                                     >
-                                                        <Trash2 className="w-3.5 h-3.5" />
+                                                        <Trash2 className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
                                                     </button>
                                                 </div>
                                             </td>
@@ -787,11 +796,11 @@ const MetaTechPartnerOnboarding = () => {
 
             {/* TAB 4: API Permissions Checklist */}
             {activeTab === 'permissions' && (
-                <div className="bg-[#1C1F26] border border-[#2D333B] rounded-2xl p-5 shadow-xl space-y-4">
+                <div className="bg-[#1C1F26] border border-[#2D333B] rounded-2xl p-4 sm:p-5 shadow-xl space-y-3.5 sm:space-y-4">
                     <div className="border-b border-[#2D333B]/60 pb-3 flex items-center justify-between">
-                        <div>
-                            <h3 className="text-base font-bold text-white">Meta Cloud API Scopes & Permissions</h3>
-                            <p className="text-xs text-gray-400">
+                        <div className="min-w-0">
+                            <h3 className="text-[15px] sm:text-base font-bold text-white">Meta Cloud API Scopes & Permissions</h3>
+                            <p className="text-xs text-[#486581] sm:text-gray-400 leading-relaxed mt-0.5">
                                 Required Graph API scopes requested during Tech Partner app review.
                             </p>
                         </div>
@@ -805,25 +814,26 @@ const MetaTechPartnerOnboarding = () => {
                             >
                                 <div className="space-y-1.5 min-w-0">
                                     <div className="flex flex-wrap items-center gap-2">
-                                        <code className="text-indigo-400 font-mono font-bold text-xs bg-indigo-500/10 px-2 py-0.5 rounded border border-indigo-500/20">
+                                        <code className="text-indigo-700 sm:text-indigo-400 font-mono font-bold text-xs bg-indigo-500/10 px-2 py-0.5 rounded border border-indigo-500/20 break-all">
                                             {perm.scope}
                                         </code>
                                         {perm.approved ? (
-                                            <span className="text-[10px] font-semibold text-emerald-400 bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 rounded-full">
+                                            <span className="text-[11px] sm:text-[10px] font-semibold text-emerald-700 sm:text-emerald-400 bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 rounded-full">
                                                 Approved Scope
                                             </span>
                                         ) : (
-                                            <span className="text-[10px] font-semibold text-gray-400 bg-gray-500/15 border border-gray-500/30 px-2 py-0.5 rounded-full">
+                                            <span className="text-[11px] sm:text-[10px] font-semibold text-[#486581] sm:text-gray-400 bg-gray-500/15 border border-gray-500/30 px-2 py-0.5 rounded-full">
                                                 Review Pending
                                             </span>
                                         )}
                                     </div>
-                                    <p className="text-gray-300 text-xs leading-relaxed">{perm.description}</p>
+                                    <p className="text-[#334E68] sm:text-gray-300 text-xs leading-relaxed">{perm.description}</p>
                                 </div>
 
                                 <button
+                                    type="button"
                                     onClick={() => toggleMetaPermission(perm.id)}
-                                    className={`px-3 py-1.5 rounded-xl text-xs font-bold transition shrink-0 ${
+                                    className={`min-h-[40px] sm:min-h-0 px-3.5 py-2 sm:px-3 sm:py-1.5 rounded-xl text-xs font-bold transition shrink-0 self-start sm:self-auto ${
                                         perm.approved
                                             ? 'bg-emerald-50 text-emerald-700 border border-emerald-300 hover:bg-emerald-100 shadow-sm'
                                             : 'bg-white/90 text-[#486581] border border-[#BAE3FF] hover:text-[#182B36] hover:bg-white shadow-sm'
@@ -839,15 +849,18 @@ const MetaTechPartnerOnboarding = () => {
 
             {/* TAB 5: Activity Log */}
             {activeTab === 'history' && (
-                <div className="bg-[#1C1F26] border border-[#2D333B] rounded-2xl p-5 shadow-xl space-y-4">
-                    <div className="flex items-center justify-between">
-                        <h3 className="text-base font-bold text-white">Application Activity & Audit Trail</h3>
-                        <span className="text-xs text-gray-400">{onboarding.activityHistory?.length || 0} Events Logged</span>
+                <div className="bg-[#1C1F26] border border-[#2D333B] rounded-2xl p-4 sm:p-5 shadow-xl space-y-3.5 sm:space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                        <h3 className="text-[15px] sm:text-base font-bold text-white">Application Activity & Audit Trail</h3>
+                        <div className="flex items-center gap-2">
+                            <span className="sm:hidden text-[11px] font-semibold text-[#0085F5]">Swipe →</span>
+                            <span className="text-xs font-medium text-[#486581] sm:text-gray-400">{onboarding.activityHistory?.length || 0} Events Logged</span>
+                        </div>
                     </div>
 
-                    <div className="overflow-x-auto rounded-xl border border-[#2D333B]">
-                        <table className="w-full text-left text-xs">
-                            <thead className="bg-[#111318] text-gray-400 border-b border-[#2D333B] uppercase text-[10px] tracking-wider">
+                    <div className="overflow-x-auto overscroll-x-contain rounded-xl border border-[#2D333B]">
+                        <table className="w-full min-w-[640px] text-left text-xs">
+                            <thead className="bg-[#111318] text-gray-400 border-b border-[#2D333B] uppercase text-[11px] sm:text-[10px] tracking-wider">
                                 <tr>
                                     <th className="p-3 font-semibold">Action / Event</th>
                                     <th className="p-3 font-semibold">Event Details</th>
@@ -858,10 +871,10 @@ const MetaTechPartnerOnboarding = () => {
                             <tbody className="divide-y divide-[#2D333B]/60 text-gray-300">
                                 {onboarding.activityHistory?.map((act) => (
                                     <tr key={act.id} className="hover:bg-[#252933] transition">
-                                        <td className="p-3 font-semibold text-white">{act.action}</td>
+                                        <td className="p-3 font-semibold text-white whitespace-nowrap">{act.action}</td>
                                         <td className="p-3 text-gray-300">{act.details}</td>
-                                        <td className="p-3 text-indigo-400">{act.performedBy}</td>
-                                        <td className="p-3 text-gray-400">{act.timestamp}</td>
+                                        <td className="p-3 text-indigo-700 sm:text-indigo-400 whitespace-nowrap">{act.performedBy}</td>
+                                        <td className="p-3 text-[#486581] sm:text-gray-400 whitespace-nowrap">{act.timestamp}</td>
                                     </tr>
                                 ))}
                             </tbody>
@@ -873,16 +886,16 @@ const MetaTechPartnerOnboarding = () => {
             {/* TAB 6: Alternative WhatsApp BSP Providers (Informational) */}
             {activeTab === 'providers' && (
                 <div className="space-y-4">
-                    <div className="bg-[#1C1F26] border border-[#2D333B] rounded-2xl p-5 shadow-xl space-y-2">
-                        <h3 className="text-base font-bold text-white flex items-center gap-2">
-                            <Globe className="w-4 h-4 text-blue-400" />
-                            Alternative WhatsApp Business Solution Providers (BSPs)
+                    <div className="bg-[#1C1F26] border border-[#2D333B] rounded-2xl p-4 sm:p-5 shadow-xl space-y-2.5 sm:space-y-2">
+                        <h3 className="text-[15px] sm:text-base font-bold text-white flex items-center gap-2">
+                            <Globe className="w-4 h-4 text-blue-500 sm:text-blue-400 shrink-0" />
+                            <span>Alternative WhatsApp Business Solution Providers (BSPs)</span>
                         </h3>
-                        <p className="text-xs text-gray-400 leading-relaxed">
+                        <p className="text-xs text-[#486581] sm:text-gray-400 leading-relaxed">
                             Informational catalog of market-leading alternative WhatsApp Business Solution Providers, presented for client commercial evaluation as alternative or fallback routing infrastructure.
                         </p>
-                        <div className="p-3 bg-blue-500/10 border border-blue-500/20 rounded-xl text-[11px] text-blue-200">
-                            <strong>Note:</strong> Informational directory only. No live external API connections, network calls, or software integrations are active for these third-party providers.
+                        <div className="p-3 bg-blue-500/10 border border-blue-400/40 sm:border-blue-500/20 rounded-xl text-xs sm:text-[11px] text-[#1E3A5F] leading-relaxed">
+                            <strong className="text-[#0B4F8C]">Note:</strong> Informational directory only. No live external API connections, network calls, or software integrations are active for these third-party providers.
                         </div>
                     </div>
 
@@ -890,25 +903,25 @@ const MetaTechPartnerOnboarding = () => {
                         {mockAlternativeWhatsAppProviders.map((bsp) => (
                             <div
                                 key={bsp.id}
-                                className="bg-[#1C1F26] border border-[#2D333B] rounded-2xl p-5 shadow-xl flex flex-col justify-between space-y-4 text-xs"
+                                className="bg-[#1C1F26] border border-[#2D333B] rounded-2xl p-4 sm:p-5 shadow-xl flex flex-col justify-between space-y-4 text-xs"
                             >
                                 <div className="space-y-3">
-                                    <div className="flex items-center justify-between">
+                                    <div className="flex items-center justify-between gap-2">
                                         <span className="font-bold text-sm text-white">{bsp.name}</span>
-                                        <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-400 border border-blue-500/30">
+                                        <span className="text-[11px] sm:text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-700 sm:text-blue-400 border border-blue-500/30 shrink-0">
                                             {bsp.tier}
                                         </span>
                                     </div>
-                                    <p className="text-gray-400 leading-relaxed text-[11px]">{bsp.description}</p>
+                                    <p className="text-[#486581] sm:text-gray-400 leading-relaxed text-xs sm:text-[11px]">{bsp.description}</p>
                                     <div>
-                                        <span className="text-gray-500 block mb-1 font-semibold uppercase tracking-wider text-[10px]">
+                                        <span className="text-[#486581] sm:text-gray-500 block mb-1.5 sm:mb-1 font-semibold uppercase tracking-wider text-[11px] sm:text-[10px]">
                                             Core Capabilities
                                         </span>
                                         <div className="flex flex-wrap gap-1.5">
                                             {bsp.capabilities.map((cap) => (
                                                 <span
                                                     key={cap}
-                                                    className="px-2 py-0.5 rounded-md bg-[#111318] border border-[#2D333B] text-[10px] text-slate-300"
+                                                    className="px-2 py-0.5 rounded-md bg-[#111318] border border-[#2D333B] text-[11px] sm:text-[10px] text-slate-300"
                                                 >
                                                     {cap}
                                                 </span>
@@ -918,17 +931,17 @@ const MetaTechPartnerOnboarding = () => {
                                 </div>
 
                                 <div className="pt-3 border-t border-[#2D333B]/60 space-y-2">
-                                    <div className="text-[11px] text-indigo-300">
+                                    <div className="text-xs sm:text-[11px] text-indigo-700 sm:text-indigo-300">
                                         <strong>Best for:</strong> {bsp.recommendedFor}
                                     </div>
                                     <a
                                         href={bsp.website}
                                         target="_blank"
                                         rel="noreferrer"
-                                        className="flex items-center justify-center gap-1.5 w-full py-2 rounded-xl bg-[#2D333B] hover:bg-[#383F4A] text-white font-semibold transition"
+                                        className="min-h-[42px] sm:min-h-0 flex items-center justify-center gap-1.5 w-full py-2.5 sm:py-2 rounded-xl bg-[#2D333B] hover:bg-[#383F4A] text-white font-semibold transition"
                                     >
                                         <span>View Provider Documentation</span>
-                                        <ExternalLink className="w-3 h-3 text-blue-400" />
+                                        <ExternalLink className="w-3.5 h-3.5 sm:w-3 sm:h-3 text-blue-400" />
                                     </a>
                                 </div>
                             </div>
@@ -938,77 +951,86 @@ const MetaTechPartnerOnboarding = () => {
             )}
 
             {/* MODAL: Document Preview Modal */}
-            {previewDoc && (
+            {previewDoc && createPortal(
                 <div
-                    role="dialog"
-                    aria-modal="true"
-                    aria-label="Document Preview Modal"
-                    className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+                    className="super-admin-glass-root glassmorphism-admin-root fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-[#0F2A4A]/40 backdrop-blur-md overflow-y-auto"
+                    onClick={() => setPreviewDoc(null)}
                 >
-                    <div className="bg-[#1C1F26] border border-[#2D333B] rounded-2xl w-full max-w-xl overflow-hidden shadow-2xl text-white">
-                        <div className="p-5 border-b border-[#2D333B] flex items-center justify-between">
-                            <div className="flex items-center gap-2.5">
-                                <FileText className="w-5 h-5 text-indigo-400" />
-                                <div>
-                                    <h3 className="font-bold text-sm text-white">{previewDoc.title}</h3>
-                                    <span className="text-[11px] font-mono text-gray-400">{previewDoc.filename}</span>
+                    <div
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label="Document Preview Modal"
+                        style={{ background: 'linear-gradient(180deg, #FFFFFF 0%, #EDF5FD 100%)' }}
+                        className="glass-modal-dialog bg-white border border-sky-200/90 rounded-2xl w-full max-w-xl max-h-[88dvh] flex flex-col overflow-hidden shadow-2xl text-[#182B36] my-auto"
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        <div className="p-4 sm:p-5 border-b border-sky-100 bg-[#F0F7FF] flex items-center justify-between gap-3 shrink-0">
+                            <div className="flex items-center gap-2.5 min-w-0">
+                                <FileText className="w-5 h-5 text-indigo-600 shrink-0" />
+                                <div className="min-w-0">
+                                    <h3 className="font-bold text-sm text-[#182B36] truncate">{previewDoc.title}</h3>
+                                    <span className="text-xs sm:text-[11px] font-mono text-[#486581] block truncate">{previewDoc.filename}</span>
                                 </div>
                             </div>
                             <button
+                                type="button"
                                 onClick={() => setPreviewDoc(null)}
-                                className="text-gray-400 hover:text-white text-lg font-bold"
+                                aria-label="Close document preview"
+                                className="min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 p-2 inline-flex items-center justify-center rounded-xl text-[#486581] hover:text-[#182B36] hover:bg-white/80 text-xl font-bold shrink-0"
                             >
                                 &times;
                             </button>
                         </div>
 
-                        <div className="p-5 space-y-4 text-xs">
-                            <div className="grid grid-cols-3 gap-2 text-[11px]">
-                                <div className="p-2.5 bg-[#111318] border border-[#2D333B] rounded-xl">
-                                    <span className="text-gray-400 block mb-0.5">File Size</span>
-                                    <strong className="text-white">{previewDoc.size}</strong>
+                        <div className="p-4 sm:p-5 space-y-4 text-xs overflow-y-auto overscroll-contain flex-1 min-h-0">
+                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-2 text-xs sm:text-[11px]">
+                                <div className="p-3 sm:p-2.5 bg-white border border-[#BAE3FF]/70 rounded-xl">
+                                    <span className="text-[#486581] font-medium block mb-0.5">File Size</span>
+                                    <strong className="text-[#182B36]">{previewDoc.size}</strong>
                                 </div>
-                                <div className="p-2.5 bg-[#111318] border border-[#2D333B] rounded-xl">
-                                    <span className="text-gray-400 block mb-0.5">MIME Type</span>
-                                    <strong className="text-white">{previewDoc.mimeType}</strong>
+                                <div className="p-3 sm:p-2.5 bg-white border border-[#BAE3FF]/70 rounded-xl">
+                                    <span className="text-[#486581] font-medium block mb-0.5">MIME Type</span>
+                                    <strong className="text-[#182B36] break-all">{previewDoc.mimeType}</strong>
                                 </div>
-                                <div className="p-2.5 bg-[#111318] border border-[#2D333B] rounded-xl">
-                                    <span className="text-gray-400 block mb-0.5">Verification</span>
-                                    <span className="text-emerald-400 font-semibold">{previewDoc.status}</span>
+                                <div className="p-3 sm:p-2.5 bg-white border border-[#BAE3FF]/70 rounded-xl">
+                                    <span className="text-[#486581] font-medium block mb-0.5">Verification</span>
+                                    <span className="text-emerald-700 font-semibold">{previewDoc.status}</span>
                                 </div>
                             </div>
 
                             {/* Simulated PDF Document Viewer Window */}
-                            <div className="p-8 rounded-xl bg-[#0a0f1c] border border-white/10 flex flex-col items-center justify-center text-center space-y-3 relative overflow-hidden min-h-[220px]">
-                                <div className="w-12 h-12 rounded-2xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
+                            <div className="p-5 sm:p-8 rounded-xl bg-[#F0F7FF] border border-[#BAE3FF]/80 flex flex-col items-center justify-center text-center space-y-3 relative overflow-hidden min-h-[200px] sm:min-h-[220px]">
+                                <div className="w-12 h-12 rounded-2xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-600">
                                     <FileCheck className="w-6 h-6" />
                                 </div>
-                                <div>
-                                    <strong className="text-white text-sm block">{previewDoc.title}</strong>
-                                    <span className="text-gray-400 text-[11px] block mt-0.5">
+                                <div className="min-w-0 max-w-full">
+                                    <strong className="text-[#182B36] text-sm block break-words">{previewDoc.title}</strong>
+                                    <span className="text-[#486581] text-xs sm:text-[11px] block mt-0.5">
                                         Simulated PDF Document Stream (Verified Digital Signature)
                                     </span>
                                 </div>
-                                <div className="bg-[#111318] px-3 py-1.5 rounded-lg border border-[#2D333B] font-mono text-[10px] text-gray-400">
+                                <div className="bg-white px-3 py-1.5 rounded-lg border border-[#BAE3FF] font-mono text-[11px] sm:text-[10px] text-[#334E68] max-w-full break-all">
                                     SHA-256: {previewDoc.hash}
                                 </div>
-                                <span className="inline-flex items-center gap-1 text-[11px] text-emerald-400 font-semibold mt-2">
-                                    <CheckCircle2 className="w-3.5 h-3.5" />
+                                <span className="inline-flex items-center gap-1 text-xs sm:text-[11px] text-emerald-700 font-semibold mt-2">
+                                    <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                                     Compliant with Meta KYC Requirements
                                 </span>
                             </div>
                         </div>
 
-                        <div className="p-4 border-t border-[#2D333B] flex items-center justify-end bg-[#111318]">
+                        <div className="p-4 border-t border-sky-100 flex items-center justify-end bg-[#F0F7FF]/90 shrink-0">
                             <button
+                                type="button"
                                 onClick={() => setPreviewDoc(null)}
-                                className="px-4 py-2 rounded-xl text-xs font-semibold bg-[#2D333B] hover:bg-[#383F4A] text-white transition"
+                                className="w-full sm:w-auto min-h-[44px] sm:min-h-0 px-5 py-2.5 sm:py-2 rounded-xl text-xs font-bold bg-white hover:bg-sky-50 border border-[#BAE3FF] text-[#182B36] transition"
                             >
                                 Close Preview
                             </button>
                         </div>
                     </div>
-                </div>
+                </div>,
+                document.body
             )}
         </div>
     );

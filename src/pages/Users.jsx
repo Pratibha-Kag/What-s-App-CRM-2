@@ -196,11 +196,11 @@ const Users = () => {
 
     return (
         <div className="flex-1 w-full min-w-0 overflow-x-hidden p-4 sm:p-6 md:p-8 bg-[#111318] min-h-full text-white pb-20">
-            <div className="max-w-[1600px] mx-auto space-y-6 w-full min-w-0">
-                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className={`max-w-[1600px] mx-auto ${isCustomerAdmin ? 'space-y-4 sm:space-y-6' : 'space-y-6'} w-full min-w-0`}>
+                <div className={`flex flex-col sm:flex-row sm:items-end justify-between ${isCustomerAdmin ? 'gap-3.5 sm:gap-4' : 'gap-4'}`}>
                     <div>
                         <h1 className="text-2xl font-bold text-white tracking-tight mb-1">{pageTitle}</h1>
-                        <p className="text-xs font-bold uppercase tracking-widest text-slate-400">{pageSubtitle}</p>
+                        <p className={`${isCustomerAdmin ? 'text-xs leading-snug tracking-wider sm:tracking-widest' : 'text-xs tracking-widest'} font-bold uppercase text-slate-400`}>{pageSubtitle}</p>
                     </div>
                     <button
                         type="button"
@@ -223,27 +223,34 @@ const Users = () => {
 
                 <motion.div
                     initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
-                    className="bg-[#1C1F26] rounded-3xl border border-[#2D333B] overflow-hidden w-full min-w-0"
+                    className={`bg-[#1C1F26] ${isCustomerAdmin ? 'rounded-2xl sm:rounded-3xl' : 'rounded-3xl'} border border-[#2D333B] overflow-hidden w-full min-w-0`}
                 >
-                    <div className="p-5 sm:p-6 border-b border-[#2D333B] bg-[#16181D] flex flex-wrap justify-between items-center gap-2">
+                    <div className={`${isCustomerAdmin ? 'px-4 py-3.5 sm:p-6' : 'p-5 sm:p-6'} border-b border-[#2D333B] bg-[#16181D] flex flex-wrap justify-between items-center gap-2`}>
                         <h2 className="text-sm font-black uppercase tracking-widest text-white flex items-center gap-2">
-                            <UserCog size={16} className="text-[#8B5CF6]" /> {cardHeading}
+                            <UserCog size={16} className="text-[#8B5CF6] shrink-0" /> {cardHeading}
                         </h2>
-                        <span className="text-xs text-slate-400 font-semibold">
-                            {visibleUsers.length} {isCustomerAdmin ? 'agents' : 'users'}
-                        </span>
+                        <div className="flex items-center gap-2.5">
+                            {isCustomerAdmin && visibleUsers.length > 0 && (
+                                <span className="md:hidden text-[11px] font-semibold text-slate-400">
+                                    Swipe &rarr;
+                                </span>
+                            )}
+                            <span className="text-xs text-slate-400 font-semibold">
+                                {visibleUsers.length} {isCustomerAdmin ? 'agents' : 'users'}
+                            </span>
+                        </div>
                     </div>
 
-                    <div className="overflow-x-auto">
-                        <table className="w-full text-left border-collapse whitespace-nowrap min-w-[680px]">
+                    <div className="overflow-x-auto overscroll-x-contain custom-scrollbar">
+                        <table className={`w-full text-left border-collapse whitespace-nowrap ${isCustomerAdmin ? 'min-w-[760px] sm:min-w-[680px]' : 'min-w-[680px]'}`}>
                             <thead>
                                 <tr className="bg-[#111318] border-b border-[#2D333B]">
-                                    <th className="p-4 text-[10px] font-black uppercase tracking-widest text-slate-400">User Details</th>
-                                    <th className="p-4 text-[10px] font-black uppercase tracking-widest text-slate-400">Access Level</th>
-                                    <th className="p-4 text-[10px] font-black uppercase tracking-widest text-slate-400">Workspace</th>
-                                    <th className="p-4 text-[10px] font-black uppercase tracking-widest text-slate-400">Email</th>
-                                    <th className="p-4 text-[10px] font-black uppercase tracking-widest text-slate-400 text-center">Status</th>
-                                    <th className="p-4 text-[10px] font-black uppercase tracking-widest text-slate-400 text-right">Actions</th>
+                                    <th className={`${isCustomerAdmin ? 'px-3.5 py-3 sm:p-4 text-[11px] sm:text-[10px] tracking-wider sm:tracking-widest' : 'p-4 text-[10px] tracking-widest'} font-black uppercase text-slate-400`}>User Details</th>
+                                    <th className={`${isCustomerAdmin ? 'px-3.5 py-3 sm:p-4 text-[11px] sm:text-[10px] tracking-wider sm:tracking-widest' : 'p-4 text-[10px] tracking-widest'} font-black uppercase text-slate-400`}>Access Level</th>
+                                    <th className={`${isCustomerAdmin ? 'px-3.5 py-3 sm:p-4 text-[11px] sm:text-[10px] tracking-wider sm:tracking-widest' : 'p-4 text-[10px] tracking-widest'} font-black uppercase text-slate-400`}>Workspace</th>
+                                    <th className={`${isCustomerAdmin ? 'px-3.5 py-3 sm:p-4 text-[11px] sm:text-[10px] tracking-wider sm:tracking-widest' : 'p-4 text-[10px] tracking-widest'} font-black uppercase text-slate-400`}>Email</th>
+                                    <th className={`${isCustomerAdmin ? 'px-3.5 py-3 sm:p-4 text-[11px] sm:text-[10px] tracking-wider sm:tracking-widest' : 'p-4 text-[10px] tracking-widest'} font-black uppercase text-slate-400 text-center`}>Status</th>
+                                    <th className={`${isCustomerAdmin ? 'px-3.5 py-3 sm:p-4 text-[11px] sm:text-[10px] tracking-wider sm:tracking-widest' : 'p-4 text-[10px] tracking-widest'} font-black uppercase text-slate-400 text-right`}>Actions</th>
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-[#2D333B]/60">
@@ -258,19 +265,19 @@ const Users = () => {
                                 ) : (
                                     visibleUsers.map((usr) => (
                                         <tr key={usr.id} className="hover:bg-[#111318]/80 transition-colors group">
-                                            <td className="p-4">
+                                            <td className={isCustomerAdmin ? 'px-3.5 py-3 sm:p-4' : 'p-4'}>
                                                 <div className="flex items-center gap-3">
                                                     <div className="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-300 flex items-center justify-center font-black text-sm border border-indigo-500/20 shrink-0">
                                                         {(usr?.name || 'U').charAt(0).toUpperCase()}
                                                     </div>
                                                     <div>
-                                                        <p className="text-sm font-bold text-white">{usr?.name}</p>
-                                                        <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 mt-0.5">ID: {usr?.id}</p>
+                                                        <p className="text-sm font-bold text-white leading-snug">{usr?.name}</p>
+                                                        <p className={`${isCustomerAdmin ? 'text-[11px] sm:text-[10px] tracking-wider sm:tracking-widest' : 'text-[10px] tracking-widest'} font-black uppercase text-slate-400 mt-0.5`}>ID: {usr?.id}</p>
                                                     </div>
                                                 </div>
                                             </td>
-                                            <td className="p-4">
-                                                <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[10px] font-black uppercase tracking-widest border ${
+                                            <td className={isCustomerAdmin ? 'px-3.5 py-3 sm:p-4' : 'p-4'}>
+                                                <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md ${isCustomerAdmin ? 'text-[11px] sm:text-[10px] tracking-wider sm:tracking-widest' : 'text-[10px] tracking-widest'} font-black uppercase border ${
                                                     normalizeRoleKey(usr?.role) === 'ADMIN'
                                                         ? 'bg-indigo-500/10 text-indigo-300 border-indigo-500/20'
                                                         : 'bg-sky-500/10 text-sky-400 border-sky-500/20'
@@ -278,19 +285,19 @@ const Users = () => {
                                                     {normalizeRoleKey(usr?.role) === 'ADMIN' ? 'Customer Admin' : 'Agent'}
                                                 </span>
                                             </td>
-                                            <td className="p-4">
-                                                <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300">
+                                            <td className={isCustomerAdmin ? 'px-3.5 py-3 sm:p-4' : 'p-4'}>
+                                                <div className={`inline-flex items-center gap-1.5 ${isCustomerAdmin ? 'text-[13px] sm:text-xs' : 'text-xs'} font-semibold text-slate-300`}>
                                                     <Building2 size={13} className="text-slate-400 shrink-0" />
-                                                    <span>{getWorkspaceName(usr.customerId || usr.accountId)}</span>
+                                                    <span className={isCustomerAdmin ? 'text-[13px] sm:text-xs' : undefined}>{getWorkspaceName(usr.customerId || usr.accountId)}</span>
                                                 </div>
                                             </td>
-                                            <td className="p-4">
-                                                <div className="flex items-center gap-2 text-xs font-semibold text-slate-300">
+                                            <td className={isCustomerAdmin ? 'px-3.5 py-3 sm:p-4' : 'p-4'}>
+                                                <div className={`flex items-center gap-2 ${isCustomerAdmin ? 'text-[13px] sm:text-xs' : 'text-xs'} font-semibold text-slate-300`}>
                                                     <Mail size={13} className="text-slate-500 shrink-0" /> {usr?.email}
                                                 </div>
                                             </td>
-                                            <td className="p-4 text-center">
-                                                <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[10px] font-black uppercase tracking-widest border ${
+                                            <td className={`${isCustomerAdmin ? 'px-3.5 py-3 sm:p-4' : 'p-4'} text-center`}>
+                                                <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md ${isCustomerAdmin ? 'text-[11px] sm:text-[10px] tracking-wider sm:tracking-widest' : 'text-[10px] tracking-widest'} font-black uppercase border ${
                                                     usr?.status === 'Active'
                                                         ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
                                                         : 'bg-rose-500/10 text-rose-400 border-rose-500/20'
@@ -299,8 +306,8 @@ const Users = () => {
                                                     {usr?.status || 'Unknown'}
                                                 </span>
                                             </td>
-                                            <td className="p-4 text-right">
-                                                <div className="inline-flex items-center justify-end gap-1.5">
+                                            <td className={`${isCustomerAdmin ? 'px-3.5 py-3 sm:p-4' : 'p-4'} text-right`}>
+                                                <div className={`inline-flex items-center justify-end ${isCustomerAdmin ? 'gap-2 sm:gap-1.5' : 'gap-1.5'}`}>
                                                     <button
                                                         type="button"
                                                         onClick={() => {
@@ -315,10 +322,10 @@ const Users = () => {
                                                             setIsAddModalOpen(true);
                                                         }}
                                                         aria-label={`Edit ${usr.name}`}
-                                                        className="p-2 rounded-lg bg-[#111318] border border-[#2D333B] text-slate-300 hover:text-white hover:border-[#8B5CF6] transition-all"
+                                                        className={`${isCustomerAdmin ? 'min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 p-2.5 sm:p-2 rounded-xl sm:rounded-lg inline-flex items-center justify-center' : 'p-2 rounded-lg'} bg-[#111318] border border-[#2D333B] text-slate-300 hover:text-white hover:border-[#8B5CF6] transition-all`}
                                                         title="Edit User"
                                                     >
-                                                        <Edit3 size={14} />
+                                                        <Edit3 size={isCustomerAdmin ? 16 : 14} className={isCustomerAdmin ? 'sm:w-[14px] sm:h-[14px]' : undefined} />
                                                     </button>
                                                     <button
                                                         type="button"
@@ -327,14 +334,14 @@ const Users = () => {
                                                             toast.info(`${usr.name} status updated.`);
                                                         }}
                                                         aria-label={`Toggle status for ${usr.name}`}
-                                                        className={`p-2 rounded-lg border transition-all ${
+                                                        className={`${isCustomerAdmin ? 'min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 p-2.5 sm:p-2 rounded-xl sm:rounded-lg inline-flex items-center justify-center' : 'p-2 rounded-lg'} border transition-all ${
                                                             usr.status === 'Active'
                                                                 ? 'bg-amber-500/10 border-amber-500/30 text-amber-300 hover:bg-amber-500/20'
                                                                 : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/20'
                                                         }`}
                                                         title={usr.status === 'Active' ? 'Deactivate' : 'Activate'}
                                                     >
-                                                        <Power size={14} />
+                                                        <Power size={isCustomerAdmin ? 16 : 14} className={isCustomerAdmin ? 'sm:w-[14px] sm:h-[14px]' : undefined} />
                                                     </button>
                                                 </div>
                                             </td>
@@ -352,7 +359,10 @@ const Users = () => {
                 <AnimatePresence>
                     <div
                         className="glassmorphism-admin-root fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-6 bg-[#0F2A4A]/28 backdrop-blur-md overflow-hidden"
-                        onClick={() => setIsAddModalOpen(false)}
+                        onClick={() => {
+                            setIsAddModalOpen(false);
+                            setEditingUser(null);
+                        }}
                     >
                         <motion.div
                             initial={{ opacity: 0, scale: 0.95 }}
@@ -360,18 +370,25 @@ const Users = () => {
                             exit={{ opacity: 0, scale: 0.95 }}
                             role="dialog"
                             aria-modal="true"
+                            aria-labelledby="add-user-modal-title"
                             onClick={(e) => e.stopPropagation()}
                             className="glass-modal-dialog !bg-white/95 backdrop-blur-xl border border-white/90 rounded-2xl sm:rounded-3xl w-full max-w-md max-h-[90dvh] flex flex-col overflow-hidden shadow-2xl"
                         >
                             <div className="p-4 sm:p-6 border-b border-[#2D333B] flex justify-between items-center bg-[#16181D] shrink-0">
-                                <h3 className="text-sm font-black uppercase tracking-widest text-white">
+                                <h3
+                                    id="add-user-modal-title"
+                                    className="text-sm font-black uppercase tracking-widest text-white"
+                                >
                                     {editingUser ? 'Edit Workspace User' : isCustomerAdmin ? 'Add Workspace Agent' : 'Add Workspace User'}
                                 </h3>
                                 <button
                                     type="button"
-                                    onClick={() => setIsAddModalOpen(false)}
+                                    onClick={() => {
+                                        setIsAddModalOpen(false);
+                                        setEditingUser(null);
+                                    }}
                                     aria-label="Close add user modal"
-                                    className="h-9 w-9 rounded-xl flex items-center justify-center text-slate-400 hover:text-white transition-colors"
+                                    className="min-w-[44px] min-h-[44px] -mr-2 rounded-xl flex items-center justify-center text-slate-400 hover:text-white transition-colors"
                                 >
                                     <X size={20} />
                                 </button>
