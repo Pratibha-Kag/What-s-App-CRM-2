@@ -309,22 +309,24 @@ const SuperAdminBilling = () => {
                 </div>
 
                 {/* KPI Summary Row */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6">
+                <div className="grid grid-cols-1 min-[340px]:grid-cols-2 xl:grid-cols-4 auto-rows-fr gap-2.5 sm:gap-5">
                     {kpis.map((card, i) => (
                         <div
                             key={i}
-                            className="glass-card rounded-[20px] p-5 sm:p-6 border border-white/80 hover:border-sky-300 shadow-[0_4px_20px_rgba(35,115,185,0.06)] transition-all min-w-0"
+                            className="glass-card h-full flex flex-col justify-between rounded-2xl sm:rounded-[20px] p-3.5 sm:p-5 border border-white/80 hover:border-sky-300 shadow-[0_4px_20px_rgba(35,115,185,0.06)] transition-all min-w-0"
                         >
-                            <div className={`h-11 w-11 rounded-2xl ${card.bgLight} ${card.textLight} flex items-center justify-center border border-white/80 mb-4 shadow-sm`}>
-                                <card.icon size={22} />
+                            <div>
+                                <div className={`h-9 w-9 sm:h-10 sm:w-10 rounded-xl ${card.bgLight} ${card.textLight} flex items-center justify-center border border-white/80 mb-2.5 sm:mb-3 shadow-sm`}>
+                                    <card.icon className="w-[18px] h-[18px] sm:w-[20px] sm:h-[20px]" />
+                                </div>
+                                <h3 className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#486581] mb-1 leading-snug break-words">
+                                    {card.title}
+                                </h3>
+                                <div className="text-[22px] sm:text-[26px] font-extrabold sm:font-black text-[#182B36] tracking-tight leading-tight mb-1 break-words">
+                                    {card.value}
+                                </div>
                             </div>
-                            <h3 className="text-[11px] font-black uppercase tracking-widest text-[#486581] mb-1">
-                                {card.title}
-                            </h3>
-                            <div className="text-[28px] font-black text-[#182B36] tracking-tighter mb-1">
-                                {card.value}
-                            </div>
-                            <p className="text-xs font-medium text-[#627D98] truncate">{card.subtitle}</p>
+                            <p className="text-[11px] sm:text-xs font-medium text-[#627D98] leading-snug break-words">{card.subtitle}</p>
                         </div>
                     ))}
                 </div>

@@ -206,8 +206,8 @@
   -webkit-backdrop-filter: blur(14px) !important;
 }
 
-.glassmorphism-admin-root .bg-\[\#111318\]:not(aside):not(.glass-sidebar),
-.super-admin-glass-root .bg-\[\#111318\]:not(aside):not(.glass-sidebar) {
+.glassmorphism-admin-root .bg-\[\#111318\]:not(aside):not(.glass-sidebar):not(input):not(select):not(textarea):not(button[aria-haspopup="listbox"]):not(button[aria-haspopup="dialog"]),
+.super-admin-glass-root .bg-\[\#111318\]:not(aside):not(.glass-sidebar):not(input):not(select):not(textarea):not(button[aria-haspopup="listbox"]):not(button[aria-haspopup="dialog"]) {
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.08) 100%) !important;
   backdrop-filter: blur(18px) saturate(140%) !important;
   -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
@@ -226,12 +226,12 @@
 }
 
 /* Border overrides */
-.glassmorphism-admin-root .border-\[\#2D333B\],
-.glassmorphism-admin-root .border-\[\#2D333B\]\/50,
-.glassmorphism-admin-root .border-\[\#1E232B\],
-.glassmorphism-admin-root .border-slate-800,
-.glassmorphism-admin-root .border-slate-800\/50,
-.glassmorphism-admin-root .border-slate-700 {
+.glassmorphism-admin-root .border-\[\#2D333B\]:not(input):not(select):not(textarea):not(button[aria-haspopup="listbox"]):not(button[aria-haspopup="dialog"]),
+.glassmorphism-admin-root .border-\[\#2D333B\]\/50:not(input):not(select):not(textarea),
+.glassmorphism-admin-root .border-\[\#1E232B\]:not(input):not(select):not(textarea),
+.glassmorphism-admin-root .border-slate-800:not(input):not(select):not(textarea),
+.glassmorphism-admin-root .border-slate-800\/50:not(input):not(select):not(textarea),
+.glassmorphism-admin-root .border-slate-700:not(input):not(select):not(textarea) {
   border-color: rgba(255, 255, 255, 0.88) !important;
 }
 
@@ -460,24 +460,62 @@
 .glassmorphism-admin-root input[type="text"],
 .glassmorphism-admin-root input[type="search"],
 .glassmorphism-admin-root input[type="email"],
+.glassmorphism-admin-root input[type="password"],
+.glassmorphism-admin-root input[type="tel"],
+.glassmorphism-admin-root input[type="url"],
 .glassmorphism-admin-root input[type="number"],
 .glassmorphism-admin-root input[type="date"],
+.glassmorphism-admin-root input[type="time"],
+.glassmorphism-admin-root input[type="datetime-local"],
 .glassmorphism-admin-root select,
 .glassmorphism-admin-root textarea,
+.glassmorphism-admin-root button[aria-haspopup="listbox"],
+.glassmorphism-admin-root button[aria-haspopup="dialog"],
 .super-admin-glass-root input[type="text"],
 .super-admin-glass-root input[type="search"],
 .super-admin-glass-root input[type="email"],
+.super-admin-glass-root input[type="password"],
+.super-admin-glass-root input[type="tel"],
+.super-admin-glass-root input[type="url"],
 .super-admin-glass-root input[type="number"],
 .super-admin-glass-root input[type="date"],
+.super-admin-glass-root input[type="time"],
+.super-admin-glass-root input[type="datetime-local"],
 .super-admin-glass-root select,
-.super-admin-glass-root textarea {
+.super-admin-glass-root textarea,
+.super-admin-glass-root button[aria-haspopup="listbox"],
+.super-admin-glass-root button[aria-haspopup="dialog"] {
   background: rgba(255, 255, 255, 0.55) !important;
   backdrop-filter: blur(16px) !important;
   -webkit-backdrop-filter: blur(16px) !important;
-  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+  border: 1px solid rgba(72, 101, 129, 0.34) !important;
   color: #102536 !important;
   box-shadow: inset 0 1px 2px rgba(0, 115, 210, 0.04), 0 2px 8px rgba(0, 115, 210, 0.03) !important;
   transition: all 0.2s ease !important;
+}
+
+.glassmorphism-admin-root .glass-input:hover:not(:disabled):not(:focus),
+.super-admin-glass-root .glass-input:hover:not(:disabled):not(:focus),
+.glassmorphism-admin-root input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="file"]):hover:not(:disabled):not(:focus),
+.glassmorphism-admin-root select:hover:not(:disabled):not(:focus),
+.glassmorphism-admin-root textarea:hover:not(:disabled):not(:focus),
+.glassmorphism-admin-root button[aria-haspopup="listbox"]:hover:not(:disabled):not(:focus),
+.glassmorphism-admin-root button[aria-haspopup="dialog"]:hover:not(:disabled):not(:focus),
+.super-admin-glass-root input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="file"]):hover:not(:disabled):not(:focus),
+.super-admin-glass-root select:hover:not(:disabled):not(:focus),
+.super-admin-glass-root textarea:hover:not(:disabled):not(:focus),
+.super-admin-glass-root button[aria-haspopup="listbox"]:hover:not(:disabled):not(:focus),
+.super-admin-glass-root button[aria-haspopup="dialog"]:hover:not(:disabled):not(:focus) {
+  border-color: rgba(0, 133, 245, 0.55) !important;
+}
+
+.glassmorphism-admin-root input:disabled,
+.glassmorphism-admin-root select:disabled,
+.glassmorphism-admin-root textarea:disabled,
+.super-admin-glass-root input:disabled,
+.super-admin-glass-root select:disabled,
+.super-admin-glass-root textarea:disabled {
+  border-color: rgba(148, 163, 184, 0.38) !important;
 }
 
 .glassmorphism-admin-root .glass-input:focus,
@@ -489,13 +527,34 @@
 .glassmorphism-admin-root input:focus,
 .glassmorphism-admin-root select:focus,
 .glassmorphism-admin-root textarea:focus,
+.glassmorphism-admin-root button[aria-haspopup="listbox"]:focus,
+.glassmorphism-admin-root button[aria-haspopup="dialog"]:focus,
 .super-admin-glass-root input:focus,
 .super-admin-glass-root select:focus,
-.super-admin-glass-root textarea:focus {
+.super-admin-glass-root textarea:focus,
+.super-admin-glass-root button[aria-haspopup="listbox"]:focus,
+.super-admin-glass-root button[aria-haspopup="dialog"]:focus {
   background: rgba(255, 255, 255, 0.85) !important;
   border-color: #0085F5 !important;
   box-shadow: 0 0 0 3px rgba(0, 133, 245, 0.18) !important;
   outline: none !important;
+}
+
+.glassmorphism-admin-root input.border-rose-500,
+.glassmorphism-admin-root select.border-rose-500,
+.glassmorphism-admin-root textarea.border-rose-500,
+.glassmorphism-admin-root input.border-red-500,
+.glassmorphism-admin-root select.border-red-500,
+.glassmorphism-admin-root textarea.border-red-500,
+.glassmorphism-admin-root [aria-invalid="true"],
+.super-admin-glass-root input.border-rose-500,
+.super-admin-glass-root select.border-rose-500,
+.super-admin-glass-root textarea.border-rose-500,
+.super-admin-glass-root input.border-red-500,
+.super-admin-glass-root select.border-red-500,
+.super-admin-glass-root textarea.border-red-500,
+.super-admin-glass-root [aria-invalid="true"] {
+  border-color: #f43f5e !important;
 }
 
 .glassmorphism-admin-root input::placeholder,
@@ -625,28 +684,57 @@
   color: #182B36 !important;
 }
 
-.glassmorphism-admin-root [role="dialog"] .bg-\[\#111318\] {
+.glassmorphism-admin-root [role="dialog"] .bg-\[\#111318\]:not(input):not(select):not(textarea):not(button[aria-haspopup="listbox"]):not(button[aria-haspopup="dialog"]) {
   background: rgba(240, 248, 255, 0.60) !important;
   border-color: rgba(200, 230, 248, 0.70) !important;
 }
 
-.glassmorphism-admin-root [role="dialog"] .bg-\[\#1C1F26\] {
+.glassmorphism-admin-root [role="dialog"] .bg-\[\#1C1F26\]:not(input):not(select):not(textarea):not(button[aria-haspopup="listbox"]):not(button[aria-haspopup="dialog"]) {
   background: rgba(255, 255, 255, 0.85) !important;
   border-color: rgba(255, 255, 255, 0.95) !important;
   box-shadow: 0 4px 16px rgba(35, 115, 185, 0.05) !important;
 }
 
-.glassmorphism-admin-root [role="dialog"] .bg-\[\#16181D\] {
+.glassmorphism-admin-root [role="dialog"] .bg-\[\#16181D\]:not(input):not(select):not(textarea):not(button[aria-haspopup="listbox"]):not(button[aria-haspopup="dialog"]) {
   background: rgba(245, 251, 255, 0.90) !important;
   border-color: rgba(200, 230, 248, 0.60) !important;
 }
 
-.glassmorphism-admin-root [role="dialog"] input,
+.glassmorphism-admin-root [role="dialog"] input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="file"]),
 .glassmorphism-admin-root [role="dialog"] select,
-.glassmorphism-admin-root [role="dialog"] textarea {
+.glassmorphism-admin-root [role="dialog"] textarea,
+.glassmorphism-admin-root [role="dialog"] button[aria-haspopup="listbox"],
+.glassmorphism-admin-root [role="dialog"] button[aria-haspopup="dialog"],
+.super-admin-glass-root [role="dialog"] input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="file"]),
+.super-admin-glass-root [role="dialog"] select,
+.super-admin-glass-root [role="dialog"] textarea,
+.super-admin-glass-root [role="dialog"] button[aria-haspopup="listbox"],
+.super-admin-glass-root [role="dialog"] button[aria-haspopup="dialog"] {
   background: #ffffff !important;
-  border: 1px solid rgba(186, 222, 248, 0.80) !important;
+  border: 1px solid rgba(72, 101, 129, 0.36) !important;
   color: #182B36 !important;
+}
+
+.glassmorphism-admin-root [role="dialog"] input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="file"]):focus,
+.glassmorphism-admin-root [role="dialog"] select:focus,
+.glassmorphism-admin-root [role="dialog"] textarea:focus,
+.glassmorphism-admin-root [role="dialog"] button[aria-haspopup="listbox"]:focus,
+.glassmorphism-admin-root [role="dialog"] button[aria-haspopup="dialog"]:focus,
+.super-admin-glass-root [role="dialog"] input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="file"]):focus,
+.super-admin-glass-root [role="dialog"] select:focus,
+.super-admin-glass-root [role="dialog"] textarea:focus,
+.super-admin-glass-root [role="dialog"] button[aria-haspopup="listbox"]:focus,
+.super-admin-glass-root [role="dialog"] button[aria-haspopup="dialog"]:focus {
+  border-color: #0085F5 !important;
+}
+
+.glassmorphism-admin-root [role="dialog"] input.border-rose-500,
+.glassmorphism-admin-root [role="dialog"] select.border-rose-500,
+.glassmorphism-admin-root [role="dialog"] textarea.border-rose-500,
+.super-admin-glass-root [role="dialog"] input.border-rose-500,
+.super-admin-glass-root [role="dialog"] select.border-rose-500,
+.super-admin-glass-root [role="dialog"] textarea.border-rose-500 {
+  border-color: #f43f5e !important;
 }
 
 .glassmorphism-admin-root select option {

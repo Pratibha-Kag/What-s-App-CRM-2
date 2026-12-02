@@ -435,15 +435,29 @@
 
 .super-admin-glass-root .glass-search-input,
 .super-admin-glass-root .glass-select,
-.super-admin-glass-root input:not([type="checkbox"]):not([type="radio"]),
+.super-admin-glass-root input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="file"]),
 .super-admin-glass-root select,
 .super-admin-glass-root textarea {
   background: rgba(255, 255, 255, 0.55) !important;
   backdrop-filter: blur(16px) !important;
   -webkit-backdrop-filter: blur(16px) !important;
-  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+  border: 1px solid rgba(72, 101, 129, 0.34) !important;
   color: #102536 !important;
   box-shadow: inset 0 1px 2px rgba(0, 115, 210, 0.04), 0 2px 8px rgba(0, 115, 210, 0.03) !important;
+}
+
+.super-admin-glass-root .glass-search-input:hover:not(:disabled):not(:focus),
+.super-admin-glass-root .glass-select:hover:not(:disabled):not(:focus),
+.super-admin-glass-root input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="file"]):hover:not(:disabled):not(:focus),
+.super-admin-glass-root select:hover:not(:disabled):not(:focus),
+.super-admin-glass-root textarea:hover:not(:disabled):not(:focus) {
+  border-color: rgba(0, 133, 245, 0.55) !important;
+}
+
+.super-admin-glass-root input:disabled,
+.super-admin-glass-root select:disabled,
+.super-admin-glass-root textarea:disabled {
+  border-color: rgba(148, 163, 184, 0.38) !important;
 }
 
 .super-admin-glass-root input::placeholder,
@@ -451,13 +465,23 @@
   color: #829AB1 !important;
 }
 
-.super-admin-glass-root input:focus,
+.super-admin-glass-root input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="file"]):focus,
 .super-admin-glass-root select:focus,
 .super-admin-glass-root textarea:focus {
   background: rgba(255, 255, 255, 0.85) !important;
   border-color: #0085F5 !important;
   outline: none !important;
   box-shadow: 0 0 0 3px rgba(0, 133, 245, 0.18) !important;
+}
+
+.super-admin-glass-root input.border-rose-500,
+.super-admin-glass-root select.border-rose-500,
+.super-admin-glass-root textarea.border-rose-500,
+.super-admin-glass-root input.border-red-500,
+.super-admin-glass-root select.border-red-500,
+.super-admin-glass-root textarea.border-red-500,
+.super-admin-glass-root [aria-invalid="true"] {
+  border-color: #f43f5e !important;
 }
 
 /* Primary Glass Button */
@@ -556,17 +580,17 @@
   box-shadow: 0 8px 28px rgba(24, 98, 148, 0.08), inset 0 1px 1.5px rgba(255, 255, 255, 0.85) !important;
 }
 
-.super-admin-glass-root .bg-\[\#111318\] {
+.super-admin-glass-root .bg-\[\#111318\]:not(input):not(select):not(textarea):not(button[aria-haspopup="listbox"]):not(button[aria-haspopup="dialog"]) {
   background: rgba(241, 249, 252, 0.35) !important;
   backdrop-filter: blur(16px) !important;
   -webkit-backdrop-filter: blur(16px) !important;
   border-color: rgba(255, 255, 255, 0.75) !important;
 }
 
-.super-admin-glass-root .border-\[\#2D333B\],
-.super-admin-glass-root .border-\[\#1E232B\],
-.super-admin-glass-root .border-slate-800,
-.super-admin-glass-root .border-slate-700 {
+.super-admin-glass-root .border-\[\#2D333B\]:not(input):not(select):not(textarea):not(button[aria-haspopup="listbox"]):not(button[aria-haspopup="dialog"]),
+.super-admin-glass-root .border-\[\#1E232B\]:not(input):not(select):not(textarea),
+.super-admin-glass-root .border-slate-800:not(input):not(select):not(textarea),
+.super-admin-glass-root .border-slate-700:not(input):not(select):not(textarea) {
   border-color: rgba(255, 255, 255, 0.78) !important;
 }
 

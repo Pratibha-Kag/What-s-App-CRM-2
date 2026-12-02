@@ -92,6 +92,15 @@ const WhatsAppTemplateEditorModal = () => {
         });
     }, [body]);
 
+    useEffect(() => {
+        if (!isCreateModalOpen) return undefined;
+        const prevOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        return () => {
+            document.body.style.overflow = prevOverflow;
+        };
+    }, [isCreateModalOpen]);
+
     if (!isCreateModalOpen) return null;
 
     // Quick Insert Variable Helper
@@ -188,26 +197,32 @@ const WhatsAppTemplateEditorModal = () => {
 
     return createPortal(
         <AnimatePresence>
-            <div className="glassmorphism-admin-root fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-6 bg-[#0F2A4A]/18 backdrop-blur-md overflow-hidden animate-in fade-in duration-200">
+            <div className="glassmorphism-admin-root fixed inset-0 z-[9999] flex items-center justify-center p-2.5 sm:p-6 bg-[#0F2A4A]/35 backdrop-blur-sm overflow-hidden animate-in fade-in duration-200">
                 <motion.div
+                    role="dialog"
+                    aria-modal="true"
                     initial={{ scale: 0.95, opacity: 0, y: 15 }}
                     animate={{ scale: 1, opacity: 1, y: 0 }}
                     exit={{ scale: 0.95, opacity: 0, y: 15 }}
-                    className="glass-modal-dialog bg-[#1C1F26] border border-white/80 rounded-2xl w-full max-w-5xl overflow-hidden shadow-2xl text-[#182B36] flex flex-col max-h-[90dvh]"
+                    className="border border-slate-200 rounded-2xl w-full max-w-5xl overflow-hidden shadow-2xl text-[#182B36] flex flex-col max-h-[92dvh]"
+                    style={{ backgroundColor: '#ffffff', background: '#ffffff' }}
                 >
                     {/* Modal Header */}
-                    <div className="p-5 border-b border-[#2D333B] flex items-center justify-between bg-[#16181D]">
-                        <div className="flex items-center gap-3">
-                            <div className="w-10 h-10 rounded-xl bg-[#8B5CF6]/15 border border-[#8B5CF6]/30 text-[#8B5CF6] flex items-center justify-center font-bold">
+                    <div
+                        className="p-4 sm:p-5 border-b border-slate-200 flex items-center justify-between gap-3 shrink-0"
+                        style={{ backgroundColor: '#F8FBFF', background: '#F8FBFF' }}
+                    >
+                        <div className="flex items-center gap-3 min-w-0">
+                            <div className="w-10 h-10 rounded-xl bg-[#8B5CF6]/15 border border-[#8B5CF6]/30 text-[#8B5CF6] flex items-center justify-center font-bold shrink-0">
                                 <FileText size={20} />
                             </div>
-                            <div>
-                                <h2 className="text-base font-bold text-white tracking-tight">
+                            <div className="min-w-0">
+                                <h2 className="text-sm sm:text-base font-bold text-[#182B36] tracking-tight leading-snug break-words">
                                     {isEditing ? `Edit Template: ${editingTemplate.title || editingTemplate.name}` : 'Create WhatsApp Message Template'}
                                 </h2>
-                                <p className="text-xs text-slate-400">
+                                <p className="text-xs text-slate-500 leading-snug mt-0.5">
                                     {isEditing && editingTemplate.status === 'Approved' ? (
-                                        <span className="text-amber-400 font-bold">Notice: Content edits will return this approved template to Draft</span>
+                                        <span className="text-amber-600 font-bold">Notice: Content edits will return this approved template to Draft</span>
                                     ) : (
                                         'Configure template content, dynamic variables, and buttons'
                                     )}
@@ -216,17 +231,22 @@ const WhatsAppTemplateEditorModal = () => {
                         </div>
 
                         <button
+                            type="button"
                             onClick={closeCreateModal}
-                            className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-[#2D333B] transition-colors"
+                            aria-label="Close modal"
+                            className="w-9 h-9 rounded-xl flex items-center justify-center text-slate-500 hover:text-slate-900 hover:bg-slate-200/70 transition-colors shrink-0"
                         >
                             <X size={18} />
                         </button>
                     </div>
 
-                    {/* Modal Body: Split Layout (Left: Form | Right: Live Preview) */}
-                    <div className="flex-1 overflow-y-auto grid grid-cols-1 lg:grid-cols-12 gap-0 bg-[#111318]">
+                    {/* Modal Body: Vertical stack on mobile/tablet, split columns on desktop */}
+                    <div
+                        className="flex-1 min-h-0 overflow-y-auto custom-scrollbar flex flex-col lg:grid lg:grid-cols-12"
+                        style={{ backgroundColor: '#ffffff', background: '#ffffff' }}
+                    >
                         {/* LEFT COLUMN: Configuration Form */}
-                        <div className="lg:col-span-7 p-6 space-y-5 border-r border-[#2D333B] overflow-y-auto max-h-[calc(92vh-140px)] custom-scrollbar">
+                        <div className="lg:col-span-7 p-4 sm:p-6 space-y-4 sm:space-y-5 lg:border-r border-slate-200 lg:overflow-y-auto lg:max-h-full custom-scrollbar">
                             {/* General Details Grid */}
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
@@ -432,8 +452,8 @@ const WhatsAppTemplateEditorModal = () => {
                                 </div>
 
                                 {buttons.map((btn, idx) => (
-                                    <div key={idx} className="flex items-center gap-2 bg-[#1C1F26] p-2.5 rounded-xl border border-[#2D333B]">
-                                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-2 py-0.5 bg-[#111318] rounded border border-[#2D333B]">
+                                    <div key={idx} className="flex flex-wrap sm:flex-nowrap items-center gap-2 bg-[#1C1F26] p-2.5 rounded-xl border border-[#2D333B]">
+                                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-2 py-0.5 bg-[#111318] rounded border border-[#2D333B] shrink-0">
                                             {btn.type === 'URL' ? 'URL CTA' : 'Quick Reply'}
                                         </span>
                                         <input
@@ -444,7 +464,7 @@ const WhatsAppTemplateEditorModal = () => {
                                                 const val = e.target.value;
                                                 setButtons(prev => prev.map((b, i) => i === idx ? { ...b, text: val } : b));
                                             }}
-                                            className="flex-1 bg-[#111318] border border-[#2D333B] rounded-lg px-2.5 py-1 text-xs text-white focus:outline-none focus:border-[#8B5CF6]"
+                                            className="flex-1 min-w-[120px] bg-[#111318] border border-[#2D333B] rounded-lg px-2.5 py-1 text-xs text-white focus:outline-none focus:border-[#8B5CF6]"
                                         />
                                         {btn.type === 'URL' && (
                                             <input
@@ -455,13 +475,13 @@ const WhatsAppTemplateEditorModal = () => {
                                                     const val = e.target.value;
                                                     setButtons(prev => prev.map((b, i) => i === idx ? { ...b, url: val } : b));
                                                 }}
-                                                className="w-40 bg-[#111318] border border-[#2D333B] rounded-lg px-2.5 py-1 text-xs text-white focus:outline-none focus:border-[#8B5CF6]"
+                                                className="w-full sm:w-40 bg-[#111318] border border-[#2D333B] rounded-lg px-2.5 py-1 text-xs text-white focus:outline-none focus:border-[#8B5CF6]"
                                             />
                                         )}
                                         <button
                                             type="button"
                                             onClick={() => handleRemoveButton(idx)}
-                                            className="p-1 text-slate-400 hover:text-rose-400 transition-colors"
+                                            className="p-1 text-slate-400 hover:text-rose-400 transition-colors shrink-0"
                                         >
                                             <Trash2 size={14} />
                                         </button>
@@ -471,13 +491,16 @@ const WhatsAppTemplateEditorModal = () => {
                         </div>
 
                         {/* RIGHT COLUMN: Live WhatsApp Preview */}
-                        <div className="lg:col-span-5 p-6 bg-[#16181D] flex flex-col items-center justify-center border-t lg:border-t-0 border-[#2D333B]">
+                        <div
+                            className="lg:col-span-5 p-4 sm:p-6 flex flex-col items-center justify-start lg:justify-center border-t lg:border-t-0 border-slate-200 lg:overflow-y-auto lg:max-h-full"
+                            style={{ backgroundColor: '#F4F8FD', background: '#F4F8FD' }}
+                        >
                             <div className="w-full max-w-sm space-y-3">
-                                <div className="flex items-center justify-between">
-                                    <span className="text-[11px] font-bold text-slate-400 uppercase tracking-widest flex items-center gap-1.5">
-                                        <Sparkles size={13} className="text-[#8B5CF6]" /> Real-time WhatsApp Preview
+                                <div className="flex items-center justify-between gap-2">
+                                    <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
+                                        <Sparkles size={13} className="text-[#8B5CF6] shrink-0" /> Real-time WhatsApp Preview
                                     </span>
-                                    <span className="text-[10px] text-emerald-400 font-bold bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+                                    <span className="text-[10px] text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 shrink-0">
                                         Instant Sync
                                     </span>
                                 </div>
@@ -491,30 +514,35 @@ const WhatsAppTemplateEditorModal = () => {
                     </div>
 
                     {/* Modal Footer */}
-                    <div className="p-4 border-t border-[#2D333B] bg-[#16181D] flex flex-wrap items-center justify-between gap-3">
+                    <div
+                        className="p-3.5 sm:p-4 border-t border-slate-200 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-2.5 shrink-0"
+                        style={{ backgroundColor: '#F8FBFF', background: '#F8FBFF' }}
+                    >
                         <button
                             type="button"
                             onClick={closeCreateModal}
-                            className="px-4 py-2 rounded-xl text-xs font-bold text-slate-300 hover:bg-[#2D333B] transition-colors"
+                            className="h-10 px-4 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 transition-colors w-full sm:w-auto flex items-center justify-center"
                         >
                             Cancel
                         </button>
 
-                        <div className="flex items-center gap-2.5">
+                        <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 w-full sm:w-auto">
                             <button
                                 type="button"
                                 onClick={() => handleSave(false)}
-                                className="px-5 py-2.5 rounded-xl border border-[#2D333B] hover:border-slate-500 text-slate-200 hover:text-white text-xs font-bold transition-all flex items-center gap-1.5 active:scale-95"
+                                className="h-10 px-4 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition-all flex items-center justify-center gap-1.5 active:scale-95 flex-1 sm:flex-initial whitespace-nowrap"
                             >
-                                <Save size={14} /> Save as Draft
+                                <Save size={14} className="shrink-0" />
+                                <span>Save as Draft</span>
                             </button>
 
                             <button
                                 type="button"
                                 onClick={() => handleSave(true)}
-                                className="px-6 py-2.5 rounded-xl bg-[#8B5CF6] hover:bg-[#7C3AED] text-white text-xs font-bold transition-all shadow-lg shadow-[#8B5CF6]/20 flex items-center gap-1.5 active:scale-95"
+                                className="h-10 px-5 rounded-xl bg-[#8B5CF6] hover:bg-[#7C3AED] text-white text-xs font-bold transition-all shadow-md shadow-[#8B5CF6]/20 flex items-center justify-center gap-1.5 active:scale-95 flex-1 sm:flex-initial whitespace-nowrap"
                             >
-                                <Send size={14} /> Submit for Approval
+                                <Send size={14} className="shrink-0" />
+                                <span>Submit for Approval</span>
                             </button>
                         </div>
                     </div>

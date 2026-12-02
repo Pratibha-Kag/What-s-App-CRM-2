@@ -106,23 +106,23 @@ const CustomerAdminDashboard = () => {
     ];
 
     return (
-        <div className="p-3 sm:p-6 md:p-8 space-y-4 sm:space-y-6 w-full max-w-[1600px] mx-auto pb-20 text-[#182B36] min-w-0 overflow-x-hidden">
+        <div className="p-3 sm:p-6 md:p-8 space-y-4 sm:space-y-6 w-full max-w-[1600px] mx-auto pb-20 text-[#182B36] min-w-0">
             {/* Customer Workspace Header */}
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4">
                 <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-2 mb-2.5">
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl glass-pill text-xs font-bold text-[#0085F5]">
+                    <div className="flex flex-wrap items-center gap-2 mb-2">
+                        <span className="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-xl glass-pill text-[11px] font-semibold text-[#0085F5]">
                             <Building2 size={13} className="shrink-0" />
                             <span>{customer.workspaceCode}</span>
                         </span>
-                        <span className="px-3 py-1 rounded-xl bg-emerald-500/12 border border-emerald-500/30 text-[11px] font-black uppercase tracking-wider sm:tracking-widest text-emerald-700">
+                        <span className="inline-flex items-center h-7 px-2.5 rounded-xl bg-emerald-500/12 border border-emerald-500/30 text-[11px] font-bold uppercase tracking-wider text-emerald-700">
                             {customer.status} • {customer.planTier}
                         </span>
                     </div>
-                    <h1 className="text-[22px] sm:text-[28px] md:text-[30px] font-extrabold text-[#182B36] tracking-tight leading-tight break-words">
+                    <h1 className="text-xl sm:text-[28px] md:text-[30px] font-bold sm:font-extrabold text-[#182B36] tracking-tight leading-snug break-words">
                         {customer.companyName} Dashboard
                     </h1>
-                    <p className="text-xs sm:text-[13px] font-bold text-[#486581] uppercase tracking-wider mt-1 leading-relaxed break-words">
+                    <p className="text-xs sm:text-[13px] font-medium sm:font-semibold text-[#486581] mt-1 leading-relaxed break-words">
                         {customer.assignedSoftware} • {customer.whatsappNumber}
                     </p>
                 </div>
@@ -130,21 +130,21 @@ const CustomerAdminDashboard = () => {
                 <div className="grid grid-cols-1 min-[360px]:grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 w-full md:w-auto shrink-0">
                     <Link
                         to="/admin/leads"
-                        className="min-[360px]:col-span-2 sm:w-auto glass-btn-primary inline-flex items-center justify-center gap-2 min-h-[42px] px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all shadow-sm"
+                        className="min-[360px]:col-span-2 sm:w-auto glass-btn-primary inline-flex items-center justify-center gap-2 h-10 px-4 rounded-xl text-xs font-bold uppercase tracking-wider transition-all shadow-sm whitespace-nowrap"
                     >
                         <UserCheck size={14} className="shrink-0" />
                         <span>Assign Leads</span>
                     </Link>
                     <Link
                         to="/admin/users"
-                        className="w-full sm:w-auto glass-btn-secondary inline-flex items-center justify-center gap-2 min-h-[42px] px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all shadow-sm"
+                        className="w-full sm:w-auto glass-btn-secondary inline-flex items-center justify-center gap-2 h-10 px-4 rounded-xl text-xs font-bold uppercase tracking-wider transition-all shadow-sm whitespace-nowrap"
                     >
                         <Users size={14} className="shrink-0" />
                         <span>Manage Team</span>
                     </Link>
                     <Link
                         to="/admin/contacts"
-                        className="w-full sm:w-auto glass-btn-secondary inline-flex items-center justify-center gap-2 min-h-[42px] px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all shadow-sm"
+                        className="w-full sm:w-auto glass-btn-secondary inline-flex items-center justify-center gap-2 h-10 px-4 rounded-xl text-xs font-bold uppercase tracking-wider transition-all shadow-sm whitespace-nowrap"
                     >
                         <span>Contacts</span>
                         <ChevronRight size={14} className="shrink-0" />
@@ -153,27 +153,27 @@ const CustomerAdminDashboard = () => {
             </div>
 
             {/* KPI Grid */}
-            <div className="grid grid-cols-1 min-[360px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 auto-rows-fr gap-3 sm:gap-4 items-stretch">
+            <div className="grid grid-cols-1 min-[340px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 auto-rows-fr gap-2.5 sm:gap-4 items-stretch">
                 {kpiCards.map((card, i) => (
                     <div
                         key={i}
-                        className={`h-full flex flex-col justify-between glass-panel p-3.5 sm:p-5 min-w-0 relative overflow-hidden group ${
-                            i === kpiCards.length - 1 ? 'min-[360px]:col-span-2 lg:col-span-1' : ''
+                        className={`h-full flex flex-col justify-between glass-panel rounded-2xl p-3 sm:p-5 min-w-0 relative group ${
+                            i === kpiCards.length - 1 ? 'min-[340px]:col-span-2 lg:col-span-1' : ''
                         }`}
                     >
                         <div className="flex items-center justify-between gap-2 mb-2.5 sm:mb-3">
                             <div className={`h-9 w-9 sm:h-11 sm:w-11 rounded-xl sm:rounded-2xl ${card.iconBg} ${card.iconColor} ${card.borderColor} border flex items-center justify-center shrink-0 transition-transform group-hover:scale-105 shadow-sm`}>
                                 <card.icon size={18} className="sm:w-[22px] sm:h-[22px]" />
                             </div>
-                            <div className="text-2xl sm:text-[28px] font-black text-[#182B36] tracking-tight leading-none">
+                            <div className="text-lg sm:text-2xl xl:text-[22px] 2xl:text-[26px] font-bold sm:font-extrabold text-[#182B36] tracking-tight leading-none text-right whitespace-nowrap">
                                 {card.value}
                             </div>
                         </div>
-                        <div>
-                            <h3 className="text-[11px] font-bold uppercase tracking-wider text-[#334E68] mb-1 leading-snug">
+                        <div className="min-w-0">
+                            <h3 className="text-[11px] font-bold uppercase tracking-wider text-[#334E68] mb-0.5 leading-snug break-words">
                                 {card.title}
                             </h3>
-                            <p className="text-xs font-semibold text-[#486581] leading-relaxed">{card.subtitle}</p>
+                            <p className="text-[11px] sm:text-xs font-medium text-[#486581] leading-snug break-words">{card.subtitle}</p>
                         </div>
                     </div>
                 ))}

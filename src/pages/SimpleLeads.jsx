@@ -123,6 +123,7 @@ const ModalSelectDropdown = ({ id, label, value, options, onChange }) => {
                 id={id}
                 type="button"
                 aria-label={label}
+                aria-haspopup="listbox"
                 aria-expanded={open}
                 onClick={() => setOpen((v) => !v)}
                 className="w-full min-h-[42px] px-3.5 py-2.5 bg-[#111318] border border-[#2D333B] rounded-xl text-xs sm:text-sm font-medium text-white flex items-center justify-between gap-2 text-left focus:outline-none focus:border-[#8B5CF6] transition-all cursor-pointer"
@@ -657,7 +658,7 @@ const SimpleLeads = () => {
                     </p>
                 </div>
 
-                <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 w-full md:w-auto shrink-0">
+                <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 w-full md:w-auto shrink-0">
                     <button
                         type="button"
                         onClick={() =>
@@ -671,36 +672,34 @@ const SimpleLeads = () => {
                                     : {}),
                             })
                         }
-                        className="h-10 sm:h-11 px-3 sm:px-5 bg-[#8B5CF6] hover:bg-[#7C3AED] text-white rounded-xl text-xs font-black uppercase tracking-widest shadow-lg transition-all flex items-center justify-center gap-2"
+                        className="h-10 px-3.5 sm:px-4 bg-[#8B5CF6] hover:bg-[#7C3AED] text-white rounded-xl text-xs font-bold uppercase tracking-wider shadow-md transition-all flex items-center justify-center gap-2 whitespace-nowrap"
                     >
-                        <UserPlus size={16} /> Add Lead
+                        <UserPlus size={15} className="shrink-0" />
+                        <span>Add Lead</span>
                     </button>
                     {!isAgent && (
                         <button
                             type="button"
                             onClick={exportToCSV}
-                            className="h-10 sm:h-11 px-3 sm:px-5 bg-[#1C1F26] border border-[#2D333B] hover:border-[#8B5CF6] text-white rounded-xl text-xs font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2"
+                            className="h-10 px-3.5 sm:px-4 bg-[#1C1F26] border border-[#2D333B] hover:border-[#8B5CF6] text-white rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 whitespace-nowrap"
                         >
-                            <Download size={16} /> Export Intel
+                            <Download size={15} className="shrink-0" />
+                            <span>Export Intel</span>
                         </button>
                     )}
                 </div>
             </div>
 
             {/* Filters Area */}
-            <div className="bg-[#1C1F26] p-3 rounded-2xl border border-[#2D333B] flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-2.5 sm:gap-3 w-full min-w-0">
-                <div className="grid grid-cols-1 min-[350px]:grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-2.5 w-full xl:w-auto">
-                    <div className="hidden sm:flex items-center justify-center h-10 w-10 bg-[#111318] border border-[#2D333B] rounded-xl text-slate-400 shrink-0">
-                        <Filter size={17} />
-                    </div>
-
+            <div className="bg-[#1C1F26] p-3 rounded-2xl border border-[#2D333B] flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-2.5 w-full min-w-0">
+                <div className={`grid grid-cols-1 ${isSuperAdmin ? 'sm:grid-cols-2 lg:grid-cols-4' : 'sm:grid-cols-3'} items-center gap-2 w-full xl:flex-1 min-w-0`}>
                     {isSuperAdmin && (
-                        <div className="relative w-full sm:w-auto">
+                        <div className="relative w-full min-w-0">
                             <select
                                 aria-label="Filter leads by customer"
                                 value={filterCustomer}
                                 onChange={(e) => setFilterCustomer(e.target.value)}
-                                className="w-full sm:w-auto appearance-none pl-3.5 pr-9 py-2.5 bg-[#111318] border border-[#2D333B] rounded-xl text-xs font-bold text-white outline-none focus:border-[#8B5CF6] cursor-pointer"
+                                className="w-full h-10 appearance-none pl-3.5 pr-9 bg-[#111318] border border-[#2D333B] rounded-xl text-xs font-semibold text-white outline-none focus:border-[#8B5CF6] cursor-pointer"
                             >
                                 <option value="All">All Customers</option>
                                 {customers.map((c) => (
@@ -713,12 +712,12 @@ const SimpleLeads = () => {
                         </div>
                     )}
 
-                    <div className="relative w-full sm:w-auto">
+                    <div className="relative w-full min-w-0">
                         <select
                             aria-label="Filter leads by stage"
                             value={filterStage}
                             onChange={(e) => setFilterStage(e.target.value)}
-                            className="w-full sm:w-auto appearance-none pl-3.5 pr-9 py-2.5 bg-[#111318] border border-[#2D333B] rounded-xl text-xs font-bold text-white outline-none focus:border-[#8B5CF6] cursor-pointer"
+                            className="w-full h-10 appearance-none pl-3.5 pr-9 bg-[#111318] border border-[#2D333B] rounded-xl text-xs font-semibold text-white outline-none focus:border-[#8B5CF6] cursor-pointer"
                         >
                             <option value="">All Stages</option>
                             {['New', 'Follow-up', 'Qualified', 'Converted', 'Lost'].map((s) => (
@@ -730,12 +729,12 @@ const SimpleLeads = () => {
                         <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
                     </div>
 
-                    <div className="relative w-full sm:w-auto">
+                    <div className="relative w-full min-w-0">
                         <select
                             aria-label="Filter leads by source"
                             value={filterSource}
                             onChange={(e) => setFilterSource(e.target.value)}
-                            className="w-full sm:w-auto appearance-none pl-3.5 pr-9 py-2.5 bg-[#111318] border border-[#2D333B] rounded-xl text-xs font-bold text-white outline-none focus:border-[#8B5CF6] cursor-pointer"
+                            className="w-full h-10 appearance-none pl-3.5 pr-9 bg-[#111318] border border-[#2D333B] rounded-xl text-xs font-semibold text-white outline-none focus:border-[#8B5CF6] cursor-pointer"
                         >
                             <option value="">All Sources</option>
                             {LEAD_SOURCE_OPTIONS.map((src) => (
@@ -747,12 +746,12 @@ const SimpleLeads = () => {
                         <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
                     </div>
 
-                    <div className="relative w-full sm:w-auto">
+                    <div className="relative w-full min-w-0">
                         <select
                             aria-label="Filter leads by agent"
                             value={filterAssigned}
                             onChange={(e) => setFilterAssigned(e.target.value)}
-                            className="w-full sm:w-auto appearance-none pl-3.5 pr-9 py-2.5 bg-[#111318] border border-[#2D333B] rounded-xl text-xs font-bold text-white outline-none focus:border-[#8B5CF6] cursor-pointer"
+                            className="w-full h-10 appearance-none pl-3.5 pr-9 bg-[#111318] border border-[#2D333B] rounded-xl text-xs font-semibold text-white outline-none focus:border-[#8B5CF6] cursor-pointer"
                         >
                             {isAgent ? (
                                 <>
@@ -776,14 +775,14 @@ const SimpleLeads = () => {
                 </div>
 
                 <div className="relative w-full xl:w-72 shrink-0">
-                    <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" size={16} />
+                    <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" size={15} />
                     <input
                         type="text"
                         aria-label="Search leads"
                         placeholder="Search name, phone, email..."
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
-                        className="w-full pl-10 pr-4 py-2.5 bg-[#111318] border border-[#2D333B] rounded-xl text-xs font-semibold text-white placeholder:text-slate-500 focus:outline-none focus:border-[#8B5CF6] transition-all"
+                        className="w-full h-10 pl-10 pr-4 bg-[#111318] border border-[#2D333B] rounded-xl text-xs font-medium text-white placeholder:text-slate-500 focus:outline-none focus:border-[#8B5CF6] transition-all"
                     />
                 </div>
             </div>
@@ -791,81 +790,89 @@ const SimpleLeads = () => {
             {/* Data Table (Desktop/Tablet) & Card List (Mobile) */}
             <div className="bg-[#1C1F26] rounded-[20px] border border-[#2D333B] overflow-hidden w-full min-w-0">
                 {/* Mobile Card View (< md) */}
-                <div className="md:hidden divide-y divide-[#2D333B]/60">
+                <div className="md:hidden p-3 space-y-3">
                     {filteredLeads.length === 0 ? (
-                        <div className="p-8 text-center text-sm text-slate-400">
+                        <div className="p-8 rounded-2xl bg-[#111318] border border-[#2D333B]/70 text-center text-xs text-slate-400">
                             No leads match the current search or filters.
                         </div>
                     ) : (
                         filteredLeads.map((lead) => (
-                            <div key={lead.id} className="p-3.5 space-y-3 hover:bg-[#111318] transition-colors">
-                                {/* Top Row: Avatar + Name + Source + Stage */}
-                                <div className="flex items-start justify-between gap-2.5">
-                                    <div className="flex items-center gap-2.5 min-w-0">
-                                        <div className="h-10 w-10 rounded-xl bg-[#111318] border border-[#2D333B] flex flex-col items-center justify-center shrink-0">
-                                            <span className="text-[8px] font-bold text-slate-500">#{lead.id}</span>
-                                            <span className="font-black text-[#8B5CF6] text-xs">
-                                                {(lead.name || 'U').charAt(0).toUpperCase()}
-                                            </span>
-                                        </div>
-                                        <div className="min-w-0">
-                                            <p className="text-sm font-bold text-white break-words">{lead.name || 'Unknown'}</p>
-                                            <div className="flex flex-wrap items-center gap-1.5 mt-1">
-                                                {renderSourceBadge(lead.source)}
-                                                {lead.created_at && (
-                                                    <span className="text-[10px] text-slate-500">
-                                                        {new Date(lead.created_at).toLocaleDateString()}
-                                                    </span>
-                                                )}
+                            <div
+                                key={lead.id}
+                                className="p-3.5 rounded-2xl bg-[#111318] border border-[#2D333B]/80 shadow-sm space-y-2.5 text-xs transition-colors [@media(hover:hover)]:hover:bg-sky-50/75"
+                            >
+                                {/* 1. Header Row: Avatar + Lead Name | Stage Dropdown */}
+                                <div className="space-y-1">
+                                    <div className="flex items-start justify-between gap-2">
+                                        <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                                            <div className="h-9 w-9 rounded-xl bg-[#1C1F26] border border-[#2D333B] flex flex-col items-center justify-center shrink-0">
+                                                <span className="text-[8px] font-bold text-slate-500 leading-none">#{lead.id}</span>
+                                                <span className="font-bold text-[#8B5CF6] text-xs mt-0.5 leading-none">
+                                                    {(lead.name || 'U').charAt(0).toUpperCase()}
+                                                </span>
                                             </div>
+                                            <p className="text-[14px] font-bold text-white leading-snug break-words min-w-0 flex-1">
+                                                {lead.name || 'Unknown'}
+                                            </p>
+                                        </div>
+
+                                        <div className="relative shrink-0">
+                                            <select
+                                                aria-label={`Mobile stage for ${lead.name}`}
+                                                value={lead.stage || 'New'}
+                                                onChange={(e) => handleStageChange(lead.id, e.target.value)}
+                                                className={`appearance-none h-8 text-[10px] font-bold uppercase tracking-wider border rounded-lg pl-2.5 pr-6 outline-none cursor-pointer transition-colors ${
+                                                    lead.stage === 'Converted'
+                                                        ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/25'
+                                                        : lead.stage === 'New'
+                                                        ? 'bg-blue-500/15 text-blue-300 border-blue-500/25'
+                                                        : lead.stage === 'Lost'
+                                                        ? 'bg-rose-500/15 text-rose-300 border-rose-500/25'
+                                                        : 'bg-amber-500/15 text-amber-300 border-amber-500/25'
+                                                }`}
+                                            >
+                                                <option value="New" className="bg-white text-slate-900">NEW</option>
+                                                <option value="Follow-up" className="bg-white text-slate-900">FOLLOW-UP</option>
+                                                <option value="Qualified" className="bg-white text-slate-900">QUALIFIED</option>
+                                                <option value="Converted" className="bg-white text-slate-900">CONVERTED</option>
+                                                <option value="Lost" className="bg-white text-slate-900">LOST</option>
+                                            </select>
+                                            <ChevronDown size={12} className="absolute right-2 top-1/2 -translate-y-1/2 opacity-70 pointer-events-none" />
                                         </div>
                                     </div>
 
-                                    <div className="relative shrink-0">
-                                        <select
-                                            aria-label={`Mobile stage for ${lead.name}`}
-                                            value={lead.stage || 'New'}
-                                            onChange={(e) => handleStageChange(lead.id, e.target.value)}
-                                            className={`appearance-none min-h-[34px] text-[10px] font-black uppercase tracking-wider border rounded-lg py-1.5 pl-2.5 pr-7 outline-none cursor-pointer transition-all ${
-                                                lead.stage === 'Converted'
-                                                    ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/25'
-                                                    : lead.stage === 'New'
-                                                    ? 'bg-blue-500/15 text-blue-300 border-blue-500/25'
-                                                    : lead.stage === 'Lost'
-                                                    ? 'bg-rose-500/15 text-rose-300 border-rose-500/25'
-                                                    : 'bg-amber-500/15 text-amber-300 border-amber-500/25'
-                                            }`}
-                                        >
-                                            <option value="New" className="bg-[#111318] text-white">NEW</option>
-                                            <option value="Follow-up" className="bg-[#111318] text-white">FOLLOW-UP</option>
-                                            <option value="Qualified" className="bg-[#111318] text-white">QUALIFIED</option>
-                                            <option value="Converted" className="bg-[#111318] text-white">CONVERTED</option>
-                                            <option value="Lost" className="bg-[#111318] text-white">LOST</option>
-                                        </select>
-                                        <ChevronDown size={12} className="absolute right-2 top-1/2 -translate-y-1/2 opacity-70 pointer-events-none" />
+                                    {/* 2. Meta Row: Source Badge + Date */}
+                                    <div className="pl-[46px] flex flex-wrap items-center justify-between gap-2">
+                                        {renderSourceBadge(lead.source)}
+                                        {lead.created_at && (
+                                            <span className="text-[11px] text-slate-500">
+                                                {new Date(lead.created_at).toLocaleDateString()}
+                                            </span>
+                                        )}
                                     </div>
                                 </div>
 
-                                {/* Contact & Org Details */}
-                                <div className="space-y-1 text-xs">
-                                    <div className="flex items-center gap-2 font-semibold text-slate-200 break-all">
+                                {/* 3. Details Block */}
+                                <div className="pt-2.5 border-t border-[#2D333B]/50 space-y-1.5 text-[11px]">
+                                    <div className="flex items-center gap-2 font-semibold text-slate-200 min-w-0">
                                         <Phone size={12} className="text-slate-500 shrink-0" />
-                                        <span>{lead.phone || 'Not provided'}</span>
+                                        <span className="break-words">{lead.phone || 'Not provided'}</span>
                                     </div>
                                     {lead.email && (
-                                        <div className="flex items-center gap-2 text-slate-400 break-all">
-                                            <Mail size={12} className="text-slate-500 shrink-0" />
-                                            <span>{lead.email}</span>
+                                        <div className="flex items-start gap-2 text-slate-400 min-w-0">
+                                            <Mail size={12} className="text-slate-500 shrink-0 mt-0.5" />
+                                            <span className="break-words [overflow-wrap:anywhere] min-w-0 flex-1">{lead.email}</span>
                                         </div>
                                     )}
-                                    <div className="flex flex-wrap items-center gap-2 pt-0.5 text-[11px] text-slate-400">
-                                        <span className="inline-flex items-center gap-1 text-indigo-300 font-semibold">
-                                            <Building2 size={11} className="shrink-0" />
-                                            <span>{lead.companyName || 'Apex Digital Solutions'}</span>
+                                    <div className="flex items-start gap-2 text-slate-400 min-w-0">
+                                        <Building2 size={12} className="text-indigo-400 shrink-0 mt-0.5" />
+                                        <span className="text-indigo-300 font-semibold break-words min-w-0">
+                                            {lead.companyName || 'Apex Digital Solutions'}
+                                            <span className="text-slate-400 font-normal"> • {lead.country || 'Global'}</span>
                                         </span>
-                                        <span>•</span>
-                                        <span>{lead.country || 'Global'}</span>
-                                        <span className={`inline-flex items-center gap-1 text-[10px] font-bold px-1.5 py-0.5 rounded ${
+                                    </div>
+                                    <div className="pl-5">
+                                        <span className={`inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full ${
                                             lead.consentStatus === 'Opted Out'
                                                 ? 'bg-rose-500/10 text-rose-400 border border-rose-500/20'
                                                 : lead.consentStatus === 'Consent Pending'
@@ -876,23 +883,23 @@ const SimpleLeads = () => {
                                         </span>
                                     </div>
                                     {lead.next_followup_date && (
-                                        <div className="flex items-center gap-1.5 text-[11px] font-bold text-amber-300 pt-0.5">
-                                            <Calendar size={11} className="shrink-0" />
+                                        <div className="flex items-center gap-2 text-[11px] font-semibold text-amber-300">
+                                            <Calendar size={12} className="shrink-0" />
                                             <span>Follow-up: {new Date(lead.next_followup_date).toLocaleDateString()}</span>
                                         </div>
                                     )}
                                 </div>
 
-                                {/* Assigned Agent & Actions */}
-                                <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                                    <div className="min-w-0 flex-1">
+                                {/* 4. Footer Row: Assigned Agent Dropdown | Chat & Note Buttons */}
+                                <div className="pt-2.5 border-t border-[#2D333B]/50 flex flex-wrap items-center justify-between gap-2">
+                                    <div className="min-w-[140px] flex-1">
                                         {canAssign ? (
-                                            <div className="relative max-w-[190px]">
+                                            <div className="relative w-full">
                                                 <select
                                                     aria-label={`Mobile assign ${lead.name}`}
                                                     value={lead.assigned_to || ''}
                                                     onChange={(e) => handleAssignmentChange(lead.id, e.target.value)}
-                                                    className="appearance-none w-full min-h-[36px] text-xs font-bold text-white bg-[#111318] border border-[#2D333B] hover:border-[#8B5CF6] rounded-lg py-1.5 pl-2.5 pr-7 outline-none cursor-pointer truncate"
+                                                    className="appearance-none w-full h-9 text-xs font-semibold text-white bg-[#1C1F26] border border-[#2D333B] hover:border-[#8B5CF6] rounded-xl pl-3 pr-7 outline-none cursor-pointer truncate"
                                                 >
                                                     <option value="">System Handled</option>
                                                     {workspaceAgents.map((c) => (
@@ -901,7 +908,7 @@ const SimpleLeads = () => {
                                                         </option>
                                                     ))}
                                                 </select>
-                                                <ChevronDown size={13} className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                                                <ChevronDown size={13} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
                                             </div>
                                         ) : (
                                             <div className="text-xs font-semibold text-slate-200 flex items-center gap-1.5">
@@ -911,12 +918,12 @@ const SimpleLeads = () => {
                                         )}
                                     </div>
 
-                                    <div className="flex items-center gap-1.5 shrink-0">
+                                    <div className="flex items-center gap-1.5 shrink-0 ml-auto">
                                         {isAgent && (!lead.assigned_to || lead.assigned_name === 'System Handled') && (
                                             <button
                                                 type="button"
                                                 onClick={() => handleClaimLead(lead)}
-                                                className="min-h-[36px] px-2.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold inline-flex items-center gap-1 transition-all"
+                                                className="h-9 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold inline-flex items-center gap-1 transition-colors"
                                             >
                                                 <UserCheck size={13} /> Claim
                                             </button>
@@ -925,7 +932,7 @@ const SimpleLeads = () => {
                                             type="button"
                                             onClick={() => handleOpenLeadChat(lead)}
                                             aria-label={`Mobile chat with ${lead.name}`}
-                                            className="h-9 w-9 inline-flex items-center justify-center text-sky-400 hover:text-white hover:bg-sky-500/20 border border-transparent hover:border-sky-500/30 rounded-xl transition-all"
+                                            className="h-9 w-9 inline-flex items-center justify-center text-sky-500 hover:text-sky-700 hover:bg-sky-50 border border-sky-200/70 rounded-xl transition-colors"
                                             title="Open Shared Inbox Chat"
                                         >
                                             <MessageSquare size={15} />
@@ -935,10 +942,10 @@ const SimpleLeads = () => {
                                                 type="button"
                                                 onClick={() => setEditingLead(lead)}
                                                 aria-label={`Mobile edit ${lead.name}`}
-                                                className="h-9 w-9 inline-flex items-center justify-center text-slate-400 hover:text-white hover:bg-[#111318] border border-transparent hover:border-[#2D333B] rounded-xl transition-all"
+                                                className="h-9 w-9 inline-flex items-center justify-center text-slate-500 hover:text-[#0085F5] hover:bg-sky-50 border border-slate-200/80 hover:border-sky-200 rounded-xl transition-colors"
                                                 title="Edit Lead"
                                             >
-                                                <FileEdit size={16} />
+                                                <FileEdit size={15} />
                                             </button>
                                         )}
                                     </div>
@@ -964,7 +971,7 @@ const SimpleLeads = () => {
                             {filteredLeads.map((lead) => (
                                 <tr
                                     key={lead.id}
-                                    className="border-b border-[#2D333B]/60 hover:bg-[#111318] transition-colors"
+                                    className="border-b border-[#2D333B]/60 hover:bg-sky-50/70 transition-colors"
                                 >
                                     <td className="py-3 px-3.5 sm:py-4 sm:px-5">
                                         <div className="flex items-center gap-3">
@@ -1000,15 +1007,16 @@ const SimpleLeads = () => {
                                     </td>
 
                                     <td className="py-3 px-3.5 sm:py-4 sm:px-5">
-                                        <div className="text-xs text-slate-300 space-y-1">
+                                        <div className="text-xs text-slate-300 space-y-1.5">
                                             <div className="flex items-center gap-1.5 text-indigo-300 font-semibold">
-                                                <Building2 size={12} />
-                                                <span>{lead.companyName || 'Apex Digital Solutions'}</span>
+                                                <Building2 size={12} className="shrink-0" />
+                                                <span>
+                                                    {lead.companyName || 'Apex Digital Solutions'}
+                                                    <span className="text-slate-400 font-normal"> • {lead.country || 'Global'}</span>
+                                                </span>
                                             </div>
-                                            <div className="flex items-center gap-2 text-slate-400">
-                                                <span>{lead.country || 'Global'}</span>
-                                                <span className="text-slate-600">•</span>
-                                                <span className={`inline-flex items-center gap-1 text-[10px] font-bold px-1.5 py-0.5 rounded ${
+                                            <div>
+                                                <span className={`inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full ${
                                                     lead.consentStatus === 'Opted Out'
                                                         ? 'bg-rose-500/10 text-rose-400 border border-rose-500/20'
                                                         : lead.consentStatus === 'Consent Pending'
@@ -1096,7 +1104,7 @@ const SimpleLeads = () => {
                                                 type="button"
                                                 onClick={() => handleOpenLeadChat(lead)}
                                                 aria-label={`Chat with ${lead.name}`}
-                                                className="h-9 w-9 inline-flex items-center justify-center text-sky-400 hover:text-white hover:bg-sky-500/20 border border-transparent hover:border-sky-500/30 rounded-xl transition-all"
+                                                className="h-9 w-9 inline-flex items-center justify-center text-sky-500 hover:text-sky-700 hover:bg-sky-50 border border-transparent hover:border-sky-200 rounded-xl transition-all"
                                                 title="Open Shared Inbox Chat"
                                             >
                                                 <MessageSquare size={15} />
@@ -1106,7 +1114,7 @@ const SimpleLeads = () => {
                                                     type="button"
                                                     onClick={() => setEditingLead(lead)}
                                                     aria-label={`Edit ${lead.name}`}
-                                                    className="h-9 w-9 inline-flex items-center justify-center text-slate-400 hover:text-white hover:bg-[#111318] border border-transparent hover:border-[#2D333B] rounded-xl transition-all"
+                                                    className="h-9 w-9 inline-flex items-center justify-center text-slate-500 hover:text-[#0085F5] hover:bg-sky-50 border border-transparent hover:border-sky-200 rounded-xl transition-all"
                                                     title="Edit Lead"
                                                 >
                                                     <FileEdit size={16} />
