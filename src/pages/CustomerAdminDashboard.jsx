@@ -424,20 +424,20 @@ const CustomerAdminDashboard = () => {
             </div>
 
             {/* Recent Contacts & Lead Activity */}
-            <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
+            <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 sm:gap-6">
                 <div className="xl:col-span-7 glass-panel overflow-hidden min-w-0">
-                    <div className="p-5 border-b border-sky-100/70 bg-[#EEF7FE]/60 flex items-center justify-between">
-                        <h2 className="text-[17px] font-extrabold text-[#182B36]">Recent Contacts & Leads</h2>
-                        <Link to="/admin/leads" className="text-xs font-bold text-[#0085F5] hover:text-[#0072D6] inline-flex items-center gap-1 transition-colors">
+                    <div className="px-3.5 py-3 sm:p-5 border-b border-sky-100/70 bg-[#EEF7FE]/60 flex items-center justify-between gap-2">
+                        <h2 className="text-[15px] sm:text-[17px] font-extrabold text-[#182B36] leading-tight truncate">Recent Contacts & Leads</h2>
+                        <Link to="/admin/leads" className="text-xs font-bold text-[#0085F5] hover:text-[#0072D6] inline-flex items-center gap-0.5 sm:gap-1 transition-colors whitespace-nowrap shrink-0">
                             View Leads <ChevronRight size={14} />
                         </Link>
                     </div>
-                    <div className="overflow-x-auto">
-                        <table className="w-full text-left border-collapse whitespace-nowrap min-w-[540px]">
+                    <div className="overflow-x-auto touch-pan-x" style={{ WebkitOverflowScrolling: 'touch' }}>
+                        <table className="w-full text-left border-collapse whitespace-nowrap min-w-[500px] sm:min-w-[540px]">
                             <thead className="bg-[#EEF7FE]/80 border-b border-sky-100">
                                 <tr>
                                     {['Contact', 'Phone', 'Stage', 'Source', 'Updated'].map((h) => (
-                                        <th key={h} className="py-3.5 px-5 text-[10px] font-black text-[#486581] uppercase tracking-widest">
+                                        <th key={h} className="py-2.5 px-3 sm:py-3.5 sm:px-5 text-[10px] font-black text-[#486581] uppercase tracking-wider sm:tracking-widest">
                                             {h}
                                         </th>
                                     ))}
@@ -453,10 +453,10 @@ const CustomerAdminDashboard = () => {
                                 ) : (
                                     customer.recentLeads.map((lead) => (
                                         <tr key={lead.id} className="border-b border-sky-100/50 hover:bg-white/60 transition-colors">
-                                            <td className="py-3.5 px-5 text-sm font-bold text-[#182B36]">{lead.name}</td>
-                                            <td className="py-3.5 px-5 text-xs font-mono text-[#334E68]">{lead.phone}</td>
-                                            <td className="py-3.5 px-5">
-                                                <span className={`inline-block px-2.5 py-1 rounded-md text-[10px] font-black uppercase tracking-widest border ${
+                                            <td className="py-2.5 px-3 sm:py-3.5 sm:px-5 text-[13px] sm:text-sm font-bold text-[#102536] sm:text-[#182B36]">{lead.name}</td>
+                                            <td className="py-2.5 px-3 sm:py-3.5 sm:px-5 text-[11.5px] sm:text-xs font-mono text-[#334E68] tabular-nums">{lead.phone}</td>
+                                            <td className="py-2.5 px-3 sm:py-3.5 sm:px-5">
+                                                <span className={`inline-flex items-center justify-center w-[88px] sm:w-auto h-[24px] sm:h-auto px-2 sm:px-2.5 py-0 sm:py-1 rounded-md text-[10px] leading-none font-black uppercase tracking-wider sm:tracking-widest text-center border whitespace-nowrap ${
                                                     lead.stage === 'Converted'
                                                         ? 'bg-emerald-500/12 text-emerald-700 border-emerald-500/25'
                                                         : lead.stage === 'New'
@@ -466,8 +466,8 @@ const CustomerAdminDashboard = () => {
                                                     {lead.stage}
                                                 </span>
                                             </td>
-                                            <td className="py-3.5 px-5 text-xs font-semibold text-[#486581]">{lead.source}</td>
-                                            <td className="py-3.5 px-5 text-xs text-[#627D98]">{lead.updatedAt}</td>
+                                            <td className="py-2.5 px-3 sm:py-3.5 sm:px-5 text-xs font-semibold text-[#486581]">{lead.source}</td>
+                                            <td className="py-2.5 px-3 sm:py-3.5 sm:px-5 text-xs text-[#627D98]">{lead.updatedAt}</td>
                                         </tr>
                                     ))
                                 )}
@@ -476,22 +476,22 @@ const CustomerAdminDashboard = () => {
                     </div>
                 </div>
 
-                <div className="xl:col-span-5 glass-panel p-5 sm:p-6 min-w-0">
-                    <div className="flex flex-wrap items-center gap-3 mb-4">
-                        <div className="h-9 w-9 rounded-xl bg-[#0085F5]/10 text-[#0085F5] flex items-center justify-center border border-[#0085F5]/20 shrink-0 shadow-sm">
-                            <Activity size={18} />
+                <div className="xl:col-span-5 glass-panel p-3.5 sm:p-6 min-w-0">
+                    <div className="flex items-center gap-2.5 sm:gap-3 mb-3 sm:mb-4">
+                        <div className="h-8 w-8 sm:h-9 sm:w-9 rounded-xl bg-[#0085F5]/10 text-[#0085F5] flex items-center justify-center border border-[#0085F5]/20 shrink-0 shadow-sm">
+                            <Activity size={16} className="sm:w-[18px] sm:h-[18px]" />
                         </div>
-                        <h2 className="text-[17px] font-extrabold text-[#182B36] min-w-0">Recent Lead & Workspace Activity</h2>
+                        <h2 className="text-[15px] sm:text-[17px] font-extrabold text-[#182B36] leading-snug min-w-0">Recent Lead & Workspace Activity</h2>
                     </div>
 
-                    <div className="space-y-3">
+                    <div className="space-y-2 sm:space-y-3">
                         {(customer.recentActivity || []).length === 0 ? (
                             <p className="text-sm font-medium text-[#627D98]">No recent activity logged.</p>
                         ) : (
                             customer.recentActivity.map((act) => (
-                                <div key={act.id} className="p-3.5 rounded-xl glass-panel-subtle space-y-1">
-                                    <p className="text-xs font-bold text-[#182B36]">{act.action}</p>
-                                    <p className="text-[11px] font-semibold text-[#627D98]">{act.actor} • {act.time}</p>
+                                <div key={act.id} className="p-3 sm:p-3.5 rounded-xl glass-panel-subtle space-y-1">
+                                    <div className="text-[12.5px] sm:text-xs font-bold leading-snug text-[#102536] sm:text-[#182B36]">{act.action}</div>
+                                    <div className="text-[11px] font-medium sm:font-semibold text-[#627D98] leading-snug">{act.actor} • {act.time}</div>
                                 </div>
                             ))
                         )}

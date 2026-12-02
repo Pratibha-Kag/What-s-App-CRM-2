@@ -124,6 +124,39 @@ const AutomationsPage = () => {
         setTimeout(() => setSimulatedFeedback(null), 4000);
     };
 
+    const formatTriggerTypeLabel = (value) => {
+        const map = {
+            EVENT_RELATIVE: 'Event Based',
+            SCHEDULE_ANNUAL: 'Annual Schedule',
+            SCHEDULE_ONCE: 'One-Time Schedule',
+            EXTERNAL_EVENT: 'External Webhook',
+            SCHEDULE_RECURRING: 'Recurring Schedule',
+        };
+        if (!value) return 'Event Based';
+        if (map[value]) return map[value];
+        return String(value)
+            .toLowerCase()
+            .replace(/_/g, ' ')
+            .replace(/\b\w/g, (ch) => ch.toUpperCase());
+    };
+
+    const formatPresetLabel = (value) => {
+        const map = {
+            birthday: 'Birthday',
+            appointment_reminder: 'Appointment',
+            appointment_reschedule: 'Reschedule',
+            payment_reminder: 'Payment',
+            festival: 'Festival',
+            renewal: 'Renewal',
+            custom: 'Custom',
+        };
+        if (!value) return 'Custom';
+        if (map[value]) return map[value];
+        return String(value)
+            .replace(/_/g, ' ')
+            .replace(/\b\w/g, (ch) => ch.toUpperCase());
+    };
+
     return (
         <div className="w-full max-w-full min-w-0 overflow-x-hidden min-h-screen bg-[#111318] text-white p-3.5 sm:p-6 lg:p-8 pb-28 sm:pb-8 space-y-4 sm:space-y-6">
             {/* Quiet Hours & Visual Pabbly-Style Workflow Canvas (WA-3 / WA-6) */}
@@ -509,14 +542,194 @@ const AutomationsPage = () => {
                         </div>
                     </div>
 
-                    {/* Automations Table */}
-                    <div className="bg-[#16181D] border border-[#2D333B] rounded-2xl overflow-hidden shadow-xl">
-                        <div className="sm:hidden flex items-center justify-between gap-2 px-3.5 py-2.5 border-b border-[#2D333B] bg-[#111318]">
-                            <span className="text-xs font-bold text-[#486581]">
-                                {filteredAutomations.length} {filteredAutomations.length === 1 ? 'Rule' : 'Rules'}
-                            </span>
-                            <span className="text-[11px] font-semibold text-[#0085F5]">Swipe table →</span>
-                        </div>
+                    {/* Mobile Independent Glassmorphism Automation Rule Cards (< md) */}
+                    <div className="md:hidden w-full min-w-0">
+                        {paginated.length === 0 ? (
+                            <div className="glass-card rounded-2xl p-6 text-center space-y-3 ring-1 ring-white/75">
+                                <div className="w-11 h-11 rounded-2xl bg-white/80 border border-sky-200/80 flex items-center justify-center mx-auto text-[#486581]">
+                                    <Zap className="w-5 h-5" />
+                                </div>
+                                <div className="text-sm font-bold text-[#102536]">No automation rules found</div>
+                                <div className="text-xs text-[#486581]">
+                                    No trigger rules match your current filters.
+                                </div>
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        setSearchQuery('');
+                                        setStatusFilter('All');
+                                        setTypeFilter('All');
+                                    }}
+                                    className="px-4 py-2 rounded-xl bg-[#0085F5] text-xs font-bold text-white shadow-sm"
+                                >
+                                    Clear Filters
+                                </button>
+                            </div>
+                        ) : (
+                            <div className="flex flex-col gap-3">
+                                {paginated.map(auto => {
+                                    const {
+                                        id,
+                                        name,
+                                        type,
+                                        triggerType,
+                                        status,
+                                        stats = { totalRuns: 0, success: 0, failed: 0, skipped: 0 }
+                                    } = auto;
+
+                                    return (
+                                        <div
+                                            key={id}
+                                            className="glass-card rounded-2xl p-3 flex flex-col gap-2 min-w-0 ring-1 ring-white/75"
+                                        >
+                                            {/* Top Row: Rule Name (left) & Status Badge (right) */}
+                                            <div className="flex items-start justify-between gap-2 min-w-0">
+                                                <button
+                                                    type="button"
+                                                    onClick={() => openDetailsModal(auto)}
+                                                    className="text-left text-[13.5px] font-bold leading-snug text-[#102536] hover:text-[#0085F5] transition-colors break-words min-w-0 flex-1"
+                                                >
+                                                    {name}
+                                                </button>
+                                                <span className={`inline-flex items-center justify-center gap-1.5 h-[24px] px-2.5 rounded-full text-[11px] leading-none font-bold border whitespace-nowrap shrink-0 ${
+                                                    status === 'Active'
+                                                        ? 'bg-emerald-500/12 text-emerald-700 border-emerald-500/30'
+                                                        : status === 'Paused'
+                                                            ? 'bg-amber-500/12 text-amber-700 border-amber-500/30'
+                                                            : status === 'Draft'
+                                                                ? 'bg-slate-500/12 text-slate-700 border-slate-500/25'
+                                                                : 'bg-rose-500/12 text-rose-700 border-rose-500/30'
+                                                }`}>
+                                                    {status === 'Active' && <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />}
+                                                    {status}
+                                                </span>
+                                            </div>
+
+                                            {/* Preset Badge Row */}
+                                            <div className="flex items-center gap-2 min-w-0">
+                                                <span className="inline-flex items-center justify-center h-[22px] px-2.5 rounded-md text-[10.5px] leading-none font-bold bg-[#0085F5]/10 text-[#0072D6] border border-[#0085F5]/25 whitespace-nowrap shrink-0">
+                                                    {formatPresetLabel(type)}
+                                                </span>
+                                            </div>
+
+                                            {/* Organized Trigger & Audience Grid */}
+                                            <div className="grid grid-cols-2 gap-2 pt-0.5 text-[11.5px] min-w-0">
+                                                <div className="min-w-0">
+                                                    <span className="text-[10px] font-semibold uppercase tracking-wide text-[#627D98] block leading-tight">
+                                                        Trigger
+                                                    </span>
+                                                    <span className="font-semibold text-[#182B36] truncate block mt-0.5 leading-snug">
+                                                        {formatTriggerTypeLabel(triggerType)}
+                                                    </span>
+                                                </div>
+                                                <div className="min-w-0">
+                                                    <span className="text-[10px] font-semibold uppercase tracking-wide text-[#627D98] block leading-tight">
+                                                        Audience
+                                                    </span>
+                                                    <span className="font-semibold text-[#182B36] truncate block mt-0.5 leading-snug">
+                                                        {auto.audienceConfig?.group || 'All Contacts'}
+                                                    </span>
+                                                </div>
+                                            </div>
+
+                                            {/* Bottom Row: Telemetry Summary & Uniform Action Buttons */}
+                                            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 mt-0.5 border-t border-sky-900/10 min-w-0">
+                                                <span className="text-[11px] font-semibold text-[#486581] tabular-nums truncate min-w-0">
+                                                    {stats.success} sent · {stats.failed} failed
+                                                </span>
+                                                <div className="flex items-center gap-1.5 shrink-0">
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => openTestModal(auto)}
+                                                        title="Run Test Simulation"
+                                                        aria-label={`Run test for ${name}`}
+                                                        className="w-8 h-8 rounded-lg bg-[#0085F5]/12 border border-[#0085F5]/30 text-[#0085F5] hover:bg-[#0085F5]/20 transition-colors inline-flex items-center justify-center shrink-0"
+                                                    >
+                                                        <Play className="w-3.5 h-3.5" />
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => openDetailsModal(auto)}
+                                                        title="View Rule Details"
+                                                        aria-label={`View details for ${name}`}
+                                                        className="w-8 h-8 rounded-lg bg-white/85 border border-sky-200/80 text-[#334E68] hover:text-[#0085F5] hover:border-[#0085F5] transition-colors inline-flex items-center justify-center shrink-0"
+                                                    >
+                                                        <Eye className="w-3.5 h-3.5" />
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => toggleStatus(id)}
+                                                        title={status === 'Active' ? 'Pause Automation' : 'Resume Automation'}
+                                                        aria-label={status === 'Active' ? `Pause ${name}` : `Resume ${name}`}
+                                                        className="w-8 h-8 rounded-lg bg-white/85 border border-sky-200/80 hover:border-sky-300 transition-colors inline-flex items-center justify-center shrink-0"
+                                                    >
+                                                        {status === 'Active' ? (
+                                                            <Pause className="w-3.5 h-3.5 text-amber-600" />
+                                                        ) : (
+                                                            <Play className="w-3.5 h-3.5 text-emerald-600" />
+                                                        )}
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => duplicateAutomation(id)}
+                                                        title="Duplicate Automation"
+                                                        aria-label={`Duplicate ${name}`}
+                                                        className="w-8 h-8 rounded-lg bg-white/85 border border-sky-200/80 text-[#486581] hover:text-[#102536] transition-colors inline-flex items-center justify-center shrink-0"
+                                                    >
+                                                        <Copy className="w-3.5 h-3.5" />
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => openDeleteModal(auto)}
+                                                        title="Delete Automation"
+                                                        aria-label={`Delete ${name}`}
+                                                        className="w-8 h-8 rounded-lg bg-white/85 border border-rose-200/80 text-rose-600 hover:bg-rose-50 transition-colors inline-flex items-center justify-center shrink-0"
+                                                    >
+                                                        <Trash2 className="w-3.5 h-3.5" />
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                        )}
+
+                        {/* Compact Mobile Pagination */}
+                        {filteredAutomations.length > 0 && (
+                            <div className="glass-card rounded-2xl px-3 py-2.5 mt-3 flex items-center justify-between gap-2 text-xs font-bold text-[#486581] ring-1 ring-white/75">
+                                <span className="whitespace-nowrap">
+                                    {filteredAutomations.length} {filteredAutomations.length === 1 ? 'rule' : 'rules'}
+                                </span>
+                                <div className="flex items-center gap-2">
+                                    <button
+                                        type="button"
+                                        onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
+                                        disabled={currentPage === 1}
+                                        aria-label="Previous page"
+                                        className="w-7 h-7 rounded-lg glass-pill text-[#182B36] disabled:opacity-30 inline-flex items-center justify-center"
+                                    >
+                                        <ChevronLeft className="w-4 h-4" />
+                                    </button>
+                                    <span className="tabular-nums text-[#102536] whitespace-nowrap">
+                                        {currentPage} / {totalPages}
+                                    </span>
+                                    <button
+                                        type="button"
+                                        onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
+                                        disabled={currentPage === totalPages}
+                                        aria-label="Next page"
+                                        className="w-7 h-7 rounded-lg glass-pill text-[#182B36] disabled:opacity-30 inline-flex items-center justify-center"
+                                    >
+                                        <ChevronRight className="w-4 h-4" />
+                                    </button>
+                                </div>
+                            </div>
+                        )}
+                    </div>
+
+                    {/* Automations Table (Desktop & Tablet >= md) */}
+                    <div className="hidden md:block bg-[#16181D] border border-[#2D333B] rounded-2xl overflow-hidden shadow-xl">
                         <div className="overflow-x-auto overscroll-x-contain">
                             <table className="w-full min-w-[780px] text-left text-xs">
                                 <thead className="bg-[#111318] text-slate-400 border-b border-[#2D333B] text-[11px]">

@@ -346,12 +346,11 @@ const Contacts = () => {
                     )}
                 </div>
 
-                {/* Contacts Table (Desktop/Tablet) & Card List (Mobile) */}
-                <div className="glass-panel rounded-2xl overflow-hidden mb-4 sm:mb-5 w-full min-w-0">
-                    {/* Mobile Card View (< md) */}
-                    <div className="md:hidden divide-y divide-sky-100/70">
+                {/* Mobile Independent Glassmorphism Contact Cards (< md) */}
+                <div className="md:hidden mb-4 w-full min-w-0">
+                    <div className="flex flex-col gap-3">
                         {paginatedContacts.length === 0 ? (
-                            <div className="px-4 py-10 text-center text-sm font-medium text-[#627D98]">
+                            <div className="glass-card rounded-2xl px-4 py-8 text-center text-sm font-medium text-[#627D98] ring-1 ring-white/75">
                                 No contacts match the current search or filters.
                             </div>
                         ) : (
@@ -361,42 +360,58 @@ const Contacts = () => {
                                     short: (contact.channel || 'C').charAt(0).toUpperCase(),
                                 };
                                 return (
-                                    <div key={contact.id} className="p-3.5 space-y-2.5 hover:bg-white/60 transition-colors">
-                                        <div className="flex items-start justify-between gap-2.5">
-                                            <div className="flex items-center gap-2.5 min-w-0">
+                                    <div
+                                        key={contact.id}
+                                        className="glass-card rounded-2xl p-3 flex flex-col gap-2 min-w-0 ring-1 ring-white/75"
+                                    >
+                                        {/* Top Row: Avatar + Name (left) & Source Badge (right) */}
+                                        <div className="flex items-center justify-between gap-2 min-w-0">
+                                            <div className="flex items-center gap-2.5 min-w-0 flex-1">
                                                 <div className="w-9 h-9 rounded-full bg-sky-100 border border-white/90 flex items-center justify-center text-xs font-black text-[#0085F5] shadow-sm shrink-0">
                                                     {(contact.name || 'C').charAt(0).toUpperCase()}
                                                 </div>
-                                                <div className="min-w-0">
-                                                    <p className="text-sm font-bold text-[#182B36] truncate">{contact.name}</p>
+                                                <div className="min-w-0 flex-1">
+                                                    <div className="text-[13.5px] font-bold leading-tight text-[#102536] truncate">
+                                                        {contact.name}
+                                                    </div>
                                                     {isSuperAdmin && contact.companyName && (
-                                                        <p className="text-[11px] font-semibold text-[#486581] truncate">{contact.companyName}</p>
+                                                        <div className="text-[11px] font-medium leading-tight text-[#486581] truncate mt-0.5">
+                                                            {contact.companyName}
+                                                        </div>
                                                     )}
                                                 </div>
                                             </div>
                                             {visibleCols.channels && (
-                                                <span className={`inline-flex items-center justify-center px-2.5 py-0.5 rounded-full text-[11px] font-bold border shrink-0 ${badge.bg}`}>
+                                                <span className={`inline-flex items-center justify-center h-[24px] px-2.5 rounded-full text-[11px] leading-none font-bold border whitespace-nowrap shrink-0 ${badge.bg}`}>
                                                     {contact.channel}
                                                 </span>
                                             )}
                                         </div>
 
+                                        {/* Contact Details: Phone & Email */}
                                         {visibleCols.contactDetails && (
-                                            <div className="pl-11 space-y-0.5">
-                                                <p className="text-xs font-semibold text-[#182B36] break-all">{contact.phone || 'Not available'}</p>
-                                                <p className="text-[11px] text-[#627D98] break-all">{contact.email || 'Not available'}</p>
+                                            <div className="space-y-0.5 min-w-0">
+                                                <div className="text-[12.5px] font-semibold font-mono leading-tight text-[#182B36] truncate">
+                                                    {contact.phone || 'Not available'}
+                                                </div>
+                                                <div className="text-[11.5px] leading-tight text-[#627D98] truncate">
+                                                    {contact.email || 'Not available'}
+                                                </div>
                                             </div>
                                         )}
 
-                                        <div className="pl-11 flex flex-wrap items-center justify-between gap-2 pt-1">
-                                            <div className="flex flex-wrap items-center gap-2 min-w-0">
+                                        {/* Bottom Row: Lead Status & Timestamp (left) + View Button (right) */}
+                                        <div className="flex items-center justify-between gap-2 pt-0.5 min-w-0">
+                                            <div className="flex items-center flex-wrap gap-2 min-w-0 flex-1">
                                                 {visibleCols.label && (
-                                                    <span className="px-2.5 py-1 rounded-lg text-[11px] font-bold glass-pill text-[#182B36]">
+                                                    <span className="inline-flex items-center justify-center h-[26px] px-2.5 rounded-lg text-[11px] leading-none font-bold glass-pill text-[#102536] whitespace-nowrap shrink-0">
                                                         {contact.label || 'Not available'}
                                                     </span>
                                                 )}
                                                 {visibleCols.lastContacted && (
-                                                    <span className="text-[11px] font-medium text-[#486581]">{contact.lastContacted}</span>
+                                                    <span className="text-[11px] font-medium text-[#486581] whitespace-nowrap shrink-0">
+                                                        {contact.lastContacted}
+                                                    </span>
                                                 )}
                                             </div>
                                             <button
@@ -405,7 +420,7 @@ const Contacts = () => {
                                                     setSelectedContact(contact);
                                                     setActiveTab('Profile');
                                                 }}
-                                                className="glass-btn-secondary px-3 py-1.5 rounded-xl text-xs font-bold transition-all inline-flex items-center gap-1.5 shadow-sm shrink-0"
+                                                className="glass-btn-secondary h-[32px] min-w-[78px] px-3 rounded-xl text-xs font-bold transition-all inline-flex items-center justify-center gap-1.5 shadow-sm shrink-0"
                                             >
                                                 <Eye size={14} /> <span>View</span>
                                             </button>
@@ -416,6 +431,59 @@ const Contacts = () => {
                         )}
                     </div>
 
+                    {/* Compact Mobile Pagination */}
+                    <div className="glass-card rounded-2xl px-3 py-2.5 mt-3 flex items-center justify-between gap-2 text-xs font-bold text-[#486581] ring-1 ring-white/75">
+                        <div className="whitespace-nowrap">
+                            {filteredContacts.length} {filteredContacts.length === 1 ? 'contact' : 'contacts'}
+                        </div>
+                        <div className="flex items-center gap-2">
+                            <span className="tabular-nums whitespace-nowrap">
+                                {safePage} / {totalPages}
+                            </span>
+                            <div className="flex gap-1">
+                                <button
+                                    type="button"
+                                    disabled={safePage <= 1}
+                                    onClick={() => setCurrentPage(1)}
+                                    aria-label="First page"
+                                    className="w-7 h-7 rounded-lg glass-pill text-[#182B36] hover:bg-white disabled:opacity-30 shadow-sm inline-flex items-center justify-center"
+                                >
+                                    <ChevronsLeft size={14} />
+                                </button>
+                                <button
+                                    type="button"
+                                    disabled={safePage <= 1}
+                                    onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                                    aria-label="Previous page"
+                                    className="w-7 h-7 rounded-lg glass-pill text-[#182B36] hover:bg-white disabled:opacity-30 shadow-sm inline-flex items-center justify-center"
+                                >
+                                    <ChevronLeft size={14} />
+                                </button>
+                                <button
+                                    type="button"
+                                    disabled={safePage >= totalPages}
+                                    onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+                                    aria-label="Next page"
+                                    className="w-7 h-7 rounded-lg glass-pill text-[#182B36] hover:bg-white disabled:opacity-30 shadow-sm inline-flex items-center justify-center"
+                                >
+                                    <ChevronRight size={14} />
+                                </button>
+                                <button
+                                    type="button"
+                                    disabled={safePage >= totalPages}
+                                    onClick={() => setCurrentPage(totalPages)}
+                                    aria-label="Last page"
+                                    className="w-7 h-7 rounded-lg glass-pill text-[#182B36] hover:bg-white disabled:opacity-30 shadow-sm inline-flex items-center justify-center"
+                                >
+                                    <ChevronsRight size={14} />
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {/* Contacts Table (Desktop & Tablet >= md) */}
+                <div className="hidden md:block glass-panel rounded-2xl overflow-hidden mb-5 w-full min-w-0">
                     {/* Desktop & Tablet Table View (>= md) */}
                     <div className="hidden md:block w-full max-w-full overflow-x-auto touch-pan-x" style={{ WebkitOverflowScrolling: 'touch' }}>
                         <table className="w-full min-w-[760px] text-left text-sm whitespace-nowrap">
