@@ -217,7 +217,9 @@ const SimpleInbox = () => {
     return (
         <div className="flex flex-col h-full min-h-0 bg-[#111318] text-white overflow-hidden font-sans w-full min-w-0">
             {/* WHATSAPP CRM MODULE SWITCHER */}
-            <div className="bg-[#14161C] border-b border-[#1E232B] px-2.5 sm:px-4 py-1 sm:py-2 flex items-center justify-between gap-2 sm:gap-3 shrink-0 w-full min-w-0">
+            <div className={`bg-[#14161C] border-b border-[#1E232B] px-2.5 sm:px-4 py-1 sm:py-2 items-center justify-between gap-2 sm:gap-3 shrink-0 w-full min-w-0 ${
+                activeModule === 'inbox' && mobileView === 'chat' ? 'hidden lg:flex' : 'flex'
+            }`}>
                 <div className="flex items-center gap-1.5 overflow-x-auto w-full py-0.5 pb-1 sm:pb-0.5 touch-pan-x custom-scrollbar" style={{ WebkitOverflowScrolling: 'touch' }}>
                     <button
                         type="button"
@@ -300,7 +302,9 @@ const SimpleInbox = () => {
             {activeModule === 'inbox' && (
                 <>
                     {/* 1. TOP ACCOUNT & CONNECTION BANNER */}
-                    <div className="bg-[#16181D] border-b border-[#1E232B] px-3 sm:px-4 py-2.5 sm:py-2 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 shrink-0 w-full min-w-0">
+                    <div className={`bg-[#16181D] border-b border-[#1E232B] px-3 sm:px-4 py-2.5 sm:py-2 flex-wrap items-center justify-between gap-2.5 sm:gap-3 shrink-0 w-full min-w-0 ${
+                        mobileView === 'chat' ? 'hidden lg:flex' : 'flex'
+                    }`}>
                 {/* Account Status Info */}
                 <div className="flex items-center gap-2 sm:gap-3 w-full sm:w-auto min-w-0 sm:flex-none">
                     <div className="flex items-center gap-2 min-w-0">
@@ -393,10 +397,14 @@ const SimpleInbox = () => {
             </div>
 
             {/* 2. DYNAMIC MESSAGE DELIVERY TELEMETRY BAR */}
-            <WhatsAppStatsBar />
+            <div className={mobileView === 'chat' ? 'hidden lg:block shrink-0' : 'block shrink-0'}>
+                <WhatsAppStatsBar />
+            </div>
 
             {/* 3. CATEGORY TABS & FILTER BAR */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#1E232B] px-3 sm:px-4 py-2.5 sm:pt-2 sm:pb-0 gap-2.5 sm:gap-2 shrink-0 bg-[#111318] w-full min-w-0">
+            <div className={`flex-col sm:flex-row sm:items-center justify-between border-b border-[#1E232B] px-3 sm:px-4 py-2.5 sm:pt-2 sm:pb-0 gap-2.5 sm:gap-2 shrink-0 bg-[#111318] w-full min-w-0 ${
+                mobileView === 'chat' ? 'hidden lg:flex' : 'flex'
+            }`}>
                 <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full sm:w-auto sm:overflow-x-auto sm:pb-0 touch-pan-x custom-scrollbar" style={{ WebkitOverflowScrolling: 'touch' }}>
                     {categoryTabs.map(tab => (
                         <button 
@@ -483,8 +491,8 @@ const SimpleInbox = () => {
                                         }}
                                         className={`p-2.5 sm:p-3 rounded-xl cursor-pointer transition-all border ${
                                             isSelected 
-                                                ? 'bg-[#1C1F26] border-[#8B5CF6]/40 shadow-sm' 
-                                                : 'border-transparent hover:bg-[#1C1F26]/50 hover:border-slate-800/50'
+                                                ? 'bg-white border-[#0085F5]/45 shadow-sm lg:bg-[#1C1F26] lg:border-[#8B5CF6]/40' 
+                                                : 'bg-white/60 border-white/80 hover:bg-white lg:bg-transparent lg:border-transparent lg:hover:bg-[#1C1F26]/50 lg:hover:border-slate-800/50'
                                         }`}
                                     >
                                         <div className="flex items-start gap-2.5 sm:gap-3">
@@ -558,12 +566,14 @@ const SimpleInbox = () => {
                     {selectedConv ? (
                         <>
                             {/* Chat Header */}
-                            <div className="min-h-[64px] sm:min-h-[72px] py-2 bg-[#1C1F26] border-b border-[#1E232B] px-3 sm:px-4 md:px-6 flex flex-wrap 2xl:flex-nowrap items-center justify-between gap-2 shrink-0 z-10 w-full min-w-0">
+                            <div className="min-h-[58px] sm:min-h-[72px] py-2 bg-[#1C1F26] border-b border-[#1E232B] px-3 sm:px-4 md:px-6 flex flex-wrap 2xl:flex-nowrap items-center justify-between gap-2 shrink-0 z-10 w-full min-w-0">
                                 <div className="flex items-center gap-2 sm:gap-3 min-w-[200px] flex-1">
                                     {/* Mobile Back Button */}
                                     <button
+                                        type="button"
                                         onClick={() => setMobileView('list')}
-                                        className="lg:hidden p-1.5 sm:p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors shrink-0"
+                                        aria-label="Back to conversation list"
+                                        className="lg:hidden min-w-[38px] min-h-[38px] p-2 rounded-xl bg-white/80 border border-[#BAE3FF] text-[#182B36] hover:text-[#0085F5] inline-flex items-center justify-center transition-colors shrink-0"
                                         title="Back to conversation list"
                                     >
                                         <ArrowLeft size={18} />
@@ -804,7 +814,7 @@ const SimpleInbox = () => {
                             ) : (
                                 <>
                                     {/* Messages Thread Container */}
-                                    <div className="flex-1 overflow-y-auto p-4 md:p-6 space-y-3.5 custom-scrollbar">
+                                    <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-3.5 sm:p-4 md:p-6 space-y-3 sm:space-y-3.5 custom-scrollbar">
                                 {messages.length === 0 ? (
                                     <div className="h-full flex flex-col items-center justify-center text-center text-slate-500 py-12">
                                         <MessageSquare size={36} className="text-slate-600 mb-2" />
@@ -820,15 +830,27 @@ const SimpleInbox = () => {
                                                 key={msg.id} 
                                                 className={`flex ${isAgent ? 'justify-end' : 'justify-start'}`}
                                             >
-                                                <div className={`max-w-[85%] sm:max-w-[70%] rounded-2xl p-3.5 relative shadow-sm transition-all ${
-                                                    isAgent 
-                                                        ? 'bg-purple-600 text-white rounded-tr-sm' 
-                                                        : 'bg-[#1C1F26] border border-[#2D333B] text-slate-200 rounded-tl-sm'
-                                                }`}>
-                                                    <p className="text-sm leading-relaxed whitespace-pre-wrap break-words">{msg.message}</p>
+                                                <div
+                                                    className={`max-w-[85%] sm:max-w-[70%] rounded-2xl p-3.5 relative shadow-sm transition-all ${
+                                                        isAgent 
+                                                            ? 'bg-purple-600 text-white rounded-tr-sm' 
+                                                            : 'max-lg:!bg-white bg-[#1C1F26] border border-[#BAE3FF] lg:border-[#2D333B] text-[#182B36] lg:text-slate-200 rounded-tl-sm'
+                                                    }`}
+                                                >
+                                                    <p
+                                                        className={`text-sm leading-relaxed whitespace-pre-wrap break-words ${
+                                                            !isAgent ? 'max-lg:!text-[#182B36] max-lg:font-medium' : ''
+                                                        }`}
+                                                    >
+                                                        {msg.message}
+                                                    </p>
 
                                                     {/* Message Metadata & Delivery Tracking Ticks */}
-                                                    <div className="flex items-center justify-end gap-1.5 mt-1.5 pt-1 border-t border-white/10 text-[10px] opacity-80">
+                                                    <div className={`flex items-center justify-end gap-1.5 mt-1.5 pt-1 text-[10px] ${
+                                                        isAgent
+                                                            ? 'border-t border-white/15 text-white/90'
+                                                            : 'border-t border-sky-100 text-[#486581] lg:border-white/10 lg:opacity-80'
+                                                    }`}>
                                                         <span>
                                                             {new Date(msg.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                                                         </span>
@@ -895,16 +917,16 @@ const SimpleInbox = () => {
                                         rows={1}
                                         placeholder={
                                             selectedConv.optedOut
-                                                ? "Customer has opted out (STOP received). Send approved template to re-engage."
+                                                ? "Opted out (STOP). Use approved template..."
                                                 : account.connected 
-                                                    ? `Type a ${selectedChannel === 'telegram' ? 'Telegram' : 'WhatsApp'} message (Enter to send, Shift+Enter for new line)...`
-                                                    : "WhatsApp disconnected. Reconnect above to send."
+                                                    ? `Type a ${selectedChannel === 'telegram' ? 'Telegram' : 'WhatsApp'} message...`
+                                                    : "Account disconnected. Reconnect above..."
                                         }
                                         value={newMessage}
                                         disabled={!account.connected || Boolean(selectedConv.optedOut)}
                                         onChange={(e) => setNewMessage(e.target.value)}
                                         onKeyDown={handleKeyDown}
-                                        className="w-full bg-[#1C1F26] border border-[#2D333B] text-white rounded-xl py-3 pl-4 pr-12 focus:outline-none focus:border-[#8B5CF6] transition-colors text-sm resize-none disabled:opacity-50 disabled:cursor-not-allowed"
+                                        className="block w-full min-h-[44px] bg-[#1C1F26] border border-[#2D333B] text-white rounded-xl py-2.5 pl-4 pr-12 focus:outline-none focus:border-[#8B5CF6] transition-colors text-sm leading-snug resize-none disabled:opacity-50 disabled:cursor-not-allowed"
                                         style={{ maxHeight: '120px' }}
                                     />
                                     <button 
