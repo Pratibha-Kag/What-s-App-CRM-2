@@ -1006,7 +1006,7 @@ const SimpleLeads = () => {
                                         )}
                                     </td>
 
-                                    <td className="py-3 px-3.5 sm:py-4 sm:px-5">
+                                    <td className="py-3 px-3.5 sm:py-4 sm:px-5 align-middle">
                                         <div className="text-xs text-slate-300 space-y-1.5">
                                             <div className="flex items-center gap-1.5 text-indigo-300 font-semibold">
                                                 <Building2 size={12} className="shrink-0" />
