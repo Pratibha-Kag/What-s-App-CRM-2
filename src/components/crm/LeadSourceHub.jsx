@@ -198,7 +198,7 @@ const LeadSourceHub = ({
     const assignees = mockUsers.filter((u) => ['AGENT', 'ADMIN'].includes(u.role));
 
     return (
-        <div className="p-3.5 sm:p-6 md:p-8 space-y-4 sm:space-y-6 max-w-[1600px] mx-auto pb-20 text-white w-full min-w-0">
+        <div className="p-3 sm:p-6 md:p-8 space-y-4 sm:space-y-6 max-w-[1600px] mx-auto pb-12 sm:pb-20 text-white w-full min-w-0 overflow-x-hidden">
             <DuplicateReviewModal
                 isOpen={Boolean(duplicateReview)}
                 duplicateMatch={duplicateReview?.match}
@@ -239,34 +239,34 @@ const LeadSourceHub = ({
             />
 
             {/* Header */}
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-                <div>
-                    <h1 className="text-[24px] sm:text-[28px] font-bold text-white tracking-tight mb-1">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4">
+                <div className="min-w-0">
+                    <h1 className="text-xl sm:text-[26px] md:text-[28px] font-bold text-white tracking-tight mb-1 leading-tight break-words">
                         {pageTitle}
                     </h1>
-                    <p className="text-xs sm:text-[13px] font-bold text-slate-400 uppercase tracking-widest">
+                    <p className="text-xs sm:text-[13px] font-bold text-slate-400 uppercase tracking-wide sm:tracking-widest leading-relaxed break-words">
                         {pageSubtitle}
                     </p>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3">
+                <div className="grid grid-cols-1 min-[380px]:grid-cols-2 sm:flex sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 w-full md:w-auto shrink-0">
                     <Link
                         to={`/${rolePath}/leads`}
-                        className="inline-flex items-center justify-center gap-2 min-h-[42px] px-4 py-2 rounded-xl bg-[#1C1F26] border border-[#2D333B] hover:border-[#8B5CF6] text-xs font-bold text-white transition-colors"
+                        className="w-full sm:w-auto h-full inline-flex items-center justify-center gap-2 min-h-[42px] px-4 py-2 rounded-xl bg-[#1C1F26] border border-[#2D333B] hover:border-[#8B5CF6] text-xs font-bold text-white transition-colors text-center leading-tight"
                     >
                         <span>View CRM Leads</span>
-                        <ArrowUpRight size={15} />
+                        <ArrowUpRight size={15} className="shrink-0" />
                     </Link>
                     <button
                         type="button"
                         onClick={handleTestConnection}
                         disabled={testingId === activeSource?.id}
-                        className="inline-flex items-center justify-center gap-2 min-h-[42px] px-5 py-2 rounded-xl bg-[#8B5CF6] hover:bg-[#7C3AED] text-xs font-black uppercase tracking-widest text-white transition-colors disabled:opacity-60"
+                        className="w-full sm:w-auto h-full inline-flex items-center justify-center gap-2 min-h-[42px] px-4 sm:px-5 py-2 rounded-xl bg-[#8B5CF6] hover:bg-[#7C3AED] text-xs font-black uppercase tracking-wider sm:tracking-widest text-white transition-colors disabled:opacity-60 text-center leading-tight"
                     >
                         {testingId === activeSource?.id ? (
-                            <Loader2 size={15} className="animate-spin" />
+                            <Loader2 size={15} className="animate-spin shrink-0" />
                         ) : (
-                            <RefreshCw size={15} />
+                            <RefreshCw size={15} className="shrink-0" />
                         )}
                         <span>Test Active Connection</span>
                     </button>
@@ -274,30 +274,30 @@ const LeadSourceHub = ({
             </div>
 
             {/* Summary Strip */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div className="bg-[#1C1F26] border border-[#2D333B] rounded-[20px] p-5">
-                    <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Active Sources</p>
-                    <p className="text-2xl font-black text-white mt-1">
+            <div className="grid grid-cols-2 sm:grid-cols-3 auto-rows-fr gap-2.5 sm:gap-4 items-stretch">
+                <div className="h-full flex flex-col justify-between bg-[#1C1F26] border border-[#2D333B] rounded-2xl sm:rounded-[20px] p-3.5 sm:p-5 min-w-0">
+                    <p className="text-[10px] font-black uppercase tracking-wider sm:tracking-widest text-slate-400">Active Sources</p>
+                    <p className="text-xl sm:text-2xl font-black text-white mt-1">
                         {connectedCount} / {visibleSources.length}
                     </p>
-                    <p className="text-xs text-slate-400 mt-0.5">Meta Ads, Google Ads &amp; Google Sheets</p>
+                    <p className="text-[11px] sm:text-xs text-slate-400 mt-0.5 leading-snug break-words">Meta Ads, Google Ads &amp; Google Sheets</p>
                 </div>
-                <div className="bg-[#1C1F26] border border-[#2D333B] rounded-[20px] p-5">
-                    <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Total Leads Received</p>
-                    <p className="text-2xl font-black text-emerald-400 mt-1">{totalReceived.toLocaleString()}</p>
-                    <p className="text-xs text-slate-400 mt-0.5">Synced into CRM workspace leads</p>
+                <div className="h-full flex flex-col justify-between bg-[#1C1F26] border border-[#2D333B] rounded-2xl sm:rounded-[20px] p-3.5 sm:p-5 min-w-0">
+                    <p className="text-[10px] font-black uppercase tracking-wider sm:tracking-widest text-slate-400">Total Leads Received</p>
+                    <p className="text-xl sm:text-2xl font-black text-emerald-400 mt-1">{totalReceived.toLocaleString()}</p>
+                    <p className="text-[11px] sm:text-xs text-slate-400 mt-0.5 leading-snug break-words">Synced into CRM workspace leads</p>
                 </div>
-                <div className="bg-[#1C1F26] border border-[#2D333B] rounded-[20px] p-5">
-                    <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">New-Lead Automation Link</p>
-                    <p className="text-lg font-black text-indigo-300 mt-1">
+                <div className="h-full flex flex-col justify-between bg-[#1C1F26] border border-[#2D333B] rounded-2xl sm:rounded-[20px] p-3.5 sm:p-5 col-span-2 sm:col-span-1 min-w-0">
+                    <p className="text-[10px] font-black uppercase tracking-wider sm:tracking-widest text-slate-400">New-Lead Automation Link</p>
+                    <p className="text-base sm:text-lg font-black text-indigo-300 mt-1 break-words">
                         {leadAutomationConfig?.enabled ? 'Active' : 'Paused'} • {leadAutomationConfig?.channel}
                     </p>
-                    <p className="text-xs text-slate-400 mt-0.5">{leadAutomationConfig?.triggerEvent}</p>
+                    <p className="text-[11px] sm:text-xs text-slate-400 mt-0.5 leading-snug break-words">{leadAutomationConfig?.triggerEvent}</p>
                 </div>
             </div>
 
             {/* 3 Retained Source Selector Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4">
                 {visibleSources.map((src) => {
                     const visual = SOURCE_VISUALS[src.id] || {
                         icon: Megaphone,
@@ -309,15 +309,15 @@ const LeadSourceHub = ({
                     return (
                         <div
                             key={src.id}
-                            className={`bg-[#1C1F26] rounded-[20px] p-5 border transition-colors flex flex-col justify-between gap-4 ${
+                            className={`bg-[#1C1F26] rounded-2xl sm:rounded-[20px] p-4 sm:p-5 border transition-colors flex flex-col justify-between gap-3.5 sm:gap-4 min-w-0 ${
                                 isSelected
                                     ? 'border-[#8B5CF6] ring-1 ring-[#8B5CF6]/40'
                                     : 'border-[#2D333B] hover:border-[#4B5563]'
                             }`}
                         >
-                            <div className="space-y-3">
+                            <div className="space-y-3 min-w-0">
                                 <div className="flex items-start justify-between gap-2">
-                                    <div className={`h-11 w-11 rounded-2xl border flex items-center justify-center shrink-0 ${visual.iconBg}`}>
+                                    <div className={`h-10 w-10 sm:h-11 sm:w-11 rounded-2xl border flex items-center justify-center shrink-0 ${visual.iconBg}`}>
                                         <IconComp size={20} />
                                     </div>
                                     <button
@@ -341,11 +341,11 @@ const LeadSourceHub = ({
                                     </button>
                                 </div>
 
-                                <div>
-                                    <div className="flex items-center justify-between gap-2">
-                                        <h3 className="text-base font-bold text-white">{src.name}</h3>
+                                <div className="min-w-0">
+                                    <div className="flex flex-wrap items-center justify-between gap-2">
+                                        <h3 className="text-base font-bold text-white break-words min-w-0">{src.name}</h3>
                                         <span
-                                            className={`px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-widest border ${
+                                            className={`px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider sm:tracking-widest border shrink-0 ${
                                                 src.connected
                                                     ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
                                                     : 'bg-slate-500/10 text-slate-400 border-slate-500/20'
@@ -354,14 +354,14 @@ const LeadSourceHub = ({
                                             {src.connected ? 'Connected' : 'Disconnected'}
                                         </span>
                                     </div>
-                                    <p className="text-xs text-slate-400 mt-1.5 leading-snug">
+                                    <p className="text-xs text-slate-400 mt-1.5 leading-relaxed break-words">
                                         {src.description}
                                     </p>
                                 </div>
                             </div>
 
                             <div className="pt-3 border-t border-[#2D333B]/70 space-y-2.5">
-                                <div className="flex items-center justify-between text-xs">
+                                <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs">
                                     <span className="text-slate-400">
                                         Leads: <strong className="text-white">{src.receivedCount}</strong>
                                     </span>
@@ -370,7 +370,7 @@ const LeadSourceHub = ({
                                 <button
                                     type="button"
                                     onClick={() => setActiveSourceId(src.id)}
-                                    className={`w-full py-2 rounded-xl text-xs font-bold transition-colors ${
+                                    className={`w-full min-h-[40px] py-2 px-3 rounded-xl text-xs font-bold transition-colors ${
                                         isSelected
                                             ? 'bg-[#8B5CF6] text-white'
                                             : 'bg-[#111318] border border-[#2D333B] text-slate-300 hover:text-white hover:border-[#8B5CF6]'
@@ -390,7 +390,7 @@ const LeadSourceHub = ({
                     {/* Left: Dummy Config Fields & Lead Field Mapping */}
                     <form
                         onSubmit={handleSaveConfig}
-                        className="xl:col-span-7 bg-[#1C1F26] border border-[#2D333B] rounded-[20px] p-4 sm:p-6 space-y-4 sm:space-y-6"
+                        className="xl:col-span-7 bg-[#1C1F26] border border-[#2D333B] rounded-2xl sm:rounded-[20px] p-3.5 sm:p-6 space-y-4 sm:space-y-6 min-w-0"
                     >
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#2D333B] pb-3.5 sm:pb-4">
                             <div className="flex items-start sm:items-center gap-2.5 sm:gap-3 min-w-0">
@@ -425,7 +425,7 @@ const LeadSourceHub = ({
                         {/* Dummy Config Inputs */}
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                             {Object.entries(configDraft).map(([key, val]) => (
-                                <div key={key} className="space-y-1">
+                                <div key={key} className="space-y-1 min-w-0">
                                     <label htmlFor={`cfg-${key}`} className="text-[10px] font-black uppercase tracking-widest text-slate-400 block">
                                         {CONFIG_LABELS[key] || key}
                                     </label>
@@ -454,9 +454,9 @@ const LeadSourceHub = ({
                                 {Object.entries(mappingDraft).map(([sourceField, crmField]) => (
                                     <div
                                         key={sourceField}
-                                        className="p-2.5 sm:p-3 rounded-xl bg-[#111318] border border-[#2D333B] space-y-1.5"
+                                        className="p-2.5 sm:p-3 rounded-xl bg-[#111318] border border-[#2D333B] space-y-1.5 min-w-0"
                                     >
-                                        <p className="text-[11px] font-mono text-indigo-300">{sourceField}</p>
+                                        <p className="text-[11px] font-mono text-indigo-300 break-words">{sourceField}</p>
                                         <select
                                             aria-label={`Map ${sourceField}`}
                                             value={crmField}
@@ -466,7 +466,7 @@ const LeadSourceHub = ({
                                                     [sourceField]: e.target.value,
                                                 }))
                                             }
-                                            className="w-full bg-[#16181D] border border-[#2D333B] rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#8B5CF6]"
+                                            className="w-full min-h-[38px] bg-[#16181D] border border-[#2D333B] rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#8B5CF6]"
                                         >
                                             {CRM_TARGET_FIELDS.map((tf) => (
                                                 <option key={tf.value} value={tf.value}>
@@ -491,7 +491,7 @@ const LeadSourceHub = ({
                     </form>
 
                     {/* Right Column: New-Lead Automation Handoff Configuration */}
-                    <div className="xl:col-span-5 space-y-4 sm:space-y-6">
+                    <div className="xl:col-span-5 space-y-4 sm:space-y-6 min-w-0">
                         {/* Client-facing incoming lead simulator & duplicate sample button commented out per client scope cleanup:
                         <form
                             onSubmit={handleSimulateIncoming}
@@ -502,7 +502,7 @@ const LeadSourceHub = ({
                         */}
 
                         {/* New-Lead Automation Handoff Configuration */}
-                        <div className="bg-[#16181D] border border-[#2D333B] rounded-[20px] p-4 sm:p-6 space-y-4">
+                        <div className="bg-[#16181D] border border-[#2D333B] rounded-2xl sm:rounded-[20px] p-3.5 sm:p-6 space-y-4">
                             <div className="flex items-start justify-between gap-3">
                                 <div className="flex items-start gap-2.5 sm:gap-3 min-w-0 flex-1">
                                     <div className="h-9 w-9 rounded-xl bg-indigo-500/15 text-indigo-300 border border-indigo-500/25 flex items-center justify-center shrink-0 mt-0.5">

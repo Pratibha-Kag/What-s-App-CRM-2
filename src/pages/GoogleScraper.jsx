@@ -1,4 +1,5 @@
-import React, { useMemo, useState, useEffect } from 'react';
+import React, { useMemo, useState, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import {
     Compass,
     Search,
@@ -24,6 +25,7 @@ import {
     Check,
     ChevronLeft,
     ChevronRight,
+    ChevronDown,
     Loader2,
     Info,
     ExternalLink,
@@ -35,6 +37,116 @@ import { mockScraperCategories } from '../mock/mockData';
 import { detectDuplicateLead, exportRowsToCsv, resolveScopedCustomerId } from '../lib/crmUtils';
 import { toast } from '../components/ui/Toast';
 import DuplicateReviewModal from '../components/crm/DuplicateReviewModal';
+
+const ScraperSelect = ({ value, options, onChange, ariaLabel, className = '' }) => {
+    const [open, setOpen] = useState(false);
+    const triggerRef = useRef(null);
+    const menuRef = useRef(null);
+    const [pos, setPos] = useState({ top: 0, left: 12, width: 220 });
+
+    useEffect(() => {
+        if (!open) return;
+
+        const updatePos = () => {
+            if (!triggerRef.current) return;
+            const rect = triggerRef.current.getBoundingClientRect();
+            const vw = window.innerWidth;
+            const vh = window.innerHeight;
+            const width = Math.min(Math.max(rect.width, 200), vw - 24);
+            const left = Math.max(12, Math.min(rect.left, vw - width - 12));
+            const menuH = menuRef.current?.offsetHeight || 220;
+            const spaceBelow = vh - rect.bottom - 12;
+            const spaceAbove = rect.top - 12;
+            let top = rect.bottom + 4;
+            if (spaceBelow < menuH && spaceAbove >= menuH) {
+                top = rect.top - menuH - 4;
+            } else if (spaceBelow < menuH) {
+                top = Math.max(12, vh - menuH - 12);
+            }
+            setPos({ top, left, width });
+        };
+
+        updatePos();
+        const raf = requestAnimationFrame(updatePos);
+
+        const handleOutside = (e) => {
+            if (triggerRef.current?.contains(e.target) || menuRef.current?.contains(e.target)) return;
+            setOpen(false);
+        };
+        const handleKey = (e) => {
+            if (e.key === 'Escape') setOpen(false);
+        };
+
+        window.addEventListener('resize', updatePos);
+        window.addEventListener('scroll', updatePos, true);
+        document.addEventListener('mousedown', handleOutside);
+        document.addEventListener('touchstart', handleOutside);
+        document.addEventListener('keydown', handleKey);
+
+        return () => {
+            cancelAnimationFrame(raf);
+            window.removeEventListener('resize', updatePos);
+            window.removeEventListener('scroll', updatePos, true);
+            document.removeEventListener('mousedown', handleOutside);
+            document.removeEventListener('touchstart', handleOutside);
+            document.removeEventListener('keydown', handleKey);
+        };
+    }, [open]);
+
+    const selected = options.find((o) => o.value === value) || options[0];
+
+    return (
+        <>
+            <button
+                ref={triggerRef}
+                type="button"
+                aria-label={ariaLabel}
+                aria-haspopup="listbox"
+                aria-expanded={open}
+                onClick={() => setOpen((p) => !p)}
+                className={`w-full min-h-[38px] bg-white/90 border border-slate-200/90 rounded-xl px-3 py-2 text-xs text-[#182B36] flex items-center justify-between gap-2 text-left focus:outline-none focus:border-[#0085F5] shadow-sm transition ${className}`}
+            >
+                <span className="min-w-0 flex-1 truncate">{selected?.label || ''}</span>
+                <ChevronDown className={`w-3.5 h-3.5 text-[#486581] shrink-0 transition-transform ${open ? 'rotate-180 text-[#0085F5]' : ''}`} />
+            </button>
+
+            {open &&
+                createPortal(
+                    <ul
+                        ref={menuRef}
+                        role="listbox"
+                        aria-label={ariaLabel}
+                        style={{ top: `${pos.top}px`, left: `${pos.left}px`, width: `${pos.width}px` }}
+                        className="fixed z-[9999] bg-white border border-slate-200 rounded-xl shadow-2xl overflow-y-auto max-h-56 divide-y divide-slate-100 py-1 text-xs"
+                    >
+                        {options.map((opt) => {
+                            const isSel = opt.value === value;
+                            return (
+                                <li key={opt.value} role="option" aria-selected={isSel}>
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            onChange(opt.value);
+                                            setOpen(false);
+                                        }}
+                                        className={`w-full px-3 py-2 text-left flex items-center justify-between gap-2 transition-colors ${
+                                            isSel
+                                                ? 'bg-sky-50 text-[#0085F5] font-semibold'
+                                                : 'text-[#182B36] hover:bg-slate-50'
+                                        }`}
+                                    >
+                                        <span className="break-words min-w-0 flex-1 leading-snug">{opt.label}</span>
+                                        {isSel && <Check className="w-3.5 h-3.5 text-[#0085F5] shrink-0" />}
+                                    </button>
+                                </li>
+                            );
+                        })}
+                    </ul>,
+                    document.body
+                )}
+        </>
+    );
+};
 
 const GoogleScraper = () => {
     const {
@@ -564,29 +676,29 @@ const GoogleScraper = () => {
     };
 
     return (
-        <div className="space-y-6 text-[#182B36] pb-12">
+        <div className="p-3 sm:p-6 md:p-8 space-y-4 sm:space-y-6 max-w-[1600px] mx-auto text-[#182B36] pb-12 sm:pb-16 w-full min-w-0">
             {/* Page Header */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#BAE3FF]/60 pb-5">
-                <div>
-                    <div className="flex items-center gap-2 text-xs text-[#486581] mb-1">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4 border-b border-[#BAE3FF]/60 pb-4 sm:pb-5">
+                <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs text-[#486581] mb-1.5">
                         <span>Integrations</span>
                         <span>/</span>
-                        <span className="text-[#0085F5] font-medium">Google Business & Scraper</span>
+                        <span className="text-[#0085F5] font-medium">Google Business &amp; Scraper</span>
                     </div>
-                    <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center shadow-md shadow-blue-500/20">
+                    <div className="flex items-start sm:items-center gap-3 min-w-0">
+                        <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center shadow-md shadow-blue-500/20 shrink-0">
                             <Compass className="w-5 h-5 text-white" />
                         </div>
-                        <div>
-                            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#182B36] flex items-center gap-2">
-                                Google Business & Scraper
+                        <div className="min-w-0 flex-1">
+                            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#182B36] flex flex-wrap items-center gap-2 leading-tight break-words">
+                                Google Business &amp; Scraper
                                 {/* Internal Task ID hidden for client UI simplification
                                 <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20">
                                     D2-05
                                 </span>
                                 */}
                             </h1>
-                            <p className="text-xs sm:text-sm text-[#486581]">
+                            <p className="text-xs sm:text-sm text-[#486581] mt-0.5 leading-relaxed break-words">
                                 Connect Google Business profile, scrape verified local business contacts, and import directly into CRM Leads.
                             </p>
                         </div>
@@ -594,7 +706,7 @@ const GoogleScraper = () => {
                 </div>
 
                 {/* Customer Selector for Super Admin or Scoped Account Info */}
-                <div className="flex items-center gap-3 flex-wrap">
+                <div className="flex items-center gap-2 sm:gap-2.5 flex-wrap w-full lg:w-auto shrink-0">
                     {isSuperAdmin ? (
                         <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 bg-white/80 border border-[#BAE3FF]/80 shadow-sm px-3 py-1.5 rounded-xl text-xs text-[#182B36] w-full sm:w-auto max-w-full min-w-0">
                             <Building2 className="w-4 h-4 text-[#0085F5] shrink-0" />
@@ -616,30 +728,30 @@ const GoogleScraper = () => {
                             </select>
                         </div>
                     ) : (
-                        <div className="flex items-center gap-2 bg-white/80 border border-[#BAE3FF]/80 shadow-sm px-3 py-1.5 rounded-xl text-xs text-[#182B36]">
-                            <Building2 className="w-4 h-4 text-[#0085F5]" />
-                            <span className="text-[#486581]">Account:</span>
-                            <span className="font-semibold text-[#182B36]">{activeCustomer.companyName}</span>
+                        <div className="flex items-center gap-2 bg-white/80 border border-[#BAE3FF]/80 shadow-sm px-3 py-1.5 rounded-xl text-xs text-[#182B36] max-w-full min-w-0">
+                            <Building2 className="w-4 h-4 text-[#0085F5] shrink-0" />
+                            <span className="text-[#486581] shrink-0">Account:</span>
+                            <span className="font-semibold text-[#182B36] break-words min-w-0">{activeCustomer.companyName}</span>
                         </div>
                     )}
 
-                    <div className="flex items-center gap-1.5 bg-emerald-100/90 text-emerald-800 border border-emerald-300 px-3 py-1.5 rounded-xl text-xs font-bold shadow-sm">
-                        <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
+                    <div className="flex items-center gap-1.5 bg-emerald-100/90 text-emerald-800 border border-emerald-300 px-3 py-1.5 rounded-xl text-xs font-bold shadow-sm shrink-0">
+                        <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse shrink-0" />
                         <span>Interactive Demo Simulation</span>
                     </div>
                 </div>
             </div>
 
             {/* Compact Simulation Notice with audit-preserved F3 Specification Report */}
-            <div className="bg-white/35 backdrop-blur-xl border border-white/75 rounded-2xl p-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#102536] shadow-[0_8px_24px_rgba(24,98,148,0.06)]">
-                <div className="flex items-center gap-2.5">
-                    <Info className="w-4 h-4 text-[#0085F5] shrink-0" />
-                    <div>
+            <div className="bg-white/35 backdrop-blur-xl border border-white/75 rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 sm:gap-3 text-xs text-[#102536] shadow-[0_8px_24px_rgba(24,98,148,0.06)] min-w-0">
+                <div className="flex items-start gap-2.5 min-w-0 flex-1">
+                    <Info className="w-4 h-4 text-[#0085F5] shrink-0 mt-0.5" />
+                    <div className="min-w-0 flex-1 leading-relaxed break-words">
                         <span className="font-bold text-[#0085F5]">Google Places API (LF-1..LF-4):</span>{' '}
                         <span className="font-medium text-[#182B36]">Powered by Google Places data. Bulk CSV export is disabled pending legal sign-off; CRM import logs opt-in consent &amp; deducts Place Search quota from Workspace Wallet.</span>
                     </div>
                 </div>
-                <span className="text-[11px] text-[#486581] font-semibold">
+                <span className="text-[11px] text-[#486581] font-semibold shrink-0">
                     Google Places API &bull; Local Storage
                 </span>
             </div>
@@ -650,65 +762,65 @@ const GoogleScraper = () => {
             */}
 
             {/* SECTION 1: Google Business Connection Card */}
-            <div className="bg-white/80 backdrop-blur-md border border-[#BAE3FF]/80 rounded-2xl p-5 shadow-sm relative overflow-hidden text-[#182B36]">
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#BAE3FF]/50 pb-4 mb-4">
-                    <div className="flex items-center gap-3">
-                        <div className="w-9 h-9 rounded-xl bg-red-50 border border-red-200/80 flex items-center justify-center text-red-600 font-bold text-sm shadow-sm">
+            <div className="bg-white/80 backdrop-blur-md border border-[#BAE3FF]/80 rounded-2xl p-3.5 sm:p-5 shadow-sm relative text-[#182B36] min-w-0">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4 border-b border-[#BAE3FF]/50 pb-3.5 sm:pb-4 mb-3.5 sm:mb-4">
+                    <div className="flex items-start gap-3 min-w-0 flex-1">
+                        <div className="w-9 h-9 rounded-xl bg-red-50 border border-red-200/80 flex items-center justify-center text-red-600 font-bold text-sm shadow-sm shrink-0">
                             G
                         </div>
-                        <div>
+                        <div className="min-w-0 flex-1">
                             <div className="flex items-center gap-2 flex-wrap">
-                                <h2 className="text-base sm:text-lg font-bold text-[#182B36]">
+                                <h2 className="text-base sm:text-lg font-bold text-[#182B36] leading-snug">
                                     Google Business Profile Connection
                                 </h2>
                                 {businessProfile.status === 'connected' ? (
-                                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80">
+                                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80 shrink-0">
                                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                                         Connected
                                     </span>
                                 ) : (
-                                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200/80">
+                                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200/80 shrink-0">
                                         <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
                                         Disconnected
                                     </span>
                                 )}
                             </div>
-                            <p className="text-xs text-[#486581]">
+                            <p className="text-xs text-[#486581] mt-1 leading-relaxed break-words">
                                 Link official Google Business account to read profile verification, reviews, and sync local business search tokens.
                             </p>
                         </div>
                     </div>
 
                     {/* Actions */}
-                    <div className="flex items-center gap-2 flex-wrap">
+                    <div className="grid grid-cols-1 min-[360px]:grid-cols-2 sm:flex sm:flex-wrap items-stretch sm:items-center gap-2 w-full md:w-auto shrink-0">
                         {businessProfile.status === 'connected' ? (
                             <>
                                 <button
                                     onClick={handleTestConnection}
                                     disabled={isTestingConnection}
-                                    className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white/90 hover:bg-white text-[#182B36] border border-slate-200/90 shadow-sm transition disabled:opacity-50"
+                                    className="w-full sm:w-auto min-h-[40px] flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white/90 hover:bg-white text-[#182B36] border border-slate-200/90 shadow-sm transition disabled:opacity-50"
                                 >
                                     {isTestingConnection ? (
-                                        <Loader2 className="w-3.5 h-3.5 animate-spin text-[#0085F5]" />
+                                        <Loader2 className="w-3.5 h-3.5 animate-spin text-[#0085F5] shrink-0" />
                                     ) : (
-                                        <RefreshCw className="w-3.5 h-3.5 text-[#0085F5]" />
+                                        <RefreshCw className="w-3.5 h-3.5 text-[#0085F5] shrink-0" />
                                     )}
                                     <span>Test Connection</span>
                                 </button>
                                 <button
                                     onClick={handleDisconnect}
-                                    className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-300 shadow-sm transition"
+                                    className="w-full sm:w-auto min-h-[40px] flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-300 shadow-sm transition"
                                 >
-                                    <XCircle className="w-3.5 h-3.5 text-rose-600" />
+                                    <XCircle className="w-3.5 h-3.5 text-rose-600 shrink-0" />
                                     <span>Disconnect</span>
                                 </button>
                             </>
                         ) : (
                             <button
                                 onClick={handleOpenAuthModal}
-                                className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-[#0085F5] hover:bg-[#0070D0] text-white shadow-md shadow-blue-500/20 transition"
+                                className="col-span-full w-full sm:w-auto min-h-[40px] flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-[#0085F5] hover:bg-[#0070D0] text-white shadow-md shadow-blue-500/20 transition"
                             >
-                                <ShieldCheck className="w-4 h-4 text-white" />
+                                <ShieldCheck className="w-4 h-4 text-white shrink-0" />
                                 <span>Connect Google Business</span>
                             </button>
                         )}
@@ -718,7 +830,7 @@ const GoogleScraper = () => {
                 {/* Connection Feedback Message */}
                 {connectionFeedback && (
                     <div
-                        className={`mb-4 px-3.5 py-2.5 rounded-xl text-xs flex items-center justify-between border shadow-sm ${
+                        className={`mb-3.5 sm:mb-4 px-3.5 py-2.5 rounded-xl text-xs flex items-start sm:items-center justify-between gap-2 border shadow-sm ${
                             connectionFeedback.type === 'success'
                                 ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
                                 : connectionFeedback.type === 'error'
@@ -726,17 +838,17 @@ const GoogleScraper = () => {
                                 : 'bg-sky-50 border-sky-200 text-sky-800'
                         }`}
                     >
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-start sm:items-center gap-2 min-w-0 flex-1">
                             {connectionFeedback.type === 'success' ? (
-                                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5 sm:mt-0" />
                             ) : (
-                                <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
+                                <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5 sm:mt-0" />
                             )}
-                            <span>{connectionFeedback.message}</span>
+                            <span className="break-words">{connectionFeedback.message}</span>
                         </div>
                         <button
                             onClick={() => setConnectionFeedback(null)}
-                            className="text-slate-400 hover:text-slate-700"
+                            className="text-slate-400 hover:text-slate-700 shrink-0 px-1"
                         >
                             &times;
                         </button>
@@ -745,20 +857,20 @@ const GoogleScraper = () => {
 
                 {/* Profile Details Grid */}
                 {businessProfile.status === 'connected' ? (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-                        <div className="p-3 rounded-xl bg-white/80 border border-slate-200/80 shadow-sm">
-                            <span className="text-[#486581] block mb-1 font-medium">Account & Email</span>
-                            <p className="font-semibold text-[#182B36] truncate">{businessProfile.accountName}</p>
-                            <span className="text-[#627D98] truncate block text-[11px]">{businessProfile.googleEmail}</span>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 text-xs">
+                        <div className="p-3 rounded-xl bg-white/80 border border-slate-200/80 shadow-sm min-w-0">
+                            <span className="text-[#486581] block mb-1 font-medium text-[11px]">Account &amp; Email</span>
+                            <p className="font-semibold text-[#182B36] break-words">{businessProfile.accountName}</p>
+                            <span className="text-[#627D98] break-words [overflow-wrap:anywhere] block text-[11px] mt-0.5">{businessProfile.googleEmail}</span>
                         </div>
-                        <div className="p-3 rounded-xl bg-white/80 border border-slate-200/80 shadow-sm">
-                            <span className="text-[#486581] block mb-1 font-medium">Place ID & Category</span>
-                            <p className="font-mono text-[#182B36] text-[11px] truncate font-medium">{businessProfile.placeId}</p>
-                            <span className="text-[#0085F5] font-semibold block text-[11px]">{businessProfile.category}</span>
+                        <div className="p-3 rounded-xl bg-white/80 border border-slate-200/80 shadow-sm min-w-0">
+                            <span className="text-[#486581] block mb-1 font-medium text-[11px]">Place ID &amp; Category</span>
+                            <p className="font-mono text-[#182B36] text-[11px] break-all font-medium">{businessProfile.placeId}</p>
+                            <span className="text-[#0085F5] font-semibold block text-[11px] mt-0.5 break-words">{businessProfile.category}</span>
                         </div>
-                        <div className="p-3 rounded-xl bg-white/80 border border-slate-200/80 shadow-sm">
-                            <span className="text-[#486581] block mb-1 font-medium">Rating & Verification</span>
-                            <div className="flex items-center gap-2 font-semibold text-[#182B36]">
+                        <div className="p-3 rounded-xl bg-white/80 border border-slate-200/80 shadow-sm min-w-0">
+                            <span className="text-[#486581] block mb-1 font-medium text-[11px]">Rating &amp; Verification</span>
+                            <div className="flex flex-wrap items-center gap-2 font-semibold text-[#182B36]">
                                 <span className="flex items-center text-amber-500 gap-0.5">
                                     <Star className="w-3.5 h-3.5 fill-amber-400" />
                                     {businessProfile.rating}
@@ -766,21 +878,21 @@ const GoogleScraper = () => {
                                 <span className="text-[#627D98] text-[11px]">({businessProfile.reviewCount} reviews)</span>
                             </div>
                             <span className="text-emerald-600 text-[11px] font-semibold flex items-center gap-1 mt-0.5">
-                                <CheckCircle2 className="w-3 h-3" />
+                                <CheckCircle2 className="w-3 h-3 shrink-0" />
                                 Google Verified Profile
                             </span>
                         </div>
-                        <div className="p-3 rounded-xl bg-white/80 border border-slate-200/80 shadow-sm">
-                            <span className="text-[#486581] block mb-1 font-medium">Location & Last Sync</span>
-                            <p className="text-[#182B36] truncate font-medium">{businessProfile.locationName}</p>
+                        <div className="p-3 rounded-xl bg-white/80 border border-slate-200/80 shadow-sm min-w-0">
+                            <span className="text-[#486581] block mb-1 font-medium text-[11px]">Location &amp; Last Sync</span>
+                            <p className="text-[#182B36] break-words font-medium">{businessProfile.locationName}</p>
                             <span className="text-[#627D98] text-[11px] flex items-center gap-1 mt-0.5">
-                                <Clock className="w-3 h-3 text-[#486581]" />
-                                {businessProfile.lastSync}
+                                <Clock className="w-3 h-3 text-[#486581] shrink-0" />
+                                <span className="break-words">{businessProfile.lastSync}</span>
                             </span>
                         </div>
                     </div>
                 ) : (
-                    <div className="p-4 rounded-xl bg-slate-50/80 border border-dashed border-slate-200 text-center text-xs text-[#486581]">
+                    <div className="p-3.5 sm:p-4 rounded-xl bg-slate-50/80 border border-dashed border-slate-200 text-center text-xs text-[#486581] leading-relaxed">
                         Google Business profile is currently disconnected for this customer. Click{' '}
                         <button
                             onClick={handleOpenAuthModal}
@@ -794,21 +906,21 @@ const GoogleScraper = () => {
             </div>
 
             {/* SECTION 2: Business Scraper Control Interface */}
-            <div className="bg-white/80 backdrop-blur-md border border-[#BAE3FF]/80 rounded-2xl p-5 shadow-sm space-y-4 text-[#182B36]">
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-[#BAE3FF]/50 pb-3">
-                    <div className="flex items-center gap-2.5">
-                        <Search className="w-5 h-5 text-[#0085F5]" />
-                        <div>
-                            <h2 className="text-base sm:text-lg font-bold text-[#182B36]">
-                                Google Business Scraper & Search Controls
+            <div className="bg-white/80 backdrop-blur-md border border-[#BAE3FF]/80 rounded-2xl p-3.5 sm:p-5 shadow-sm space-y-3.5 sm:space-y-4 text-[#182B36] min-w-0">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-2.5 sm:gap-3 border-b border-[#BAE3FF]/50 pb-3">
+                    <div className="flex items-start sm:items-center gap-2.5 min-w-0">
+                        <Search className="w-5 h-5 text-[#0085F5] shrink-0 mt-0.5 sm:mt-0" />
+                        <div className="min-w-0">
+                            <h2 className="text-base sm:text-lg font-bold text-[#182B36] leading-snug">
+                                Google Business Scraper &amp; Search Controls
                             </h2>
-                            <p className="text-xs text-[#486581]">
+                            <p className="text-xs text-[#486581] mt-0.5 leading-relaxed break-words">
                                 Configure target search parameters to extract local businesses from Google Maps.
                             </p>
                         </div>
                     </div>
 
-                    <div className="flex items-center gap-2 text-xs">
+                    <div className="flex items-center gap-2 text-xs shrink-0">
                         <span className="text-[#486581]">Status:</span>
                         <span
                             className={`px-2.5 py-0.5 rounded-full font-semibold ${
@@ -825,91 +937,85 @@ const GoogleScraper = () => {
                 {/* Filter Inputs Grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
                     {/* Keyword Input */}
-                    <div>
+                    <div className="min-w-0">
                         <label className="block text-xs font-semibold text-[#486581] mb-1">
                             Search Keyword / Business
                         </label>
-                        <div className="relative">
-                            <input
-                                type="text"
-                                value={keyword}
-                                onChange={(e) => setKeyword(e.target.value)}
-                                placeholder="e.g. Dental Clinic"
-                                className="w-full bg-white/90 border border-slate-200/90 rounded-xl px-3 py-2 text-xs text-[#182B36] placeholder-slate-400 focus:outline-none focus:border-[#0085F5] focus:ring-1 focus:ring-[#0085F5]/30 shadow-sm transition"
-                            />
-                        </div>
+                        <input
+                            type="text"
+                            value={keyword}
+                            onChange={(e) => setKeyword(e.target.value)}
+                            placeholder="e.g. Dental Clinic"
+                            className="w-full min-h-[38px] bg-white/90 border border-slate-200/90 rounded-xl px-3 py-2 text-xs text-[#182B36] placeholder-slate-400 focus:outline-none focus:border-[#0085F5] focus:ring-1 focus:ring-[#0085F5]/30 shadow-sm transition"
+                        />
                     </div>
 
                     {/* Category Filter */}
-                    <div>
+                    <div className="min-w-0">
                         <label className="block text-xs font-semibold text-[#486581] mb-1">
                             Business Category
                         </label>
-                        <select
+                        <ScraperSelect
+                            ariaLabel="Business Category"
                             value={selectedCategory}
-                            onChange={(e) => setSelectedCategory(e.target.value)}
-                            className="w-full bg-white/90 border border-slate-200/90 rounded-xl px-3 py-2 text-xs text-[#182B36] focus:outline-none focus:border-[#0085F5] shadow-sm transition"
-                        >
-                            {mockScraperCategories.map((cat) => (
-                                <option key={cat} value={cat}>
-                                    {cat}
-                                </option>
-                            ))}
-                        </select>
+                            onChange={setSelectedCategory}
+                            options={mockScraperCategories.map((cat) => ({ value: cat, label: cat }))}
+                        />
                     </div>
 
                     {/* Country Filter */}
-                    <div>
+                    <div className="min-w-0">
                         <label className="block text-xs font-semibold text-[#486581] mb-1">Country</label>
                         <input
                             type="text"
                             value={country}
                             onChange={(e) => setCountry(e.target.value)}
                             placeholder="e.g. India"
-                            className="w-full bg-white/90 border border-slate-200/90 rounded-xl px-3 py-2 text-xs text-[#182B36] placeholder-slate-400 focus:outline-none focus:border-[#0085F5] focus:ring-1 focus:ring-[#0085F5]/30 shadow-sm transition"
+                            className="w-full min-h-[38px] bg-white/90 border border-slate-200/90 rounded-xl px-3 py-2 text-xs text-[#182B36] placeholder-slate-400 focus:outline-none focus:border-[#0085F5] focus:ring-1 focus:ring-[#0085F5]/30 shadow-sm transition"
                         />
                     </div>
 
                     {/* City / Region Filter */}
-                    <div>
+                    <div className="min-w-0">
                         <label className="block text-xs font-semibold text-[#486581] mb-1">City / Region</label>
                         <input
                             type="text"
                             value={city}
                             onChange={(e) => setCity(e.target.value)}
                             placeholder="e.g. Mumbai"
-                            className="w-full bg-white/90 border border-slate-200/90 rounded-xl px-3 py-2 text-xs text-[#182B36] placeholder-slate-400 focus:outline-none focus:border-[#0085F5] focus:ring-1 focus:ring-[#0085F5]/30 shadow-sm transition"
+                            className="w-full min-h-[38px] bg-white/90 border border-slate-200/90 rounded-xl px-3 py-2 text-xs text-[#182B36] placeholder-slate-400 focus:outline-none focus:border-[#0085F5] focus:ring-1 focus:ring-[#0085F5]/30 shadow-sm transition"
                         />
                     </div>
 
                     {/* Search Radius */}
-                    <div>
+                    <div className="min-w-0">
                         <label className="block text-xs font-semibold text-[#486581] mb-1">Radius / Location</label>
-                        <select
+                        <ScraperSelect
+                            ariaLabel="Radius / Location"
                             value={searchRadius}
-                            onChange={(e) => setSearchRadius(e.target.value)}
-                            className="w-full bg-white/90 border border-slate-200/90 rounded-xl px-3 py-2 text-xs text-[#182B36] focus:outline-none focus:border-[#0085F5] shadow-sm transition"
-                        >
-                            <option value="5 km">5 km radius</option>
-                            <option value="15 km">15 km radius</option>
-                            <option value="30 km">30 km radius</option>
-                            <option value="City-wide">City-wide</option>
-                        </select>
+                            onChange={setSearchRadius}
+                            options={[
+                                { value: '5 km', label: '5 km radius' },
+                                { value: '15 km', label: '15 km radius' },
+                                { value: '30 km', label: '30 km radius' },
+                                { value: 'City-wide', label: 'City-wide' },
+                            ]}
+                        />
                     </div>
                 </div>
 
                 {/* Control Action Buttons */}
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-                    <div className="flex items-center gap-2 flex-wrap">
+                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-1">
+                    <div className="grid grid-cols-1 min-[380px]:grid-cols-3 sm:flex sm:flex-wrap items-stretch sm:items-center gap-2 w-full lg:w-auto">
                         <button
                             onClick={handleStartScraping}
                             disabled={isScraping}
-                            className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-[#0085F5] hover:bg-[#0070D0] text-white shadow-md shadow-blue-500/20 transition disabled:opacity-50"
+                            className="min-h-[40px] flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-[#0085F5] hover:bg-[#0070D0] text-white shadow-md shadow-blue-500/20 transition disabled:opacity-50"
                         >
                             {isScraping ? (
-                                <Loader2 className="w-4 h-4 animate-spin text-white" />
+                                <Loader2 className="w-4 h-4 animate-spin text-white shrink-0" />
                             ) : (
-                                <Play className="w-4 h-4 fill-white text-white" />
+                                <Play className="w-4 h-4 fill-white text-white shrink-0" />
                             )}
                             <span>Start Extraction</span>
                         </button>
@@ -917,24 +1023,24 @@ const GoogleScraper = () => {
                         <button
                             onClick={handleStopScraping}
                             disabled={!isScraping}
-                            className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200/80 shadow-sm transition disabled:opacity-40"
+                            className="min-h-[40px] flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200/80 shadow-sm transition disabled:opacity-40"
                         >
-                            <Square className="w-3.5 h-3.5 fill-rose-500 text-rose-500" />
+                            <Square className="w-3.5 h-3.5 fill-rose-500 text-rose-500 shrink-0" />
                             <span>Stop</span>
                         </button>
 
                         <button
                             onClick={handleResetFilters}
                             disabled={isScraping}
-                            className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white/90 hover:bg-white text-[#182B36] border border-slate-200/90 shadow-sm transition disabled:opacity-40"
+                            className="min-h-[40px] flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white/90 hover:bg-white text-[#182B36] border border-slate-200/90 shadow-sm transition disabled:opacity-40"
                         >
-                            <RotateCcw className="w-3.5 h-3.5 text-[#486581]" />
+                            <RotateCcw className="w-3.5 h-3.5 text-[#486581] shrink-0" />
                             <span>Reset</span>
                         </button>
                     </div>
 
                     {/* Live KPIs */}
-                    <div className="flex items-center gap-2 text-xs flex-wrap">
+                    <div className="flex flex-wrap items-center gap-2 text-xs">
                         <span className="bg-white/90 border border-slate-200/90 px-3 py-1.5 rounded-xl text-[#486581] shadow-sm">
                             Total Records: <strong className="text-[#182B36]">{extractedList.length}</strong>
                         </span>
@@ -969,11 +1075,11 @@ const GoogleScraper = () => {
             </div>
 
             {/* SECTION 3: Tab Selector (Extracted Results vs. Execution History vs. Super Admin Matrix) */}
-            <div className="flex items-center justify-between border-b border-[#BAE3FF]/50 pb-3 gap-3 flex-wrap min-w-0">
-                <div className="flex flex-wrap items-center gap-2 min-w-0">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#BAE3FF]/50 pb-3 gap-2.5 sm:gap-3 min-w-0">
+                <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-stretch sm:items-center gap-2 w-full sm:w-auto min-w-0">
                     <button
                         onClick={() => setActiveTab('results')}
-                        className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition ${
+                        className={`min-h-[40px] px-3.5 py-2 rounded-xl text-xs font-semibold transition text-center ${
                             activeTab === 'results'
                                 ? 'bg-[#0085F5] text-white shadow-md shadow-blue-500/20'
                                 : 'bg-white/80 hover:bg-white text-[#486581] hover:text-[#182B36] border border-[#BAE3FF]/80 shadow-sm'
@@ -983,7 +1089,7 @@ const GoogleScraper = () => {
                     </button>
                     <button
                         onClick={() => setActiveTab('history')}
-                        className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition ${
+                        className={`min-h-[40px] px-3.5 py-2 rounded-xl text-xs font-semibold transition text-center ${
                             activeTab === 'history'
                                 ? 'bg-[#0085F5] text-white shadow-md shadow-blue-500/20'
                                 : 'bg-white/80 hover:bg-white text-[#486581] hover:text-[#182B36] border border-[#BAE3FF]/80 shadow-sm'
@@ -994,7 +1100,7 @@ const GoogleScraper = () => {
                     {isSuperAdmin && (
                         <button
                             onClick={() => setActiveTab('superMatrix')}
-                            className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition ${
+                            className={`min-h-[40px] px-3.5 py-2 rounded-xl text-xs font-semibold transition text-center ${
                                 activeTab === 'superMatrix'
                                     ? 'bg-[#0085F5] text-white shadow-md shadow-blue-500/20'
                                     : 'bg-white/80 hover:bg-white text-[#486581] hover:text-[#182B36] border border-[#BAE3FF]/80 shadow-sm'
@@ -1007,15 +1113,17 @@ const GoogleScraper = () => {
 
                 {/* Import Summary Banner */}
                 {importSummaryResult && (
-                    <div className="flex items-center gap-2 text-xs bg-emerald-50 border border-emerald-200/80 text-emerald-800 px-3 py-1.5 rounded-xl shadow-sm">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                        <span>
-                            Import complete: {importSummaryResult.imported} imported,{' '}
-                            {importSummaryResult.duplicates} duplicates handled.
-                        </span>
+                    <div className="flex items-center justify-between gap-2 text-xs bg-emerald-50 border border-emerald-200/80 text-emerald-800 px-3 py-1.5 rounded-xl shadow-sm min-w-0">
+                        <div className="flex items-center gap-2 min-w-0">
+                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                            <span className="break-words">
+                                Import complete: {importSummaryResult.imported} imported,{' '}
+                                {importSummaryResult.duplicates} duplicates handled.
+                            </span>
+                        </div>
                         <button
                             onClick={() => setImportSummaryResult(null)}
-                            className="text-slate-400 hover:text-slate-700 ml-1"
+                            className="text-slate-400 hover:text-slate-700 ml-1 shrink-0"
                         >
                             &times;
                         </button>
@@ -1025,13 +1133,13 @@ const GoogleScraper = () => {
 
             {/* TAB 1: Extracted Businesses Table & Actions */}
             {activeTab === 'results' && (
-                <div className="bg-white/80 backdrop-blur-md border border-[#BAE3FF]/80 rounded-2xl p-5 shadow-sm space-y-4 text-[#182B36]">
+                <div className="bg-white/80 backdrop-blur-md border border-[#BAE3FF]/80 rounded-2xl p-3.5 sm:p-5 shadow-sm space-y-3.5 sm:space-y-4 text-[#182B36] min-w-0">
                     {/* Toolbar with Search, Category Filter, Rating Filter, and Bulk Actions */}
                     <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-                        <div className="flex items-center gap-2 flex-wrap flex-1">
+                        <div className="grid grid-cols-1 sm:flex sm:items-center gap-2 flex-wrap flex-1 min-w-0">
                             {/* Search */}
-                            <div className="relative min-w-[200px] flex-1">
-                                <Search className="w-4 h-4 absolute left-3 top-2.5 text-[#486581]" />
+                            <div className="relative w-full sm:min-w-[200px] sm:flex-1 min-w-0">
+                                <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#486581]" />
                                 <input
                                     type="text"
                                     value={tableSearch}
@@ -1040,46 +1148,50 @@ const GoogleScraper = () => {
                                         setCurrentPage(1);
                                     }}
                                     placeholder="Search by name, category, phone, city..."
-                                    className="w-full bg-white/90 border border-slate-200/90 rounded-xl pl-9 pr-3 py-2 text-xs text-[#182B36] placeholder-slate-400 focus:outline-none focus:border-[#0085F5] shadow-sm transition"
+                                    className="w-full min-h-[38px] bg-white/90 border border-slate-200/90 rounded-xl pl-9 pr-3 py-2 text-xs text-[#182B36] placeholder-slate-400 focus:outline-none focus:border-[#0085F5] shadow-sm transition"
                                 />
                             </div>
 
                             {/* Category Filter */}
-                            <select
-                                value={tableCategoryFilter}
-                                onChange={(e) => {
-                                    setTableCategoryFilter(e.target.value);
-                                    setCurrentPage(1);
-                                }}
-                                className="w-full sm:w-auto max-w-full min-w-0 bg-white/90 border border-slate-200/90 rounded-xl px-3 py-2 text-xs text-[#182B36] focus:outline-none focus:border-[#0085F5] shadow-sm transition"
-                            >
-                                <option value="All">All Categories</option>
-                                {mockScraperCategories.filter((c) => c !== 'All Categories').map((c) => (
-                                    <option key={c} value={c}>
-                                        {c}
-                                    </option>
-                                ))}
-                            </select>
+                            <div className="w-full sm:w-48 min-w-0">
+                                <ScraperSelect
+                                    ariaLabel="Filter by Category"
+                                    value={tableCategoryFilter}
+                                    onChange={(val) => {
+                                        setTableCategoryFilter(val);
+                                        setCurrentPage(1);
+                                    }}
+                                    options={[
+                                        { value: 'All', label: 'All Categories' },
+                                        ...mockScraperCategories
+                                            .filter((c) => c !== 'All Categories')
+                                            .map((c) => ({ value: c, label: c })),
+                                    ]}
+                                />
+                            </div>
 
                             {/* Rating Filter */}
-                            <select
-                                value={tableRatingFilter}
-                                onChange={(e) => {
-                                    setTableRatingFilter(e.target.value);
-                                    setCurrentPage(1);
-                                }}
-                                className="w-full sm:w-auto max-w-full min-w-0 bg-white/90 border border-slate-200/90 rounded-xl px-3 py-2 text-xs text-[#182B36] focus:outline-none focus:border-[#0085F5] shadow-sm transition"
-                            >
-                                <option value="All">All Ratings</option>
-                                <option value="4.5+">4.5+ Stars</option>
-                                <option value="4.0+">4.0+ Stars</option>
-                            </select>
+                            <div className="w-full sm:w-36 min-w-0">
+                                <ScraperSelect
+                                    ariaLabel="Filter by Rating"
+                                    value={tableRatingFilter}
+                                    onChange={(val) => {
+                                        setTableRatingFilter(val);
+                                        setCurrentPage(1);
+                                    }}
+                                    options={[
+                                        { value: 'All', label: 'All Ratings' },
+                                        { value: '4.5+', label: '4.5+ Stars' },
+                                        { value: '4.0+', label: '4.0+ Stars' },
+                                    ]}
+                                />
+                            </div>
                         </div>
 
                         {/* Action buttons */}
-                        <div className="flex items-center gap-2 flex-wrap">
+                        <div className="flex flex-wrap items-center gap-2 w-full lg:w-auto shrink-0">
                             {selectedBusinessIds.size > 0 && (
-                                <span className="text-xs text-[#0085F5] font-semibold px-2.5 py-1 rounded-xl bg-sky-50 border border-sky-200">
+                                <span className="text-xs text-[#0085F5] font-semibold px-2.5 py-1.5 rounded-xl bg-sky-50 border border-sky-200">
                                     {selectedBusinessIds.size} Selected
                                 </span>
                             )}
@@ -1087,25 +1199,26 @@ const GoogleScraper = () => {
                             <button
                                 onClick={handleStartImportToCrm}
                                 disabled={selectedBusinessIds.size === 0}
-                                className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-[#0085F5] hover:bg-[#0070D0] text-white shadow-md shadow-blue-500/20 transition disabled:opacity-40"
+                                className="flex-1 sm:flex-none min-h-[40px] flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-[#0085F5] hover:bg-[#0070D0] text-white shadow-md shadow-blue-500/20 transition disabled:opacity-40 text-center"
                             >
-                                <UserPlus className="w-3.5 h-3.5 text-white" />
+                                <UserPlus className="w-3.5 h-3.5 text-white shrink-0" />
                                 <span>Import Selected to CRM Leads</span>
                             </button>
 
                             <button
                                 onClick={handleExportCsv}
-                                className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white/90 hover:bg-white text-[#182B36] border border-slate-200/90 shadow-sm transition"
+                                className="flex-1 sm:flex-none min-h-[40px] flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white/90 hover:bg-white text-[#182B36] border border-slate-200/90 shadow-sm transition"
                             >
-                                <Download className="w-3.5 h-3.5 text-emerald-600" />
+                                <Download className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                                 <span>Export CSV</span>
                             </button>
 
                             {selectedBusinessIds.size > 0 && (
                                 <button
                                     onClick={handleDeleteSelected}
-                                    className="p-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200/80 transition shadow-sm"
+                                    className="min-h-[40px] min-w-[40px] p-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200/80 transition shadow-sm flex items-center justify-center"
                                     title="Delete selected"
+                                    aria-label="Delete selected"
                                 >
                                     <Trash2 className="w-3.5 h-3.5" />
                                 </button>
@@ -1113,8 +1226,125 @@ const GoogleScraper = () => {
                         </div>
                     </div>
 
-                    {/* Extracted Businesses Table */}
-                    <div className="overflow-x-auto rounded-xl border border-slate-200/90 shadow-sm">
+                    {/* Mobile Extracted Businesses Cards (< md) */}
+                    <div className="md:hidden rounded-xl border border-slate-200/90 bg-white/70 shadow-sm overflow-hidden">
+                        {paginatedBusinesses.length > 0 && (
+                            <div className="px-3.5 py-2.5 bg-slate-50/90 border-b border-slate-200/90 flex items-center justify-between text-xs">
+                                <label className="inline-flex items-center gap-2 font-semibold text-[#486581] cursor-pointer">
+                                    <input
+                                        type="checkbox"
+                                        checked={isAllSelected}
+                                        onChange={handleToggleSelectAll}
+                                        className="rounded border-slate-300 text-[#0085F5] focus:ring-0 bg-white h-4 w-4"
+                                    />
+                                    <span>Select All ({paginatedBusinesses.length})</span>
+                                </label>
+                                <span className="text-[11px] text-[#486581]">Page {currentPage}/{totalPages}</span>
+                            </div>
+                        )}
+                        <div className="divide-y divide-slate-200/80">
+                            {paginatedBusinesses.length === 0 ? (
+                                <div className="p-6 text-center text-xs text-[#486581] leading-relaxed">
+                                    No business records match your current filters. Click "Start Extraction" above to scrape new businesses.
+                                </div>
+                            ) : (
+                                paginatedBusinesses.map((biz) => {
+                                    const isSelected = selectedBusinessIds.has(biz.id);
+                                    return (
+                                        <div key={biz.id} className={`p-3.5 space-y-2.5 text-xs ${isSelected ? 'bg-sky-50/70' : ''}`}>
+                                            <div className="flex items-start justify-between gap-2.5">
+                                                <div className="flex items-start gap-2.5 min-w-0 flex-1">
+                                                    <input
+                                                        type="checkbox"
+                                                        checked={isSelected}
+                                                        onChange={() => handleToggleSelectOne(biz.id)}
+                                                        aria-label={`Select ${biz.name}`}
+                                                        className="rounded border-slate-300 text-[#0085F5] focus:ring-0 bg-white h-4 w-4 mt-0.5 shrink-0"
+                                                    />
+                                                    <div className="min-w-0 flex-1">
+                                                        <p className="font-semibold text-[13px] text-[#182B36] leading-snug break-words">{biz.name}</p>
+                                                        <span className="text-[11px] text-[#486581] block mt-0.5 break-words">{biz.category}</span>
+                                                    </div>
+                                                </div>
+                                                {biz.status === 'Imported' ? (
+                                                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80 shrink-0">
+                                                        <Check className="w-2.5 h-2.5" />
+                                                        Imported to CRM
+                                                    </span>
+                                                ) : (
+                                                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sky-50 text-sky-700 border border-sky-200/80 shrink-0">
+                                                        Extracted
+                                                    </span>
+                                                )}
+                                            </div>
+
+                                            <div className="space-y-1.5 pl-6 text-[11px] text-[#182B36]">
+                                                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                                                    <span className="inline-flex items-center gap-1 font-medium">
+                                                        <Phone className="w-3 h-3 text-emerald-600 shrink-0" />
+                                                        <span>{biz.phone || 'No phone'}</span>
+                                                    </span>
+                                                    <span className="inline-flex items-center gap-1 font-semibold text-amber-500">
+                                                        <Star className="w-3 h-3 fill-amber-400 shrink-0" />
+                                                        <span>{biz.rating}</span>
+                                                        <span className="text-[#486581] font-normal">({biz.reviewCount} reviews)</span>
+                                                    </span>
+                                                </div>
+
+                                                {biz.email && (
+                                                    <div className="flex items-center gap-1.5 text-[#486581] min-w-0">
+                                                        <Mail className="w-3 h-3 text-[#0085F5] shrink-0" />
+                                                        <span className="break-words [overflow-wrap:anywhere]">{biz.email}</span>
+                                                    </div>
+                                                )}
+
+                                                <div className="flex items-start gap-1.5 text-[#182B36] min-w-0">
+                                                    <MapPin className="w-3 h-3 text-rose-500 shrink-0 mt-0.5" />
+                                                    <span className="break-words leading-snug">{biz.address}</span>
+                                                </div>
+
+                                                {biz.website && (
+                                                    <a
+                                                        href={biz.website}
+                                                        target="_blank"
+                                                        rel="noreferrer"
+                                                        className="inline-flex items-center gap-1 text-[#0085F5] hover:underline break-all"
+                                                    >
+                                                        <Globe className="w-3 h-3 text-[#0085F5] shrink-0" />
+                                                        <span>{biz.website.replace('https://', '')}</span>
+                                                        <ExternalLink className="w-2.5 h-2.5 shrink-0" />
+                                                    </a>
+                                                )}
+                                            </div>
+
+                                            <div className="flex items-center gap-2 pl-6 pt-1">
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setPreviewBusiness(biz)}
+                                                    className="flex-1 min-h-[38px] px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-[#0085F5] border border-sky-200/80 transition shadow-sm flex items-center justify-center gap-1.5 text-xs font-semibold"
+                                                >
+                                                    <Eye className="w-3.5 h-3.5" />
+                                                    <span>View Details</span>
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => deleteExtractedBusiness(activeCustomerId, biz.id)}
+                                                    className="min-h-[38px] min-w-[42px] px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200/80 transition shadow-sm flex items-center justify-center"
+                                                    title="Delete"
+                                                    aria-label={`Delete ${biz.name}`}
+                                                >
+                                                    <Trash2 className="w-3.5 h-3.5" />
+                                                </button>
+                                            </div>
+                                        </div>
+                                    );
+                                })
+                            )}
+                        </div>
+                    </div>
+
+                    {/* Extracted Businesses Table (>= md) */}
+                    <div className="hidden md:block overflow-x-auto rounded-xl border border-slate-200/90 shadow-sm">
                         <table className="w-full text-left text-xs">
                             <thead className="bg-slate-50/90 text-[#486581] border-b border-slate-200/90 uppercase text-[10px] tracking-wider font-semibold">
                                 <tr>
@@ -1276,17 +1506,61 @@ const GoogleScraper = () => {
 
             {/* TAB 2: Scraper Execution History */}
             {activeTab === 'history' && (
-                <div className="bg-white/80 backdrop-blur-md border border-[#BAE3FF]/80 rounded-2xl p-5 shadow-sm space-y-4 text-[#182B36]">
+                <div className="bg-white/80 backdrop-blur-md border border-[#BAE3FF]/80 rounded-2xl p-3.5 sm:p-5 shadow-sm space-y-3.5 sm:space-y-4 text-[#182B36] min-w-0">
                     <div className="flex items-center justify-between">
-                        <div>
+                        <div className="min-w-0">
                             <h3 className="text-base font-bold text-[#182B36]">Scraper Execution History</h3>
-                            <p className="text-xs text-[#486581]">
+                            <p className="text-xs text-[#486581] mt-0.5 leading-relaxed break-words">
                                 Audit log of past extraction runs for {activeCustomer.companyName}.
                             </p>
                         </div>
                     </div>
 
-                    <div className="overflow-x-auto rounded-xl border border-slate-200/90 shadow-sm">
+                    {/* Mobile Execution History Cards (< md) */}
+                    <div className="md:hidden divide-y divide-slate-200/80 rounded-xl border border-slate-200/90 bg-white/70 shadow-sm overflow-hidden">
+                        {executionHistory.length === 0 ? (
+                            <div className="p-6 text-center text-xs text-[#486581]">
+                                No execution history found. Run your first scrape above.
+                            </div>
+                        ) : (
+                            executionHistory.map((run) => (
+                                <div key={run.id} className="p-3.5 space-y-2 text-xs">
+                                    <div className="flex flex-wrap items-center justify-between gap-2">
+                                        <span className="font-mono font-semibold text-[#0085F5]">{run.id}</span>
+                                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80 shrink-0">
+                                            <CheckCircle2 className="w-3 h-3 text-emerald-600" />
+                                            {run.status}
+                                        </span>
+                                    </div>
+                                    <div className="min-w-0">
+                                        <p className="font-semibold text-[#182B36] break-words">{run.keyword}</p>
+                                        <span className="text-[11px] text-[#486581] break-words block">{run.category}</span>
+                                    </div>
+                                    <div className="grid grid-cols-2 gap-2 bg-slate-50/80 p-2.5 rounded-xl border border-slate-200/70 text-[11px]">
+                                        <div className="min-w-0">
+                                            <span className="text-[#486581] block">Location</span>
+                                            <span className="font-medium text-[#182B36] break-words">{run.location}</span>
+                                        </div>
+                                        <div className="text-right">
+                                            <span className="text-[#486581] block">Found / Success</span>
+                                            <span className="text-emerald-700 font-semibold">{run.successful}</span>
+                                            <span className="text-[#486581]"> / {run.totalFound}</span>
+                                        </div>
+                                        <div>
+                                            <span className="text-[#486581] block">Duration</span>
+                                            <span className="font-medium text-[#182B36]">{run.duration}</span>
+                                        </div>
+                                        <div className="text-right">
+                                            <span className="text-[#486581] block">Started At</span>
+                                            <span className="text-[#486581]">{run.startedAt}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            ))
+                        )}
+                    </div>
+
+                    <div className="hidden md:block overflow-x-auto rounded-xl border border-slate-200/90 shadow-sm">
                         <table className="w-full text-left text-xs">
                             <thead className="bg-slate-50/90 text-[#486581] border-b border-slate-200/90 uppercase text-[10px] tracking-wider font-semibold">
                                 <tr>
@@ -1427,34 +1701,35 @@ const GoogleScraper = () => {
                     role="dialog"
                     aria-modal="true"
                     aria-label="Google Business Authorization Modal"
-                    className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm"
+                    className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/50 backdrop-blur-sm"
                 >
-                    <div className="bg-white border border-[#BAE3FF]/80 rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl text-[#182B36]">
+                    <div className="bg-white border border-[#BAE3FF]/80 rounded-2xl w-full max-w-lg max-h-[90dvh] overflow-hidden flex flex-col shadow-2xl text-[#182B36]">
                         {/* Header */}
-                        <div className="p-5 border-b border-slate-200 flex items-center justify-between">
-                            <div className="flex items-center gap-3">
-                                <div className="w-9 h-9 rounded-xl bg-red-50 border border-red-200/80 flex items-center justify-center text-red-600 font-bold text-sm shadow-sm">
+                        <div className="p-3.5 sm:p-5 border-b border-slate-200 flex items-start sm:items-center justify-between gap-3 shrink-0">
+                            <div className="flex items-start sm:items-center gap-3 min-w-0 flex-1">
+                                <div className="w-9 h-9 rounded-xl bg-red-50 border border-red-200/80 flex items-center justify-center text-red-600 font-bold text-sm shadow-sm shrink-0">
                                     G
                                 </div>
-                                <div>
-                                    <h3 className="font-bold text-base text-[#182B36]">
+                                <div className="min-w-0 flex-1">
+                                    <h3 className="font-bold text-sm sm:text-base text-[#182B36] leading-snug break-words">
                                         Google Business OAuth Simulation
                                     </h3>
-                                    <p className="text-xs text-[#486581]">
-                                        Authorize access to Google Business Profile API & Maps Places tokens
+                                    <p className="text-xs text-[#486581] mt-0.5 leading-relaxed break-words">
+                                        Authorize access to Google Business Profile API &amp; Maps Places tokens
                                     </p>
                                 </div>
                             </div>
                             <button
                                 onClick={() => setAuthModalOpen(false)}
-                                className="text-slate-400 hover:text-slate-700 text-lg font-bold"
+                                aria-label="Close modal"
+                                className="min-w-[44px] min-h-[44px] -mr-2 -my-1 flex items-center justify-center rounded-xl text-slate-400 hover:text-slate-700 text-lg font-bold shrink-0"
                             >
                                 &times;
                             </button>
                         </div>
 
                         {/* Body */}
-                        <div className="p-5 space-y-4 text-xs">
+                        <div className="p-3.5 sm:p-5 space-y-4 text-xs overflow-y-auto overscroll-contain flex-1 min-h-0">
                             <div className="bg-sky-50 border border-sky-200/80 rounded-xl p-3 text-sky-900">
                                 <strong>Simulated Consent Screen:</strong> Grants read-only access to verify business details and fetch local place ratings for <em>{activeCustomer.companyName}</em>.
                             </div>
@@ -1560,27 +1835,28 @@ const GoogleScraper = () => {
                     role="dialog"
                     aria-modal="true"
                     aria-label="Business Details Preview"
-                    className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm"
+                    className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/50 backdrop-blur-sm"
                 >
-                    <div className="bg-white border border-[#BAE3FF]/80 rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl text-[#182B36]">
-                        <div className="p-5 border-b border-slate-200 flex items-center justify-between">
-                            <div className="flex items-center gap-2.5">
-                                <Building2 className="w-5 h-5 text-[#0085F5]" />
-                                <div>
-                                    <h3 className="font-bold text-base text-[#182B36]">{previewBusiness.name}</h3>
-                                    <span className="text-xs text-[#0085F5] font-semibold">{previewBusiness.category}</span>
+                    <div className="bg-white border border-[#BAE3FF]/80 rounded-2xl w-full max-w-lg max-h-[90dvh] overflow-hidden flex flex-col shadow-2xl text-[#182B36]">
+                        <div className="p-3.5 sm:p-5 border-b border-slate-200 flex items-start sm:items-center justify-between gap-3 shrink-0">
+                            <div className="flex items-start sm:items-center gap-2.5 min-w-0 flex-1">
+                                <Building2 className="w-5 h-5 text-[#0085F5] shrink-0 mt-0.5 sm:mt-0" />
+                                <div className="min-w-0 flex-1">
+                                    <h3 className="font-bold text-sm sm:text-base text-[#182B36] leading-snug break-words">{previewBusiness.name}</h3>
+                                    <span className="text-xs text-[#0085F5] font-semibold block break-words">{previewBusiness.category}</span>
                                 </div>
                             </div>
                             <button
                                 onClick={() => setPreviewBusiness(null)}
-                                className="text-slate-400 hover:text-slate-700 text-lg font-bold"
+                                aria-label="Close modal"
+                                className="min-w-[44px] min-h-[44px] -mr-2 -my-1 flex items-center justify-center rounded-xl text-slate-400 hover:text-slate-700 text-lg font-bold shrink-0"
                             >
                                 &times;
                             </button>
                         </div>
 
-                        <div className="p-5 space-y-3.5 text-xs">
-                            <div className="grid grid-cols-2 gap-3">
+                        <div className="p-3.5 sm:p-5 space-y-3.5 text-xs overflow-y-auto overscroll-contain flex-1 min-h-0">
+                            <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2.5 sm:gap-3">
                                 <div className="p-3 rounded-xl bg-slate-50/80 border border-slate-200/80 shadow-sm">
                                     <span className="text-[#486581] block mb-1 font-medium">Google Rating</span>
                                     <div className="flex items-center gap-1 font-bold text-amber-500 text-sm">

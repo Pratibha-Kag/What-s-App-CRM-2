@@ -101,32 +101,32 @@ const ExternalConfigModal = ({
             role="dialog"
             aria-modal="true"
             aria-label="External Software Configuration"
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-sm"
         >
-            <div className="bg-[#1C1F26] border border-[#2D333B] rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-hidden flex flex-col shadow-2xl text-white">
+            <div className="bg-[#1C1F26] border border-[#2D333B] rounded-2xl sm:rounded-3xl w-full max-w-2xl max-h-[90dvh] overflow-hidden flex flex-col shadow-2xl text-white">
                 {/* Modal Header */}
-                <div className="p-5 sm:p-6 border-b border-[#2D333B] bg-[#16181D] flex items-center justify-between gap-3 shrink-0">
-                    <div className="min-w-0">
-                        <h3 className="text-lg font-bold text-white truncate">
+                <div className="p-3.5 sm:p-6 border-b border-[#2D333B] bg-[#16181D] flex items-start sm:items-center justify-between gap-3 shrink-0">
+                    <div className="min-w-0 flex-1">
+                        <h3 className="text-base sm:text-lg font-bold text-white leading-snug break-words">
                             Configure {integration.softwareName}
                         </h3>
-                        <p className="text-xs text-slate-400 truncate">
-                            Workspace: {customerName} • Demo Settings & Field Mapping
+                        <p className="text-xs text-slate-400 mt-0.5 leading-relaxed break-words">
+                            Workspace: {customerName} • Demo Settings &amp; Field Mapping
                         </p>
                     </div>
                     <button
                         type="button"
                         onClick={onClose}
                         aria-label="Close external config modal"
-                        className="h-9 w-9 rounded-xl bg-[#111318] border border-[#2D333B] flex items-center justify-center text-slate-400 hover:text-white shrink-0"
+                        className="min-h-[44px] min-w-[44px] -mr-1.5 -mt-1 sm:mt-0 rounded-xl bg-[#111318] border border-[#2D333B] flex items-center justify-center text-slate-400 hover:text-white shrink-0"
                     >
                         <X size={18} />
                     </button>
                 </div>
 
                 {/* Inner Tabs */}
-                <div className="px-5 sm:px-6 pt-4 shrink-0">
-                    <div className="inline-flex flex-wrap bg-[#111318] p-1 rounded-xl border border-[#2D333B] gap-1 w-full sm:w-auto">
+                <div className="px-3.5 sm:px-6 pt-3 sm:pt-4 shrink-0">
+                    <div className="grid grid-cols-1 min-[360px]:grid-cols-3 sm:inline-flex bg-[#111318] p-1 rounded-xl border border-[#2D333B] gap-1 w-full sm:w-auto">
                         {[
                             { id: 'connection', label: 'Connection & Auth' },
                             { id: 'mapping', label: 'Data Mapping' },
@@ -136,7 +136,7 @@ const ExternalConfigModal = ({
                                 key={tab.id}
                                 type="button"
                                 onClick={() => setActiveTab(tab.id)}
-                                className={`flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs font-bold transition-colors ${
+                                className={`min-h-[38px] px-2.5 sm:px-3.5 py-2 rounded-lg text-[11px] sm:text-xs font-bold transition-colors text-center ${
                                     activeTab === tab.id
                                         ? 'bg-[#8B5CF6] text-white'
                                         : 'text-slate-400 hover:text-white'
@@ -149,7 +149,7 @@ const ExternalConfigModal = ({
                 </div>
 
                 {/* Form Content */}
-                <form id="external-config-form" onSubmit={handleSaveSubmit} noValidate className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-5">
+                <form id="external-config-form" onSubmit={handleSaveSubmit} noValidate className="flex-1 overflow-y-auto overscroll-contain p-3.5 sm:p-6 space-y-4 sm:space-y-5 min-h-0">
                     {activeTab === 'connection' && (
                         <div className="space-y-4">
                             <div className="p-3 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-xs text-indigo-200 flex items-center gap-2">
@@ -473,7 +473,7 @@ const ExternalConfigModal = ({
                 </form>
 
                 {/* Modal Footer */}
-                <div className="p-5 sm:p-6 border-t border-[#2D333B] bg-[#16181D] flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-3 shrink-0">
+                <div className="p-3.5 sm:p-6 border-t border-[#2D333B] bg-[#16181D] flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-2.5 sm:gap-3 shrink-0">
                     <button
                         type="button"
                         disabled={isTesting}
@@ -484,7 +484,7 @@ const ExternalConfigModal = ({
                         <span>Test Connection</span>
                     </button>
 
-                    <div className="flex gap-3">
+                    <div className="flex gap-2.5 sm:gap-3">
                         <button
                             type="button"
                             onClick={onClose}

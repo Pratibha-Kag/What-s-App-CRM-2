@@ -1,9 +1,90 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { UserCog, Mail, ShieldCheck, AlertCircle, Plus, X, Building2, Edit3, Power } from 'lucide-react';
+import { UserCog, Mail, ShieldCheck, AlertCircle, Plus, X, Building2, Edit3, Power, ChevronDown, Lock } from 'lucide-react';
 import useAppStore, { normalizeRoleKey } from '../store/useStore';
 import { resolveScopedCustomerId } from '../lib/crmUtils';
 import { toast } from '../components/ui/Toast';
+
+const ModalSelectDropdown = ({ id, label, value, options, onChange, disabled = false }) => {
+    const [open, setOpen] = useState(false);
+    const ref = useRef(null);
+
+    useEffect(() => {
+        if (!open) return undefined;
+        const handleOutside = (e) => {
+            if (ref.current && !ref.current.contains(e.target)) setOpen(false);
+        };
+        const handleKey = (e) => {
+            if (e.key === 'Escape') setOpen(false);
+        };
+        document.addEventListener('mousedown', handleOutside);
+        document.addEventListener('touchstart', handleOutside);
+        document.addEventListener('keydown', handleKey);
+        return () => {
+            document.removeEventListener('mousedown', handleOutside);
+            document.removeEventListener('touchstart', handleOutside);
+            document.removeEventListener('keydown', handleKey);
+        };
+    }, [open]);
+
+    const current = options.find((o) => o.value === value) || options[0];
+
+    return (
+        <div ref={ref} className="relative w-full min-w-0">
+            <button
+                id={id}
+                type="button"
+                aria-label={label}
+                aria-expanded={disabled ? false : open}
+                disabled={disabled}
+                onClick={() => !disabled && setOpen((v) => !v)}
+                className={`w-full min-h-[42px] px-4 py-2.5 bg-white/95 border border-slate-200/90 rounded-xl text-sm font-semibold text-[#182B36] flex items-center justify-between gap-2 text-left transition-all ${
+                    disabled
+                        ? 'opacity-90 cursor-not-allowed bg-slate-50/95'
+                        : 'hover:bg-white focus:outline-none focus:border-[#0085F5] focus:ring-2 focus:ring-[#0085F5]/20 cursor-pointer'
+                }`}
+            >
+                <span className="truncate">{current?.label}</span>
+                {disabled ? (
+                    <Lock size={14} className="shrink-0 text-[#486581]" />
+                ) : (
+                    <ChevronDown size={15} className={`shrink-0 text-[#486581] transition-transform duration-150 ${open ? 'rotate-180' : ''}`} />
+                )}
+            </button>
+
+            {open && !disabled && (
+                <div
+                    role="listbox"
+                    className="absolute left-0 right-0 bottom-full mb-1.5 w-full max-w-full bg-white/98 backdrop-blur-md border border-slate-200/90 rounded-xl shadow-[0_12px_30px_rgba(15,42,74,0.18)] p-1 z-50 max-h-52 overflow-y-auto"
+                >
+                    {options.map((opt) => {
+                        const active = opt.value === value;
+                        return (
+                            <button
+                                key={opt.value}
+                                type="button"
+                                role="option"
+                                aria-selected={active}
+                                onClick={() => {
+                                    onChange(opt.value);
+                                    setOpen(false);
+                                }}
+                                className={`w-full text-left px-3 py-2 rounded-lg text-xs font-semibold whitespace-normal break-words transition-colors ${
+                                    active
+                                        ? 'bg-[#0085F5] text-white'
+                                        : 'text-[#182B36] hover:bg-sky-50/90'
+                                }`}
+                            >
+                                {opt.label}
+                            </button>
+                        );
+                    })}
+                </div>
+            )}
+        </div>
+    );
+};
 
 const Users = () => {
     const {
@@ -267,20 +348,22 @@ const Users = () => {
             </div>
 
             {/* Add User / Agent Modal */}
-            <AnimatePresence>
-                {isAddModalOpen && (
+            {isAddModalOpen && createPortal(
+                <AnimatePresence>
                     <div
-                        className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm overflow-y-auto"
+                        className="glassmorphism-admin-root fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-6 bg-[#0F2A4A]/28 backdrop-blur-md overflow-hidden"
                         onClick={() => setIsAddModalOpen(false)}
                     >
                         <motion.div
                             initial={{ opacity: 0, scale: 0.95 }}
                             animate={{ opacity: 1, scale: 1 }}
                             exit={{ opacity: 0, scale: 0.95 }}
+                            role="dialog"
+                            aria-modal="true"
                             onClick={(e) => e.stopPropagation()}
-                            className="bg-[#1C1F26] border border-[#2D333B] rounded-3xl w-full max-w-md max-h-[92vh] overflow-y-auto shadow-2xl my-auto"
+                            className="glass-modal-dialog !bg-white/95 backdrop-blur-xl border border-white/90 rounded-2xl sm:rounded-3xl w-full max-w-md max-h-[90dvh] flex flex-col overflow-hidden shadow-2xl"
                         >
-                            <div className="p-6 border-b border-[#2D333B] flex justify-between items-center bg-[#16181D]">
+                            <div className="p-4 sm:p-6 border-b border-[#2D333B] flex justify-between items-center bg-[#16181D] shrink-0">
                                 <h3 className="text-sm font-black uppercase tracking-widest text-white">
                                     {editingUser ? 'Edit Workspace User' : isCustomerAdmin ? 'Add Workspace Agent' : 'Add Workspace User'}
                                 </h3>
@@ -288,12 +371,12 @@ const Users = () => {
                                     type="button"
                                     onClick={() => setIsAddModalOpen(false)}
                                     aria-label="Close add user modal"
-                                    className="text-slate-400 hover:text-white transition-colors"
+                                    className="h-9 w-9 rounded-xl flex items-center justify-center text-slate-400 hover:text-white transition-colors"
                                 >
                                     <X size={20} />
                                 </button>
                             </div>
-                            <form onSubmit={handleAddSubmit} className="p-6 space-y-4">
+                            <form onSubmit={handleAddSubmit} className="p-4 sm:p-6 space-y-4 overflow-y-auto flex-1">
                                 <div>
                                     <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 block mb-2">Full Name</label>
                                     <input
@@ -329,31 +412,36 @@ const Users = () => {
                                 )}
                                 {isSuperAdmin && (
                                     <div>
-                                        <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 block mb-2">Customer Workspace</label>
-                                        <select
+                                        <label htmlFor="user-workspace-select" className="text-[10px] font-black uppercase tracking-widest text-slate-400 block mb-2">Customer Workspace</label>
+                                        <ModalSelectDropdown
+                                            id="user-workspace-select"
+                                            label="Customer Workspace"
                                             value={formData.customerId}
-                                            onChange={e => setFormData({...formData, customerId: e.target.value})}
-                                            className="w-full min-h-[42px] bg-[#111318] border border-[#2D333B] rounded-xl px-4 py-2.5 text-sm font-semibold text-white focus:border-[#8B5CF6] outline-none transition-all cursor-pointer"
-                                        >
-                                            {(customers || []).map((c) => (
-                                                <option key={c.id} value={c.id}>
-                                                    {c.companyName} ({c.workspaceCode})
-                                                </option>
-                                            ))}
-                                        </select>
+                                            onChange={(val) => setFormData({ ...formData, customerId: val })}
+                                            options={(customers || []).map((c) => ({
+                                                value: c.id,
+                                                label: `${c.companyName} (${c.workspaceCode})`,
+                                            }))}
+                                        />
                                     </div>
                                 )}
                                 <div>
-                                    <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 block mb-2">Role</label>
-                                    <select
+                                    <label htmlFor="user-role-select" className="text-[10px] font-black uppercase tracking-widest text-slate-400 block mb-2">Role</label>
+                                    <ModalSelectDropdown
+                                        id="user-role-select"
+                                        label="Role"
                                         value={isCustomerAdmin ? 'AGENT' : formData.role}
-                                        onChange={e => setFormData({...formData, role: e.target.value})}
+                                        onChange={(val) => setFormData({ ...formData, role: val })}
                                         disabled={isCustomerAdmin}
-                                        className="w-full min-h-[42px] bg-[#111318] border border-[#2D333B] rounded-xl px-4 py-2.5 text-sm font-semibold text-white focus:border-[#8B5CF6] outline-none transition-all cursor-pointer disabled:opacity-80"
-                                    >
-                                        {!isCustomerAdmin && <option value="ADMIN">Customer Admin</option>}
-                                        <option value="AGENT">Agent</option>
-                                    </select>
+                                        options={
+                                            isCustomerAdmin
+                                                ? [{ value: 'AGENT', label: 'Agent' }]
+                                                : [
+                                                      { value: 'ADMIN', label: 'Customer Admin' },
+                                                      { value: 'AGENT', label: 'Agent' },
+                                                  ]
+                                        }
+                                    />
                                 </div>
                                 <div className="pt-4 mt-4 border-t border-[#2D333B]">
                                     <button
@@ -367,8 +455,9 @@ const Users = () => {
                             </form>
                         </motion.div>
                     </div>
-                )}
-            </AnimatePresence>
+                </AnimatePresence>,
+                document.body
+            )}
         </div>
     );
 };

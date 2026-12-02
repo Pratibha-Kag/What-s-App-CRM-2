@@ -1,4 +1,5 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
     Search,
     ArrowDownLeft,
@@ -7,8 +8,247 @@ import {
     RotateCcw,
     ChevronLeft,
     ChevronRight,
+    Calendar,
 } from 'lucide-react';
 import { filterWalletTransactions, formatCurrency, formatUnitPrice } from '../../lib/walletUtils';
+
+const MONTH_NAMES = [
+    'January', 'February', 'March', 'April', 'May', 'June',
+    'July', 'August', 'September', 'October', 'November', 'December',
+];
+const WEEKDAYS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+
+const formatDisplayDate = (iso) => {
+    if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return '';
+    const [y, m, d] = iso.split('-');
+    return `${d}-${m}-${y}`;
+};
+
+const toIsoDate = (dateObj) => {
+    const y = dateObj.getFullYear();
+    const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+    const d = String(dateObj.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+};
+
+const ResponsiveDatePicker = ({ value, onChange, ariaLabel }) => {
+    const [open, setOpen] = useState(false);
+    const triggerRef = useRef(null);
+    const popupRef = useRef(null);
+    const [pos, setPos] = useState({ top: 0, left: 12, width: 280 });
+
+    const initialDate = useMemo(() => {
+        if (value && /^\d{4}-\d{2}-\d{2}$/.test(value)) {
+            const [y, m, d] = value.split('-').map(Number);
+            return new Date(y, m - 1, d);
+        }
+        return new Date();
+    }, [value]);
+
+    const [viewYear, setViewYear] = useState(initialDate.getFullYear());
+    const [viewMonth, setViewMonth] = useState(initialDate.getMonth());
+
+    useEffect(() => {
+        if (open) {
+            setViewYear(initialDate.getFullYear());
+            setViewMonth(initialDate.getMonth());
+        }
+    }, [open, initialDate]);
+
+    useEffect(() => {
+        if (!open) return;
+
+        const updatePosition = () => {
+            if (!triggerRef.current) return;
+            const rect = triggerRef.current.getBoundingClientRect();
+            const vw = window.innerWidth;
+            const vh = window.innerHeight;
+            const popupWidth = Math.min(288, vw - 24);
+            const popupHeight = popupRef.current?.offsetHeight || 320;
+
+            const left = Math.max(12, Math.min(rect.left, vw - popupWidth - 12));
+            const spaceBelow = vh - rect.bottom - 12;
+            const spaceAbove = rect.top - 12;
+
+            let top = rect.bottom + 6;
+            if (spaceBelow < popupHeight && spaceAbove >= popupHeight) {
+                top = rect.top - popupHeight - 6;
+            } else if (spaceBelow < popupHeight) {
+                top = Math.max(12, vh - popupHeight - 12);
+            }
+
+            setPos({ top, left, width: popupWidth });
+        };
+
+        updatePosition();
+        const raf = requestAnimationFrame(updatePosition);
+
+        const handleOutside = (e) => {
+            if (triggerRef.current?.contains(e.target) || popupRef.current?.contains(e.target)) return;
+            setOpen(false);
+        };
+        const handleKey = (e) => {
+            if (e.key === 'Escape') setOpen(false);
+        };
+
+        window.addEventListener('resize', updatePosition);
+        window.addEventListener('scroll', updatePosition, true);
+        document.addEventListener('mousedown', handleOutside);
+        document.addEventListener('touchstart', handleOutside);
+        document.addEventListener('keydown', handleKey);
+
+        return () => {
+            cancelAnimationFrame(raf);
+            window.removeEventListener('resize', updatePosition);
+            window.removeEventListener('scroll', updatePosition, true);
+            document.removeEventListener('mousedown', handleOutside);
+            document.removeEventListener('touchstart', handleOutside);
+            document.removeEventListener('keydown', handleKey);
+        };
+    }, [open]);
+
+    const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+    const firstWeekday = new Date(viewYear, viewMonth, 1).getDay();
+    const todayIso = toIsoDate(new Date());
+
+    const handlePrevMonth = () => {
+        if (viewMonth === 0) {
+            setViewMonth(11);
+            setViewYear((y) => y - 1);
+        } else {
+            setViewMonth((m) => m - 1);
+        }
+    };
+
+    const handleNextMonth = () => {
+        if (viewMonth === 11) {
+            setViewMonth(0);
+            setViewYear((y) => y + 1);
+        } else {
+            setViewMonth((m) => m + 1);
+        }
+    };
+
+    const cells = [];
+    for (let i = 0; i < firstWeekday; i++) cells.push(null);
+    for (let d = 1; d <= daysInMonth; d++) cells.push(d);
+
+    return (
+        <>
+            <button
+                ref={triggerRef}
+                type="button"
+                aria-label={ariaLabel}
+                aria-haspopup="dialog"
+                aria-expanded={open}
+                onClick={() => setOpen((prev) => !prev)}
+                className={`w-full min-w-0 flex-1 min-h-[40px] bg-[#111318] border rounded-xl px-2.5 py-2 text-[11px] sm:text-xs flex items-center justify-between gap-1.5 text-left transition-colors focus:outline-none ${
+                    open ? 'border-[#8B5CF6]' : 'border-[#2D333B] hover:border-slate-600'
+                }`}
+            >
+                <span className={`truncate tabular-nums ${value ? 'text-slate-200 font-medium' : 'text-slate-400'}`}>
+                    {value ? formatDisplayDate(value) : 'dd-mm-yyyy'}
+                </span>
+                <Calendar size={13} className="text-slate-400 shrink-0" />
+            </button>
+
+            {open &&
+                createPortal(
+                    <div
+                        ref={popupRef}
+                        role="dialog"
+                        aria-label={`${ariaLabel} calendar`}
+                        style={{ top: `${pos.top}px`, left: `${pos.left}px`, width: `${pos.width}px` }}
+                        className="glassmorphism-admin-root fixed z-[9999]"
+                    >
+                        <div className="glass-modal-dialog bg-[#16181D] border border-[#2D333B] rounded-2xl shadow-2xl p-3 space-y-2.5 text-xs">
+                            <div className="flex items-center justify-between gap-2">
+                                <button
+                                    type="button"
+                                    aria-label="Previous month"
+                                    onClick={handlePrevMonth}
+                                    className="min-w-[34px] min-h-[34px] flex items-center justify-center rounded-lg bg-[#111318] border border-[#2D333B] text-slate-300 hover:border-[#8B5CF6]"
+                                >
+                                    <ChevronLeft size={15} />
+                                </button>
+                                <span className="text-xs font-bold text-slate-200">
+                                    {MONTH_NAMES[viewMonth]} {viewYear}
+                                </span>
+                                <button
+                                    type="button"
+                                    aria-label="Next month"
+                                    onClick={handleNextMonth}
+                                    className="min-w-[34px] min-h-[34px] flex items-center justify-center rounded-lg bg-[#111318] border border-[#2D333B] text-slate-300 hover:border-[#8B5CF6]"
+                                >
+                                    <ChevronRight size={15} />
+                                </button>
+                            </div>
+
+                            <div className="grid grid-cols-7 gap-1 text-center">
+                                {WEEKDAYS.map((wd) => (
+                                    <span key={wd} className="text-[10px] font-bold uppercase text-slate-400 py-1">
+                                        {wd}
+                                    </span>
+                                ))}
+                            </div>
+
+                            <div className="grid grid-cols-7 gap-1">
+                                {cells.map((day, idx) => {
+                                    if (!day) return <span key={`empty-${idx}`} />;
+                                    const iso = `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                                    const isSelected = value === iso;
+                                    const isToday = todayIso === iso;
+                                    return (
+                                        <button
+                                            key={iso}
+                                            type="button"
+                                            onClick={() => {
+                                                onChange(iso);
+                                                setOpen(false);
+                                            }}
+                                            className={`min-h-[34px] w-full rounded-lg text-xs font-semibold flex items-center justify-center transition-colors ${
+                                                isSelected
+                                                    ? 'bg-[#8B5CF6] text-white font-bold'
+                                                    : isToday
+                                                    ? 'bg-[#111318] border border-[#8B5CF6] text-slate-200'
+                                                    : 'text-slate-200 hover:bg-[#1C1F26]'
+                                            }`}
+                                        >
+                                            {day}
+                                        </button>
+                                    );
+                                })}
+                            </div>
+
+                            <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#2D333B]/70">
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        onChange('');
+                                        setOpen(false);
+                                    }}
+                                    className="min-h-[34px] px-3 py-1 rounded-lg bg-[#111318] border border-[#2D333B] text-xs font-bold text-slate-300 hover:border-slate-500"
+                                >
+                                    Clear
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        onChange(todayIso);
+                                        setOpen(false);
+                                    }}
+                                    className="min-h-[34px] px-3 py-1 rounded-lg bg-[#8B5CF6] text-xs font-bold text-white"
+                                >
+                                    Today
+                                </button>
+                            </div>
+                        </div>
+                    </div>,
+                    document.body
+                )}
+        </>
+    );
+};
 
 const TYPE_STYLES = {
     Recharge: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
@@ -197,25 +437,21 @@ const WalletTransactionsPanel = ({
                     </select>
 
                     <div className="sm:col-span-2 lg:col-span-2 flex flex-col min-[380px]:flex-row items-stretch min-[380px]:items-center gap-2 min-w-0">
-                        <input
-                            type="date"
-                            aria-label="From date"
+                        <ResponsiveDatePicker
+                            ariaLabel="From date"
                             value={dateFrom}
-                            onChange={(e) => {
-                                setDateFrom(e.target.value);
+                            onChange={(val) => {
+                                setDateFrom(val);
                                 setPage(1);
                             }}
-                            className="w-full min-w-0 flex-1 min-h-[40px] bg-[#111318] border border-[#2D333B] rounded-xl px-2.5 py-2 text-xs text-white focus:outline-none focus:border-[#8B5CF6]"
                         />
-                        <input
-                            type="date"
-                            aria-label="To date"
+                        <ResponsiveDatePicker
+                            ariaLabel="To date"
                             value={dateTo}
-                            onChange={(e) => {
-                                setDateTo(e.target.value);
+                            onChange={(val) => {
+                                setDateTo(val);
                                 setPage(1);
                             }}
-                            className="w-full min-w-0 flex-1 min-h-[40px] bg-[#111318] border border-[#2D333B] rounded-xl px-2.5 py-2 text-xs text-white focus:outline-none focus:border-[#8B5CF6]"
                         />
                     </div>
                 </div>

@@ -175,7 +175,7 @@ const MetaAds = () => {
     const averageCpl = totals.leads > 0 ? (totals.spent / totals.leads).toFixed(2) : '0.00';
 
     return (
-        <div className="p-3.5 sm:p-6 md:p-8 space-y-5 sm:space-y-6 max-w-[1600px] mx-auto pb-20 text-white w-full min-w-0">
+        <div className="p-3 sm:p-6 md:p-8 space-y-4 sm:space-y-6 max-w-[1600px] mx-auto pb-12 sm:pb-20 text-white w-full min-w-0 overflow-x-hidden">
             {/* Header */}
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3 sm:gap-4">
                 <div className="min-w-0 space-y-1.5">
@@ -185,109 +185,109 @@ const MetaAds = () => {
                             F4: Meta & Google Ads Architecture
                         </span>
                         */}
-                        <span className="inline-block px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 max-sm:!text-[11px] text-[10px] font-black uppercase tracking-wide sm:tracking-wider text-emerald-700 leading-snug">
+                        <span className="inline-block max-w-full px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 max-sm:!text-[11px] text-[10px] font-black uppercase tracking-wide sm:tracking-wider text-emerald-700 leading-snug break-words">
                             Currency: USD • Timezone: Asia/Kolkata (UTC+05:30)
                         </span>
                     </div>
-                    <h1 className="text-[22px] sm:text-[28px] font-bold text-white tracking-tight leading-tight">
+                    <h1 className="text-xl sm:text-[26px] md:text-[28px] font-bold text-white tracking-tight leading-tight break-words">
                         Meta &amp; Google Ads Campaign Manager
                     </h1>
-                    <p className="max-sm:!text-xs text-xs sm:text-[13px] font-bold text-slate-400 uppercase tracking-wide sm:tracking-widest leading-snug">
+                    <p className="max-sm:!text-xs text-xs sm:text-[13px] font-bold text-slate-400 uppercase tracking-wide sm:tracking-widest leading-relaxed break-words">
                         OAuth Connect, Real-time Lead Form Capture, Attribution &amp; Spend Controls
                     </p>
                 </div>
 
                 {/* Direct Billing Guardrail Badge */}
-                <div className="flex items-start sm:items-center gap-2.5 p-3 rounded-2xl bg-white/75 border border-sky-300/80 max-sm:!text-xs text-xs text-[#182B36] shadow-sm">
+                <div className="flex items-start sm:items-center gap-2.5 p-3 sm:p-3.5 rounded-2xl bg-white/75 border border-sky-300/80 max-sm:!text-xs text-xs text-[#182B36] shadow-sm min-w-0 lg:max-w-md">
                     <Shield size={16} className="text-[#0085F5] shrink-0 mt-0.5 sm:mt-0" />
-                    <span className="max-sm:!text-xs leading-snug text-[#182B36]">
+                    <span className="max-sm:!text-xs leading-snug text-[#182B36] break-words">
                         <strong className="text-[#0085F5]">Guardrail:</strong> Ad spend is billed directly by Meta or Google, never from customer wallet.
                     </span>
                 </div>
             </div>
 
             {/* AD-1: OAuth Accounts Status Banner */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
                 {/* Meta Ads Account */}
-                <div className="bg-[#1C1F26] border border-[#2D333B] rounded-2xl p-4 flex items-center justify-between gap-3 shadow-sm">
-                    <div className="flex items-center gap-3">
-                        <div className="h-10 w-10 rounded-xl bg-blue-500/15 border border-blue-500/25 flex items-center justify-center text-blue-400">
+                <div className="bg-[#1C1F26] border border-[#2D333B] rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 shadow-sm min-w-0">
+                    <div className="flex items-start sm:items-center gap-3 min-w-0 flex-1">
+                        <div className="h-10 w-10 rounded-xl bg-blue-500/15 border border-blue-500/25 flex items-center justify-center text-blue-400 shrink-0">
                             <FaFacebook size={20} />
                         </div>
-                        <div>
+                        <div className="min-w-0 flex-1">
                             <div className="flex items-center gap-2 flex-wrap">
                                 <span className="font-bold text-sm text-white">Meta Ads Manager</span>
-                                <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+                                <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20 shrink-0">
                                     OAuth Connected (Simulated)
                                 </span>
                             </div>
-                            <p className="text-xs text-slate-400">Account: Apex Digital HQ (act_491823901) • Meta Instant Forms</p>
+                            <p className="text-xs text-slate-400 mt-0.5 leading-relaxed break-words">Account: Apex Digital HQ (act_491823901) • Meta Instant Forms</p>
                         </div>
                     </div>
-                    <span className="text-xs text-slate-500 hidden sm:inline">Synced 2m ago</span>
+                    <span className="text-xs text-slate-500 hidden sm:inline shrink-0">Synced 2m ago</span>
                 </div>
 
                 {/* Google Ads Account */}
-                <div className="bg-[#1C1F26] border border-[#2D333B] rounded-2xl p-4 flex items-center justify-between gap-3 shadow-sm">
-                    <div className="flex items-center gap-3">
-                        <div className="h-10 w-10 rounded-xl bg-amber-500/15 border border-amber-500/25 flex items-center justify-center text-amber-300">
+                <div className="bg-[#1C1F26] border border-[#2D333B] rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 shadow-sm min-w-0">
+                    <div className="flex items-start sm:items-center gap-3 min-w-0 flex-1">
+                        <div className="h-10 w-10 rounded-xl bg-amber-500/15 border border-amber-500/25 flex items-center justify-center text-amber-300 shrink-0">
                             <FaGoogle size={20} />
                         </div>
-                        <div>
+                        <div className="min-w-0 flex-1">
                             <div className="flex items-center gap-2 flex-wrap">
                                 <span className="font-bold text-sm text-white">Google Ads Manager</span>
-                                <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+                                <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20 shrink-0">
                                     OAuth Connected (Simulated)
                                 </span>
                             </div>
-                            <p className="text-xs text-slate-400">Customer CID: 481-902-1823 • Real-time Lead Forms</p>
+                            <p className="text-xs text-slate-400 mt-0.5 leading-relaxed break-words">Customer CID: 481-902-1823 • Real-time Lead Forms</p>
                         </div>
                     </div>
-                    <span className="text-xs text-slate-500 hidden sm:inline">Synced 2m ago</span>
+                    <span className="text-xs text-slate-500 hidden sm:inline shrink-0">Synced 2m ago</span>
                 </div>
             </div>
 
             {/* AD-3: Performance KPI Cards */}
-            <div className="grid grid-cols-2 lg:grid-cols-5 gap-3.5">
-                <div className="bg-[#1C1F26] border border-[#2D333B] p-4 rounded-2xl">
-                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Total Ad Spend</p>
-                    <p className="text-2xl font-black text-white">${totals.spent.toFixed(2)}</p>
-                    <span className="text-[10px] text-slate-500">Billed to Meta/Google</span>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 auto-rows-fr gap-2.5 sm:gap-3.5 items-stretch">
+                <div className="h-full flex flex-col justify-between bg-[#1C1F26] border border-[#2D333B] p-3.5 sm:p-4 rounded-2xl min-w-0">
+                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider sm:tracking-widest mb-1">Total Ad Spend</p>
+                    <p className="text-xl sm:text-2xl font-black text-white my-0.5 break-words">${totals.spent.toFixed(2)}</p>
+                    <span className="text-[10px] sm:text-[11px] text-slate-500">Billed to Meta/Google</span>
                 </div>
-                <div className="bg-[#1C1F26] border border-[#2D333B] p-4 rounded-2xl">
-                    <p className="text-[10px] font-bold text-blue-400 uppercase tracking-widest mb-1">Captured Leads</p>
-                    <p className="text-2xl font-black text-blue-400">{totals.leads}</p>
-                    <span className="text-[10px] text-slate-500">Real-time sync (within 60s)</span>
+                <div className="h-full flex flex-col justify-between bg-[#1C1F26] border border-[#2D333B] p-3.5 sm:p-4 rounded-2xl min-w-0">
+                    <p className="text-[10px] font-bold text-blue-400 uppercase tracking-wider sm:tracking-widest mb-1">Captured Leads</p>
+                    <p className="text-xl sm:text-2xl font-black text-blue-400 my-0.5">{totals.leads}</p>
+                    <span className="text-[10px] sm:text-[11px] text-slate-500">Real-time sync (within 60s)</span>
                 </div>
-                <div className="bg-[#1C1F26] border border-[#2D333B] p-4 rounded-2xl">
-                    <p className="text-[10px] font-bold text-amber-400 uppercase tracking-widest mb-1">Cost Per Lead (CPL)</p>
-                    <p className="text-2xl font-black text-amber-400">${averageCpl}</p>
-                    <span className="text-[10px] text-slate-500">Average blended</span>
+                <div className="h-full flex flex-col justify-between bg-[#1C1F26] border border-[#2D333B] p-3.5 sm:p-4 rounded-2xl min-w-0">
+                    <p className="text-[10px] font-bold text-amber-400 uppercase tracking-wider sm:tracking-widest mb-1">Cost Per Lead (CPL)</p>
+                    <p className="text-xl sm:text-2xl font-black text-amber-400 my-0.5">${averageCpl}</p>
+                    <span className="text-[10px] sm:text-[11px] text-slate-500">Average blended</span>
                 </div>
-                <div className="bg-[#1C1F26] border border-[#2D333B] p-4 rounded-2xl">
-                    <p className="text-[10px] font-bold text-purple-400 uppercase tracking-widest mb-1">WhatsApp Replies</p>
-                    <p className="text-2xl font-black text-purple-400">{totals.replies}</p>
-                    <span className="text-[10px] text-slate-500">Triggered templates</span>
+                <div className="h-full flex flex-col justify-between bg-[#1C1F26] border border-[#2D333B] p-3.5 sm:p-4 rounded-2xl min-w-0">
+                    <p className="text-[10px] font-bold text-purple-400 uppercase tracking-wider sm:tracking-widest mb-1">WhatsApp Replies</p>
+                    <p className="text-xl sm:text-2xl font-black text-purple-400 my-0.5">{totals.replies}</p>
+                    <span className="text-[10px] sm:text-[11px] text-slate-500">Triggered templates</span>
                 </div>
-                <div className="bg-[#1C1F26] border border-[#2D333B] p-4 rounded-2xl">
-                    <p className="text-[10px] font-bold text-emerald-400 uppercase tracking-widest mb-1">Closed Bookings</p>
-                    <p className="text-2xl font-black text-emerald-400">{totals.bookings}</p>
-                    <span className="text-[10px] text-slate-500">Converted in CRM</span>
+                <div className="h-full flex flex-col justify-between bg-[#1C1F26] border border-[#2D333B] p-3.5 sm:p-4 rounded-2xl col-span-2 sm:col-span-1 min-w-0">
+                    <p className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider sm:tracking-widest mb-1">Closed Bookings</p>
+                    <p className="text-xl sm:text-2xl font-black text-emerald-400 my-0.5">{totals.bookings}</p>
+                    <span className="text-[10px] sm:text-[11px] text-slate-500">Converted in CRM</span>
                 </div>
             </div>
 
             {/* AD-4: Conversion Feedback & Attribution Settings */}
-            <div className="bg-[#1C1F26] border border-[#2D333B] rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div className="space-y-1">
-                    <div className="flex items-center gap-2">
-                        <Zap size={16} className="text-[#0085F5]" />
-                        <span className="font-bold text-sm text-white">Click-to-WhatsApp Attribution & Conversion Feedback</span>
+            <div className="bg-[#1C1F26] border border-[#2D333B] rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+                <div className="space-y-1 min-w-0 flex-1">
+                    <div className="flex items-start sm:items-center gap-2">
+                        <Zap size={16} className="text-[#0085F5] shrink-0 mt-0.5 sm:mt-0" />
+                        <span className="font-bold text-sm text-white leading-snug break-words">Click-to-WhatsApp Attribution &amp; Conversion Feedback</span>
                     </div>
-                    <p className="text-xs text-slate-400">
+                    <p className="text-xs text-slate-400 leading-relaxed break-words">
                         Automatically attribute inbound chats to specific ads and post offline conversion milestones (Qualified, Booked) back to Meta CAPI and Google Ads.
                     </p>
                 </div>
-                <label className="inline-flex items-center gap-2 cursor-pointer shrink-0">
+                <label className="inline-flex items-center gap-2.5 cursor-pointer shrink-0 min-h-[40px]">
                     <input
                         type="checkbox"
                         checked={conversionFeedbackEnabled}
@@ -295,7 +295,7 @@ const MetaAds = () => {
                             setConversionFeedbackEnabled(e.target.checked);
                             toast.info(`Ad conversion feedback ${e.target.checked ? 'enabled' : 'disabled'}.`);
                         }}
-                        className="accent-[#0085F5] h-5 w-5"
+                        className="accent-[#0085F5] h-5 w-5 shrink-0"
                     />
                     <span className="text-xs font-bold text-slate-200">Active Feedback Loop</span>
                 </label>
@@ -303,14 +303,96 @@ const MetaAds = () => {
 
             {/* Campaign Table with Spend Caps and Controls */}
             <div className="bg-[#1C1F26] border border-[#2D333B] rounded-2xl overflow-hidden shadow-sm">
-                <div className="p-4 border-b border-[#2D333B] flex items-center justify-between">
-                    <div>
-                        <h2 className="text-sm font-bold text-white">Active Campaigns & Budget Controls</h2>
-                        <p className="text-xs text-slate-400">Pause, resume, or adjust daily budgets with spend cap confirmation.</p>
+                <div className="p-3.5 sm:p-4 border-b border-[#2D333B] flex items-center justify-between">
+                    <div className="min-w-0">
+                        <h2 className="text-sm font-bold text-white">Active Campaigns &amp; Budget Controls</h2>
+                        <p className="text-xs text-slate-400 mt-0.5 leading-relaxed">Pause, resume, or adjust daily budgets with spend cap confirmation.</p>
                     </div>
                 </div>
 
-                <div className="overflow-x-auto">
+                {/* Mobile Campaign Cards (< md) */}
+                <div className="md:hidden divide-y divide-[#2D333B]/60">
+                    {campaigns.map((c) => {
+                        const PlatformIcon = c.platformIcon;
+                        return (
+                            <div key={c.id} className="p-3.5 space-y-3 text-xs">
+                                <div className="flex items-start justify-between gap-2.5">
+                                    <div className="flex items-start gap-2 min-w-0 flex-1">
+                                        <span className={`w-2 h-2 rounded-full shrink-0 mt-1.5 ${c.status === 'Active' ? 'bg-emerald-400' : 'bg-slate-500'}`} />
+                                        <span className="font-bold text-[13px] text-white leading-snug break-words">{c.name}</span>
+                                    </div>
+                                    <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[#111318] border border-[#2D333B] text-[11px] font-semibold text-slate-300 shrink-0">
+                                        <PlatformIcon size={12} />
+                                        {c.platform}
+                                    </span>
+                                </div>
+
+                                <div className="grid grid-cols-2 min-[380px]:grid-cols-3 gap-2 bg-[#111318] rounded-xl p-2.5 border border-[#2D333B]/60 text-[11px]">
+                                    <div className="min-w-0">
+                                        <span className="text-[10px] text-slate-500 uppercase font-semibold block">Budget / Cap</span>
+                                        <span className="font-mono font-semibold text-slate-200 block">${c.dailyBudget}/d</span>
+                                        <span className="text-[10px] text-slate-500">Cap: ${c.spendCap}</span>
+                                    </div>
+                                    <div className="min-w-0">
+                                        <span className="text-[10px] text-slate-500 uppercase font-semibold block">Spent</span>
+                                        <span className="font-mono font-semibold text-slate-200">${c.spent.toFixed(2)}</span>
+                                    </div>
+                                    <div className="min-w-0">
+                                        <span className="text-[10px] text-slate-500 uppercase font-semibold block">Leads</span>
+                                        <span className="font-bold text-blue-400">{c.leads}</span>
+                                    </div>
+                                    <div className="min-w-0">
+                                        <span className="text-[10px] text-slate-500 uppercase font-semibold block">CPL</span>
+                                        <span className="font-mono text-amber-400">${c.cpl.toFixed(2)}</span>
+                                    </div>
+                                    <div className="min-w-0">
+                                        <span className="text-[10px] text-slate-500 uppercase font-semibold block">Replies</span>
+                                        <span className="text-purple-400 font-semibold">{c.replies}</span>
+                                    </div>
+                                    <div className="min-w-0">
+                                        <span className="text-[10px] text-slate-500 uppercase font-semibold block">Bookings</span>
+                                        <span className="font-bold text-emerald-400">{c.bookings}</span>
+                                    </div>
+                                </div>
+
+                                <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                                    <span className="text-slate-500 font-semibold">Auto-Template:</span>
+                                    <code className="text-[10px] text-indigo-300 bg-indigo-500/10 px-2 py-0.5 rounded border border-indigo-500/20 break-all">
+                                        {c.template}
+                                    </code>
+                                </div>
+
+                                <div className="flex items-center gap-2 pt-0.5">
+                                    <button
+                                        type="button"
+                                        onClick={() => toggleCampaignStatus(c.id)}
+                                        className={`flex-1 min-h-[40px] px-3 py-2 rounded-xl border transition text-xs font-bold flex items-center justify-center gap-1.5 ${
+                                            c.status === 'Active'
+                                                ? 'bg-amber-500/10 border-amber-500/30 text-amber-300 hover:bg-amber-500/20'
+                                                : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/20'
+                                        }`}
+                                        title={c.status === 'Active' ? 'Pause Campaign' : 'Resume Campaign'}
+                                    >
+                                        {c.status === 'Active' ? <Pause size={13} /> : <Play size={13} />}
+                                        <span>{c.status === 'Active' ? 'Pause' : 'Resume'}</span>
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => handleOpenBudgetModal(c)}
+                                        className="min-h-[40px] min-w-[44px] px-3 py-2 rounded-xl bg-[#111318] border border-[#2D333B] hover:border-[#8B5CF6] text-xs font-bold text-slate-200 transition flex items-center justify-center"
+                                        title="Adjust Budget"
+                                        aria-label="Adjust Budget"
+                                    >
+                                        <Sliders size={14} />
+                                    </button>
+                                </div>
+                            </div>
+                        );
+                    })}
+                </div>
+
+                {/* Desktop & Tablet Campaign Table (>= md) */}
+                <div className="hidden md:block overflow-x-auto">
                     <table className="w-full text-left text-xs whitespace-nowrap">
                         <thead className="bg-[#111318] text-slate-400 text-[10px] font-black uppercase tracking-widest border-b border-[#2D333B]">
                             <tr>
@@ -393,65 +475,70 @@ const MetaAds = () => {
 
             {/* Budget & Spend Cap Modal */}
             {selectedCampaignForBudget && (
-                <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm overflow-y-auto">
-                    <div className="bg-[#1C1F26] border border-[#2D333B] rounded-3xl p-6 max-w-md w-full space-y-4 shadow-2xl text-white my-auto max-h-[92vh] overflow-y-auto">
-                        <div className="flex items-center justify-between">
-                            <h3 className="font-bold text-base flex items-center gap-2">
-                                <Sliders size={18} className="text-[#0085F5]" />
-                                Budget & Spend Cap
+                <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-sm overflow-y-auto">
+                    <div className="bg-[#1C1F26] border border-[#2D333B] rounded-2xl sm:rounded-3xl p-4 sm:p-6 max-w-md w-full space-y-4 shadow-2xl text-white my-auto max-h-[90dvh] overflow-y-auto">
+                        <div className="flex items-center justify-between gap-2">
+                            <h3 className="font-bold text-base flex items-center gap-2 min-w-0">
+                                <Sliders size={18} className="text-[#0085F5] shrink-0" />
+                                <span>Budget &amp; Spend Cap</span>
                             </h3>
-                            <button onClick={() => setSelectedCampaignForBudget(null)} className="text-slate-400 hover:text-white p-1">
+                            <button
+                                type="button"
+                                onClick={() => setSelectedCampaignForBudget(null)}
+                                aria-label="Close modal"
+                                className="min-w-[44px] min-h-[44px] -mr-2 -my-1 flex items-center justify-center rounded-xl text-slate-400 hover:text-white shrink-0"
+                            >
                                 <X size={18} />
                             </button>
                         </div>
-                        <p className="text-xs text-slate-400">
+                        <p className="text-xs text-slate-400 leading-relaxed break-words">
                             Configure daily pacing and maximum monthly spend cap for <strong className="text-white">{selectedCampaignForBudget.name}</strong>.
                         </p>
 
                         <form onSubmit={handleSaveBudget} className="space-y-4">
-                            <div className="space-y-1">
+                            <div className="space-y-1.5">
                                 <label className="text-[11px] font-bold uppercase text-slate-400 block">Daily Budget ($)</label>
                                 <input
                                     type="number"
                                     step="1"
                                     value={newBudget}
                                     onChange={(e) => setNewBudget(e.target.value)}
-                                    className="w-full bg-[#111318] border border-[#2D333B] rounded-xl px-3.5 py-2 text-xs font-mono text-white focus:outline-none focus:border-[#0085F5]"
+                                    className="w-full min-h-[42px] bg-[#111318] border border-[#2D333B] rounded-xl px-3.5 py-2 text-xs font-mono text-white focus:outline-none focus:border-[#0085F5]"
                                     required
                                 />
                             </div>
 
-                            <div className="space-y-1">
+                            <div className="space-y-1.5">
                                 <label className="text-[11px] font-bold uppercase text-slate-400 block">Monthly Spend Cap ($)</label>
                                 <input
                                     type="number"
                                     step="10"
                                     value={newSpendCap}
                                     onChange={(e) => setNewSpendCap(e.target.value)}
-                                    className="w-full bg-[#111318] border border-[#2D333B] rounded-xl px-3.5 py-2 text-xs font-mono text-white focus:outline-none focus:border-[#0085F5]"
+                                    className="w-full min-h-[42px] bg-[#111318] border border-[#2D333B] rounded-xl px-3.5 py-2 text-xs font-mono text-white focus:outline-none focus:border-[#0085F5]"
                                     required
                                 />
-                                <span className="text-[10px] text-slate-500">Campaign automatically pauses if cap is reached.</span>
+                                <span className="text-[10px] text-slate-500 block">Campaign automatically pauses if cap is reached.</span>
                             </div>
 
-                            <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-200">
+                            <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-200 leading-relaxed">
                                 <strong>Spend Cap Confirmation:</strong> Requires explicit confirmation to prevent ad budget overruns.
                             </div>
 
-                            <div className="flex gap-2 pt-2">
+                            <div className="flex flex-col-reverse min-[360px]:flex-row gap-2.5 pt-2">
                                 <button
                                     type="button"
                                     onClick={() => setSelectedCampaignForBudget(null)}
-                                    className="flex-1 py-2.5 rounded-xl bg-[#111318] border border-[#2D333B] text-xs font-bold text-slate-300"
+                                    className="flex-1 min-h-[44px] py-2.5 rounded-xl bg-[#111318] border border-[#2D333B] text-xs font-bold text-slate-300"
                                 >
                                     Cancel
                                 </button>
                                 <button
                                     type="submit"
-                                    className="flex-1 py-2.5 rounded-xl bg-[#0085F5] hover:bg-[#0070D0] text-xs font-bold text-white transition flex items-center justify-center gap-1.5 shadow-sm"
+                                    className="flex-1 min-h-[44px] py-2.5 rounded-xl bg-[#0085F5] hover:bg-[#0070D0] text-xs font-bold text-white transition flex items-center justify-center gap-1.5 shadow-sm"
                                 >
                                     <Save size={14} />
-                                    <span>Confirm & Save</span>
+                                    <span>Confirm &amp; Save</span>
                                 </button>
                             </div>
                         </form>

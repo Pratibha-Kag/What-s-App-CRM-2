@@ -133,6 +133,7 @@ const Sidebar = () => {
 
     const normalizedRole = normalizeRoleKey(role);
     const isSuperAdmin = normalizedRole === 'SUPER_ADMIN';
+    const isAgentRole = ['AGENT', 'CUSTOMER_SUPPORT', 'SUPPORT'].includes(normalizedRole);
     const isAdminView = ['ADMIN', 'CUSTOMER_ADMIN', 'AGENT', 'CUSTOMER_SUPPORT', 'SUPPORT', 'MANAGER', 'COUNSELOR', 'TEAM_LEADER'].includes(normalizedRole);
     const isGlassSidebar = isSuperAdmin || isAdminView;
 
@@ -183,8 +184,10 @@ const Sidebar = () => {
             <aside
                 aria-label="Primary navigation"
                 className={`fixed inset-y-0 left-0 z-50 flex flex-col transition-all duration-300 w-72 ${
+                    isAgentRole ? 'max-lg:h-[100dvh] max-lg:max-h-[100dvh]' : ''
+                } ${
                     isGlassSidebar
-                        ? 'glass-sidebar text-[#182B36]'
+                        ? `glass-sidebar text-[#182B36] ${isAgentRole ? 'max-lg:!bg-[#EFF8FF]/95 max-lg:backdrop-blur-xl' : ''}`
                         : 'bg-[#111318] border-r border-slate-800 shadow-2xl text-white'
                 } ${
                     sidebarCollapsed ? 'lg:w-20' : 'lg:w-72'
@@ -250,10 +253,12 @@ const Sidebar = () => {
                         type="button"
                         onClick={() => setMobileMenuOpen(false)}
                         aria-label="Close navigation menu"
-                        className={`lg:hidden h-9 w-9 rounded-lg flex items-center justify-center transition-colors shrink-0 ${
-                            isGlassSidebar
-                                ? 'text-[#627D98] hover:text-[#0085F5] hover:bg-white/80'
-                                : 'text-slate-400 hover:text-white hover:bg-slate-800'
+                        className={`lg:hidden rounded-xl flex items-center justify-center transition-colors shrink-0 ${
+                            isAgentRole
+                                ? 'h-11 w-11 text-[#182B36] bg-white/85 border border-sky-200/80 shadow-sm hover:text-[#0085F5] hover:bg-white'
+                                : isGlassSidebar
+                                    ? 'h-9 w-9 text-[#627D98] hover:text-[#0085F5] hover:bg-white/80'
+                                    : 'h-9 w-9 text-slate-400 hover:text-white hover:bg-slate-800'
                         }`}
                     >
                         <X size={20} />
@@ -261,7 +266,7 @@ const Sidebar = () => {
                 </div>
 
                 {/* Navigation Links */}
-                <nav className="flex-1 px-3 py-5 space-y-2 overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+                <nav className={`flex-1 min-h-0 px-3 py-5 space-y-2 overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]`}>
                     {menuItems.map((item) => (
                         <NavLink
                             key={item.path}
@@ -282,7 +287,7 @@ const Sidebar = () => {
                                             ? 'bg-gradient-to-r from-[#0085F5] to-[#0072D6] text-white shadow-[0_4px_14px_rgba(0,133,245,0.28)] font-bold'
                                             : 'bg-[#1C1F26] text-white shadow-sm'
                                         : isGlassSidebar
-                                            ? 'text-[#486581] hover:bg-white/80 hover:text-[#0085F5] font-medium'
+                                            ? `${isAgentRole ? 'max-lg:text-[#1E3A5F]' : ''} text-[#486581] hover:bg-white/80 hover:text-[#0085F5] font-medium`
                                             : 'text-slate-400 hover:bg-[#1C1F26]/50 hover:text-slate-200'
                                 }`
                             }
@@ -291,14 +296,14 @@ const Sidebar = () => {
                             {({ isActive }) => (
                                 <>
                                     <div
-                                        className={`flex items-center justify-center transition-transform duration-200 shrink-0 ${
+                                        className={`w-5 h-5 flex items-center justify-center transition-transform duration-200 shrink-0 ${
                                             sidebarCollapsed ? 'lg:mx-auto' : ''
                                         } ${isActive ? 'scale-110' : 'group-hover:scale-110'}`}
                                     >
                                         <item.icon size={20} />
                                     </div>
                                     <span
-                                        className={`ml-4 text-[13px] whitespace-nowrap ${
+                                        className={`ml-4 ${isAgentRole ? 'max-lg:text-[14px]' : ''} text-[13px] whitespace-nowrap ${
                                             sidebarCollapsed ? 'lg:hidden' : ''
                                         } ${isGlassSidebar ? (isActive ? 'font-bold' : 'font-semibold') : 'font-medium'}`}
                                     >

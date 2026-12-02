@@ -463,30 +463,30 @@ const CustomerWallet = () => {
                     </p>
 
                     {/* WL-6: Auto-Recharge & e-Mandate Settings */}
-                    <div className="p-4 rounded-xl glass-panel-subtle space-y-3 shadow-sm border border-sky-100">
-                        <div className="flex items-center justify-between">
-                            <div className="flex items-center gap-2">
-                                <Zap size={16} className="text-[#0085F5]" />
-                                <h3 className="text-xs font-black uppercase tracking-wider text-[#182B36]">
+                    <div className="p-3.5 sm:p-4 rounded-xl glass-panel-subtle space-y-3 shadow-sm border border-sky-100 min-w-0">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                            <div className="flex items-center gap-2 min-w-0">
+                                <Zap size={16} className="text-[#0085F5] shrink-0" />
+                                <h3 className="text-xs font-black uppercase tracking-wider text-[#182B36] leading-snug">
                                     Auto-Recharge &amp; Mandate
                                 </h3>
                             </div>
-                            <span className="text-[10px] font-bold text-emerald-700 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+                            <span className="text-[10px] font-bold text-emerald-700 bg-emerald-500/10 px-2.5 py-0.5 rounded-md border border-emerald-500/20 whitespace-nowrap shrink-0">
                                 Mandate Active
                             </span>
                         </div>
-                        <div className="grid grid-cols-2 gap-2 text-xs text-[#486581]">
-                            <div>
+                        <div className="grid grid-cols-2 gap-2.5 text-xs text-[#486581]">
+                            <div className="min-w-0">
                                 <span className="text-[10px] uppercase font-bold block">Trigger Below:</span>
-                                <span className="font-bold text-[#182B36]">$50.00</span>
+                                <span className="font-bold text-[#182B36] block mt-0.5">$50.00</span>
                             </div>
-                            <div>
+                            <div className="min-w-0">
                                 <span className="text-[10px] uppercase font-bold block">Top-up Amount:</span>
-                                <span className="font-bold text-[#182B36]">$250.00</span>
+                                <span className="font-bold text-[#182B36] block mt-0.5">$250.00</span>
                             </div>
-                            <div className="col-span-2 pt-1 border-t border-sky-100 flex items-center justify-between text-[11px]">
-                                <span>Monthly Spend Cap: <strong className="text-[#182B36]">$1,500.00</strong></span>
-                                <span className="text-[#0085F5] font-semibold">UPI / Card Mandate</span>
+                            <div className="col-span-2 pt-2 border-t border-sky-100 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px]">
+                                <span>Monthly Spend Cap: <strong className="text-[#182B36] whitespace-nowrap">$1,500.00</strong></span>
+                                <span className="text-[#0085F5] font-semibold whitespace-nowrap">UPI / Card Mandate</span>
                             </div>
                         </div>
                     </div>
@@ -817,11 +817,13 @@ const CustomerWallet = () => {
                             )}
                         </div>
 
-                        <div className="p-6 pt-3 border-t border-sky-100/70 bg-[#EEF7FE]/40 flex items-center justify-end gap-3">
+                        <div className="p-4 sm:p-6 pt-3 border-t border-sky-100/70 bg-[#EEF7FE]/40 grid grid-cols-1 min-[360px]:grid-cols-2 sm:flex sm:items-center sm:justify-end gap-2.5 sm:gap-3 items-stretch">
                             <button
                                 type="button"
                                 onClick={() => setIsPaymentModalOpen(false)}
-                                className="px-5 py-2.5 rounded-xl glass-btn-secondary text-xs font-bold uppercase tracking-wider"
+                                className={`w-full sm:w-auto h-full min-h-[44px] px-4 sm:px-5 py-2.5 rounded-xl glass-btn-secondary text-xs font-bold uppercase tracking-wider flex items-center justify-center text-center leading-tight ${
+                                    paymentResult ? 'col-span-full sm:col-span-1' : ''
+                                }`}
                             >
                                 {paymentResult ? 'Close' : 'Cancel'}
                             </button>
@@ -830,9 +832,9 @@ const CustomerWallet = () => {
                                     type="button"
                                     disabled={isProcessingPayment}
                                     onClick={handleSimulatedPayment}
-                                    className="px-6 py-2.5 rounded-xl glass-btn-primary text-xs font-black uppercase tracking-widest flex items-center gap-2 shadow-md disabled:opacity-50"
+                                    className="w-full sm:w-auto h-full min-h-[44px] px-4 sm:px-6 py-2.5 rounded-xl glass-btn-primary text-xs font-black uppercase tracking-wider sm:tracking-widest flex items-center justify-center gap-2 text-center leading-tight shadow-md disabled:opacity-50"
                                 >
-                                    {isProcessingPayment && <Loader2 size={14} className="animate-spin" />}
+                                    {isProcessingPayment && <Loader2 size={14} className="animate-spin shrink-0" />}
                                     <span>Confirm Simulated Pay</span>
                                 </button>
                             )}

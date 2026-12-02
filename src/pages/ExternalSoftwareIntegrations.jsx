@@ -1,4 +1,5 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
     Stethoscope,
     Calculator,
@@ -15,6 +16,8 @@ import {
     Building2,
     Users,
     Calendar,
+    ChevronLeft,
+    ChevronRight,
     CreditCard,
     Loader2,
     Key,
@@ -42,6 +45,257 @@ const SOFTWARE_ICONS = {
 const LOG_STATUS_STYLES = {
     Success: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
     Failed: 'bg-rose-500/10 text-rose-400 border-rose-500/20',
+};
+
+const MONTH_NAMES = [
+    'January', 'February', 'March', 'April', 'May', 'June',
+    'July', 'August', 'September', 'October', 'November', 'December',
+];
+const WEEKDAYS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+
+const formatDisplayDate = (iso) => {
+    if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return '';
+    const [y, m, d] = iso.split('-');
+    return `${d}-${m}-${y}`;
+};
+
+const toIsoDate = (dateObj) => {
+    const y = dateObj.getFullYear();
+    const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+    const d = String(dateObj.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+};
+
+const ResponsiveDatePicker = ({ value, onChange, ariaLabel }) => {
+    const [open, setOpen] = useState(false);
+    const triggerRef = useRef(null);
+    const popupRef = useRef(null);
+    const [pos, setPos] = useState({ top: 0, left: 12, width: 280 });
+
+    const initialDate = useMemo(() => {
+        if (value && /^\d{4}-\d{2}-\d{2}$/.test(value)) {
+            const [y, m, d] = value.split('-').map(Number);
+            return new Date(y, m - 1, d);
+        }
+        return new Date();
+    }, [value]);
+
+    const [viewYear, setViewYear] = useState(initialDate.getFullYear());
+    const [viewMonth, setViewMonth] = useState(initialDate.getMonth());
+
+    useEffect(() => {
+        if (open) {
+            setViewYear(initialDate.getFullYear());
+            setViewMonth(initialDate.getMonth());
+        }
+    }, [open, initialDate]);
+
+    useEffect(() => {
+        if (!open) return;
+
+        const updatePosition = () => {
+            if (!triggerRef.current) return;
+            const rect = triggerRef.current.getBoundingClientRect();
+            const vw = window.innerWidth;
+            const vh = window.innerHeight;
+            const popupWidth = Math.min(288, vw - 24);
+            const popupHeight = popupRef.current?.offsetHeight || 320;
+
+            const left = Math.max(12, Math.min(rect.left, vw - popupWidth - 12));
+            const spaceBelow = vh - rect.bottom - 12;
+            const spaceAbove = rect.top - 12;
+
+            let top = rect.bottom + 6;
+            if (spaceBelow < popupHeight && spaceAbove >= popupHeight) {
+                top = rect.top - popupHeight - 6;
+            } else if (spaceBelow < popupHeight) {
+                top = Math.max(12, vh - popupHeight - 12);
+            }
+
+            setPos({ top, left, width: popupWidth });
+        };
+
+        updatePosition();
+        const raf = requestAnimationFrame(updatePosition);
+
+        const handleOutside = (e) => {
+            if (
+                triggerRef.current?.contains(e.target) ||
+                popupRef.current?.contains(e.target)
+            ) {
+                return;
+            }
+            setOpen(false);
+        };
+        const handleKey = (e) => {
+            if (e.key === 'Escape') setOpen(false);
+        };
+
+        window.addEventListener('resize', updatePosition);
+        window.addEventListener('scroll', updatePosition, true);
+        document.addEventListener('mousedown', handleOutside);
+        document.addEventListener('touchstart', handleOutside);
+        document.addEventListener('keydown', handleKey);
+
+        return () => {
+            cancelAnimationFrame(raf);
+            window.removeEventListener('resize', updatePosition);
+            window.removeEventListener('scroll', updatePosition, true);
+            document.removeEventListener('mousedown', handleOutside);
+            document.removeEventListener('touchstart', handleOutside);
+            document.removeEventListener('keydown', handleKey);
+        };
+    }, [open]);
+
+    const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+    const firstWeekday = new Date(viewYear, viewMonth, 1).getDay();
+    const todayIso = toIsoDate(new Date());
+
+    const handlePrevMonth = () => {
+        if (viewMonth === 0) {
+            setViewMonth(11);
+            setViewYear((y) => y - 1);
+        } else {
+            setViewMonth((m) => m - 1);
+        }
+    };
+
+    const handleNextMonth = () => {
+        if (viewMonth === 11) {
+            setViewMonth(0);
+            setViewYear((y) => y + 1);
+        } else {
+            setViewMonth((m) => m + 1);
+        }
+    };
+
+    const cells = [];
+    for (let i = 0; i < firstWeekday; i++) {
+        cells.push(null);
+    }
+    for (let d = 1; d <= daysInMonth; d++) {
+        cells.push(d);
+    }
+
+    return (
+        <>
+            <button
+                ref={triggerRef}
+                type="button"
+                aria-label={ariaLabel}
+                aria-haspopup="dialog"
+                aria-expanded={open}
+                onClick={() => setOpen((prev) => !prev)}
+                className={`w-full min-w-0 min-h-[38px] bg-[#111318] border rounded-xl px-2 py-1.5 text-[11px] sm:text-xs flex items-center justify-between gap-1 text-left transition-colors focus:outline-none ${
+                    open ? 'border-[#8B5CF6]' : 'border-[#2D333B] hover:border-slate-600'
+                }`}
+            >
+                <span className={`truncate tabular-nums ${value ? 'text-slate-200 font-medium' : 'text-slate-400'}`}>
+                    {value ? formatDisplayDate(value) : 'dd-mm-yyyy'}
+                </span>
+                <Calendar size={13} className="text-slate-400 shrink-0" />
+            </button>
+
+            {open &&
+                createPortal(
+                    <div
+                        ref={popupRef}
+                        role="dialog"
+                        aria-label={`${ariaLabel} calendar`}
+                        style={{ top: `${pos.top}px`, left: `${pos.left}px`, width: `${pos.width}px` }}
+                        className="glassmorphism-admin-root fixed z-[9999]"
+                    >
+                        <div className="glass-modal-dialog bg-[#16181D] border border-[#2D333B] rounded-2xl shadow-2xl p-3 space-y-2.5 text-xs">
+                        {/* Month Navigation */}
+                        <div className="flex items-center justify-between gap-2">
+                            <button
+                                type="button"
+                                aria-label="Previous month"
+                                onClick={handlePrevMonth}
+                                className="min-w-[34px] min-h-[34px] flex items-center justify-center rounded-lg bg-[#111318] border border-[#2D333B] text-slate-300 hover:border-[#8B5CF6]"
+                            >
+                                <ChevronLeft size={15} />
+                            </button>
+                            <span className="text-xs font-bold text-slate-200">
+                                {MONTH_NAMES[viewMonth]} {viewYear}
+                            </span>
+                            <button
+                                type="button"
+                                aria-label="Next month"
+                                onClick={handleNextMonth}
+                                className="min-w-[34px] min-h-[34px] flex items-center justify-center rounded-lg bg-[#111318] border border-[#2D333B] text-slate-300 hover:border-[#8B5CF6]"
+                            >
+                                <ChevronRight size={15} />
+                            </button>
+                        </div>
+
+                        {/* Weekday Headers */}
+                        <div className="grid grid-cols-7 gap-1 text-center">
+                            {WEEKDAYS.map((wd) => (
+                                <span key={wd} className="text-[10px] font-bold uppercase text-slate-400 py-1">
+                                    {wd}
+                                </span>
+                            ))}
+                        </div>
+
+                        {/* Day Grid */}
+                        <div className="grid grid-cols-7 gap-1">
+                            {cells.map((day, idx) => {
+                                if (!day) return <span key={`empty-${idx}`} />;
+                                const iso = `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                                const isSelected = value === iso;
+                                const isToday = todayIso === iso;
+                                return (
+                                    <button
+                                        key={iso}
+                                        type="button"
+                                        onClick={() => {
+                                            onChange(iso);
+                                            setOpen(false);
+                                        }}
+                                        className={`min-h-[34px] w-full rounded-lg text-xs font-semibold flex items-center justify-center transition-colors ${
+                                            isSelected
+                                                ? 'bg-[#8B5CF6] text-white font-bold'
+                                                : isToday
+                                                ? 'bg-[#111318] border border-[#8B5CF6] text-slate-200'
+                                                : 'text-slate-200 hover:bg-[#1C1F26]'
+                                        }`}
+                                    >
+                                        {day}
+                                    </button>
+                                );
+                            })}
+                        </div>
+
+                        {/* Clear / Today Footer */}
+                        <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#2D333B]/70">
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    onChange('');
+                                    setOpen(false);
+                                }}
+                                className="min-h-[34px] px-3 py-1 rounded-lg bg-[#111318] border border-[#2D333B] text-xs font-bold text-slate-300 hover:border-slate-500"
+                            >
+                                Clear
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    onChange(todayIso);
+                                    setOpen(false);
+                                }}
+                                className="min-h-[34px] px-3 py-1 rounded-lg bg-[#8B5CF6] text-xs font-bold text-white"
+                            >
+                                Today
+                            </button>
+                        </div>
+                        </div>
+                    </div>,
+                    document.body
+                )}
+        </>
+    );
 };
 
 const ExternalSoftwareIntegrations = () => {
@@ -209,7 +463,7 @@ const ExternalSoftwareIntegrations = () => {
     const connectedCardsCount = activeIntegrations.filter((i) => i.connected && i.enabled).length;
 
     return (
-        <div className="p-4 sm:p-6 md:p-8 space-y-6 max-w-[1600px] mx-auto pb-20 text-white min-w-0">
+        <div className="p-3 sm:p-6 md:p-8 space-y-4 sm:space-y-6 max-w-[1600px] mx-auto pb-12 sm:pb-20 text-white w-full min-w-0">
             <ExternalConfigModal
                 isOpen={Boolean(configModalTarget)}
                 integration={configModalTarget}
@@ -229,12 +483,12 @@ const ExternalSoftwareIntegrations = () => {
             />
 
             {/* Header */}
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3 sm:gap-4">
                 <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#1C1F26] border border-[#2D333B] text-xs font-bold text-indigo-300">
-                            <Building2 size={13} />
-                            {activeCustomer?.workspaceCode}
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#1C1F26] border border-[#2D333B] text-xs font-bold text-indigo-300 max-w-full break-words">
+                            <Building2 size={13} className="shrink-0" />
+                            <span>{activeCustomer?.workspaceCode}</span>
                         </span>
                         {/* Internal F2 badge hidden per scope cleanup:
                         <span className="px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-[10px] font-black uppercase tracking-widest text-emerald-400">
@@ -242,15 +496,15 @@ const ExternalSoftwareIntegrations = () => {
                         </span>
                         */}
                     </div>
-                    <h1 className="text-[24px] sm:text-[28px] font-bold text-white tracking-tight break-words sm:truncate">
-                        External Software & REST Integration
+                    <h1 className="text-xl sm:text-[26px] md:text-[28px] font-bold text-white tracking-tight leading-tight break-words">
+                        External Software &amp; REST Integration
                     </h1>
-                    <p className="text-xs sm:text-[13px] font-bold text-slate-400 uppercase tracking-widest">
-                        Common REST API, Webhooks, Reconciliation, Backfill & Two-Way Write-Back
+                    <p className="text-xs sm:text-[13px] font-bold text-slate-400 uppercase tracking-wide sm:tracking-widest leading-relaxed mt-1 break-words">
+                        Common REST API, Webhooks, Reconciliation, Backfill &amp; Two-Way Write-Back
                     </p>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3">
+                <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 w-full lg:w-auto shrink-0">
                     {isSuperAdmin && (
                         <select
                             aria-label="Select customer for external integrations"
@@ -269,12 +523,12 @@ const ExternalSoftwareIntegrations = () => {
                         </select>
                     )}
 
-                    <label className="inline-flex items-center gap-2 min-h-[42px] px-3.5 py-2 rounded-xl bg-[#1C1F26] border border-[#2D333B] text-xs text-slate-300 cursor-pointer">
+                    <label className="w-full sm:w-auto inline-flex items-center gap-2.5 min-h-[42px] px-3.5 py-2 rounded-xl bg-[#1C1F26] border border-[#2D333B] text-xs text-slate-300 cursor-pointer">
                         <input
                             type="checkbox"
                             checked={simulateSyncError}
                             onChange={(e) => setSimulateSyncError(e.target.checked)}
-                            className="accent-rose-500"
+                            className="accent-rose-500 shrink-0 h-4 w-4"
                         />
                         <span>Simulate Sync Error</span>
                     </label>
@@ -282,94 +536,95 @@ const ExternalSoftwareIntegrations = () => {
             </div>
 
             {/* ARCHITECTURE CONTROL PANEL: REST API, WEBHOOKS, RECONCILIATION & WRITE-BACK */}
-            <div className="bg-[#1C1F26] border border-[#2D333B] rounded-[20px] p-5 space-y-4 shadow-sm">
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#2D333B]/70 pb-3">
-                    <div className="flex items-center gap-2">
-                        <Key size={18} className="text-[#0085F5]" />
-                        <h2 className="text-sm font-bold text-white">Common REST API & Inbound Webhooks Protocol</h2>
+            <div className="bg-[#1C1F26] border border-[#2D333B] rounded-2xl sm:rounded-[20px] p-3.5 sm:p-5 space-y-3.5 sm:space-y-4 shadow-sm min-w-0">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-[#2D333B]/70 pb-3">
+                    <div className="flex items-start sm:items-center gap-2 min-w-0">
+                        <Key size={18} className="text-[#0085F5] shrink-0 mt-0.5 sm:mt-0" />
+                        <h2 className="text-sm font-bold text-white leading-snug break-words">Common REST API &amp; Inbound Webhooks Protocol</h2>
                     </div>
-                    <div className="flex flex-wrap items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2 shrink-0">
                         <span className="text-[11px] font-bold text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-md border border-emerald-500/20">
                             60s SLA Sync
                         </span>
-                        <span className="text-[11px] font-bold text-sky-400 bg-sky-500/10 px-2.5 py-0.5 rounded-md border border-sky-500/20">
+                        <span className="text-[11px] font-bold text-sky-400 bg-sky-500/10 px-2.5 py-0.5 rounded-md border border-sky-500/20 break-words">
                             Timezone: Asia/Kolkata (UTC+05:30)
                         </span>
                     </div>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 min-w-0">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 min-w-0">
                     {/* Scoped API Key */}
-                    <div className="bg-[#111318] p-3.5 rounded-xl border border-[#2D333B] space-y-2 min-w-0">
-                        <div className="flex items-center justify-between gap-2">
+                    <div className="bg-[#111318] p-3 sm:p-3.5 rounded-xl border border-[#2D333B] space-y-2 min-w-0">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
                             <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Scoped Customer Key</span>
                             <button
                                 type="button"
                                 onClick={handleRotateApiKey}
-                                className="text-[10px] font-bold text-[#0085F5] hover:underline shrink-0"
+                                className="text-[11px] font-bold text-[#0085F5] hover:underline shrink-0 py-0.5"
                             >
                                 Rotate Key
                             </button>
                         </div>
-                        <div className="flex items-center justify-between bg-[#1C1F26] p-2 rounded-lg border border-[#2D333B] min-w-0">
-                            <code className="text-xs text-indigo-300 font-mono truncate min-w-0">{apiKey}</code>
+                        <div className="flex items-center justify-between gap-2 bg-[#1C1F26] p-2 sm:p-2.5 rounded-lg border border-[#2D333B] min-w-0">
+                            <code className="text-xs text-indigo-300 font-mono break-all min-w-0 flex-1">{apiKey}</code>
                             <button
                                 type="button"
                                 onClick={() => {
                                     navigator.clipboard.writeText(apiKey);
                                     toast.success('API Key copied to clipboard');
                                 }}
-                                className="text-slate-400 hover:text-white ml-2 shrink-0"
+                                className="min-w-[32px] min-h-[32px] flex items-center justify-center rounded-md text-slate-400 hover:text-white hover:bg-[#111318] shrink-0 transition-colors"
                                 title="Copy Key"
+                                aria-label="Copy Key"
                             >
                                 <Copy size={13} />
                             </button>
                         </div>
-                        <p className="text-[10px] text-slate-500">Idempotency header <code className="text-slate-400">X-Idempotency-Key</code> supported.</p>
+                        <p className="text-[10px] text-slate-500 leading-relaxed break-words">Idempotency header <code className="text-slate-400">X-Idempotency-Key</code> supported.</p>
                     </div>
 
                     {/* Signed Webhooks */}
-                    <div className="bg-[#111318] p-3.5 rounded-xl border border-[#2D333B] space-y-2 min-w-0">
-                        <div className="flex items-center justify-between gap-2">
+                    <div className="bg-[#111318] p-3 sm:p-3.5 rounded-xl border border-[#2D333B] space-y-2 min-w-0">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
                             <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Inbound Webhooks</span>
                             <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded shrink-0">HMAC SHA-256</span>
                         </div>
-                        <div className="flex items-center justify-between gap-2 bg-[#1C1F26] p-2 rounded-lg border border-[#2D333B] min-w-0">
-                            <code className="text-[11px] text-slate-300 font-mono truncate min-w-0">/v1/webhooks/{activeCustomerId}</code>
+                        <div className="flex items-center justify-between gap-2 bg-[#1C1F26] p-2 sm:p-2.5 rounded-lg border border-[#2D333B] min-w-0">
+                            <code className="text-[11px] text-slate-300 font-mono break-all min-w-0 flex-1">/v1/webhooks/{activeCustomerId}</code>
                             <span className="text-[10px] text-slate-400 shrink-0">Active</span>
                         </div>
-                        <p className="text-[10px] text-slate-400">Events: <code className="text-indigo-300">created</code>, <code className="text-indigo-300">updated</code>, <code className="text-indigo-300">cancelled</code>, <code className="text-indigo-300">paid</code></p>
+                        <p className="text-[10px] text-slate-400 leading-relaxed break-words">Events: <code className="text-indigo-300">created</code>, <code className="text-indigo-300">updated</code>, <code className="text-indigo-300">cancelled</code>, <code className="text-indigo-300">paid</code></p>
                     </div>
 
                     {/* Reconciliation & Backfill */}
-                    <div className="bg-[#111318] p-3.5 rounded-xl border border-[#2D333B] space-y-2 min-w-0">
-                        <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Reconciliation & Backfill</span>
-                        <div className="flex flex-wrap sm:flex-nowrap gap-2">
+                    <div className="bg-[#111318] p-3 sm:p-3.5 rounded-xl border border-[#2D333B] space-y-2 min-w-0 flex flex-col justify-between">
+                        <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Reconciliation &amp; Backfill</span>
+                        <div className="grid grid-cols-2 gap-2 items-stretch">
                             <button
                                 type="button"
                                 disabled={isReconciling}
                                 onClick={handleRunReconciliation}
-                                className="flex-1 py-1.5 px-2 rounded-lg bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/30 text-xs font-bold text-sky-400 transition flex items-center justify-center gap-1"
+                                className="min-h-[38px] py-2 px-2.5 rounded-lg bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/30 text-xs font-bold text-sky-400 transition flex items-center justify-center gap-1.5"
                             >
-                                <Clock size={12} />
+                                <Clock size={12} className="shrink-0" />
                                 <span>{isReconciling ? 'Checking...' : 'Reconcile'}</span>
                             </button>
                             <button
                                 type="button"
                                 disabled={isBackfilling}
                                 onClick={handleRunBackfill}
-                                className="flex-1 py-1.5 px-2 rounded-lg bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/30 text-xs font-bold text-indigo-300 transition flex items-center justify-center gap-1"
+                                className="min-h-[38px] py-2 px-2.5 rounded-lg bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/30 text-xs font-bold text-indigo-300 transition flex items-center justify-center gap-1.5"
                             >
-                                <Database size={12} />
+                                <Database size={12} className="shrink-0" />
                                 <span>{isBackfilling ? 'Backfilling...' : 'Backfill'}</span>
                             </button>
                         </div>
-                        <p className="text-[10px] text-slate-500">Nightly pull (02:00 AM) + backfill without sending.</p>
+                        <p className="text-[10px] text-slate-500 leading-relaxed break-words">Nightly pull (02:00 AM) + backfill without sending.</p>
                     </div>
 
                     {/* Write-Back Status */}
-                    <div className="bg-[#111318] p-3.5 rounded-xl border border-[#2D333B] space-y-2">
-                        <div className="flex items-center justify-between">
+                    <div className="bg-[#111318] p-3 sm:p-3.5 rounded-xl border border-[#2D333B] space-y-2 min-w-0 flex flex-col justify-between">
+                        <div className="flex items-center justify-between gap-2">
                             <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Reply Write-Back</span>
                             <input
                                 type="checkbox"
@@ -378,11 +633,11 @@ const ExternalSoftwareIntegrations = () => {
                                     setWriteBackEnabled(e.target.checked);
                                     toast.info(`Reply write-back ${e.target.checked ? 'enabled' : 'disabled'}`);
                                 }}
-                                className="accent-[#0085F5] h-4 w-4 cursor-pointer"
+                                className="accent-[#0085F5] h-4 w-4 cursor-pointer shrink-0"
                             />
                         </div>
-                        <div className="text-[11px] text-slate-300">
-                            Delivery status & customer replies (<strong className="text-emerald-400">Confirm</strong> / <strong className="text-amber-400">Reschedule</strong>) automatically posted back.
+                        <div className="text-[11px] text-slate-300 leading-relaxed break-words">
+                            Delivery status &amp; customer replies (<strong className="text-emerald-400">Confirm</strong> / <strong className="text-amber-400">Reschedule</strong>) automatically posted back.
                         </div>
                         <p className="text-[10px] text-emerald-400 font-semibold">Two-way sync active</p>
                     </div>
@@ -390,11 +645,11 @@ const ExternalSoftwareIntegrations = () => {
             </div>
 
             {/* Related Existing Screens Note (Non-duplicating) */}
-            <div className="p-3.5 rounded-2xl bg-[#16181D] border border-[#2D333B] flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
-                <span>
+            <div className="p-3 sm:p-3.5 rounded-2xl bg-[#16181D] border border-[#2D333B] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-400 min-w-0">
+                <span className="leading-relaxed break-words">
                     Note: WhatsApp / Social channels remain in <Link to={`/${rolePath}/integrations`} className="text-indigo-300 hover:underline font-semibold">Integrations</Link>, and Ad/Web lead forms remain in <Link to={`/${rolePath}/lead-sources`} className="text-indigo-300 hover:underline font-semibold">Lead Sources</Link>.
                 </span>
-                <span className="text-[11px] text-slate-500">Unconfirmed software names clearly labeled as Demo.</span>
+                <span className="text-[11px] text-slate-500 shrink-0">Unconfirmed software names clearly labeled as Demo.</span>
             </div>
 
             {/* Super Admin Customer-Wise Overview Matrix */}
@@ -477,7 +732,7 @@ const ExternalSoftwareIntegrations = () => {
             )}
 
             {/* 5 External Software Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5 sm:gap-5">
                 {activeIntegrations.map((sw) => {
                     const iconDef = SOFTWARE_ICONS[sw.iconKey] || SOFTWARE_ICONS.erp;
                     const IconComp = iconDef.icon;
@@ -486,16 +741,16 @@ const ExternalSoftwareIntegrations = () => {
                     return (
                         <div
                             key={sw.id}
-                            className="bg-[#1C1F26] rounded-[20px] p-5 border border-[#2D333B] hover:border-[#4B5563] transition-colors flex flex-col justify-between gap-4 min-w-0"
+                            className="bg-[#1C1F26] rounded-2xl sm:rounded-[20px] p-3.5 sm:p-5 border border-[#2D333B] hover:border-[#4B5563] transition-colors flex flex-col justify-between gap-3.5 sm:gap-4 min-w-0"
                         >
-                            <div className="space-y-3">
-                                <div className="flex items-start justify-between gap-3">
-                                    <div className={`h-11 w-11 rounded-2xl border flex items-center justify-center shrink-0 ${iconDef.style}`}>
+                            <div className="space-y-3 min-w-0">
+                                <div className="flex items-start justify-between gap-2.5">
+                                    <div className={`h-10 w-10 sm:h-11 sm:w-11 rounded-2xl border flex items-center justify-center shrink-0 ${iconDef.style}`}>
                                         <IconComp size={20} />
                                     </div>
-                                    <div className="flex items-center gap-2">
+                                    <div className="flex flex-wrap items-center justify-end gap-2 shrink-0">
                                         <span
-                                            className={`px-2.5 py-0.5 rounded-md text-[10px] font-black uppercase tracking-widest border ${sw.connected
+                                            className={`px-2.5 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider sm:tracking-widest border ${sw.connected
                                                     ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
                                                     : 'bg-slate-500/10 text-slate-400 border-slate-500/20'
                                                 }`}
@@ -522,28 +777,28 @@ const ExternalSoftwareIntegrations = () => {
                                     </div>
                                 </div>
 
-                                <div>
-                                    <span className="text-[10px] font-black uppercase tracking-widest text-indigo-300">
+                                <div className="min-w-0">
+                                    <span className="text-[10px] font-black uppercase tracking-wider sm:tracking-widest text-indigo-300 block">
                                         {sw.category}
                                     </span>
-                                    <h3 className="text-base font-bold text-white mt-0.5 leading-snug">
+                                    <h3 className="text-base font-bold text-white mt-0.5 leading-snug break-words">
                                         {sw.softwareName}
                                     </h3>
-                                    <p className="text-xs text-slate-400 mt-1.5 leading-snug">
+                                    <p className="text-xs text-slate-400 mt-1.5 leading-relaxed break-words">
                                         {sw.description}
                                     </p>
                                 </div>
                             </div>
 
                             <div className="space-y-3 pt-3 border-t border-[#2D333B]/70">
-                                <div className="grid grid-cols-2 gap-2 text-[11px] bg-[#111318] p-2.5 rounded-xl border border-[#2D333B]">
-                                    <div>
+                                <div className="grid grid-cols-2 gap-2 text-[11px] bg-[#111318] p-2.5 sm:p-3 rounded-xl border border-[#2D333B] min-w-0">
+                                    <div className="min-w-0">
                                         <span className="text-slate-500 block">Last Sync</span>
-                                        <span className="text-slate-200 font-semibold">{sw.lastSync}</span>
+                                        <span className="text-slate-200 font-semibold break-words">{sw.lastSync}</span>
                                     </div>
-                                    <div className="text-right">
+                                    <div className="text-right min-w-0">
                                         <span className="text-slate-500 block">Sync Status</span>
-                                        <span className={`font-bold ${sw.lastSyncStatus === 'Synced'
+                                        <span className={`font-bold break-words ${sw.lastSyncStatus === 'Synced'
                                                 ? 'text-emerald-400'
                                                 : sw.lastSyncStatus === 'Partial Failed'
                                                     ? 'text-amber-300'
@@ -552,7 +807,7 @@ const ExternalSoftwareIntegrations = () => {
                                             {sw.lastSyncStatus}
                                         </span>
                                     </div>
-                                    <div className="col-span-2 flex justify-between pt-1 border-t border-[#2D333B]/60 text-[11px]">
+                                    <div className="col-span-2 flex flex-wrap justify-between gap-2 pt-1.5 border-t border-[#2D333B]/60 text-[11px]">
                                         <span className="text-slate-400">
                                             Success: <strong className="text-emerald-400">{sw.successCount}</strong>
                                         </span>
@@ -562,13 +817,13 @@ const ExternalSoftwareIntegrations = () => {
                                     </div>
                                 </div>
 
-                                <div className="grid grid-cols-1 min-[360px]:grid-cols-3 gap-2">
+                                <div className="grid grid-cols-1 min-[340px]:grid-cols-3 gap-2 items-stretch">
                                     <button
                                         type="button"
                                         onClick={() => setConfigModalTarget(sw)}
-                                        className="py-2 px-2 rounded-xl bg-[#111318] border border-[#2D333B] hover:border-[#8B5CF6] text-xs font-bold text-white flex items-center justify-center gap-1 transition-colors"
+                                        className="min-h-[38px] py-2 px-2 rounded-xl bg-[#111318] border border-[#2D333B] hover:border-[#8B5CF6] text-xs font-bold text-slate-200 flex items-center justify-center gap-1 transition-colors"
                                     >
-                                        <Settings2 size={13} />
+                                        <Settings2 size={13} className="shrink-0" />
                                         <span>Configure</span>
                                     </button>
                                     <button
@@ -577,18 +832,18 @@ const ExternalSoftwareIntegrations = () => {
                                             const res = testExternalIntegrationConnection(activeCustomerId, sw.id, false);
                                             if (res.ok) toast.success(`${sw.shortName} test succeeded.`);
                                         }}
-                                        className="py-2 px-2 rounded-xl bg-[#111318] border border-[#2D333B] hover:border-emerald-500 text-xs font-bold text-emerald-300 flex items-center justify-center gap-1 transition-colors"
+                                        className="min-h-[38px] py-2 px-2 rounded-xl bg-[#111318] border border-[#2D333B] hover:border-emerald-500 text-xs font-bold text-emerald-300 flex items-center justify-center gap-1 transition-colors"
                                     >
-                                        <RefreshCw size={13} />
+                                        <RefreshCw size={13} className="shrink-0" />
                                         <span>Test</span>
                                     </button>
                                     <button
                                         type="button"
                                         disabled={isBusy}
                                         onClick={() => handleTriggerSync(sw.id)}
-                                        className="py-2 px-2 rounded-xl bg-[#8B5CF6] hover:bg-[#7C3AED] text-xs font-bold text-white flex items-center justify-center gap-1 transition-colors disabled:opacity-60"
+                                        className="min-h-[38px] py-2 px-2 rounded-xl bg-[#8B5CF6] hover:bg-[#7C3AED] text-xs font-bold text-white flex items-center justify-center gap-1 transition-colors disabled:opacity-60"
                                     >
-                                        <Play size={12} />
+                                        <Play size={12} className="shrink-0" />
                                         <span>{isBusy ? 'Syncing' : 'Sync'}</span>
                                     </button>
                                 </div>
@@ -599,17 +854,17 @@ const ExternalSoftwareIntegrations = () => {
             </div>
 
             {/* Data Sync Preview + Activity & Error Logs */}
-            <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
+            <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 sm:gap-6">
                 {/* Dummy Data Sync Preview */}
-                <div className="xl:col-span-5 bg-[#1C1F26] rounded-[20px] border border-[#2D333B] overflow-hidden flex flex-col min-w-0">
-                    <div className="p-4 sm:p-5 border-b border-[#2D333B] bg-[#16181D] space-y-3">
-                        <div>
-                            <h2 className="text-[16px] font-bold text-white">Synchronized Data Preview (Demo)</h2>
-                            <p className="text-xs text-slate-400">
-                                Sample customer, appointment & payment records for {activeCustomer?.companyName}
+                <div className="xl:col-span-5 bg-[#1C1F26] rounded-2xl sm:rounded-[20px] border border-[#2D333B] overflow-hidden flex flex-col min-w-0">
+                    <div className="p-3.5 sm:p-5 border-b border-[#2D333B] bg-[#16181D] space-y-3">
+                        <div className="min-w-0">
+                            <h2 className="text-[15px] sm:text-[16px] font-bold text-white">Synchronized Data Preview (Demo)</h2>
+                            <p className="text-xs text-slate-400 mt-0.5 leading-relaxed break-words">
+                                Sample customer, appointment &amp; payment records for {activeCustomer?.companyName}
                             </p>
                         </div>
-                        <div className="flex flex-wrap sm:flex-nowrap bg-[#111318] p-1 rounded-xl border border-[#2D333B] gap-1 w-full">
+                        <div className="grid grid-cols-1 min-[340px]:grid-cols-3 bg-[#111318] p-1 rounded-xl border border-[#2D333B] gap-1 w-full">
                             {[
                                 { id: 'customers', label: 'Customers', icon: Users },
                                 { id: 'appointments', label: 'Appointments', icon: Calendar },
@@ -619,19 +874,19 @@ const ExternalSoftwareIntegrations = () => {
                                     key={t.id}
                                     type="button"
                                     onClick={() => setPreviewTab(t.id)}
-                                    className={`flex-1 min-w-[96px] py-2 px-2 rounded-lg text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors ${previewTab === t.id
+                                    className={`min-h-[38px] py-2 px-2 rounded-lg text-[11px] sm:text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors ${previewTab === t.id
                                             ? 'bg-[#8B5CF6] text-white'
                                             : 'text-slate-400 hover:text-white'
                                         }`}
                                 >
-                                    <t.icon size={13} />
+                                    <t.icon size={13} className="shrink-0" />
                                     <span>{t.label}</span>
                                 </button>
                             ))}
                         </div>
                     </div>
 
-                    <div className="p-4 space-y-2.5 flex-1 overflow-y-auto max-h-[420px]">
+                    <div className="p-3 sm:p-4 space-y-2.5 flex-1 overflow-y-auto max-h-[420px]">
                         {scopedPreviewRecords.length === 0 ? (
                             <div className="py-10 text-center text-xs text-slate-400">
                                 No dummy {previewTab} records yet for {activeCustomer?.companyName}. Run a Sync above to preview incoming records.
@@ -642,17 +897,17 @@ const ExternalSoftwareIntegrations = () => {
                                 return (
                                     <div
                                         key={rec.id}
-                                        className="p-3.5 rounded-xl bg-[#111318] border border-[#2D333B] flex items-center justify-between gap-3"
+                                        className="p-3 sm:p-3.5 rounded-xl bg-[#111318] border border-[#2D333B] flex flex-col min-[360px]:flex-row min-[360px]:items-center justify-between gap-2.5 min-w-0"
                                     >
-                                        <div className="min-w-0">
-                                            <div className="flex items-center gap-2">
-                                                <span className="text-[11px] font-mono text-indigo-300">{rec.id}</span>
-                                                <span className="text-[11px] text-slate-500 truncate">{rec.softwareName}</span>
+                                        <div className="min-w-0 flex-1">
+                                            <div className="flex flex-wrap items-center gap-2">
+                                                <span className="text-[11px] font-mono text-indigo-300 shrink-0">{rec.id}</span>
+                                                <span className="text-[11px] text-slate-500 break-words">{rec.softwareName}</span>
                                             </div>
-                                            <p className="text-xs font-bold text-white truncate mt-0.5">
+                                            <p className="text-xs font-bold text-white break-words mt-0.5">
                                                 {rec.name || rec.clientName}
                                             </p>
-                                            <p className="text-[11px] text-slate-400 truncate">
+                                            <p className="text-[11px] text-slate-400 break-words [overflow-wrap:anywhere] mt-0.5">
                                                 {previewTab === 'customers'
                                                     ? `${rec.phone} • ${rec.email}`
                                                     : previewTab === 'appointments'
@@ -661,7 +916,7 @@ const ExternalSoftwareIntegrations = () => {
                                             </p>
                                         </div>
                                         <span
-                                            className={`shrink-0 px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-widest border ${stateLabel === 'Synced'
+                                            className={`self-start min-[360px]:self-center shrink-0 px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-widest border ${stateLabel === 'Synced'
                                                     ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
                                                     : 'bg-rose-500/10 text-rose-400 border-rose-500/20'
                                                 }`}
@@ -676,22 +931,22 @@ const ExternalSoftwareIntegrations = () => {
                 </div>
 
                 {/* Activity & Error Logs with Retry */}
-                <div className="xl:col-span-7 bg-[#1C1F26] rounded-[20px] border border-[#2D333B] overflow-hidden flex flex-col min-w-0">
-                    <div className="p-4 sm:p-5 border-b border-[#2D333B] bg-[#16181D] space-y-3">
+                <div className="xl:col-span-7 bg-[#1C1F26] rounded-2xl sm:rounded-[20px] border border-[#2D333B] overflow-hidden flex flex-col min-w-0">
+                    <div className="p-3.5 sm:p-5 border-b border-[#2D333B] bg-[#16181D] space-y-3">
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                            <div>
-                                <h2 className="text-[16px] font-bold text-white">Integration Activity & Error Logs</h2>
-                                <p className="text-xs text-slate-400">
+                            <div className="min-w-0 flex-1">
+                                <h2 className="text-[15px] sm:text-[16px] font-bold text-white">Integration Activity &amp; Error Logs</h2>
+                                <p className="text-xs text-slate-400 mt-0.5 leading-relaxed break-words">
                                     Filter sync history or retry failed batches for {activeCustomer?.companyName}
                                 </p>
                             </div>
-                            <span className="text-xs font-bold text-slate-300 bg-[#111318] border border-[#2D333B] px-3 py-1 rounded-xl">
+                            <span className="text-xs font-bold text-slate-300 bg-[#111318] border border-[#2D333B] px-3 py-1 rounded-xl shrink-0">
                                 {filteredLogs.length} logs
                             </span>
                         </div>
 
                         <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-                            <div className="relative sm:col-span-5">
+                            <div className="relative sm:col-span-5 min-w-0">
                                 <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
                                 <input
                                     type="text"
@@ -712,31 +967,78 @@ const ExternalSoftwareIntegrations = () => {
                                 <option value="Success">Success</option>
                                 <option value="Failed">Failed</option>
                             </select>
-                            <div className="sm:col-span-4 flex flex-col min-[380px]:flex-row items-stretch min-[380px]:items-center gap-1.5 min-w-0">
-                                <input
-                                    type="date"
-                                    aria-label="Logs from date"
+                            <div className="sm:col-span-4 grid grid-cols-1 min-[380px]:grid-cols-2 gap-1.5 min-w-0">
+                                <ResponsiveDatePicker
+                                    ariaLabel="Logs from date"
                                     value={logDateFrom}
-                                    onChange={(e) => setLogDateFrom(e.target.value)}
-                                    className="w-full min-w-0 flex-1 min-h-[38px] bg-[#111318] border border-[#2D333B] rounded-xl px-2 py-1.5 text-xs text-white"
+                                    onChange={setLogDateFrom}
                                 />
-                                <input
-                                    type="date"
-                                    aria-label="Logs to date"
+                                <ResponsiveDatePicker
+                                    ariaLabel="Logs to date"
                                     value={logDateTo}
-                                    onChange={(e) => setLogDateTo(e.target.value)}
-                                    className="w-full min-w-0 flex-1 min-h-[38px] bg-[#111318] border border-[#2D333B] rounded-xl px-2 py-1.5 text-xs text-white"
+                                    onChange={setLogDateTo}
                                 />
                             </div>
                         </div>
                     </div>
 
-                    <div className="overflow-x-auto flex-1">
+                    {/* Mobile Activity Cards (< md) */}
+                    <div className="md:hidden divide-y divide-[#2D333B]/60">
+                        {filteredLogs.length === 0 ? (
+                            <div className="py-10 px-4 text-center text-xs text-slate-400">
+                                No integration logs match the current search or filters.
+                            </div>
+                        ) : (
+                            filteredLogs.map((log) => (
+                                <div key={log.id} className="p-3.5 space-y-2 text-xs">
+                                    <div className="flex flex-wrap items-start justify-between gap-2">
+                                        <div className="min-w-0 flex-1">
+                                            <p className="text-xs font-mono font-bold text-white break-words">{log.id}</p>
+                                            <p className="text-[11px] text-slate-400">{log.timestamp}</p>
+                                        </div>
+                                        <span className={`inline-block px-2.5 py-0.5 rounded-md text-[10px] font-black uppercase tracking-widest border shrink-0 ${LOG_STATUS_STYLES[log.status] || LOG_STATUS_STYLES.Success}`}>
+                                            {log.status}
+                                        </span>
+                                    </div>
+                                    <div className="min-w-0">
+                                        <p className="text-xs font-bold text-indigo-300 break-words">{log.softwareName}</p>
+                                        <p className="text-[11px] text-slate-300 leading-relaxed break-words mt-0.5">{log.message}</p>
+                                    </div>
+                                    <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                                        <div className="text-xs">
+                                            <span className="text-emerald-400 font-bold">{log.successRecords}</span>
+                                            <span className="text-slate-500 mx-1">/</span>
+                                            <span className={log.failedRecords > 0 ? 'text-rose-400 font-bold' : 'text-slate-400'}>
+                                                {log.failedRecords} fail
+                                            </span>
+                                        </div>
+                                        {log.status === 'Failed' ? (
+                                            <button
+                                                type="button"
+                                                onClick={() => handleRetry(log.id)}
+                                                className="inline-flex items-center gap-1 min-h-[36px] px-3 py-1.5 rounded-lg bg-rose-500/15 border border-rose-500/30 hover:bg-rose-500 text-xs font-bold text-rose-200 hover:text-white transition-colors"
+                                            >
+                                                <RotateCcw size={12} />
+                                                <span>Retry</span>
+                                            </button>
+                                        ) : (
+                                            <span className="inline-flex items-center gap-1 text-[11px] text-emerald-400 font-semibold">
+                                                <CheckCircle2 size={12} /> OK
+                                            </span>
+                                        )}
+                                    </div>
+                                </div>
+                            ))
+                        )}
+                    </div>
+
+                    {/* Desktop & Tablet Table (>= md) */}
+                    <div className="hidden md:block overflow-x-auto flex-1">
                         <table className="w-full text-left border-collapse whitespace-nowrap min-w-[640px]">
                             <thead className="bg-[#111318]">
                                 <tr>
                                     <th className="py-3 px-4 text-[10px] font-black uppercase tracking-widest text-slate-400 border-b border-[#2D333B]">Log / Time</th>
-                                    <th className="py-3 px-4 text-[10px] font-black uppercase tracking-widest text-slate-400 border-b border-[#2D333B]">Software & Details</th>
+                                    <th className="py-3 px-4 text-[10px] font-black uppercase tracking-widest text-slate-400 border-b border-[#2D333B]">Software &amp; Details</th>
                                     <th className="py-3 px-4 text-[10px] font-black uppercase tracking-widest text-slate-400 border-b border-[#2D333B] text-right">Records</th>
                                     <th className="py-3 px-4 text-[10px] font-black uppercase tracking-widest text-slate-400 border-b border-[#2D333B]">Status</th>
                                     <th className="py-3 px-4 text-[10px] font-black uppercase tracking-widest text-slate-400 border-b border-[#2D333B] text-right">Action</th>
@@ -757,8 +1059,8 @@ const ExternalSoftwareIntegrations = () => {
                                                 <p className="text-[11px] text-slate-400">{log.timestamp}</p>
                                             </td>
                                             <td className="py-3 px-4 max-w-[260px] whitespace-normal">
-                                                <p className="text-xs font-bold text-indigo-300 truncate">{log.softwareName}</p>
-                                                <p className="text-[11px] text-slate-300 leading-snug">{log.message}</p>
+                                                <p className="text-xs font-bold text-indigo-300 break-words">{log.softwareName}</p>
+                                                <p className="text-[11px] text-slate-300 leading-snug break-words">{log.message}</p>
                                             </td>
                                             <td className="py-3 px-4 text-xs text-right">
                                                 <span className="text-emerald-400 font-bold">{log.successRecords}</span>

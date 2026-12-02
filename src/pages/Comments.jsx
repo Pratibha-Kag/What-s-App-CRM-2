@@ -181,9 +181,9 @@ const Comments = () => {
     };
 
     return (
-        <div className="p-4 sm:p-6 md:p-8 space-y-6 max-w-[1600px] mx-auto pb-20 text-white min-w-0">
+        <div className="p-3 sm:p-6 md:p-8 space-y-4 sm:space-y-6 max-w-[1600px] mx-auto pb-12 sm:pb-20 text-white w-full min-w-0 overflow-x-hidden">
             {/* Header */}
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3 sm:gap-4">
                 <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2 mb-1.5">
                         {/* Internal requirement ID hidden per scope cleanup
@@ -192,33 +192,33 @@ const Comments = () => {
                             F8: LD-3 Automation
                         </span>
                         */}
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-[10px] font-black uppercase tracking-widest text-emerald-400">
-                            <Instagram size={13} />
-                            Connected Account: @ApexDigitalHQ
+                        <span className="inline-flex items-center gap-1.5 max-w-full px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-[10px] font-black uppercase tracking-wider sm:tracking-widest text-emerald-400 break-words leading-snug">
+                            <Instagram size={13} className="shrink-0" />
+                            <span>Connected Account: @ApexDigitalHQ</span>
                         </span>
                     </div>
-                    <h1 className="text-[24px] sm:text-[28px] font-bold text-white tracking-tight">
-                        Instagram Comment & DM Keyword Automation
+                    <h1 className="text-xl sm:text-[26px] md:text-[28px] font-bold text-white tracking-tight leading-tight break-words">
+                        Instagram Comment &amp; DM Keyword Automation
                     </h1>
-                    <p className="text-xs sm:text-[13px] font-bold text-slate-400 uppercase tracking-widest">
-                        Reply to Instagram post comments & DMs with trackable WhatsApp links
+                    <p className="text-xs sm:text-[13px] font-bold text-slate-400 uppercase tracking-wide sm:tracking-widest leading-relaxed mt-1 break-words">
+                        Reply to Instagram post comments &amp; DMs with trackable WhatsApp links
                     </p>
                 </div>
 
                 <button
                     type="button"
                     onClick={() => setIsCreatingRule((prev) => !prev)}
-                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#0085F5] hover:bg-[#0070D0] text-xs font-bold text-white transition shadow-sm"
+                    className="w-full sm:w-auto min-h-[42px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#0085F5] hover:bg-[#0070D0] text-xs font-bold text-white transition shadow-sm shrink-0"
                 >
-                    <Plus size={16} />
+                    <Plus size={16} className="shrink-0" />
                     <span>{isCreatingRule ? 'Close Form' : 'New Keyword Rule'}</span>
                 </button>
             </div>
 
             {/* 7-Day Acceptance Guardrail Banner */}
-            <div className="bg-sky-500/10 border border-sky-500/25 rounded-2xl p-4 flex items-start gap-3 text-xs sm:text-sm text-[#182B36] shadow-sm">
+            <div className="bg-sky-500/10 border border-sky-500/25 rounded-2xl p-3.5 sm:p-4 flex items-start gap-2.5 sm:gap-3 text-xs sm:text-sm text-[#182B36] shadow-sm min-w-0">
                 <ShieldCheck className="w-5 h-5 text-[#0085F5] shrink-0 mt-0.5" />
-                <div>
+                <div className="min-w-0 flex-1 leading-relaxed break-words">
                     <span className="font-bold text-[#0085F5]">7-Day Instagram Reply Guardrail:</span>{' '}
                     An Instagram commenter receives only <strong>one private reply within 7 days</strong> unless they respond, preventing spam flags and preserving Meta account health. All private DMs include verified WhatsApp links.
                 </div>
@@ -226,34 +226,34 @@ const Comments = () => {
 
             {/* Create New Rule Form (Expandable) */}
             {isCreatingRule && (
-                <div className="bg-[#1C1F26] border border-[#2D333B] rounded-2xl p-5 space-y-4 shadow-sm">
+                <div className="bg-[#1C1F26] border border-[#2D333B] rounded-2xl p-3.5 sm:p-5 space-y-4 shadow-sm min-w-0">
                     <h3 className="text-sm font-bold text-white">Create Instagram Keyword Trigger Rule</h3>
                     <form onSubmit={handleCreateRule} className="space-y-4">
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div className="space-y-1">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                            <div className="space-y-1.5 min-w-0">
                                 <label className="text-[11px] font-bold uppercase text-slate-400 block">Trigger Keyword</label>
                                 <input
                                     type="text"
                                     placeholder="e.g. PRICE, SUPPORT, DEMO"
                                     value={newKeyword}
                                     onChange={(e) => setNewKeyword(e.target.value)}
-                                    className="w-full bg-[#111318] border border-[#2D333B] rounded-xl px-3.5 py-2 text-xs font-mono text-white focus:outline-none focus:border-[#0085F5]"
+                                    className="w-full min-h-[40px] bg-[#111318] border border-[#2D333B] rounded-xl px-3.5 py-2 text-xs font-mono text-white focus:outline-none focus:border-[#0085F5]"
                                     required
                                 />
                             </div>
-                            <div className="space-y-1">
+                            <div className="space-y-1.5 min-w-0">
                                 <label className="text-[11px] font-bold uppercase text-slate-400 block">Public Comment Reply</label>
                                 <input
                                     type="text"
                                     placeholder="e.g. Details sent to your DM! 📩"
                                     value={newPublicReply}
                                     onChange={(e) => setNewPublicReply(e.target.value)}
-                                    className="w-full bg-[#111318] border border-[#2D333B] rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#0085F5]"
+                                    className="w-full min-h-[40px] bg-[#111318] border border-[#2D333B] rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#0085F5]"
                                 />
                             </div>
                         </div>
 
-                        <div className="space-y-1">
+                        <div className="space-y-1.5 min-w-0">
                             <label className="text-[11px] font-bold uppercase text-slate-400 block">
                                 Private DM Reply (Must include WhatsApp link)
                             </label>
@@ -262,22 +262,22 @@ const Comments = () => {
                                 placeholder="e.g. Thanks for asking! Chat with our team directly on WhatsApp: https://wa.me/15552108840?text=Hi"
                                 value={newPrivateReply}
                                 onChange={(e) => setNewPrivateReply(e.target.value)}
-                                className="w-full bg-[#111318] border border-[#2D333B] rounded-xl p-3 text-xs text-white focus:outline-none focus:border-[#0085F5]"
+                                className="w-full min-h-[80px] bg-[#111318] border border-[#2D333B] rounded-xl p-3 text-xs text-white focus:outline-none focus:border-[#0085F5] leading-relaxed"
                                 required
                             />
                         </div>
 
-                        <div className="flex justify-end gap-2">
+                        <div className="flex flex-col-reverse min-[360px]:flex-row justify-end gap-2.5 pt-1">
                             <button
                                 type="button"
                                 onClick={() => setIsCreatingRule(false)}
-                                className="px-4 py-2 rounded-xl bg-[#111318] border border-[#2D333B] text-xs font-bold text-slate-300"
+                                className="min-h-[42px] px-4 py-2 rounded-xl bg-[#111318] border border-[#2D333B] text-xs font-bold text-slate-300 text-center"
                             >
                                 Cancel
                             </button>
                             <button
                                 type="submit"
-                                className="px-5 py-2 rounded-xl bg-[#0085F5] hover:bg-[#0070D0] text-xs font-bold text-white transition shadow-sm"
+                                className="min-h-[42px] px-5 py-2 rounded-xl bg-[#0085F5] hover:bg-[#0070D0] text-xs font-bold text-white transition shadow-sm text-center"
                             >
                                 Save Rule
                             </button>
@@ -287,23 +287,23 @@ const Comments = () => {
             )}
 
             {/* Keyword Automation Rules Grid */}
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5 sm:gap-5">
                 {rules.map((rule) => (
                     <div
                         key={rule.id}
-                        className="bg-[#1C1F26] border border-[#2D333B] rounded-2xl p-5 flex flex-col justify-between gap-4 shadow-sm"
+                        className="bg-[#1C1F26] border border-[#2D333B] rounded-2xl p-3.5 sm:p-5 flex flex-col justify-between gap-3.5 sm:gap-4 shadow-sm min-w-0"
                     >
-                        <div className="space-y-3">
-                            <div className="flex items-center justify-between">
-                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-pink-500/10 border border-pink-500/20 text-xs font-mono font-bold text-pink-400">
-                                    <Hash size={13} />
-                                    {rule.keyword}
+                        <div className="space-y-3 min-w-0">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-pink-500/10 border border-pink-500/20 text-xs font-mono font-bold text-pink-400 max-w-full break-all">
+                                    <Hash size={13} className="shrink-0" />
+                                    <span>{rule.keyword}</span>
                                 </span>
-                                <div className="flex items-center gap-2">
+                                <div className="flex items-center gap-1.5 shrink-0">
                                     <button
                                         type="button"
                                         onClick={() => toggleRule(rule.id)}
-                                        className={`px-2.5 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider border ${
+                                        className={`min-h-[28px] px-2.5 py-1 rounded-md text-[10px] font-black uppercase tracking-wider border ${
                                             rule.enabled
                                                 ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
                                                 : 'bg-slate-500/10 text-slate-400 border-slate-500/20'
@@ -314,29 +314,30 @@ const Comments = () => {
                                     <button
                                         type="button"
                                         onClick={() => handleDeleteRule(rule.id)}
-                                        className="p-1 rounded-lg text-slate-400 hover:text-rose-400"
+                                        className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg text-slate-400 hover:text-rose-400 hover:bg-[#111318] transition-colors shrink-0"
                                         title="Delete rule"
+                                        aria-label={`Delete ${rule.keyword} rule`}
                                     >
                                         <Trash2 size={14} />
                                     </button>
                                 </div>
                             </div>
 
-                            <div className="space-y-2 text-xs">
-                                <div>
+                            <div className="space-y-2.5 text-xs min-w-0">
+                                <div className="min-w-0">
                                     <span className="text-[10px] uppercase font-bold text-slate-500 block">Public Reply:</span>
-                                    <p className="text-slate-300 italic">"{rule.publicReply}"</p>
+                                    <p className="text-slate-300 italic mt-0.5 leading-relaxed break-words">"{rule.publicReply}"</p>
                                 </div>
-                                <div>
+                                <div className="min-w-0">
                                     <span className="text-[10px] uppercase font-bold text-slate-500 block">Private DM (with WhatsApp Link):</span>
-                                    <p className="text-slate-200 bg-[#111318] p-2.5 rounded-xl border border-[#2D333B] break-words text-[11px]">
+                                    <p className="text-slate-200 bg-[#111318] p-2.5 sm:p-3 rounded-xl border border-[#2D333B] break-words [overflow-wrap:anywhere] text-[11px] leading-relaxed mt-1">
                                         {rule.privateReply}
                                     </p>
                                 </div>
                             </div>
                         </div>
 
-                        <div className="pt-3 border-t border-[#2D333B]/60 flex items-center justify-between text-[11px] text-slate-400">
+                        <div className="pt-3 border-t border-[#2D333B]/60 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] text-slate-400">
                             <span>Dispatched: <strong className="text-white">{rule.dispatchesCount}</strong> times</span>
                             <span className="text-emerald-400 font-semibold">WhatsApp Link Embedded</span>
                         </div>
@@ -345,45 +346,45 @@ const Comments = () => {
             </div>
 
             {/* Interactive Simulator & Activity Logs Grid */}
-            <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
+            <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 sm:gap-6">
                 {/* Simulator Console */}
-                <div className="xl:col-span-5 bg-[#1C1F26] border border-[#2D333B] rounded-2xl p-5 space-y-4 shadow-sm">
-                    <div>
+                <div className="xl:col-span-5 bg-[#1C1F26] border border-[#2D333B] rounded-2xl p-3.5 sm:p-5 space-y-4 shadow-sm min-w-0">
+                    <div className="min-w-0">
                         <h2 className="text-sm font-bold text-white flex items-center gap-2">
-                            <Play size={16} className="text-[#0085F5]" />
-                            Instagram Keyword & Guardrail Simulator
+                            <Play size={16} className="text-[#0085F5] shrink-0" />
+                            <span>Instagram Keyword &amp; Guardrail Simulator</span>
                         </h2>
-                        <p className="text-xs text-slate-400">
+                        <p className="text-xs text-slate-400 mt-1 leading-relaxed break-words">
                             Test how an Instagram comment triggers a public reply, private DM with WhatsApp link, and 7-day rate-limiting.
                         </p>
                     </div>
 
                     <form onSubmit={handleTestSimulation} className="space-y-3">
-                        <div className="space-y-1">
+                        <div className="space-y-1.5 min-w-0">
                             <label className="text-[11px] font-bold uppercase text-slate-400 block">Commenter Handle</label>
                             <input
                                 type="text"
                                 value={simCommenter}
                                 onChange={(e) => setSimCommenter(e.target.value)}
-                                className="w-full bg-[#111318] border border-[#2D333B] rounded-xl px-3 py-2 text-xs text-white"
+                                className="w-full min-h-[40px] bg-[#111318] border border-[#2D333B] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#0085F5]"
                                 required
                             />
                         </div>
 
-                        <div className="space-y-1">
+                        <div className="space-y-1.5 min-w-0">
                             <label className="text-[11px] font-bold uppercase text-slate-400 block">Simulated Comment Text</label>
                             <input
                                 type="text"
                                 value={simCommentText}
                                 onChange={(e) => setSimCommentText(e.target.value)}
-                                className="w-full bg-[#111318] border border-[#2D333B] rounded-xl px-3 py-2 text-xs text-white"
+                                className="w-full min-h-[40px] bg-[#111318] border border-[#2D333B] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#0085F5]"
                                 required
                             />
                         </div>
 
                         <button
                             type="submit"
-                            className="w-full py-2.5 rounded-xl bg-[#0085F5] hover:bg-[#0070D0] text-xs font-bold text-white transition shadow-sm"
+                            className="w-full min-h-[42px] py-2.5 px-4 rounded-xl bg-[#0085F5] hover:bg-[#0070D0] text-xs font-bold text-white transition shadow-sm"
                         >
                             Simulate Inbound Comment
                         </button>
@@ -392,7 +393,7 @@ const Comments = () => {
                     {simResult && (
                         <div
                             role="status"
-                            className={`p-3.5 rounded-xl border text-xs space-y-1.5 ${
+                            className={`p-3.5 rounded-xl border text-xs space-y-1.5 min-w-0 ${
                                 simResult.blockedByRateLimit
                                     ? 'bg-amber-500/10 border-amber-500/30 text-amber-200'
                                     : simResult.matched
@@ -402,13 +403,13 @@ const Comments = () => {
                         >
                             <div className="font-bold flex items-center gap-1.5">
                                 {simResult.blockedByRateLimit ? (
-                                    <Clock size={14} className="text-amber-400" />
+                                    <Clock size={14} className="text-amber-400 shrink-0" />
                                 ) : simResult.matched ? (
-                                    <CheckCircle2 size={14} className="text-emerald-400" />
+                                    <CheckCircle2 size={14} className="text-emerald-400 shrink-0" />
                                 ) : (
-                                    <AlertCircle size={14} className="text-rose-400" />
+                                    <AlertCircle size={14} className="text-rose-400 shrink-0" />
                                 )}
-                                <span>
+                                <span className="break-words">
                                     {simResult.blockedByRateLimit
                                         ? '7-Day Guardrail Active'
                                         : simResult.matched
@@ -416,7 +417,7 @@ const Comments = () => {
                                         : 'No Match Found'}
                                 </span>
                             </div>
-                            <p className="text-[11px] leading-relaxed">
+                            <p className="text-[11px] leading-relaxed break-words [overflow-wrap:anywhere]">
                                 {simResult.message || `Public: "${simResult.publicReply}" • DM sent with WhatsApp link.`}
                             </p>
                         </div>
@@ -424,18 +425,45 @@ const Comments = () => {
                 </div>
 
                 {/* Recent Dispatches Log */}
-                <div className="xl:col-span-7 bg-[#1C1F26] border border-[#2D333B] rounded-2xl overflow-hidden shadow-sm">
-                    <div className="p-4 border-b border-[#2D333B] flex items-center justify-between">
-                        <div>
-                            <h2 className="text-sm font-bold text-white">Recent Automation Activity & Guardrail Logs</h2>
-                            <p className="text-xs text-slate-400">Audit trail of private DMs sent with WhatsApp links and 7-day cooldown timers.</p>
+                <div className="xl:col-span-7 bg-[#1C1F26] border border-[#2D333B] rounded-2xl overflow-hidden shadow-sm min-w-0">
+                    <div className="p-3.5 sm:p-4 border-b border-[#2D333B] flex flex-wrap items-center justify-between gap-2.5">
+                        <div className="min-w-0 flex-1">
+                            <h2 className="text-sm font-bold text-white">Recent Automation Activity &amp; Guardrail Logs</h2>
+                            <p className="text-xs text-slate-400 mt-0.5 leading-relaxed">Audit trail of private DMs sent with WhatsApp links and 7-day cooldown timers.</p>
                         </div>
-                        <span className="text-xs font-bold text-slate-300 bg-[#111318] border border-[#2D333B] px-3 py-1 rounded-xl">
+                        <span className="text-xs font-bold text-slate-300 bg-[#111318] border border-[#2D333B] px-3 py-1 rounded-xl shrink-0">
                             {logs.length} dispatches
                         </span>
                     </div>
 
-                    <div className="overflow-x-auto">
+                    {/* Mobile Activity Cards (< md) */}
+                    <div className="md:hidden divide-y divide-[#2D333B]/60">
+                        {logs.map((log) => (
+                            <div key={log.id} className="p-3.5 space-y-2 text-xs">
+                                <div className="flex flex-wrap items-center justify-between gap-2">
+                                    <span className="font-bold text-white font-mono break-all">{log.commenter}</span>
+                                    <span className="px-2 py-0.5 rounded bg-pink-500/10 text-pink-300 font-mono text-[11px] border border-pink-500/20 shrink-0">
+                                        {log.keyword}
+                                    </span>
+                                </div>
+                                <div className="flex flex-wrap items-center gap-2">
+                                    <span className="inline-flex items-center gap-1 text-emerald-400 text-[11px] font-semibold">
+                                        <CheckCircle2 size={12} className="shrink-0" />
+                                        <span>{log.status}</span>
+                                    </span>
+                                </div>
+                                <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                                    <span className="text-[11px] font-semibold text-sky-400 bg-sky-500/10 px-2 py-0.5 rounded border border-sky-500/20">
+                                        {log.guardrailExpires}
+                                    </span>
+                                    <span className="text-slate-400 text-[11px]">{log.replyTime}</span>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+
+                    {/* Desktop & Tablet Table (>= md) */}
+                    <div className="hidden md:block overflow-x-auto">
                         <table className="w-full text-left text-xs whitespace-nowrap">
                             <thead className="bg-[#111318] text-slate-400 text-[10px] font-black uppercase tracking-widest border-b border-[#2D333B]">
                                 <tr>
