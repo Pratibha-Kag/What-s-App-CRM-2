@@ -225,23 +225,121 @@ const Users = () => {
                     initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
                     className={`bg-[#1C1F26] ${isCustomerAdmin ? 'rounded-2xl sm:rounded-3xl' : 'rounded-3xl'} border border-[#2D333B] overflow-hidden w-full min-w-0`}
                 >
-                    <div className={`${isCustomerAdmin ? 'px-4 py-3.5 sm:p-6' : 'p-5 sm:p-6'} border-b border-[#2D333B] bg-[#16181D] flex flex-wrap justify-between items-center gap-2`}>
-                        <h2 className="text-sm font-black uppercase tracking-widest text-white flex items-center gap-2">
+                    <div className="px-4 py-3.5 sm:p-5 border-b border-[#2D333B]/70 bg-[#16181D] flex flex-wrap justify-between items-center gap-2">
+                        <h2 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-white flex items-center gap-2">
                             <UserCog size={16} className="text-[#8B5CF6] shrink-0" /> {cardHeading}
                         </h2>
-                        <div className="flex items-center gap-2.5">
-                            {isCustomerAdmin && visibleUsers.length > 0 && (
-                                <span className="md:hidden text-[11px] font-semibold text-slate-400">
-                                    Swipe &rarr;
-                                </span>
-                            )}
-                            <span className="text-xs text-slate-400 font-semibold">
-                                {visibleUsers.length} {isCustomerAdmin ? 'agents' : 'users'}
-                            </span>
-                        </div>
+                        <span className="inline-flex items-center h-6 px-2.5 rounded-full text-[11px] text-slate-300 font-bold bg-[#111318] border border-[#2D333B]">
+                            {visibleUsers.length} {isCustomerAdmin ? 'agents' : 'users'}
+                        </span>
                     </div>
 
-                    <div className="overflow-x-auto overscroll-x-contain custom-scrollbar">
+                    {/* Mobile User Cards (< md) */}
+                    <div className="md:hidden p-3 space-y-3">
+                        {visibleUsers.length === 0 ? (
+                            <div className="py-8 px-4 rounded-2xl bg-[#111318] border border-[#2D333B]/70 text-center text-xs text-slate-400">
+                                No {isCustomerAdmin ? 'agents' : 'users'} found in this workspace.
+                            </div>
+                        ) : (
+                            visibleUsers.map((usr) => (
+                                <div
+                                    key={usr.id}
+                                    className="p-3.5 rounded-2xl bg-[#111318] border border-[#2D333B]/80 shadow-sm space-y-2.5 text-xs"
+                                >
+                                    {/* Header: Avatar, Name, ID, Access-Level Badge */}
+                                    <div className="flex items-start justify-between gap-2.5">
+                                        <div className="flex items-start gap-2.5 min-w-0 flex-1">
+                                            <div className="w-9 h-9 rounded-xl bg-indigo-500/10 text-indigo-300 flex items-center justify-center font-bold text-xs border border-indigo-500/20 shrink-0">
+                                                {(usr?.name || 'U').charAt(0).toUpperCase()}
+                                            </div>
+                                            <div className="min-w-0 flex-1">
+                                                <p className="text-[13px] font-bold text-white leading-snug break-words">{usr?.name}</p>
+                                                <p className="text-[10px] font-mono text-slate-400 mt-0.5">ID: {usr?.id}</p>
+                                            </div>
+                                        </div>
+                                        <span
+                                            className={`inline-flex items-center h-6 px-2 rounded-full text-[10px] font-bold tracking-wide border shrink-0 ${
+                                                normalizeRoleKey(usr?.role) === 'ADMIN'
+                                                    ? 'bg-indigo-500/10 text-indigo-300 border-indigo-500/20'
+                                                    : 'bg-sky-500/10 text-sky-400 border-sky-500/20'
+                                            }`}
+                                        >
+                                            {normalizeRoleKey(usr?.role) === 'ADMIN' ? 'Customer Admin' : 'Agent'}
+                                        </span>
+                                    </div>
+
+                                    {/* Workspace & Email */}
+                                    <div className="rounded-xl bg-[#1C1F26] border border-[#2D333B]/50 p-2.5 space-y-1.5 text-[11px]">
+                                        <div className="flex items-start gap-2 text-slate-300 min-w-0">
+                                            <Building2 size={13} className="text-slate-400 shrink-0 mt-0.5" />
+                                            <span className="font-medium break-words min-w-0 flex-1">
+                                                {getWorkspaceName(usr.customerId || usr.accountId)}
+                                            </span>
+                                        </div>
+                                        <div className="flex items-start gap-2 text-slate-300 min-w-0">
+                                            <Mail size={13} className="text-slate-500 shrink-0 mt-0.5" />
+                                            <span className="break-words [overflow-wrap:anywhere] min-w-0 flex-1">{usr?.email}</span>
+                                        </div>
+                                    </div>
+
+                                    {/* Footer: Status & Actions */}
+                                    <div className="pt-2 border-t border-[#2D333B]/50 flex items-center justify-between gap-2.5">
+                                        <span
+                                            className={`inline-flex items-center gap-1.5 h-7 px-2.5 rounded-full text-[10px] font-bold tracking-wide border ${
+                                                usr?.status === 'Active'
+                                                    ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
+                                                    : 'bg-rose-500/10 text-rose-400 border-rose-500/20'
+                                            }`}
+                                        >
+                                            <span className={`w-1.5 h-1.5 rounded-full ${usr?.status === 'Active' ? 'bg-emerald-500 animate-pulse' : 'bg-rose-500'}`} />
+                                            {usr?.status || 'Unknown'}
+                                        </span>
+
+                                        <div className="flex items-center gap-2 shrink-0">
+                                            <button
+                                                type="button"
+                                                onClick={() => {
+                                                    setEditingUser(usr);
+                                                    setFormData({
+                                                        name: usr.name || '',
+                                                        email: usr.email || '',
+                                                        password: '',
+                                                        role: normalizeRoleKey(usr.role) === 'ADMIN' ? 'ADMIN' : 'AGENT',
+                                                        customerId: usr.customerId || usr.accountId || activeCustomerId,
+                                                    });
+                                                    setIsAddModalOpen(true);
+                                                }}
+                                                aria-label={`Edit ${usr.name}`}
+                                                className="h-9 px-3 rounded-xl bg-[#1C1F26] border border-[#2D333B] text-slate-300 hover:text-white hover:border-[#8B5CF6] transition-all inline-flex items-center justify-center gap-1.5 text-[11px] font-semibold"
+                                                title="Edit User"
+                                            >
+                                                <Edit3 size={13} />
+                                                <span>Edit</span>
+                                            </button>
+                                            <button
+                                                type="button"
+                                                onClick={() => {
+                                                    toggleUserStatus(usr.id);
+                                                    toast.info(`${usr.name} status updated.`);
+                                                }}
+                                                aria-label={`Toggle status for ${usr.name}`}
+                                                className={`h-9 w-9 rounded-xl border transition-all inline-flex items-center justify-center ${
+                                                    usr.status === 'Active'
+                                                        ? 'bg-amber-500/10 border-amber-500/30 text-amber-300 hover:bg-amber-500/20'
+                                                        : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/20'
+                                                }`}
+                                                title={usr.status === 'Active' ? 'Deactivate' : 'Activate'}
+                                            >
+                                                <Power size={14} />
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            ))
+                        )}
+                    </div>
+
+                    <div className="hidden md:block overflow-x-auto overscroll-x-contain custom-scrollbar">
                         <table className={`w-full text-left border-collapse whitespace-nowrap ${isCustomerAdmin ? 'min-w-[760px] sm:min-w-[680px]' : 'min-w-[680px]'}`}>
                             <thead>
                                 <tr className="bg-[#111318] border-b border-[#2D333B]">

@@ -332,21 +332,21 @@ const SuperAdminBilling = () => {
                 {/* TAB 1: Customer Wallets Management */}
                 {activeTab === 'wallets' && (
                     <div className="glass-card rounded-[20px] border border-white/80 overflow-hidden min-w-0 shadow-[0_4px_20px_rgba(35,115,185,0.06)]">
-                        <div className="p-4 sm:p-6 border-b border-[#BAE3FF]/70 bg-[#F0F7FF]/90 space-y-4">
-                            <div className="flex flex-wrap items-center justify-between gap-2">
-                                <div>
-                                    <h2 className="text-[16px] font-bold text-[#182B36]">Customer-Wise Wallet Directory</h2>
-                                    <p className="text-xs text-[#627D98]">
+                        <div className="p-3.5 sm:p-5 border-b border-[#BAE3FF]/70 bg-[#F0F7FF]/90 space-y-3">
+                            <div className="flex items-start justify-between gap-2.5">
+                                <div className="min-w-0 flex-1">
+                                    <h2 className="text-[15px] sm:text-[16px] font-bold text-[#182B36] leading-snug">Customer-Wise Wallet Directory</h2>
+                                    <p className="text-xs text-[#627D98] mt-0.5 leading-relaxed">
                                         Inspect customer wallets, issue manual credits/debits, or preview billing statements
                                     </p>
                                 </div>
-                                <span className="text-xs font-bold text-[#0085F5] bg-sky-50 border border-sky-200 px-3 py-1 rounded-full">
+                                <span className="inline-flex items-center h-7 px-2.5 rounded-full text-[11px] font-bold text-[#0085F5] bg-sky-50 border border-sky-200 shrink-0">
                                     {enrichedCustomers.length} Wallets
                                 </span>
                             </div>
 
-                            <div className="flex flex-col sm:flex-row gap-3">
-                                <div className="relative flex-1 min-w-0">
+                            <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                                <div className="relative sm:col-span-6 min-w-0">
                                     <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#829AB1]" />
                                     <input
                                         type="text"
@@ -354,14 +354,14 @@ const SuperAdminBilling = () => {
                                         placeholder="Search company, code, contact, or software..."
                                         value={searchQuery}
                                         onChange={(e) => setSearchQuery(e.target.value)}
-                                        className="w-full min-h-[40px] bg-white border border-[#BAE3FF] rounded-xl pl-9 pr-3 py-2 text-xs text-[#182B36] placeholder:text-[#829AB1] focus:outline-none focus:border-[#0085F5]"
+                                        className="w-full h-10 bg-white border border-[#BAE3FF] rounded-xl pl-9 pr-3 text-xs text-[#182B36] placeholder:text-[#829AB1] focus:outline-none focus:border-[#0085F5]"
                                     />
                                 </div>
                                 <select
                                     aria-label="Filter by account status"
                                     value={statusFilter}
                                     onChange={(e) => setStatusFilter(e.target.value)}
-                                    className="min-h-[40px] bg-white border border-[#BAE3FF] rounded-xl px-3 py-2 text-xs text-[#182B36] focus:outline-none focus:border-[#0085F5] cursor-pointer"
+                                    className="sm:col-span-3 w-full h-10 bg-white border border-[#BAE3FF] rounded-xl px-3 text-xs text-[#182B36] focus:outline-none focus:border-[#0085F5] cursor-pointer"
                                 >
                                     <option value="All">All Account Status</option>
                                     <option value="Active">Active</option>
@@ -372,7 +372,7 @@ const SuperAdminBilling = () => {
                                     aria-label="Filter by wallet health"
                                     value={healthFilter}
                                     onChange={(e) => setHealthFilter(e.target.value)}
-                                    className="min-h-[40px] bg-white border border-[#BAE3FF] rounded-xl px-3 py-2 text-xs text-[#182B36] focus:outline-none focus:border-[#0085F5] cursor-pointer"
+                                    className="sm:col-span-3 w-full h-10 bg-white border border-[#BAE3FF] rounded-xl px-3 text-xs text-[#182B36] focus:outline-none focus:border-[#0085F5] cursor-pointer"
                                 >
                                     <option value="All">All Balance Health</option>
                                     <option value="Healthy">Healthy</option>
@@ -382,7 +382,95 @@ const SuperAdminBilling = () => {
                             </div>
                         </div>
 
-                        <div className="overflow-x-auto">
+                        {/* Mobile Customer Cards (< md) */}
+                        <div className="md:hidden p-3 space-y-3">
+                            {enrichedCustomers.length === 0 ? (
+                                <div className="py-8 px-4 rounded-2xl bg-white/85 border border-[#BAE3FF]/70 text-center text-xs text-[#627D98]">
+                                    No customer wallets match the current search or filters.
+                                </div>
+                            ) : (
+                                enrichedCustomers.map(({ cust, summary, health }) => (
+                                    <div
+                                        key={cust.id}
+                                        className="p-3.5 rounded-2xl bg-white/85 border border-[#BAE3FF]/80 shadow-sm space-y-3 text-xs"
+                                    >
+                                        {/* Header: Company Name, Code & Contact, Account Status */}
+                                        <div className="flex items-start justify-between gap-2.5">
+                                            <div className="min-w-0 flex-1">
+                                                <p className="text-[14px] font-bold text-[#182B36] leading-snug break-words">{cust.companyName}</p>
+                                                <p className="text-[11px] text-[#627D98] mt-0.5 break-words">
+                                                    {cust.workspaceCode} • {cust.contactPerson}
+                                                </p>
+                                            </div>
+                                            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide border border-[#BAE3FF]/70 bg-[#F0F7FF] text-[#486581] shrink-0 mt-0.5">
+                                                {cust.status}
+                                            </span>
+                                        </div>
+
+                                        {/* Balance & Health Strip */}
+                                        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#F0F7FF]/80 border border-[#BAE3FF]/60 px-3 py-2">
+                                            <div>
+                                                <span className="text-[10px] uppercase tracking-wide font-bold text-[#486581] block">Balance</span>
+                                                <span className={`text-[15px] font-black leading-tight ${health.textClass}`}>
+                                                    {formatCurrency(cust.walletBalance)}
+                                                </span>
+                                            </div>
+                                            <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wide border shrink-0 ${health.badgeClass}`}>
+                                                {health.label}
+                                            </span>
+                                        </div>
+
+                                        {/* Usage Stats Row */}
+                                        <div className="grid grid-cols-3 gap-2 text-[11px] px-0.5">
+                                            <div className="min-w-0">
+                                                <span className="text-[10px] text-[#627D98] uppercase font-semibold block">Recharged</span>
+                                                <span className="font-bold text-emerald-600 block truncate">+{formatCurrency(summary.totalRecharged)}</span>
+                                            </div>
+                                            <div className="min-w-0">
+                                                <span className="text-[10px] text-[#627D98] uppercase font-semibold block">Deducted</span>
+                                                <span className="font-bold text-amber-600 block truncate">-{formatCurrency(summary.totalDeductions)}</span>
+                                            </div>
+                                            <div className="min-w-0 text-right">
+                                                <span className="text-[10px] text-[#627D98] uppercase font-semibold block">Msgs</span>
+                                                <span className="font-bold text-[#182B36] block">{(cust.messagesSent || 0).toLocaleString()}</span>
+                                            </div>
+                                        </div>
+
+                                        {/* Action Buttons */}
+                                        <div className="pt-2.5 border-t border-[#BAE3FF]/60 grid grid-cols-3 gap-2">
+                                            <button
+                                                type="button"
+                                                onClick={() => setInspectCustomerId(cust.id)}
+                                                className="h-9 px-2 rounded-xl bg-white/90 border border-[#BAE3FF] hover:border-[#0085F5] text-[11px] font-bold text-[#182B36] hover:text-[#0085F5] transition-colors flex items-center justify-center gap-1"
+                                            >
+                                                <Eye size={13} className="shrink-0" />
+                                                <span>Details</span>
+                                            </button>
+                                            <button
+                                                type="button"
+                                                onClick={() => openAdjustModal(cust, 'Credit')}
+                                                className="h-9 px-2 rounded-xl bg-sky-50 border border-sky-200 hover:bg-[#0085F5] text-[11px] font-bold text-[#0085F5] hover:text-white transition-colors flex items-center justify-center gap-1"
+                                            >
+                                                <Sliders size={13} className="shrink-0" />
+                                                <span>Adjust</span>
+                                            </button>
+                                            <button
+                                                type="button"
+                                                onClick={() => setStatementModal({ open: true, customer: cust, transaction: null })}
+                                                aria-label={`Statement for ${cust.companyName}`}
+                                                className="h-9 px-2 rounded-xl bg-emerald-50 border border-emerald-200 hover:bg-emerald-600 text-[11px] font-bold text-emerald-700 hover:text-white transition-colors flex items-center justify-center gap-1"
+                                            >
+                                                <FileText size={13} className="shrink-0" />
+                                                <span>Invoice</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                ))
+                            )}
+                        </div>
+
+                        {/* Desktop & Tablet Table (>= md) */}
+                        <div className="hidden md:block overflow-x-auto">
                             <table className="w-full text-left border-collapse whitespace-nowrap min-w-[960px]">
                                 <thead className="bg-[#F0F7FF]/90">
                                     <tr>

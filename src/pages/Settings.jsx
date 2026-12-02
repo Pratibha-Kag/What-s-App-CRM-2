@@ -397,24 +397,24 @@ const Settings = () => {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.05 }}
-                    className="bg-[#1C1F26] p-5 sm:p-6 rounded-3xl border border-[#2D333B] lg:col-span-2"
+                    className="bg-[#1C1F26] p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-[#2D333B] lg:col-span-2"
                 >
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-                        <div className="flex items-center gap-4">
-                            <div className="w-12 h-12 bg-[#10B981]/10 text-[#10B981] rounded-2xl flex items-center justify-center border border-[#10B981]/20 shrink-0">
-                                <Palette size={24} />
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3.5 mb-4 border-b border-[#2D333B]/60">
+                        <div className="flex items-start sm:items-center gap-3 min-w-0">
+                            <div className="w-10 h-10 bg-[#10B981]/10 text-[#10B981] rounded-xl flex items-center justify-center border border-[#10B981]/20 shrink-0 mt-0.5 sm:mt-0">
+                                <Palette size={20} />
                             </div>
-                            <div>
-                                <h2 className="text-[16px] font-black text-white uppercase tracking-widest">
+                            <div className="min-w-0">
+                                <h2 className="text-sm sm:text-base font-bold text-white leading-snug">
                                     White-Label Branding
                                 </h2>
-                                <p className="text-[11px] font-bold text-slate-400 uppercase tracking-widest mt-0.5">
+                                <p className="text-xs text-slate-400 mt-0.5 leading-relaxed">
                                     Customize Company Identity, Logo & Theme Colors (Demo Persistence)
                                 </p>
                             </div>
                         </div>
                         {hasUnsavedBranding && (
-                            <span className="self-start sm:self-center text-[11px] font-bold uppercase tracking-widest text-amber-300 bg-amber-500/10 border border-amber-500/30 px-3 py-1 rounded-full">
+                            <span className="self-start sm:self-center inline-flex items-center h-6 px-2.5 rounded-full text-[11px] font-bold text-amber-300 bg-amber-500/10 border border-amber-500/30 shrink-0">
                                 Unsaved Draft
                             </span>
                         )}
@@ -423,7 +423,7 @@ const Settings = () => {
                     {brandingFeedback && (
                         <div
                             role="alert"
-                            className={`mb-5 p-3.5 rounded-2xl border flex items-center gap-2.5 text-xs font-semibold ${
+                            className={`mb-4 p-3 rounded-xl border flex items-center gap-2.5 text-xs font-semibold ${
                                 brandingFeedback.type === 'success'
                                     ? 'bg-emerald-500/10 border-emerald-500/40 text-emerald-300'
                                     : brandingFeedback.type === 'info'
@@ -432,24 +432,24 @@ const Settings = () => {
                             }`}
                         >
                             {brandingFeedback.type === 'error' ? (
-                                <AlertCircle size={16} className="shrink-0" />
+                                <AlertCircle size={15} className="shrink-0" />
                             ) : (
-                                <CheckCircle2 size={16} className="shrink-0" />
+                                <CheckCircle2 size={15} className="shrink-0" />
                             )}
                             <span>{brandingFeedback.message}</span>
                         </div>
                     )}
 
-                    <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
+                    <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 sm:gap-5">
                         {/* Left Column: Branding Inputs */}
-                        <div className="xl:col-span-7 space-y-4">
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div className="p-4 sm:p-5 bg-[#111318] rounded-2xl border border-[#2D333B]">
-                                    <label htmlFor="branding-company-name" className="text-[11px] font-black uppercase tracking-widest text-slate-400 block mb-3">
+                        <div className="xl:col-span-7 space-y-3.5">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div className="min-w-0">
+                                    <label htmlFor="branding-company-name" className="text-xs font-semibold text-slate-300 block mb-1.5">
                                         Company Name
                                     </label>
                                     <div className="relative">
-                                        <Building2 size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
+                                        <Building2 size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
                                         <input
                                             id="branding-company-name"
                                             type="text"
@@ -459,20 +459,20 @@ const Settings = () => {
                                                 setBrandingErrors((prev) => ({ ...prev, companyName: undefined }));
                                             }}
                                             placeholder="WhatsApp CRM"
-                                            className="w-full min-h-[44px] bg-[#16181D] border border-[#2D333B] rounded-xl pl-10 pr-4 py-3 text-[14px] font-medium text-white outline-none focus:ring-2 focus:ring-[#8B5CF6]/40 focus:border-[#8B5CF6] transition-all"
+                                            className="w-full h-10 bg-[#16181D] border border-[#2D333B] rounded-xl pl-9 pr-3 text-xs font-medium text-white outline-none focus:ring-2 focus:ring-[#8B5CF6]/40 focus:border-[#8B5CF6] transition-all"
                                         />
                                     </div>
                                     {brandingErrors.companyName && (
-                                        <p className="text-xs text-rose-400 mt-2 font-medium">{brandingErrors.companyName}</p>
+                                        <p className="text-xs text-rose-400 mt-1.5 font-medium">{brandingErrors.companyName}</p>
                                     )}
                                 </div>
 
-                                <div className="p-4 sm:p-5 bg-[#111318] rounded-2xl border border-[#2D333B]">
-                                    <label htmlFor="branding-app-name" className="text-[11px] font-black uppercase tracking-widest text-slate-400 block mb-3">
+                                <div className="min-w-0">
+                                    <label htmlFor="branding-app-name" className="text-xs font-semibold text-slate-300 block mb-1.5">
                                         Application Display Name
                                     </label>
                                     <div className="relative">
-                                        <Sparkles size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
+                                        <Sparkles size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
                                         <input
                                             id="branding-app-name"
                                             type="text"
@@ -482,19 +482,19 @@ const Settings = () => {
                                                 setBrandingErrors((prev) => ({ ...prev, appName: undefined }));
                                             }}
                                             placeholder="WhatsApp CRM"
-                                            className="w-full min-h-[44px] bg-[#16181D] border border-[#2D333B] rounded-xl pl-10 pr-4 py-3 text-[14px] font-medium text-white outline-none focus:ring-2 focus:ring-[#8B5CF6]/40 focus:border-[#8B5CF6] transition-all"
+                                            className="w-full h-10 bg-[#16181D] border border-[#2D333B] rounded-xl pl-9 pr-3 text-xs font-medium text-white outline-none focus:ring-2 focus:ring-[#8B5CF6]/40 focus:border-[#8B5CF6] transition-all"
                                         />
                                     </div>
                                     {brandingErrors.appName && (
-                                        <p className="text-xs text-rose-400 mt-2 font-medium">{brandingErrors.appName}</p>
+                                        <p className="text-xs text-rose-400 mt-1.5 font-medium">{brandingErrors.appName}</p>
                                     )}
                                 </div>
                             </div>
 
                             {/* Logo Upload */}
-                            <div className="p-4 sm:p-5 bg-[#111318] rounded-2xl border border-[#2D333B] space-y-3">
+                            <div className="p-3.5 bg-[#111318] rounded-2xl border border-[#2D333B]/80 space-y-2.5">
                                 <div className="flex flex-wrap items-center justify-between gap-2">
-                                    <label htmlFor="branding-logo-upload" className="text-[11px] font-black uppercase tracking-widest text-slate-400">
+                                    <label htmlFor="branding-logo-upload" className="text-xs font-semibold text-slate-300">
                                         Company Logo (PNG, JPG, WEBP, SVG • Max 1 MB)
                                     </label>
                                     {brandingDraft.logoDataUrl && (
@@ -508,20 +508,20 @@ const Settings = () => {
                                     )}
                                 </div>
 
-                                <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-                                    <div className="w-16 h-16 rounded-2xl bg-[#16181D] border border-[#2D333B] flex items-center justify-center overflow-hidden shrink-0">
+                                <div className="flex items-center gap-3">
+                                    <div className="w-14 h-14 rounded-xl bg-[#16181D] border border-[#2D333B] flex items-center justify-center overflow-hidden shrink-0">
                                         {brandingDraft.logoDataUrl ? (
                                             <img
                                                 src={brandingDraft.logoDataUrl}
                                                 alt="Brand logo preview"
-                                                className="w-full h-full object-contain p-1.5"
+                                                className="w-full h-full object-contain p-1"
                                             />
                                         ) : (
-                                            <span className="text-xs font-bold text-slate-500">Default</span>
+                                            <span className="text-[11px] font-bold text-slate-500">Default</span>
                                         )}
                                     </div>
 
-                                    <div className="flex-1 space-y-2">
+                                    <div className="flex-1 min-w-0 space-y-1.5">
                                         <input
                                             ref={logoInputRef}
                                             id="branding-logo-upload"
@@ -533,11 +533,12 @@ const Settings = () => {
                                         <button
                                             type="button"
                                             onClick={() => logoInputRef.current?.click()}
-                                            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 bg-[#1C1F26] border border-[#2D333B] hover:border-[#4B5563] rounded-xl text-xs font-bold uppercase tracking-wider text-white transition-colors w-full sm:w-auto"
+                                            className="inline-flex items-center justify-center gap-2 h-9 px-3.5 bg-[#1C1F26] border border-[#2D333B] hover:border-[#4B5563] rounded-xl text-xs font-bold text-white transition-colors w-full sm:w-auto"
                                         >
-                                            <Upload size={15} /> Select Logo Image
+                                            <Upload size={14} className="shrink-0" />
+                                            <span>Select Logo Image</span>
                                         </button>
-                                        <p className="text-xs text-slate-500">
+                                        <p className="text-[11px] text-slate-500 leading-snug">
                                             Stored locally in browser storage for demo preview only.
                                         </p>
                                     </div>
@@ -549,12 +550,12 @@ const Settings = () => {
                             </div>
 
                             {/* Colors */}
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div className="p-4 sm:p-5 bg-[#111318] rounded-2xl border border-[#2D333B]">
-                                    <label htmlFor="branding-primary-color" className="text-[11px] font-black uppercase tracking-widest text-slate-400 block mb-3">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div className="min-w-0">
+                                    <label htmlFor="branding-primary-color" className="text-xs font-semibold text-slate-300 block mb-1.5">
                                         Primary Brand Color
                                     </label>
-                                    <div className="flex items-center gap-3">
+                                    <div className="flex items-center gap-2.5">
                                         <input
                                             aria-label="Primary color picker"
                                             type="color"
@@ -563,7 +564,7 @@ const Settings = () => {
                                                 setBrandingDraft({ ...brandingDraft, primaryColor: e.target.value.toUpperCase() });
                                                 setBrandingErrors((prev) => ({ ...prev, primaryColor: undefined }));
                                             }}
-                                            className="h-11 w-12 rounded-xl bg-transparent border border-[#2D333B] cursor-pointer shrink-0 p-1"
+                                            className="h-10 w-11 rounded-xl bg-transparent border border-[#2D333B] cursor-pointer shrink-0 p-1"
                                         />
                                         <input
                                             id="branding-primary-color"
@@ -574,22 +575,22 @@ const Settings = () => {
                                                 setBrandingErrors((prev) => ({ ...prev, primaryColor: undefined }));
                                             }}
                                             placeholder="#8B5CF6"
-                                            className="flex-1 min-w-0 min-h-[44px] bg-[#16181D] border border-[#2D333B] rounded-xl px-3.5 py-2.5 text-sm font-mono text-white outline-none focus:border-[#8B5CF6]"
+                                            className="flex-1 min-w-0 h-10 bg-[#16181D] border border-[#2D333B] rounded-xl px-3 text-xs font-mono text-white outline-none focus:border-[#8B5CF6]"
                                         />
                                     </div>
-                                    <p className="text-[11px] text-slate-500 mt-2">
+                                    <p className="text-[11px] text-slate-500 mt-1.5">
                                         Auto text contrast: <span className="text-slate-300 font-semibold">{primaryContrast}:1</span> ({previewPrimaryFg})
                                     </p>
                                     {brandingErrors.primaryColor && (
-                                        <p className="text-xs text-rose-400 mt-1.5 font-medium">{brandingErrors.primaryColor}</p>
+                                        <p className="text-xs text-rose-400 mt-1 font-medium">{brandingErrors.primaryColor}</p>
                                     )}
                                 </div>
 
-                                <div className="p-4 sm:p-5 bg-[#111318] rounded-2xl border border-[#2D333B]">
-                                    <label htmlFor="branding-accent-color" className="text-[11px] font-black uppercase tracking-widest text-slate-400 block mb-3">
+                                <div className="min-w-0">
+                                    <label htmlFor="branding-accent-color" className="text-xs font-semibold text-slate-300 block mb-1.5">
                                         Accent Color
                                     </label>
-                                    <div className="flex items-center gap-3">
+                                    <div className="flex items-center gap-2.5">
                                         <input
                                             aria-label="Accent color picker"
                                             type="color"
@@ -598,7 +599,7 @@ const Settings = () => {
                                                 setBrandingDraft({ ...brandingDraft, accentColor: e.target.value.toUpperCase() });
                                                 setBrandingErrors((prev) => ({ ...prev, accentColor: undefined }));
                                             }}
-                                            className="h-11 w-12 rounded-xl bg-transparent border border-[#2D333B] cursor-pointer shrink-0 p-1"
+                                            className="h-10 w-11 rounded-xl bg-transparent border border-[#2D333B] cursor-pointer shrink-0 p-1"
                                         />
                                         <input
                                             id="branding-accent-color"
@@ -609,28 +610,28 @@ const Settings = () => {
                                                 setBrandingErrors((prev) => ({ ...prev, accentColor: undefined }));
                                             }}
                                             placeholder="#10B981"
-                                            className="flex-1 min-w-0 min-h-[44px] bg-[#16181D] border border-[#2D333B] rounded-xl px-3.5 py-2.5 text-sm font-mono text-white outline-none focus:border-[#8B5CF6]"
+                                            className="flex-1 min-w-0 h-10 bg-[#16181D] border border-[#2D333B] rounded-xl px-3 text-xs font-mono text-white outline-none focus:border-[#8B5CF6]"
                                         />
                                     </div>
-                                    <p className="text-[11px] text-slate-500 mt-2">
+                                    <p className="text-[11px] text-slate-500 mt-1.5">
                                         Used for active status highlights and badges.
                                     </p>
                                     {brandingErrors.accentColor && (
-                                        <p className="text-xs text-rose-400 mt-1.5 font-medium">{brandingErrors.accentColor}</p>
+                                        <p className="text-xs text-rose-400 mt-1 font-medium">{brandingErrors.accentColor}</p>
                                     )}
                                 </div>
                             </div>
                         </div>
 
                         {/* Right Column: Live Branding Preview */}
-                        <div className="xl:col-span-5 bg-[#111318] border border-[#2D333B] rounded-2xl p-5 flex flex-col justify-between gap-5">
+                        <div className="xl:col-span-5 bg-[#111318] border border-[#2D333B]/80 rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between gap-4">
                             <div>
-                                <p className="text-[11px] font-black uppercase tracking-widest text-slate-400 mb-3">
+                                <p className="text-xs font-semibold text-slate-300 mb-2.5">
                                     Live Branding Preview
                                 </p>
-                                <div className="rounded-2xl border border-[#2D333B] bg-[#16181D] overflow-hidden">
+                                <div className="rounded-xl border border-[#2D333B]/80 bg-[#16181D] overflow-hidden">
                                     {/* Mini Topbar Preview */}
-                                    <div className="px-4 py-3 bg-[#111318] border-b border-[#2D333B] flex items-center justify-between gap-3">
+                                    <div className="px-3.5 py-2.5 bg-[#111318] border-b border-[#2D333B]/70 flex items-center justify-between gap-2.5">
                                         <div className="flex items-center gap-2.5 min-w-0">
                                             {brandingDraft.logoDataUrl ? (
                                                 <img
@@ -640,14 +641,14 @@ const Settings = () => {
                                                 />
                                             ) : (
                                                 <div
-                                                    className="h-7 w-7 rounded-lg flex items-center justify-center text-xs font-black shrink-0"
+                                                    className="h-7 w-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0"
                                                     style={{ backgroundColor: previewPrimary, color: previewPrimaryFg }}
                                                 >
                                                     {(brandingDraft.appName || 'W').charAt(0).toUpperCase()}
                                                 </div>
                                             )}
                                             <div className="min-w-0">
-                                                <p className="text-sm font-bold text-white truncate">
+                                                <p className="text-xs font-bold text-white truncate">
                                                     {brandingDraft.appName || 'WhatsApp CRM'}
                                                 </p>
                                                 <p className="text-[11px] text-slate-400 truncate">
@@ -656,7 +657,7 @@ const Settings = () => {
                                             </div>
                                         </div>
                                         <span
-                                            className="px-2.5 py-1 rounded-full text-[11px] font-bold shrink-0"
+                                            className="px-2.5 py-0.5 rounded-full text-[11px] font-bold shrink-0"
                                             style={{ backgroundColor: previewAccent, color: previewAccentFg }}
                                         >
                                             Online
@@ -664,22 +665,22 @@ const Settings = () => {
                                     </div>
 
                                     {/* Mini Sidebar / Action Preview */}
-                                    <div className="p-4 space-y-3">
+                                    <div className="p-3.5 space-y-2.5">
                                         <div className="flex items-center gap-2">
                                             <div
-                                                className="px-3 py-2 rounded-xl text-xs font-bold flex-1 text-center"
+                                                className="px-3 py-1.5 rounded-lg text-xs font-bold flex-1 text-center"
                                                 style={{ backgroundColor: previewPrimary, color: previewPrimaryFg }}
                                             >
                                                 Primary Action
                                             </div>
                                             <div
-                                                className="px-3 py-2 rounded-xl text-xs font-bold border"
+                                                className="px-3 py-1.5 rounded-lg text-xs font-bold border"
                                                 style={{ borderColor: previewAccent, color: previewAccent }}
                                             >
                                                 Accent Tag
                                             </div>
                                         </div>
-                                        <p className="text-xs text-slate-400">
+                                        <p className="text-[11px] text-slate-400 leading-relaxed">
                                             Preview updates Sidebar, Topbar, and Login Gateway branding when saved.
                                         </p>
                                     </div>
@@ -687,25 +688,26 @@ const Settings = () => {
                             </div>
 
                             {/* Action Buttons */}
-                            <div className="flex flex-wrap items-center justify-end gap-3 pt-4 border-t border-[#2D333B]">
+                            <div className="flex flex-wrap items-center justify-end gap-2.5 pt-3 border-t border-[#2D333B]/60">
                                 <button
                                     type="button"
                                     onClick={handleResetBranding}
-                                    className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl border border-[#2D333B] bg-[#16181D] hover:border-slate-500 text-xs font-bold uppercase tracking-wider text-slate-300 hover:text-white transition-colors flex-1 sm:flex-none"
+                                    className="inline-flex items-center justify-center gap-1.5 h-10 px-3.5 rounded-xl border border-[#2D333B] bg-[#16181D] hover:border-slate-500 text-xs font-bold text-slate-300 hover:text-white transition-colors flex-1 sm:flex-none whitespace-nowrap"
                                 >
-                                    <RotateCcw size={14} /> Reset to Default
+                                    <RotateCcw size={13} className="shrink-0" />
+                                    <span>Reset to Default</span>
                                 </button>
                                 <button
                                     type="button"
                                     onClick={handleCancelBranding}
-                                    className="inline-flex items-center justify-center min-h-[44px] px-4 py-2.5 rounded-xl border border-[#2D333B] bg-transparent hover:bg-[#1C1F26] text-xs font-bold uppercase tracking-wider text-slate-300 hover:text-white transition-colors flex-1 sm:flex-none"
+                                    className="inline-flex items-center justify-center h-10 px-3.5 rounded-xl border border-[#2D333B] bg-transparent hover:bg-[#1C1F26] text-xs font-bold text-slate-300 hover:text-white transition-colors flex-1 sm:flex-none whitespace-nowrap"
                                 >
                                     Cancel
                                 </button>
                                 <button
                                     type="button"
                                     onClick={handleSaveBranding}
-                                    className="inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all shadow-lg w-full sm:w-auto"
+                                    className="inline-flex items-center justify-center h-10 px-5 rounded-xl text-xs font-bold transition-all shadow-lg w-full sm:w-auto whitespace-nowrap"
                                     style={{ backgroundColor: previewPrimary, color: previewPrimaryFg }}
                                 >
                                     Save Branding

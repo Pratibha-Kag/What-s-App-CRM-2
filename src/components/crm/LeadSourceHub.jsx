@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
     Megaphone,
     Globe,
@@ -14,6 +14,7 @@ import {
     RefreshCw,
     Save,
     CopyCheck,
+    ChevronDown,
 } from 'lucide-react';
 import { FaFacebook, FaGoogle } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
@@ -117,6 +118,19 @@ const LeadSourceHub = ({
         qualification: 'BSc Computer Science',
     });
     const [lastCapturedBanner, setLastCapturedBanner] = useState(null);
+    const [openMappingField, setOpenMappingField] = useState(null);
+    const mappingContainerRef = useRef(null);
+
+    useEffect(() => {
+        if (!openMappingField) return;
+        const handleOutsideClick = (e) => {
+            if (mappingContainerRef.current && !mappingContainerRef.current.contains(e.target)) {
+                setOpenMappingField(null);
+            }
+        };
+        document.addEventListener('mousedown', handleOutsideClick);
+        return () => document.removeEventListener('mousedown', handleOutsideClick);
+    }, [openMappingField]);
     const [duplicateReview, setDuplicateReview] = useState(null);
 
     useEffect(() => {
@@ -309,17 +323,33 @@ const LeadSourceHub = ({
                     return (
                         <div
                             key={src.id}
-                            className={`bg-[#1C1F26] rounded-2xl sm:rounded-[20px] p-4 sm:p-5 border transition-colors flex flex-col justify-between gap-3.5 sm:gap-4 min-w-0 ${
+                            className={`bg-[#1C1F26] rounded-2xl p-3.5 sm:p-4 border transition-colors flex flex-col justify-between gap-3 min-w-0 ${
                                 isSelected
                                     ? 'border-[#8B5CF6] ring-1 ring-[#8B5CF6]/40'
                                     : 'border-[#2D333B] hover:border-[#4B5563]'
                             }`}
                         >
-                            <div className="space-y-3 min-w-0">
-                                <div className="flex items-start justify-between gap-2">
-                                    <div className={`h-10 w-10 sm:h-11 sm:w-11 rounded-2xl border flex items-center justify-center shrink-0 ${visual.iconBg}`}>
-                                        <IconComp size={20} />
+                            <div className="space-y-2.5 min-w-0">
+                                {/* Compact Card Header: Icon + Title/Status Badge + Toggle */}
+                                <div className="flex items-start justify-between gap-2.5 min-w-0">
+                                    <div className="flex items-start gap-2.5 min-w-0 flex-1">
+                                        <div className={`h-10 w-10 rounded-xl border flex items-center justify-center shrink-0 ${visual.iconBg}`}>
+                                            <IconComp size={19} />
+                                        </div>
+                                        <div className="min-w-0 flex-1">
+                                            <h3 className="text-[15px] font-bold text-white leading-snug break-words">{src.name}</h3>
+                                            <span
+                                                className={`inline-flex items-center mt-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border ${
+                                                    src.connected
+                                                        ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
+                                                        : 'bg-slate-500/10 text-slate-400 border-slate-500/20'
+                                                }`}
+                                            >
+                                                {src.connected ? 'Connected' : 'Disconnected'}
+                                            </span>
+                                        </div>
                                     </div>
+
                                     <button
                                         type="button"
                                         role="switch"
@@ -329,7 +359,7 @@ const LeadSourceHub = ({
                                             toggleLeadSource(src.id);
                                             toast.info(`${src.name} ${src.enabled ? 'disabled' : 'enabled'}.`);
                                         }}
-                                        className={`w-11 h-6 rounded-full transition-colors relative shrink-0 ${
+                                        className={`w-11 h-6 rounded-full transition-colors relative shrink-0 mt-0.5 ${
                                             src.enabled ? 'bg-[#8B5CF6]' : 'bg-[#2D333B]'
                                         }`}
                                     >
@@ -341,36 +371,22 @@ const LeadSourceHub = ({
                                     </button>
                                 </div>
 
-                                <div className="min-w-0">
-                                    <div className="flex flex-wrap items-center justify-between gap-2">
-                                        <h3 className="text-base font-bold text-white break-words min-w-0">{src.name}</h3>
-                                        <span
-                                            className={`px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider sm:tracking-widest border shrink-0 ${
-                                                src.connected
-                                                    ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
-                                                    : 'bg-slate-500/10 text-slate-400 border-slate-500/20'
-                                            }`}
-                                        >
-                                            {src.connected ? 'Connected' : 'Disconnected'}
-                                        </span>
-                                    </div>
-                                    <p className="text-xs text-slate-400 mt-1.5 leading-relaxed break-words">
-                                        {src.description}
-                                    </p>
-                                </div>
+                                <p className="text-xs text-slate-400 leading-relaxed break-words">
+                                    {src.description}
+                                </p>
                             </div>
 
-                            <div className="pt-3 border-t border-[#2D333B]/70 space-y-2.5">
-                                <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs">
+                            <div className="pt-2.5 border-t border-[#2D333B]/50 space-y-2.5">
+                                <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px]">
                                     <span className="text-slate-400">
-                                        Leads: <strong className="text-white">{src.receivedCount}</strong>
+                                        Leads: <strong className="text-white font-semibold">{src.receivedCount}</strong>
                                     </span>
-                                    <span className="text-[11px] text-slate-500">Sync: {src.lastSync}</span>
+                                    <span className="text-slate-500">Sync: {src.lastSync}</span>
                                 </div>
                                 <button
                                     type="button"
                                     onClick={() => setActiveSourceId(src.id)}
-                                    className={`w-full min-h-[40px] py-2 px-3 rounded-xl text-xs font-bold transition-colors ${
+                                    className={`w-full h-10 px-3.5 rounded-xl text-xs font-bold transition-colors flex items-center justify-center text-center ${
                                         isSelected
                                             ? 'bg-[#8B5CF6] text-white'
                                             : 'bg-[#111318] border border-[#2D333B] text-slate-300 hover:text-white hover:border-[#8B5CF6]'
@@ -450,32 +466,60 @@ const LeadSourceHub = ({
                                 </h3>
                                 <span className="text-[11px] text-slate-400">Source Payload Key → CRM Field</span>
                             </div>
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
-                                {Object.entries(mappingDraft).map(([sourceField, crmField]) => (
-                                    <div
-                                        key={sourceField}
-                                        className="p-2.5 sm:p-3 rounded-xl bg-[#111318] border border-[#2D333B] space-y-1.5 min-w-0"
-                                    >
-                                        <p className="text-[11px] font-mono text-indigo-300 break-words">{sourceField}</p>
-                                        <select
-                                            aria-label={`Map ${sourceField}`}
-                                            value={crmField}
-                                            onChange={(e) =>
-                                                setMappingDraft((prev) => ({
-                                                    ...prev,
-                                                    [sourceField]: e.target.value,
-                                                }))
-                                            }
-                                            className="w-full min-h-[38px] bg-[#16181D] border border-[#2D333B] rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#8B5CF6]"
+                            <div ref={mappingContainerRef} className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
+                                {Object.entries(mappingDraft).map(([sourceField, crmField]) => {
+                                    const isOpen = openMappingField === sourceField;
+                                    const selectedLabel = CRM_TARGET_FIELDS.find((tf) => tf.value === crmField)?.label || crmField;
+                                    return (
+                                        <div
+                                            key={sourceField}
+                                            className={`relative p-2.5 sm:p-3 rounded-xl bg-[#111318] border border-[#2D333B] space-y-1.5 min-w-0 ${isOpen ? 'z-30' : ''}`}
                                         >
-                                            {CRM_TARGET_FIELDS.map((tf) => (
-                                                <option key={tf.value} value={tf.value}>
-                                                    {tf.label}
-                                                </option>
-                                            ))}
-                                        </select>
-                                    </div>
-                                ))}
+                                            <p className="text-[11px] font-mono text-indigo-300 break-words">{sourceField}</p>
+                                            <button
+                                                type="button"
+                                                aria-label={`Map ${sourceField}`}
+                                                aria-haspopup="listbox"
+                                                aria-expanded={isOpen}
+                                                onClick={() => setOpenMappingField((prev) => (prev === sourceField ? null : sourceField))}
+                                                className="w-full min-h-[38px] bg-[#16181D] border border-[#2D333B] rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#8B5CF6] flex items-center justify-between gap-2 text-left"
+                                            >
+                                                <span className="truncate min-w-0 flex-1">{selectedLabel}</span>
+                                                <ChevronDown size={14} className={`shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+                                            </button>
+                                            {isOpen && (
+                                                <div
+                                                    role="listbox"
+                                                    className="absolute left-0 right-0 top-full mt-1 z-50 border border-slate-200 rounded-xl shadow-2xl p-1.5 text-xs space-y-0.5 max-h-60 overflow-y-auto"
+                                                    style={{ backgroundColor: '#ffffff', background: '#ffffff' }}
+                                                >
+                                                    {CRM_TARGET_FIELDS.map((tf) => (
+                                                        <button
+                                                            key={tf.value}
+                                                            type="button"
+                                                            role="option"
+                                                            aria-selected={crmField === tf.value}
+                                                            onClick={() => {
+                                                                setMappingDraft((prev) => ({
+                                                                    ...prev,
+                                                                    [sourceField]: tf.value,
+                                                                }));
+                                                                setOpenMappingField(null);
+                                                            }}
+                                                            className={`w-full text-left px-2.5 py-2 rounded-lg transition-colors whitespace-normal break-words leading-snug ${
+                                                                crmField === tf.value
+                                                                    ? 'bg-blue-600 text-white font-semibold'
+                                                                    : 'text-slate-700 hover:bg-slate-100'
+                                                            }`}
+                                                        >
+                                                            {tf.label}
+                                                        </button>
+                                                    ))}
+                                                </div>
+                                            )}
+                                        </div>
+                                    );
+                                })}
                             </div>
                         </div>
 
