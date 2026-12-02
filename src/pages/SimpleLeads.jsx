@@ -999,16 +999,15 @@ const SimpleLeads = () => {
                                         )}
                                     </td>
 
-                                    <td className="py-3 px-3.5 sm:py-4 sm:px-5">
-                                        <div className="text-xs text-slate-300 space-y-1">
-                                            <div className="flex items-center gap-1.5 text-indigo-300 font-semibold">
-                                                <Building2 size={12} />
-                                                <span>{lead.companyName || 'Apex Digital Solutions'}</span>
+                                    <td className="py-3 px-3.5 sm:py-4 sm:px-5 align-middle">
+                                        <div className="w-full min-w-[196px] max-w-[230px] text-xs text-slate-300 space-y-1.5">
+                                            <div className="flex items-center gap-1.5 text-indigo-300 font-semibold min-w-0">
+                                                <Building2 size={12} className="shrink-0" />
+                                                <span className="truncate">{lead.companyName || 'Apex Digital Solutions'}</span>
                                             </div>
-                                            <div className="flex items-center gap-2 text-slate-400">
-                                                <span>{lead.country || 'Global'}</span>
-                                                <span className="text-slate-600">•</span>
-                                                <span className={`inline-flex items-center gap-1 text-[10px] font-bold px-1.5 py-0.5 rounded ${
+                                            <div className="flex items-center justify-between gap-2.5 text-slate-400 min-w-0">
+                                                <span className="truncate min-w-0">{lead.country || 'Global'}</span>
+                                                <span className={`inline-flex items-center justify-center w-[104px] h-[22px] px-2 rounded-md text-[10px] leading-none font-bold text-center whitespace-nowrap shrink-0 ${
                                                     lead.consentStatus === 'Opted Out'
                                                         ? 'bg-rose-500/10 text-rose-400 border border-rose-500/20'
                                                         : lead.consentStatus === 'Consent Pending'
