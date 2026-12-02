@@ -106,21 +106,21 @@ const BirthdayAutomationSection = () => {
         <div className="space-y-6">
             {/* Top Overview & Action Banner */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-[#16181D] p-5 rounded-2xl border border-[#2D333B]">
-                <div className="flex items-start gap-3.5">
-                    <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#8B5CF6]/30 to-[#EC4899]/30 border border-[#8B5CF6]/40 text-[#EC4899] flex items-center justify-center shrink-0">
-                        <Cake className="w-6 h-6 text-[#EC4899]" />
+                <div className="flex items-start gap-3 sm:gap-3.5 min-w-0">
+                    <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-tr from-[#8B5CF6]/30 to-[#EC4899]/30 border border-[#8B5CF6]/40 text-[#EC4899] flex items-center justify-center shrink-0">
+                        <Cake className="w-5 h-5 sm:w-6 sm:h-6 text-[#EC4899]" />
                     </div>
-                    <div>
-                        <div className="flex items-center gap-2">
-                            <h2 className="text-base font-bold text-white">Automated Birthday Engine</h2>
-                            <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                    <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                            <h2 className="text-base font-bold text-white leading-snug">Automated Birthday Engine</h2>
+                            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 whitespace-nowrap shrink-0">
                                 Daily Auto-Scan Active
                             </span>
-                            <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#8B5CF6]/15 text-[#8B5CF6] border border-[#8B5CF6]/30">
+                            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#8B5CF6]/15 text-[#8B5CF6] border border-[#8B5CF6]/30 whitespace-nowrap shrink-0">
                                 Idempotency Active
                             </span>
                         </div>
-                        <p className="text-xs text-slate-400 mt-1 max-w-xl">
+                        <p className="text-xs text-slate-400 mt-1.5 max-w-xl leading-relaxed break-words">
                             Evaluates customer Date of Birth daily at {birthdayRule.schedule?.time || '09:00 AM'}. Automatically delivers personalized birthday greetings and anniversary fee waivers with zero duplicate sends.
                         </p>
                     </div>
