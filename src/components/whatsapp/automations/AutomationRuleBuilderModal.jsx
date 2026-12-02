@@ -375,28 +375,29 @@ const AutomationRuleBuilderModal = () => {
         <div className="glassmorphism-admin-root fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-6 bg-[#0F2A4A]/18 backdrop-blur-md overflow-hidden">
             <div className="glass-modal-dialog bg-[#16181D] border border-[#2D333B] rounded-2xl w-full max-w-4xl shadow-2xl flex flex-col max-h-[90dvh] overflow-hidden text-white">
                 {/* Header */}
-                <div className="px-6 py-4 border-b border-[#2D333B] bg-[#111318] flex items-center justify-between">
-                    <div>
-                        <h2 className="text-base font-bold text-white flex items-center gap-2">
-                            <Zap className="w-5 h-5 text-[#8B5CF6]" />
-                            {editingAutomation ? 'Edit Automation Trigger Rule' : 'Create Automation Rule'}
+                <div className="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-[#2D333B] bg-[#111318] flex items-start sm:items-center justify-between gap-3 shrink-0">
+                    <div className="min-w-0 flex-1">
+                        <h2 className="text-sm sm:text-base font-bold text-white flex items-center gap-2 leading-snug">
+                            <Zap className="w-5 h-5 text-[#8B5CF6] shrink-0" />
+                            <span>{editingAutomation ? 'Edit Automation Trigger Rule' : 'Create Automation Rule'}</span>
                         </h2>
-                        <p className="text-xs text-slate-400">
+                        <p className="text-xs text-slate-400 mt-0.5 leading-relaxed break-words">
                             Configure automated WhatsApp broadcasts triggered by schedules, customer dates, or milestone events.
                         </p>
                     </div>
                     <button
                         type="button"
                         onClick={closeBuilder}
-                        className="w-8 h-8 rounded-lg bg-[#1C1F26] border border-[#2D333B] flex items-center justify-center text-slate-400 hover:text-white hover:border-slate-500 transition-colors"
+                        aria-label="Close modal"
+                        className="min-w-[44px] min-h-[44px] -mr-2 -my-1 sm:m-0 rounded-xl bg-[#1C1F26] border border-[#2D333B] flex items-center justify-center text-slate-400 hover:text-white hover:border-slate-500 transition-colors shrink-0"
                     >
                         <X className="w-4 h-4" />
                     </button>
                 </div>
 
                 {/* Stepper Navigation */}
-                <div className="px-6 py-3 bg-[#16181D] border-b border-[#2D333B] overflow-x-auto">
-                    <div className="flex items-center justify-between min-w-[620px]">
+                <div className="px-3.5 sm:px-6 py-2.5 sm:py-3 bg-[#16181D] border-b border-[#2D333B] shrink-0">
+                    <div className="grid grid-cols-2 min-[420px]:grid-cols-3 md:flex md:items-center md:justify-between gap-x-2.5 gap-y-2 md:gap-0">
                         {[
                             { num: 1, label: 'Details & Preset' },
                             { num: 2, label: 'Trigger & Conditions' },
@@ -415,7 +416,7 @@ const AutomationRuleBuilderModal = () => {
                                             if (step.num < currentStep) setCurrentStep(step.num);
                                         }}
                                         disabled={step.num > currentStep}
-                                        className={`flex items-center gap-2 text-xs font-medium transition-colors ${
+                                        className={`flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-medium transition-colors text-left min-w-0 ${
                                             isActive
                                                 ? 'text-[#8B5CF6] font-bold'
                                                 : isDone
@@ -423,7 +424,7 @@ const AutomationRuleBuilderModal = () => {
                                                     : 'text-slate-500 cursor-not-allowed'
                                         }`}
                                     >
-                                        <div className={`w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-bold border ${
+                                        <div className={`w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-bold border shrink-0 ${
                                             isActive
                                                 ? 'bg-[#8B5CF6] text-white border-[#8B5CF6]'
                                                 : isDone
@@ -432,10 +433,10 @@ const AutomationRuleBuilderModal = () => {
                                         }`}>
                                             {isDone ? <Check className="w-3.5 h-3.5 stroke-[3]" /> : step.num}
                                         </div>
-                                        <span>{step.label}</span>
+                                        <span className="leading-tight break-words">{step.label}</span>
                                     </button>
                                     {idx < 5 && (
-                                        <div className={`h-[2px] flex-1 mx-2.5 ${
+                                        <div className={`hidden md:block h-[2px] flex-1 mx-2.5 ${
                                             currentStep > idx + 1 ? 'bg-emerald-500/40' : 'bg-[#2D333B]'
                                         }`} />
                                     )}
@@ -446,7 +447,7 @@ const AutomationRuleBuilderModal = () => {
                 </div>
 
                 {/* Content Area */}
-                <div className="p-6 overflow-y-auto space-y-6 flex-1">
+                <div className="p-4 sm:p-6 overflow-y-auto overscroll-contain space-y-5 sm:space-y-6 flex-1 min-h-0">
                     {/* STEP 1: Details & Presets */}
                     {currentStep === 1 && (
                         <div className="space-y-6 max-w-3xl mx-auto py-1">
