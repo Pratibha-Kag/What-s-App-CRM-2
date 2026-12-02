@@ -46,7 +46,7 @@ const HomePage = () => {
     return (
         <div className="w-full text-[#182B36] overflow-hidden font-sans selection:bg-[#0085F5]/20">
             {/* --- HERO SECTION --- */}
-            <section className="relative min-h-0 xl:min-h-[820px] pt-6 sm:pt-10 md:pt-14 xl:pt-16 pb-10 lg:pb-12 flex items-start xl:items-center justify-center overflow-hidden">
+            <section className="relative min-h-0 xl:min-h-[820px] pt-6 sm:pt-10 md:pt-14 xl:pt-16 pb-4 md:pb-10 lg:pb-12 flex items-start xl:items-center justify-center overflow-hidden">
                 <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
                     <div className="grid grid-cols-1 xl:grid-cols-2 gap-12 items-center">
                         
@@ -97,18 +97,22 @@ const HomePage = () => {
                             </motion.p>
                             
                             {/* Action Buttons */}
-                            <motion.div variants={fadeInUp} className="flex flex-col min-[380px]:flex-row flex-wrap items-stretch min-[380px]:items-center gap-3 pt-1">
+                            <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 pt-1">
                                 <button 
+                                    type="button"
                                     onClick={() => navigate('/login')} 
-                                    className="glass-button-primary px-6 sm:px-7 py-3 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2.5 active:scale-95"
+                                    className="glass-button-primary w-full sm:w-auto min-h-[44px] px-6 sm:px-7 py-3 rounded-xl text-xs font-bold uppercase tracking-wider whitespace-nowrap text-center flex items-center justify-center gap-2 sm:gap-2.5 active:scale-95"
                                 >
-                                    Access Portal <ArrowRight size={16} />
+                                    <span className="font-bold uppercase tracking-wider">Access Portal</span>
+                                    <ArrowRight size={16} className="shrink-0" />
                                 </button>
                                 <button 
+                                    type="button"
                                     onClick={() => navigate('/contact')} 
-                                    className="glass-button-secondary px-6 sm:px-7 py-3 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2.5 active:scale-95"
+                                    className="glass-button-secondary w-full sm:w-auto min-h-[44px] px-6 sm:px-7 py-3 rounded-xl text-xs font-bold uppercase tracking-wider whitespace-nowrap text-center flex flex-row-reverse sm:flex-row items-center justify-center gap-2 sm:gap-2.5 active:scale-95"
                                 >
-                                    <Bot size={16} className="text-[#0085F5]" /> Apply Now
+                                    <Bot size={16} className="text-[#0085F5] shrink-0" />
+                                    <span className="font-bold uppercase tracking-wider">Apply Now</span>
                                 </button>
                             </motion.div>
 
@@ -301,9 +305,9 @@ const HomePage = () => {
 
             {/* --- PIPELINE WORKFLOW SECTION --- */}
             {/* 100% visible guaranteed across all viewports and devices with 4-column layout */}
-            <section className="py-20 relative overflow-hidden">
+            <section className="pt-5 pb-8 md:py-20 relative overflow-hidden">
                 <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                    <div className="text-center mb-14 max-w-2xl mx-auto">
+                    <div className="text-center mb-6 md:mb-14 max-w-2xl mx-auto">
                         <div className="inline-block px-3 py-1 glass-pill text-[#0085F5] text-xs font-semibold uppercase tracking-wider mb-3">
                             End-to-End System
                         </div>
@@ -349,10 +353,10 @@ const HomePage = () => {
             </section>
 
             {/* --- FEATURES GRID --- */}
-            <section className="py-20 relative border-t border-white/70">
+            <section className="py-8 md:py-20 relative border-t border-white/70">
                 <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                        <div className="space-y-6">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-12 items-center">
+                        <div className="space-y-4 md:space-y-6">
                             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full glass-pill text-[#0085F5] text-xs font-semibold tracking-wide">
                                 <Activity size={12} /> Enterprise Grade
                             </div>
@@ -365,7 +369,7 @@ const HomePage = () => {
                                 Replace fragmented tools (Excel, WhatsApp Web, standalone CRMs) with our unified business automation platform for managing customer inquiries and omnichannel outreach.
                             </p>
                             
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1 md:pt-2">
                                 {[
                                     { icon: <BarChart3 size={18} className="text-[#0085F5]" />, title: "Campaign Analytics", desc: "Spend, CPL, replies & bookings" },
                                     { icon: <Clock size={18} className="text-[#8B5CF6]" />, title: "Automated Workflows", desc: "Birthday, fee, appointment & renewal" },
@@ -376,9 +380,9 @@ const HomePage = () => {
                                 ].map((f, i) => (
                                     <div key={i} className="glass-card rounded-xl p-3.5 flex items-start gap-3 transition-all cursor-pointer">
                                         <div className="p-2 bg-[#EAF5FE] rounded-lg border border-white shrink-0">{f.icon}</div>
-                                        <div>
-                                            <h4 className="text-xs font-bold text-[#182B36] mb-0.5">{f.title}</h4>
-                                            <p className="text-[10px] text-[#486581] font-semibold">{f.desc}</p>
+                                        <div className="min-w-0">
+                                            <h4 className="text-sm md:text-xs font-bold text-[#182B36] mb-0.5 leading-snug">{f.title}</h4>
+                                            <p className="text-[13px] md:text-[10px] text-[#486581] font-medium md:font-semibold leading-relaxed">{f.desc}</p>
                                         </div>
                                     </div>
                                 ))}
@@ -386,14 +390,14 @@ const HomePage = () => {
                         </div>
                         
                         <div className="relative">
-                            <div className="glass-card rounded-[28px] p-7 relative">
-                                <div className="flex justify-between items-center mb-6 border-b border-white/60 pb-3.5">
-                                    <div>
+                            <div className="glass-card rounded-[28px] p-5 sm:p-7 relative">
+                                <div className="flex flex-col sm:flex-row sm:justify-between items-start sm:items-center gap-2.5 sm:gap-3 mb-5 sm:mb-6 border-b border-white/60 pb-3.5">
+                                    <div className="min-w-0">
                                         <h3 className="font-bold text-base text-[#182B36]">Pipeline Overview</h3>
-                                        <p className="text-[10px] text-[#486581] font-bold uppercase tracking-wider mt-0.5">Sample Workspace Preview</p>
+                                        <p className="text-xs md:text-[10px] text-[#486581] font-bold uppercase tracking-wider mt-0.5">Sample Workspace Preview</p>
                                     </div>
-                                    <div className="px-2.5 py-1 bg-[#EAF8F1] text-[#059669] text-xs font-bold rounded-lg border border-[#10B981]/25 flex items-center gap-1.5">
-                                        <TrendingUp size={13}/> Simulated Preview
+                                    <div className="px-2.5 py-1 bg-[#EAF8F1] text-[#059669] text-xs font-bold rounded-lg border border-[#10B981]/25 flex items-center gap-1.5 whitespace-nowrap shrink-0">
+                                        <TrendingUp size={13} className="shrink-0"/> Simulated Preview
                                     </div>
                                 </div>
                                 <div className="space-y-4">
@@ -404,9 +408,9 @@ const HomePage = () => {
                                         { label: "Successfully Converted", val: "3,205", w: "30%", color: "bg-[#10B981]" }
                                     ].map((bar, i) => (
                                         <div key={i} className="space-y-1.5">
-                                            <div className="flex justify-between text-xs font-semibold text-[#182B36]">
-                                                <span>{bar.label}</span>
-                                                <span className="text-[#182B36] bg-[#EAF5FE] px-2 py-0.5 rounded border border-white text-[11px] font-bold">{bar.val}</span>
+                                            <div className="flex justify-between items-center gap-2 text-[13px] md:text-xs font-semibold text-[#182B36]">
+                                                <span className="text-[13px] md:text-xs leading-snug">{bar.label}</span>
+                                                <span className="text-[#182B36] bg-[#EAF5FE] px-2 py-0.5 rounded border border-white text-xs md:text-[11px] font-bold shrink-0">{bar.val}</span>
                                             </div>
                                             <div className="h-2.5 bg-[#EAF5FE] rounded-full overflow-hidden border border-white/80">
                                                 <div 
@@ -418,18 +422,18 @@ const HomePage = () => {
                                     ))}
                                 </div>
                                 
-                                <div className="mt-6 pt-5 border-t border-white/60 grid grid-cols-3 gap-3 text-center">
-                                    <div>
-                                        <p className="text-[10px] text-[#486581] font-bold uppercase mb-0.5">Channels</p>
-                                        <p className="text-sm sm:text-base font-bold text-[#182B36]">WA &amp; TG</p>
+                                <div className="mt-6 pt-5 border-t border-white/60 grid grid-cols-3 divide-x divide-white/60 text-center">
+                                    <div className="px-1.5 sm:px-3 min-w-0 flex flex-col items-center justify-center">
+                                        <p className="text-[11px] sm:text-[10px] text-[#486581] font-bold uppercase tracking-tight sm:tracking-normal mb-0.5 leading-tight">Channels</p>
+                                        <p className="text-[13px] sm:text-base font-bold text-[#182B36] whitespace-nowrap leading-tight">WA &amp; TG</p>
                                     </div>
-                                    <div className="border-x border-white/60">
-                                        <p className="text-[10px] text-[#486581] font-bold uppercase mb-0.5">Automation</p>
-                                        <p className="text-sm sm:text-base font-bold text-[#182B36]">5 Recipes</p>
+                                    <div className="px-1.5 sm:px-3 min-w-0 flex flex-col items-center justify-center">
+                                        <p className="text-[11px] sm:text-[10px] text-[#486581] font-bold uppercase tracking-tight sm:tracking-normal mb-0.5 leading-tight">Automation</p>
+                                        <p className="text-[13px] sm:text-base font-bold text-[#182B36] whitespace-nowrap leading-tight">5 Recipes</p>
                                     </div>
-                                    <div>
-                                        <p className="text-[10px] text-[#486581] font-bold uppercase mb-0.5">Workspaces</p>
-                                        <p className="text-sm sm:text-base font-bold text-[#182B36]">3-Tier Role</p>
+                                    <div className="px-1.5 sm:px-3 min-w-0 flex flex-col items-center justify-center">
+                                        <p className="text-[11px] sm:text-[10px] text-[#486581] font-bold uppercase tracking-tight sm:tracking-normal mb-0.5 leading-tight">Workspaces</p>
+                                        <p className="text-[13px] sm:text-base font-bold text-[#182B36] whitespace-nowrap leading-tight">3-Tier Role</p>
                                     </div>
                                 </div>
                             </div>
@@ -484,13 +488,13 @@ const HomePage = () => {
             */}
 
             {/* --- FAQ SECTION --- */}
-            <section className="py-20 relative border-t border-white/70">
+            <section className="py-8 md:py-20 relative border-t border-white/70">
                 <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                    <div className="text-center mb-12">
+                    <div className="text-center mb-6 md:mb-12">
                         <h2 className="section-title font-bold text-[#182B36] tracking-tight mb-2 no-shadow">
                             Frequently Asked <span className="text-[#0085F5]">Questions</span>
                         </h2>
-                        <p className="text-[#334E68] text-xs md:text-sm font-normal">Everything you need to know about our platform and billing.</p>
+                        <p className="text-[#334E68] text-sm leading-relaxed font-normal">Everything you need to know about our platform and billing.</p>
                     </div>
 
                     <div className="space-y-3.5">
@@ -504,11 +508,11 @@ const HomePage = () => {
                                 key={i}
                                 className="glass-card rounded-2xl p-5 transition-all"
                             >
-                                <h3 className="text-sm font-bold text-[#182B36] mb-1.5 flex items-center gap-2">
-                                    <div className="w-1.5 h-1.5 rounded-full bg-[#0085F5] flex-shrink-0" />
+                                <h3 className="text-sm font-bold text-[#182B36] mb-2 md:mb-1.5 flex items-start sm:items-center gap-2">
+                                    <div className="w-1.5 h-1.5 rounded-full bg-[#0085F5] flex-shrink-0 mt-2 sm:mt-0" />
                                     {faq.q}
                                 </h3>
-                                <p className="text-[#334E68] text-xs leading-relaxed pl-3.5 font-normal">{faq.a}</p>
+                                <p className="text-[#334E68] text-sm md:text-xs leading-relaxed pl-3.5 font-normal">{faq.a}</p>
                             </div>
                         ))}
                     </div>
@@ -516,7 +520,7 @@ const HomePage = () => {
             </section>
 
             {/* --- FINAL CTA SECTION --- */}
-            <section className="py-16 relative overflow-hidden border-t border-white/70">
+            <section className="py-8 md:py-16 relative overflow-hidden border-t border-white/70">
                 <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
                     <div className="glass-card rounded-[28px] p-8 md:p-12 relative overflow-hidden">
                         <div className="w-12 h-12 bg-[#0085F5] rounded-xl mx-auto flex items-center justify-center mb-5 text-white">
