@@ -468,7 +468,7 @@ const SalesAgent = () => {
                     </div>
 
                     {/* Guardrails & Business Tools Panel */}
-                    <div className="bg-[#1C1F26] border border-[#2D333B] rounded-2xl p-5 space-y-4 shadow-sm">
+                    <div className="bg-[#1C1F26] border border-[#2D333B] rounded-2xl p-3.5 sm:p-5 space-y-2.5 sm:space-y-4 shadow-sm">
                         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#2D333B]/60 pb-3">
                             <div>
                                 <h3 className="font-bold text-sm text-white flex items-center gap-2">
@@ -531,139 +531,169 @@ const SalesAgent = () => {
                         </div>
 
                         {/* Human Handover */}
-                        <div className="bg-[#111318] p-3.5 rounded-xl border border-[#2D333B] space-y-2 text-xs">
-                            <div className="flex flex-wrap items-center justify-between gap-2">
-                                <span className="font-bold text-slate-200">Human Handover Protocol</span>
-                                <span className="text-[10px] text-amber-400 bg-amber-500/10 px-1.5 py-0.5 rounded">Auto-Trigger</span>
+                        <div className="bg-[#111318] p-3 sm:p-3.5 rounded-xl border border-[#2D333B] space-y-1.5 sm:space-y-2 text-xs">
+                            <div className="flex items-center justify-between gap-2">
+                                <span className="font-bold text-[12.5px] sm:text-xs text-slate-200 leading-snug min-w-0">Human Handover Protocol</span>
+                                <span className="text-[10px] font-semibold text-amber-400 bg-amber-500/10 border border-amber-500/25 px-2 py-0.5 rounded-md whitespace-nowrap shrink-0">Auto-Trigger</span>
                             </div>
-                            <p className="text-[11px] text-slate-400">
+                            <p className="text-[11.5px] sm:text-[11px] text-slate-400 leading-relaxed">
                                 Hands off to a human agent on explicit request, low confidence, complaint, or repeated failed turns. <strong>AI stays paused until released by an agent.</strong>
                             </p>
                         </div>
 
                         {/* Usage Limits & Monthly Cap */}
-                        <div className="bg-[#111318] p-3.5 rounded-xl border border-[#2D333B] space-y-2 text-xs">
-                            <div className="flex flex-wrap items-center justify-between gap-2">
-                                <span className="font-bold text-slate-200">Usage Limits &amp; Monthly Cap</span>
-                                <span className="text-[10px] text-purple-300 font-semibold">Per-Chat Token Tracking (Demo)</span>
+                        <div className="bg-[#111318] p-3 sm:p-3.5 rounded-xl border border-[#2D333B] space-y-2 text-xs">
+                            <div className="flex items-center justify-between gap-2">
+                                <span className="font-bold text-[12.5px] sm:text-xs text-slate-200 leading-snug min-w-0">Usage Limits &amp; Monthly Cap</span>
+                                <span className="hidden sm:inline text-[10px] text-purple-300 font-semibold shrink-0">Per-Chat Token Tracking (Demo)</span>
+                                <span className="sm:hidden text-[10px] font-semibold text-purple-300 bg-purple-500/10 border border-purple-500/25 px-2 py-0.5 rounded-md whitespace-nowrap shrink-0">Demo</span>
                             </div>
-                            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-300 pt-1 border-t border-[#2D333B]/60">
+                            {/* Mobile Compact Budget Rows (no divider) */}
+                            <div className="sm:hidden space-y-1.5 text-[11.5px]">
+                                <div className="flex items-center justify-between gap-2">
+                                    <span className="text-slate-400">Monthly Budget Cap</span>
+                                    <strong className="text-white font-bold tabular-nums shrink-0">$100.00</strong>
+                                </div>
+                                <div className="flex items-center justify-between gap-2">
+                                    <span className="text-slate-400">Consumed (Demo)</span>
+                                    <span className="text-emerald-400 font-semibold tabular-nums shrink-0">$14.28 (14.3%)</span>
+                                </div>
+                            </div>
+                            {/* Desktop Budget Row */}
+                            <div className="hidden sm:flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-300 pt-1 border-t border-[#2D333B]/60">
                                 <span>Monthly Budget Cap: <strong className="text-white">$100.00</strong></span>
                                 <span className="text-emerald-400">Consumed (Demo): $14.28 (14.3%)</span>
                             </div>
                         </div>
                     </div>
-                    <div className="space-y-2.5 sm:space-y-3">
-                        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-1">
-                            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
+                    <div className="space-y-2 sm:space-y-3">
+                        <div className="flex items-center justify-between gap-x-3 gap-y-1 px-0.5 sm:px-1">
+                            <span className="text-[11px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider">
                                 Agent Personality &amp; Rules
                             </span>
-                            <span className="text-[11px] text-slate-500">Click any card to edit parameters</span>
+                            <span className="hidden sm:inline text-[11px] text-slate-500">Click any card to edit parameters</span>
                         </div>
 
                         {/* 1. Message Format & Instructions */}
                         <button 
                             type="button"
                             onClick={() => openConfigModal('messageFormat')}
-                            className="w-full bg-[#1C1F26] border border-[#2D333B] hover:border-[#4B5563] transition-colors rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 group text-left min-w-0"
+                            className="w-full bg-[#1C1F26] border border-[#2D333B] hover:border-[#4B5563] transition-colors rounded-2xl p-3 sm:p-4 flex items-center justify-between gap-2.5 sm:gap-3 group text-left min-w-0"
                         >
-                            <div className="flex items-start sm:items-center gap-3 sm:gap-3.5 min-w-0 flex-1">
-                                <div className="p-2.5 rounded-xl bg-[#111318] border border-[#2D333B] text-white shrink-0">
-                                    <Keyboard size={18} />
+                            <div className="flex items-center gap-3 sm:gap-3.5 min-w-0 flex-1">
+                                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#111318] border border-[#2D333B] max-sm:!text-[#0085F5] text-white flex items-center justify-center shrink-0">
+                                    <Keyboard className="w-[17px] h-[17px] sm:w-[18px] sm:h-[18px]" />
                                 </div>
                                 <div className="min-w-0 flex-1">
-                                    <span className="font-bold text-[13.5px] sm:text-[14px] text-white block leading-snug break-words">Message Format &amp; Instructions</span>
-                                    <span className="text-xs text-slate-400 block mt-0.5 leading-relaxed break-words">
+                                    <span className="font-bold text-[13px] sm:text-[14px] text-white block leading-snug break-words">Message Format &amp; Instructions</span>
+                                    <span className="sm:hidden block mt-0.5 text-[11.5px] text-slate-400 leading-snug truncate">
+                                        <span className="capitalize">{config.messageFormat?.maxLength || 'detailed'}</span> · Emojis: {config.messageFormat?.includeEmoji ? 'Yes' : 'No'} · Link: {config.messageFormat?.includeDemoLink ? 'Yes' : 'No'}
+                                    </span>
+                                    <span className="hidden sm:block text-xs text-slate-400 mt-0.5 leading-relaxed break-words">
                                         Length: {config.messageFormat?.maxLength || 'detailed'} • Emojis: {config.messageFormat?.includeEmoji ? 'Yes' : 'No'} • Demo Link: {config.messageFormat?.includeDemoLink ? 'Yes' : 'No'}
                                     </span>
                                 </div>
                             </div>
-                            <ChevronRight size={18} className="text-slate-500 group-hover:text-slate-300 shrink-0" />
+                            <ChevronRight size={17} className="text-slate-500 group-hover:text-slate-300 shrink-0" />
                         </button>
 
                         {/* 2. Image Recognition (Simulated Capability) */}
                         <button 
                             type="button"
                             onClick={() => openConfigModal('imageRecognition')}
-                            className="w-full bg-[#1C1F26] border border-[#2D333B] hover:border-[#4B5563] transition-colors rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 group text-left min-w-0"
+                            className="w-full bg-[#1C1F26] border border-[#2D333B] hover:border-[#4B5563] transition-colors rounded-2xl p-3 sm:p-4 flex items-center justify-between gap-2.5 sm:gap-3 group text-left min-w-0"
                         >
-                            <div className="flex items-start sm:items-center gap-3 sm:gap-3.5 min-w-0 flex-1">
-                                <div className="p-2.5 rounded-xl bg-[#111318] border border-[#2D333B] text-amber-400 shrink-0">
-                                    <ImageIcon size={18} />
+                            <div className="flex items-center gap-3 sm:gap-3.5 min-w-0 flex-1">
+                                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#111318] border border-[#2D333B] text-amber-400 flex items-center justify-center shrink-0">
+                                    <ImageIcon className="w-[17px] h-[17px] sm:w-[18px] sm:h-[18px]" />
                                 </div>
                                 <div className="min-w-0 flex-1">
                                     <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                                        <span className="font-bold text-[13.5px] sm:text-[14px] text-white leading-snug break-words">Image Recognition</span>
-                                        <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30 shrink-0">
-                                            Simulated / Sandbox
+                                        <span className="font-bold text-[13px] sm:text-[14px] text-white leading-snug break-words">Image Recognition</span>
+                                        <span className="px-2 py-0.5 rounded-md text-[10px] sm:text-[9px] font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30 whitespace-nowrap shrink-0 leading-none">
+                                            <span className="sm:hidden">Simulation</span>
+                                            <span className="hidden sm:inline">Simulated / Sandbox</span>
                                         </span>
                                     </div>
-                                    <span className="text-xs text-slate-400 block mt-0.5 leading-relaxed break-words">
+                                    <span className="sm:hidden text-[11.5px] text-slate-400 block mt-0.5 leading-snug truncate">
+                                        OCR &amp; screenshot analysis
+                                    </span>
+                                    <span className="hidden sm:block text-xs text-slate-400 mt-0.5 leading-relaxed break-words">
                                         Visual document OCR &amp; screenshot reasoning (Requires client cloud quota)
                                     </span>
                                 </div>
                             </div>
-                            <ChevronRight size={18} className="text-slate-500 group-hover:text-slate-300 shrink-0" />
+                            <ChevronRight size={17} className="text-slate-500 group-hover:text-slate-300 shrink-0" />
                         </button>
 
                         {/* 3. Business Information */}
                         <button 
                             type="button"
                             onClick={() => openConfigModal('businessInfo')}
-                            className="w-full bg-[#1C1F26] border border-[#2D333B] hover:border-[#4B5563] transition-colors rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 group text-left min-w-0"
+                            className="w-full bg-[#1C1F26] border border-[#2D333B] hover:border-[#4B5563] transition-colors rounded-2xl p-3 sm:p-4 flex items-center justify-between gap-2.5 sm:gap-3 group text-left min-w-0"
                         >
-                            <div className="flex items-start sm:items-center gap-3 sm:gap-3.5 min-w-0 flex-1">
-                                <div className="p-2.5 rounded-xl bg-[#111318] border border-[#2D333B] text-blue-400 shrink-0">
-                                    <BrainCircuit size={18} />
+                            <div className="flex items-center gap-3 sm:gap-3.5 min-w-0 flex-1">
+                                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#111318] border border-[#2D333B] text-blue-400 flex items-center justify-center shrink-0">
+                                    <BrainCircuit className="w-[17px] h-[17px] sm:w-[18px] sm:h-[18px]" />
                                 </div>
                                 <div className="min-w-0 flex-1">
-                                    <span className="font-bold text-[13.5px] sm:text-[14px] text-white block leading-snug break-words">Business Information &amp; Hours</span>
-                                    <span className="text-xs text-slate-400 block mt-0.5 leading-relaxed break-words [overflow-wrap:anywhere]">
+                                    <span className="font-bold text-[13px] sm:text-[14px] text-white block leading-snug break-words">Business Information &amp; Hours</span>
+                                    <div className="sm:hidden flex flex-col gap-0.5 mt-0.5 text-[11.5px] text-slate-400 leading-snug min-w-0">
+                                        <span className="truncate">{config.businessInfo?.workingHours}</span>
+                                        <span className="truncate">{config.businessInfo?.supportEmail}</span>
+                                    </div>
+                                    <span className="hidden sm:block text-xs text-slate-400 mt-0.5 leading-relaxed break-words [overflow-wrap:anywhere]">
                                         {config.businessInfo?.workingHours} • {config.businessInfo?.supportEmail}
                                     </span>
                                 </div>
                             </div>
-                            <ChevronRight size={18} className="text-slate-500 group-hover:text-slate-300 shrink-0" />
+                            <ChevronRight size={17} className="text-slate-500 group-hover:text-slate-300 shrink-0" />
                         </button>
 
                         {/* 4. Language to Use */}
                         <button 
                             type="button"
                             onClick={() => openConfigModal('language')}
-                            className="w-full bg-[#1C1F26] border border-[#2D333B] hover:border-[#4B5563] transition-colors rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 group text-left min-w-0"
+                            className="w-full bg-[#1C1F26] border border-[#2D333B] hover:border-[#4B5563] transition-colors rounded-2xl p-3 sm:p-4 flex items-center justify-between gap-2.5 sm:gap-3 group text-left min-w-0"
                         >
-                            <div className="flex items-start sm:items-center gap-3 sm:gap-3.5 min-w-0 flex-1">
-                                <div className="p-2.5 rounded-xl bg-[#111318] border border-[#2D333B] text-emerald-400 shrink-0">
-                                    <Languages size={18} />
+                            <div className="flex items-center gap-3 sm:gap-3.5 min-w-0 flex-1">
+                                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#111318] border border-[#2D333B] text-emerald-400 flex items-center justify-center shrink-0">
+                                    <Languages className="w-[17px] h-[17px] sm:w-[18px] sm:h-[18px]" />
                                 </div>
                                 <div className="min-w-0 flex-1">
-                                    <span className="font-bold text-[13.5px] sm:text-[14px] text-white block leading-snug break-words">Language to Use</span>
-                                    <span className="text-xs text-slate-400 block mt-0.5 leading-relaxed break-words">
+                                    <span className="font-bold text-[13px] sm:text-[14px] text-white block leading-snug break-words">Language to Use</span>
+                                    <span className="sm:hidden block mt-0.5 text-[11.5px] text-slate-400 leading-snug truncate">
+                                        {config.responseLanguage} · Auto-Detect {config.autoDetectLanguage ? 'On' : 'Off'}
+                                    </span>
+                                    <span className="hidden sm:block text-xs text-slate-400 mt-0.5 leading-relaxed break-words">
                                         Primary: {config.responseLanguage} • Auto-Detect: {config.autoDetectLanguage ? 'Enabled' : 'Disabled'}
                                     </span>
                                 </div>
                             </div>
-                            <ChevronRight size={18} className="text-slate-500 group-hover:text-slate-300 shrink-0" />
+                            <ChevronRight size={17} className="text-slate-500 group-hover:text-slate-300 shrink-0" />
                         </button>
                     </div>
 
                 </div>
 
                 {/* Right Panel: Preview Agent Simulator (6 Cols) */}
-                <div className="lg:col-span-6 bg-[#1C1F26] border border-[#2D333B] rounded-2xl flex flex-col h-[500px] sm:h-[600px] lg:h-[700px] overflow-hidden shadow-xl min-w-0">
+                <div className="lg:col-span-6 bg-[#1C1F26] border border-[#2D333B] rounded-2xl flex flex-col h-[480px] sm:h-[600px] lg:h-[700px] overflow-hidden shadow-xl min-w-0">
                     
                     {/* Simulator Header */}
                     <div className="p-3 sm:p-4 border-b border-[#2D333B] flex justify-between items-center gap-2.5 bg-[#1C1F26] shrink-0">
-                        <div className="flex items-center gap-2.5 min-w-0">
-                            <div className="w-8 h-8 rounded-full bg-[#8B5CF6]/20 border border-[#8B5CF6]/40 flex items-center justify-center text-[#8B5CF6] shrink-0">
+                        <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                            <div className="w-9 h-9 sm:w-8 sm:h-8 rounded-full bg-[#8B5CF6]/20 border border-[#8B5CF6]/40 flex items-center justify-center text-[#8B5CF6] shrink-0">
                                 <Sparkles className="w-4 h-4" />
                             </div>
-                            <div className="min-w-0">
-                                <h3 className="font-bold text-sm text-white flex items-center gap-2 truncate">
+                            <div className="min-w-0 flex-1">
+                                <h3 className="font-bold text-[13.5px] sm:text-sm text-white flex items-center gap-1.5 sm:gap-2 min-w-0">
                                     <span className="truncate">{config.agentDisplayName || 'AI Sales Agent'}</span>
-                                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+                                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" title="Online" />
                                 </h3>
-                                <span className="text-[11px] text-slate-400 font-mono block truncate">
+                                <span className="sm:hidden text-[11px] text-slate-400 block truncate mt-0.5">
+                                    {activeProvider.name} · Simulated Preview
+                                </span>
+                                <span className="hidden sm:block text-[11px] text-slate-400 font-mono truncate">
                                     {activeProvider.name} • {activeProvider.selectedModel}
                                 </span>
                             </div>
@@ -673,7 +703,7 @@ const SalesAgent = () => {
                             type="button"
                             onClick={resetConversation}
                             title="Reset chat to initial state"
-                            className="flex items-center gap-1.5 min-h-[36px] text-xs font-semibold text-slate-300 hover:text-white bg-[#111318] px-3 py-1.5 rounded-lg border border-[#2D333B] transition-colors shrink-0"
+                            className="flex items-center justify-center gap-1.5 min-h-[34px] sm:min-h-[36px] text-xs font-semibold text-slate-300 hover:text-white bg-[#111318] px-2.5 sm:px-3 py-1.5 rounded-lg border border-[#2D333B] transition-colors shrink-0"
                         >
                             <RefreshCcw size={12} /> Reset
                         </button>
@@ -697,7 +727,7 @@ const SalesAgent = () => {
                     )}
 
                     {/* Chat Messages Stream */}
-                    <div className="flex-1 min-h-0 overflow-y-auto p-3 sm:p-4 space-y-3 bg-[#111318]">
+                    <div className="flex-1 min-h-0 overflow-y-auto p-3 sm:p-4 space-y-2.5 sm:space-y-3 bg-[#111318]">
                         {chatMessages.map(msg => {
                             const isUser = msg.sender === 'user';
                             const isSystem = msg.sender === 'system';
@@ -715,21 +745,21 @@ const SalesAgent = () => {
                                     key={msg.id}
                                     className={`flex flex-col ${isUser ? 'items-end' : 'items-start'} min-w-0`}
                                 >
-                                    <div className="flex flex-wrap items-center gap-1.5 mb-1 px-1">
-                                        <span className="text-[10px] font-semibold text-slate-400">
+                                    <div className="flex items-center gap-2 sm:gap-1.5 mb-1 px-1 max-w-full">
+                                        <span className="text-[11px] sm:text-[10px] font-semibold text-slate-400 truncate">
                                             {isUser ? 'You' : msg.senderName}
                                         </span>
                                         {!isUser && msg.provider && (
-                                            <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-[#1C1F26] text-purple-400 border border-[#2D333B]">
+                                            <span className="hidden sm:inline-block text-[9px] font-mono px-1.5 py-0.2 rounded bg-[#1C1F26] text-purple-400 border border-[#2D333B] shrink-0">
                                                 {msg.provider}
                                             </span>
                                         )}
-                                        <span className="text-[9px] text-slate-500">
+                                        <span className="text-[10px] sm:text-[9px] text-slate-500 tabular-nums shrink-0">
                                             {new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                                         </span>
                                     </div>
 
-                                    <div className={`p-3 sm:p-3.5 rounded-2xl text-xs max-w-[88%] sm:max-w-[85%] leading-relaxed break-words [overflow-wrap:anywhere] whitespace-pre-wrap ${
+                                    <div className={`p-3 sm:p-3.5 rounded-2xl text-[12.5px] sm:text-xs max-w-[90%] sm:max-w-[85%] leading-relaxed break-words [overflow-wrap:anywhere] whitespace-pre-wrap ${
                                         isUser 
                                             ? 'bg-[#8B5CF6] text-white rounded-tr-none' 
                                             : 'bg-[#1C1F26] text-slate-200 border border-[#2D333B] rounded-tl-none'
@@ -758,7 +788,7 @@ const SalesAgent = () => {
                     </div>
 
                     {/* Quick Preset Prompts Bar */}
-                    <div className="p-2.5 sm:p-3 bg-[#16181D] border-t border-[#2D333B] flex gap-2 overflow-x-auto touch-pan-x shrink-0" style={{ WebkitOverflowScrolling: 'touch' }}>
+                    <div className="px-3 py-2 sm:p-3 bg-[#16181D] border-t border-[#2D333B] flex gap-1.5 sm:gap-2 overflow-x-auto touch-pan-x shrink-0" style={{ WebkitOverflowScrolling: 'touch' }}>
                         {[
                             { label: 'Pricing Plans 💳', text: 'What are your software pricing plans?' },
                             { label: 'Services 🚀', text: 'What services and WhatsApp features do you provide?' },
@@ -778,7 +808,7 @@ const SalesAgent = () => {
                     </div>
 
                     {/* Chat Input Bar */}
-                    <form onSubmit={handleSendMessage} className="p-3 sm:p-4 border-t border-[#2D333B] bg-[#1C1F26] shrink-0">
+                    <form onSubmit={handleSendMessage} className="p-2.5 sm:p-4 border-t border-[#2D333B] bg-[#1C1F26] shrink-0">
                         <div className="flex items-center gap-2 min-h-[44px] bg-[#111318] border border-[#2D333B] rounded-2xl p-1.5 pl-2.5 focus-within:border-[#8B5CF6] transition-colors">
                             <button 
                                 type="button"
@@ -816,28 +846,28 @@ const SalesAgent = () => {
             </div>
 
             {/* Agent Activity & Audit History Table */}
-            <div className="bg-[#16181D] rounded-2xl border border-[#2D333B] p-3.5 sm:p-5 space-y-3.5 sm:space-y-4 min-w-0">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="bg-[#16181D] rounded-2xl border border-[#2D333B] p-2 sm:p-5 space-y-2.5 sm:space-y-4 min-w-0">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 px-0.5 sm:px-0">
                     <div className="min-w-0">
                         <h3 className="font-bold text-sm text-white flex items-center gap-2">
-                            <History className="w-4 h-4 text-purple-400 shrink-0" />
+                            <History className="w-4 h-4 text-[#0085F5] sm:text-purple-400 shrink-0" />
                             <span>AI Agent Activity &amp; Audit Trail</span>
                         </h3>
-                        <p className="text-xs text-slate-400 mt-0.5 leading-relaxed break-words">
+                        <p className="hidden sm:block text-xs text-slate-400 mt-0.5 leading-relaxed break-words">
                             Real-time log of customer inquiries, provider switches, latency tests, and state updates.
                         </p>
                     </div>
 
-                    <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full sm:w-auto shrink-0">
+                    <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-2.5 w-full sm:w-auto shrink-0">
                         {/* Search Input */}
-                        <div className="relative flex-1 sm:flex-none">
+                        <div className="relative flex-1 sm:flex-none min-w-0">
                             <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
                             <input
                                 type="text"
                                 value={activitySearchQuery}
                                 onChange={(e) => setActivitySearchQuery(e.target.value)}
                                 placeholder="Search activity logs..."
-                                className="w-full sm:w-52 min-h-[38px] bg-[#111318] border border-[#2D333B] rounded-xl pl-8 pr-3 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#8B5CF6]"
+                                className="w-full sm:w-52 min-h-[40px] sm:min-h-[38px] bg-[#111318] border border-[#2D333B] rounded-xl pl-8 pr-3 py-1.5 text-[13px] sm:text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#8B5CF6]"
                             />
                         </div>
 
@@ -846,7 +876,7 @@ const SalesAgent = () => {
                             aria-label="Filter activity logs"
                             value={activityFilter}
                             onChange={(e) => setActivityFilter(e.target.value)}
-                            className="w-full sm:w-auto min-h-[38px] bg-[#111318] border border-[#2D333B] rounded-xl px-3 py-1.5 text-xs text-slate-300 focus:outline-none focus:border-[#8B5CF6]"
+                            className="w-full sm:w-auto min-h-[40px] sm:min-h-[38px] bg-[#111318] border border-[#2D333B] rounded-xl px-3 py-1.5 text-[13px] sm:text-xs text-slate-300 focus:outline-none focus:border-[#8B5CF6]"
                         >
                             <option value="all">All Activities</option>
                             <option value="Simulated Reply">Simulated Replies</option>
@@ -859,43 +889,61 @@ const SalesAgent = () => {
                 </div>
 
                 {/* Mobile Activity Cards (< md) */}
-                <div className="md:hidden divide-y divide-[#2D333B]/60">
+                <div className="md:hidden space-y-2">
                     {filteredActivities.length > 0 ? (
-                        filteredActivities.map(act => (
-                            <div key={act.id} className="py-3.5 space-y-2.5 text-xs">
-                                <div className="flex items-start justify-between gap-2.5">
-                                    <div className="min-w-0 flex-1 space-y-0.5">
-                                        <span className="font-mono font-semibold text-purple-400 text-[11px] leading-snug block break-words">{act.id}</span>
-                                        <p className="font-semibold text-[13px] leading-snug text-white break-words">{act.conversationName}</p>
+                        filteredActivities.map(act => {
+                            const convMatch = String(act.conversationName || '').match(/^(.+?)\s*\(([^)]+)\)$/);
+                            return (
+                                <div
+                                    key={act.id}
+                                    className="p-3 rounded-xl bg-white/80 border border-white/95 shadow-[0_2px_8px_rgba(35,115,185,0.06)] flex flex-col gap-1.5 min-w-0"
+                                >
+                                    {/* Top Row: Customer Name & View Icon (Activity ID retained in View Details) */}
+                                    <div className="flex items-center justify-between gap-2">
+                                        <div className="font-bold text-[13.5px] leading-tight text-[#102536] truncate min-w-0">
+                                            {convMatch ? convMatch[1] : act.conversationName}
+                                        </div>
+                                        <button
+                                            type="button"
+                                            onClick={() => setSelectedActivityForDetail(act)}
+                                            aria-label={`View details for ${act.id}`}
+                                            className="w-7 h-7 -mr-1 rounded-lg text-[#486581] hover:text-[#0085F5] hover:bg-sky-50/80 transition-colors shrink-0 inline-flex items-center justify-center"
+                                            title="View Details"
+                                        >
+                                            <Eye className="w-4 h-4" />
+                                        </button>
                                     </div>
-                                    <button
-                                        type="button"
-                                        onClick={() => setSelectedActivityForDetail(act)}
-                                        aria-label="View Details"
-                                        className="min-h-[44px] min-w-[44px] w-11 h-11 -mr-2 -my-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-[#2D333B] transition-colors shrink-0 flex items-center justify-center"
-                                        title="View Details"
-                                    >
-                                        <Eye className="w-4 h-4" />
-                                    </button>
+
+                                    {/* Phone Number directly below Name */}
+                                    {convMatch && (
+                                        <div className="text-[11.5px] font-mono leading-tight text-[#627D98] truncate -mt-0.5">
+                                            {convMatch[2]}
+                                        </div>
+                                    )}
+
+                                    {/* Activity Type (left) & Status (right) */}
+                                    <div className="flex items-center justify-between gap-2 pt-0.5">
+                                        <span className="text-[11.5px] font-medium text-[#486581] truncate min-w-0">
+                                            {act.activityType}
+                                        </span>
+                                        <span className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-emerald-600 whitespace-nowrap shrink-0">
+                                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
+                                            {act.status}
+                                        </span>
+                                    </div>
+
+                                    {/* Bottom Row: AI Provider & Timestamp with subtle separator */}
+                                    <div className="flex items-center justify-between gap-2 pt-2 mt-0.5 border-t border-sky-900/10 text-[11.5px] leading-tight">
+                                        <span className="font-semibold text-[#182B36] truncate min-w-0">{act.provider}</span>
+                                        <span className="shrink-0 tabular-nums font-medium text-[#627D98]">
+                                            {new Date(act.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                                        </span>
+                                    </div>
                                 </div>
-                                <div className="flex flex-wrap items-center gap-2">
-                                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-[#111318] text-slate-300 border border-[#2D333B] break-words max-w-full">
-                                        {act.activityType}
-                                    </span>
-                                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 break-words max-w-full">
-                                        {act.status}
-                                    </span>
-                                </div>
-                                <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] text-slate-400 pt-0.5">
-                                    <span className="font-mono break-words min-w-0">{act.provider}</span>
-                                    <span className="shrink-0 tabular-nums">
-                                        {new Date(act.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                                    </span>
-                                </div>
-                            </div>
-                        ))
+                            );
+                        })
                     ) : (
-                        <div className="py-6 text-center text-slate-500 text-xs">
+                        <div className="p-5 rounded-xl bg-white/60 border border-white/85 text-center text-[#486581] text-xs">
                             No activity records found matching filters.
                         </div>
                     )}

@@ -15,33 +15,33 @@ const WhatsAppStatsBar = () => {
     return (
         <div className="bg-[#16181D] border-b border-[#1E232B] shrink-0 transition-all duration-200 w-full min-w-0">
             {/* Compact Mobile Collapsible Telemetry Bar (< md) */}
-            <div className="md:hidden px-3 py-2.5">
+            <div className="md:hidden px-3.5 py-2">
                 {!mobileExpanded ? (
-                    <div className="flex items-center justify-between gap-2 text-xs text-slate-400">
-                        <div className="flex flex-wrap items-center gap-2 min-w-0">
-                            <span className="font-bold text-white flex items-center gap-1.5 shrink-0">
-                                <BarChart3 size={14} className="text-[#8B5CF6]" />
-                                <span className="text-xs">Telemetry</span>
+                    <div className="bg-white/60 border border-white/85 rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2 text-xs text-slate-400">
+                        <div className="flex items-center gap-1.5 min-w-0 overflow-hidden">
+                            <span className="font-bold text-[#182B36] flex items-center gap-1 shrink-0">
+                                <BarChart3 size={13} className="text-[#0085F5] shrink-0" />
+                                <span className="text-[11px]">Telemetry</span>
                             </span>
-                            <span className="text-xs bg-[#1C1F26] px-2 py-0.5 rounded-md border border-[#2D333B] text-slate-300 shrink-0">
-                                Total: <strong className="text-white">{stats.total}</strong>
+                            <span className="text-[11px] bg-white/90 px-1.5 py-0.5 rounded-md border border-[#BAE3FF]/70 text-[#486581] shrink-0">
+                                Total: <strong className="text-[#182B36]">{stats.total}</strong>
                             </span>
-                            <span className="text-xs text-cyan-400 shrink-0">
+                            <span className="text-[11px] text-[#0284C7] font-semibold shrink-0">
                                 Read: <strong>{stats.read}</strong>
                             </span>
                             {stats.failed > 0 && (
-                                <span className="text-xs text-rose-400 font-bold flex items-center gap-1 shrink-0">
-                                    <AlertCircle size={12} /> {stats.failed}
+                                <span className="text-[11px] text-rose-600 font-bold inline-flex items-center gap-0.5 shrink-0">
+                                    <AlertCircle size={11} className="shrink-0" /> {stats.failed}
                                 </span>
                             )}
                         </div>
                         <button
                             type="button"
                             onClick={() => setMobileExpanded(true)}
-                            className="flex items-center gap-1 min-h-[32px] text-xs font-semibold text-[#8B5CF6] hover:text-[#A855F7] transition-colors shrink-0 pl-1"
+                            className="inline-flex items-center gap-0.5 min-h-[28px] px-1 text-[11px] font-bold text-[#0085F5] hover:text-[#0072D6] transition-colors shrink-0 whitespace-nowrap"
                         >
                             <span>Metrics</span>
-                            <ChevronDown size={14} />
+                            <ChevronDown size={13} />
                         </button>
                     </div>
                 ) : (

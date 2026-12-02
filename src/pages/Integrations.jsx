@@ -82,7 +82,7 @@ const Integrations = () => {
                                     disconnectAccount(scopedTenantId);
                                     toast.info('WhatsApp Business Account disconnected.');
                                 }}
-                                className="h-11 w-full bg-transparent text-white rounded-xl text-[11px] font-bold uppercase tracking-widest hover:bg-[#2D333B] transition-colors border border-[#2D333B] flex items-center justify-center gap-2"
+                                className="h-11 w-full bg-transparent text-white rounded-xl text-[11px] font-bold uppercase tracking-widest hover:bg-[#2D333B] transition-colors border border-[#2D333B] max-sm:bg-rose-50/95 max-sm:!text-rose-700 max-sm:!border-rose-300 max-sm:hover:bg-rose-100 max-sm:shadow-sm flex items-center justify-center gap-2"
                             >
                                 <Link2 size={14} />
                                 Disconnect
@@ -175,7 +175,7 @@ const Integrations = () => {
                             }}
                             className={`h-11 w-full rounded-xl text-[11px] font-bold uppercase tracking-widest transition-colors flex items-center justify-center gap-2 ${
                                 tgConnected
-                                    ? 'bg-transparent text-slate-300 border border-[#2D333B] hover:bg-[#2D333B]'
+                                    ? 'bg-transparent text-slate-300 border border-[#2D333B] hover:bg-[#2D333B] max-sm:bg-rose-50/95 max-sm:!text-rose-700 max-sm:!border-rose-300 max-sm:hover:bg-rose-100 max-sm:shadow-sm'
                                     : 'bg-[#229ED9] text-white hover:bg-[#1C8CC2] shadow-sm'
                             }`}
                         >

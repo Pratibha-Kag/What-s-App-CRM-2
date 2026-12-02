@@ -371,17 +371,35 @@ const AutomationRuleBuilderModal = () => {
         closeBuilder();
     };
 
+    const wizardSteps = [
+        { num: 1, label: 'Details & Preset' },
+        { num: 2, label: 'Trigger & Conditions' },
+        { num: 3, label: 'Audience' },
+        { num: 4, label: 'Template & Mapping' },
+        { num: 5, label: 'Schedule' },
+        { num: 6, label: 'Review & Activate' }
+    ];
+    const activeStepMeta = wizardSteps.find((s) => s.num === currentStep) || wizardSteps[0];
+
     return createPortal(
-        <div className="glassmorphism-admin-root fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-6 bg-[#0F2A4A]/18 backdrop-blur-md overflow-hidden">
-            <div className="glass-modal-dialog bg-[#16181D] border border-[#2D333B] rounded-2xl w-full max-w-4xl shadow-2xl flex flex-col max-h-[90dvh] overflow-hidden text-white">
+        <div
+            className="glassmorphism-admin-root fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-6 bg-[#0F2A4A]/35 sm:bg-[#0F2A4A]/18 backdrop-blur-md overflow-hidden"
+            onClick={closeBuilder}
+        >
+            <div
+                role="dialog"
+                aria-modal="true"
+                onClick={(e) => e.stopPropagation()}
+                className="glass-modal-dialog bg-[#16181D] border border-[#2D333B] rounded-2xl w-full max-w-4xl shadow-2xl flex flex-col max-h-[88dvh] sm:max-h-[90dvh] overflow-hidden text-white"
+            >
                 {/* Header */}
-                <div className="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-[#2D333B] bg-[#111318] flex items-start sm:items-center justify-between gap-3 shrink-0">
+                <div className="px-3.5 sm:px-6 py-3 sm:py-4 border-b border-[#2D333B] bg-[#111318] flex items-center justify-between gap-2.5 shrink-0">
                     <div className="min-w-0 flex-1">
-                        <h2 className="text-sm sm:text-base font-bold text-white flex items-center gap-2 leading-snug">
-                            <Zap className="w-5 h-5 text-[#8B5CF6] shrink-0" />
-                            <span>{editingAutomation ? 'Edit Automation Trigger Rule' : 'Create Automation Rule'}</span>
+                        <h2 className="text-[15px] sm:text-base font-bold text-white flex items-center gap-2 leading-snug">
+                            <Zap className="w-4 h-4 sm:w-5 sm:h-5 text-[#8B5CF6] shrink-0" />
+                            <span className="truncate">{editingAutomation ? 'Edit Automation Trigger Rule' : 'Create Automation Rule'}</span>
                         </h2>
-                        <p className="text-xs text-slate-400 mt-0.5 leading-relaxed break-words">
+                        <p className="hidden sm:block text-xs text-slate-400 mt-0.5 leading-relaxed break-words">
                             Configure automated WhatsApp broadcasts triggered by schedules, customer dates, or milestone events.
                         </p>
                     </div>
@@ -389,7 +407,7 @@ const AutomationRuleBuilderModal = () => {
                         type="button"
                         onClick={closeBuilder}
                         aria-label="Close modal"
-                        className="min-w-[44px] min-h-[44px] -mr-2 -my-1 sm:m-0 rounded-xl bg-[#1C1F26] border border-[#2D333B] flex items-center justify-center text-slate-400 hover:text-white hover:border-slate-500 transition-colors shrink-0"
+                        className="w-9 h-9 sm:min-w-[44px] sm:min-h-[44px] rounded-xl bg-[#1C1F26] border border-[#2D333B] flex items-center justify-center text-slate-400 hover:text-white hover:border-slate-500 transition-colors shrink-0"
                     >
                         <X className="w-4 h-4" />
                     </button>
@@ -397,15 +415,27 @@ const AutomationRuleBuilderModal = () => {
 
                 {/* Stepper Navigation */}
                 <div className="px-3.5 sm:px-6 py-2.5 sm:py-3 bg-[#16181D] border-b border-[#2D333B] shrink-0">
-                    <div className="grid grid-cols-2 min-[420px]:grid-cols-3 md:flex md:items-center md:justify-between gap-x-2.5 gap-y-2 md:gap-0">
-                        {[
-                            { num: 1, label: 'Details & Preset' },
-                            { num: 2, label: 'Trigger & Conditions' },
-                            { num: 3, label: 'Audience' },
-                            { num: 4, label: 'Template & Mapping' },
-                            { num: 5, label: 'Schedule' },
-                            { num: 6, label: 'Review & Activate' }
-                        ].map((step, idx) => {
+                    {/* Compact Mobile Progress Indicator */}
+                    <div className="md:hidden space-y-1.5">
+                        <div className="flex items-center justify-between gap-2 text-xs">
+                            <span className="font-bold text-[#182B36] truncate">
+                                Step {currentStep} of {wizardSteps.length} — <span className="text-[#0085F5]">{activeStepMeta.label}</span>
+                            </span>
+                            <span className="text-[11px] font-bold text-[#486581] shrink-0">
+                                {Math.round((currentStep / wizardSteps.length) * 100)}%
+                            </span>
+                        </div>
+                        <div className="w-full h-1.5 rounded-full bg-sky-100 overflow-hidden">
+                            <div
+                                className="h-full rounded-full bg-[#0085F5] transition-all duration-300"
+                                style={{ width: `${(currentStep / wizardSteps.length) * 100}%` }}
+                            />
+                        </div>
+                    </div>
+
+                    {/* Desktop 6-Step Horizontal Stepper */}
+                    <div className="hidden md:flex md:items-center md:justify-between">
+                        {wizardSteps.map((step, idx) => {
                             const isDone = currentStep > step.num;
                             const isActive = currentStep === step.num;
                             return (
@@ -416,7 +446,7 @@ const AutomationRuleBuilderModal = () => {
                                             if (step.num < currentStep) setCurrentStep(step.num);
                                         }}
                                         disabled={step.num > currentStep}
-                                        className={`flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-medium transition-colors text-left min-w-0 ${
+                                        className={`flex items-center gap-2 text-xs font-medium transition-colors text-left min-w-0 ${
                                             isActive
                                                 ? 'text-[#8B5CF6] font-bold'
                                                 : isDone
@@ -436,7 +466,7 @@ const AutomationRuleBuilderModal = () => {
                                         <span className="leading-tight break-words">{step.label}</span>
                                     </button>
                                     {idx < 5 && (
-                                        <div className={`hidden md:block h-[2px] flex-1 mx-2.5 ${
+                                        <div className={`h-[2px] flex-1 mx-2.5 ${
                                             currentStep > idx + 1 ? 'bg-emerald-500/40' : 'bg-[#2D333B]'
                                         }`} />
                                     )}
@@ -447,40 +477,40 @@ const AutomationRuleBuilderModal = () => {
                 </div>
 
                 {/* Content Area */}
-                <div className="p-4 sm:p-6 overflow-y-auto overscroll-contain space-y-5 sm:space-y-6 flex-1 min-h-0">
+                <div className="p-3.5 sm:p-6 overflow-y-auto overscroll-contain space-y-4 sm:space-y-6 flex-1 min-h-0">
                     {/* STEP 1: Details & Presets */}
                     {currentStep === 1 && (
-                        <div className="space-y-6 max-w-3xl mx-auto py-1">
-                            <div>
+                        <div className="space-y-4 sm:space-y-6 max-w-3xl mx-auto sm:py-1">
+                            <div className="hidden sm:block">
                                 <h3 className="text-sm font-bold text-white mb-1">Step 1: Basic Details &amp; Automation Preset</h3>
                                 <p className="text-xs text-slate-400">Choose a prebuilt automation workflow or build custom logic from scratch.</p>
                             </div>
 
                             {/* Preset Selection Grid */}
                             <div>
-                                <label className="block text-xs font-semibold text-slate-300 mb-2">
+                                <label className="block text-xs font-bold sm:font-semibold text-[#486581] sm:text-slate-300 mb-2">
                                     Prebuilt Automation Presets
                                 </label>
-                                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-3">
                                     {presets.map(p => {
                                         const isSelected = selectedType === p.id;
                                         return (
                                             <div
                                                 key={p.id}
                                                 onClick={() => handlePresetSelect(p)}
-                                                className={`p-3.5 rounded-xl border cursor-pointer transition-all ${
+                                                className={`p-3 sm:p-3.5 rounded-xl border cursor-pointer transition-all ${
                                                     isSelected
                                                         ? 'bg-[#8B5CF6]/15 border-[#8B5CF6] ring-1 ring-[#8B5CF6]/30'
                                                         : 'bg-[#1C1F26] border-[#2D333B] hover:border-slate-600'
                                                 }`}
                                             >
-                                                <div className="flex items-center justify-between mb-1.5">
-                                                    <span className="text-xs font-bold text-white">{p.name}</span>
-                                                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#111318] text-[#8B5CF6] font-semibold border border-[#2D333B]">
+                                                <div className="flex items-center justify-between gap-2 mb-1 sm:mb-1.5">
+                                                    <span className="text-[13px] sm:text-xs font-bold text-white leading-snug">{p.name}</span>
+                                                    <span className="hidden sm:inline-block text-[10px] px-1.5 py-0.5 rounded bg-[#111318] text-[#8B5CF6] font-semibold border border-[#2D333B] shrink-0">
                                                         {p.badge}
                                                     </span>
                                                 </div>
-                                                <p className="text-[11px] text-slate-400 line-clamp-2">
+                                                <p className="text-xs sm:text-[11px] text-[#486581] sm:text-slate-400 leading-snug line-clamp-2">
                                                     {p.description}
                                                 </p>
                                             </div>
@@ -491,8 +521,8 @@ const AutomationRuleBuilderModal = () => {
 
                             {/* Automation Name */}
                             <div>
-                                <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                                    Automation Rule Name <span className="text-rose-400">*</span>
+                                <label className="block text-xs font-bold sm:font-semibold text-[#486581] sm:text-slate-300 mb-1.5">
+                                    Automation Rule Name <span className="text-rose-500 sm:text-rose-400">*</span>
                                 </label>
                                 <input
                                     type="text"
@@ -502,28 +532,28 @@ const AutomationRuleBuilderModal = () => {
                                         if (errors.name) setErrors(prev => ({ ...prev, name: null }));
                                     }}
                                     placeholder="e.g. Automated Birthday Wishes Engine"
-                                    className={`w-full bg-[#1C1F26] border rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 outline-none transition-all ${
+                                    className={`w-full min-h-[42px] sm:min-h-0 bg-[#1C1F26] border rounded-xl px-3.5 sm:px-4 py-2.5 text-sm sm:text-xs text-white placeholder-slate-500 outline-none transition-all ${
                                         errors.name ? 'border-rose-500 ring-1 ring-rose-500/30' : 'border-[#2D333B] focus:border-[#8B5CF6]'
                                     }`}
                                 />
                                 {errors.name && (
-                                    <p className="text-rose-400 text-[11px] mt-1 flex items-center gap-1">
-                                        <AlertCircle className="w-3.5 h-3.5" /> {errors.name}
+                                    <p className="text-rose-500 sm:text-rose-400 text-[11px] mt-1 flex items-center gap-1">
+                                        <AlertCircle className="w-3.5 h-3.5 shrink-0" /> {errors.name}
                                     </p>
                                 )}
                             </div>
 
                             {/* Description */}
                             <div>
-                                <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                                    Internal Description / Rule Notes <span className="text-slate-500">(Optional)</span>
+                                <label className="block text-xs font-bold sm:font-semibold text-[#486581] sm:text-slate-300 mb-1.5">
+                                    Internal Description / Rule Notes <span className="text-slate-500 font-normal">(Optional)</span>
                                 </label>
                                 <textarea
                                     value={description}
                                     onChange={(e) => setDescription(e.target.value)}
                                     rows={2}
                                     placeholder="Specify rule intent, targeting criteria, or business context..."
-                                    className="w-full bg-[#1C1F26] border border-[#2D333B] focus:border-[#8B5CF6] rounded-xl px-4 py-2 text-xs text-white placeholder-slate-500 outline-none resize-none"
+                                    className="w-full bg-[#1C1F26] border border-[#2D333B] focus:border-[#8B5CF6] rounded-xl px-3.5 sm:px-4 py-2.5 sm:py-2 text-sm sm:text-xs text-white placeholder-slate-500 outline-none resize-none"
                                 />
                             </div>
                         </div>
@@ -531,14 +561,14 @@ const AutomationRuleBuilderModal = () => {
 
                     {/* STEP 2: Trigger & Conditions */}
                     {currentStep === 2 && (
-                        <div className="space-y-6 max-w-3xl mx-auto py-1">
-                            <div>
+                        <div className="space-y-4 sm:space-y-6 max-w-3xl mx-auto sm:py-1">
+                            <div className="hidden sm:block">
                                 <h3 className="text-sm font-bold text-white mb-1">Step 2: Trigger Type &amp; Conditions</h3>
                                 <p className="text-xs text-slate-400">Select what event or schedule activates this automation.</p>
                             </div>
 
                             {/* Trigger Type Selection */}
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
                                 {[
                                     { id: 'SCHEDULE_ANNUAL', title: 'Annual Customer Date', desc: 'Evaluates customer DOB or anniversary dates annually' },
                                     { id: 'EVENT_RELATIVE', title: 'Before / After Event Offset', desc: 'Triggers X hours or days before/after appointment or payment' },
@@ -730,17 +760,17 @@ const AutomationRuleBuilderModal = () => {
 
                     {/* STEP 3: Audience Configuration */}
                     {currentStep === 3 && (
-                        <div className="space-y-6 max-w-3xl mx-auto py-1">
-                            <div>
+                        <div className="space-y-4 sm:space-y-6 max-w-3xl mx-auto sm:py-1">
+                            <div className="hidden sm:block">
                                 <h3 className="text-sm font-bold text-white mb-1">Step 3: Audience Eligibility</h3>
                                 <p className="text-xs text-slate-400">Select which customer contact group this trigger rule monitors.</p>
                             </div>
 
-                            <div className="bg-[#111318] p-5 rounded-2xl border border-[#2D333B] space-y-4">
-                                <label className="block text-xs font-semibold text-slate-300">
+                            <div className="bg-[#111318] p-3.5 sm:p-5 rounded-xl sm:rounded-2xl border border-[#2D333B] space-y-3 sm:space-y-4">
+                                <label className="block text-xs font-bold sm:font-semibold text-[#486581] sm:text-slate-300">
                                     Target Customer Group
                                 </label>
-                                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3">
                                     {groups.map(group => {
                                         const count = group === 'All Contacts' 
                                             ? audiences.length 
@@ -750,15 +780,15 @@ const AutomationRuleBuilderModal = () => {
                                             <div
                                                 key={group}
                                                 onClick={() => setSelectedGroup(group)}
-                                                className={`p-3.5 rounded-xl border cursor-pointer transition-all ${
+                                                className={`p-3 sm:p-3.5 rounded-xl border cursor-pointer transition-all ${
                                                     isSelected
                                                         ? 'bg-[#8B5CF6]/20 border-[#8B5CF6] text-white'
                                                         : 'bg-[#1C1F26] border-[#2D333B] text-slate-300 hover:border-slate-500'
                                                 }`}
                                             >
-                                                <div className="flex items-center justify-between">
-                                                    <span className="text-xs font-bold">{group}</span>
-                                                    <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#111318] text-slate-400 border border-[#2D333B]">
+                                                <div className="flex items-center justify-between gap-1.5 min-w-0">
+                                                    <span className="text-xs font-bold truncate">{group}</span>
+                                                    <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#111318] text-slate-400 border border-[#2D333B] shrink-0">
                                                         {count}
                                                     </span>
                                                 </div>
@@ -767,9 +797,9 @@ const AutomationRuleBuilderModal = () => {
                                     })}
                                 </div>
 
-                                <div className="p-3.5 bg-[#1C1F26] rounded-xl border border-[#2D333B] text-xs text-slate-300 flex items-center justify-between">
+                                <div className="p-3 sm:p-3.5 bg-[#1C1F26] rounded-xl border border-[#2D333B] text-xs text-slate-300 flex flex-wrap items-center justify-between gap-2">
                                     <span>Selected Contacts: <strong className="text-white">{matchedAudience.length}</strong></span>
-                                    <span className="text-slate-500 text-[11px]">Enforces duplicate checks per contact per occurrence</span>
+                                    <span className="hidden sm:inline text-slate-500 text-[11px]">Enforces duplicate checks per contact per occurrence</span>
                                 </div>
                             </div>
                         </div>
@@ -777,8 +807,8 @@ const AutomationRuleBuilderModal = () => {
 
                     {/* STEP 4: Template & Variable Mapping */}
                     {currentStep === 4 && (
-                        <div className="space-y-6">
-                            <div>
+                        <div className="space-y-4 sm:space-y-6">
+                            <div className="hidden sm:block">
                                 <h3 className="text-sm font-bold text-white mb-1">Step 4: Select Template &amp; Variable Mapping</h3>
                                 <p className="text-xs text-slate-400">
                                     Select an approved WhatsApp template and map dynamic variables to customer fields or fallback strings.
@@ -905,30 +935,30 @@ const AutomationRuleBuilderModal = () => {
 
                     {/* STEP 5: Schedule Configuration */}
                     {currentStep === 5 && (
-                        <div className="space-y-6 max-w-3xl mx-auto py-1">
-                            <div>
+                        <div className="space-y-4 sm:space-y-6 max-w-3xl mx-auto sm:py-1">
+                            <div className="hidden sm:block">
                                 <h3 className="text-sm font-bold text-white mb-1">Step 5: Schedule &amp; Execution Timing</h3>
                                 <p className="text-xs text-slate-400">Configure delivery time, timezone, and execution frequency.</p>
                             </div>
 
-                            <div className="p-5 bg-[#111318] rounded-2xl border border-[#2D333B] space-y-4">
-                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                            <div className="p-3.5 sm:p-5 bg-[#111318] rounded-xl sm:rounded-2xl border border-[#2D333B] space-y-3.5 sm:space-y-4">
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 text-xs">
                                     <div>
-                                        <label className="block text-slate-300 font-semibold mb-1.5">Daily Execution Time</label>
+                                        <label className="block text-[#486581] sm:text-slate-300 font-bold sm:font-semibold mb-1.5">Daily Execution Time</label>
                                         <input
                                             type="time"
                                             value={scheduleTime}
                                             onChange={(e) => setScheduleTime(e.target.value)}
-                                            className="w-full bg-[#1C1F26] border border-[#2D333B] focus:border-[#8B5CF6] rounded-xl px-3 py-2 text-white outline-none"
+                                            className="w-full min-h-[42px] sm:min-h-0 bg-[#1C1F26] border border-[#2D333B] focus:border-[#8B5CF6] rounded-xl px-3 py-2 text-sm sm:text-xs text-white outline-none"
                                         />
                                     </div>
 
                                     <div>
-                                        <label className="block text-slate-300 font-semibold mb-1.5">Timezone</label>
+                                        <label className="block text-[#486581] sm:text-slate-300 font-bold sm:font-semibold mb-1.5">Timezone</label>
                                         <select
                                             value={timezone}
                                             onChange={(e) => setTimezone(e.target.value)}
-                                            className="w-full bg-[#1C1F26] border border-[#2D333B] focus:border-[#8B5CF6] rounded-xl px-3 py-2 text-white outline-none"
+                                            className="w-full min-h-[42px] sm:min-h-0 bg-[#1C1F26] border border-[#2D333B] focus:border-[#8B5CF6] rounded-xl px-3 py-2 text-sm sm:text-xs text-white outline-none"
                                         >
                                             {TIMEZONE_OPTIONS.map(tz => (
                                                 <option key={tz} value={tz}>{tz}</option>
@@ -938,13 +968,13 @@ const AutomationRuleBuilderModal = () => {
                                 </div>
 
                                 {/* Next Execution Preview */}
-                                <div className="p-3.5 bg-[#1C1F26] rounded-xl border border-[#2D333B] text-xs flex items-center justify-between">
+                                <div className="p-3 sm:p-3.5 bg-[#1C1F26] rounded-xl border border-[#2D333B] text-xs flex flex-wrap items-center justify-between gap-2">
                                     <span className="text-slate-400">Calculated Next Trigger:</span>
                                     <span className="font-bold text-[#8B5CF6] font-mono">{calculateNextExecution()}</span>
                                 </div>
 
-                                {/* Simulation Disclaimer */}
-                                <div className="flex items-start gap-2.5 p-3 rounded-xl bg-blue-500/10 border border-blue-500/20 text-xs text-blue-300">
+                                {/* Simulation Disclaimer (Desktop Only) */}
+                                <div className="hidden sm:flex items-start gap-2.5 p-3 rounded-xl bg-blue-500/10 border border-blue-500/20 text-xs text-blue-300">
                                     <Info className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
                                     <div>
                                         <p className="font-semibold text-blue-200">Frontend Simulation Notice</p>
@@ -959,50 +989,50 @@ const AutomationRuleBuilderModal = () => {
 
                     {/* STEP 6: Review & Activate */}
                     {currentStep === 6 && (
-                        <div className="space-y-6">
-                            <div>
+                        <div className="space-y-4 sm:space-y-6">
+                            <div className="hidden sm:block">
                                 <h3 className="text-sm font-bold text-white mb-1">Step 6: Review &amp; Activation</h3>
                                 <p className="text-xs text-slate-400">Review complete trigger parameters before activating the automation engine.</p>
                             </div>
 
-                            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                                <div className="space-y-4">
-                                    <div className="bg-[#111318] p-5 rounded-2xl border border-[#2D333B] space-y-3 text-xs">
+                            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 min-w-0">
+                                <div className="space-y-3.5 sm:space-y-4 min-w-0">
+                                    <div className="bg-[#111318] p-3.5 sm:p-5 rounded-xl sm:rounded-2xl border border-[#2D333B] space-y-2.5 sm:space-y-3 text-xs">
                                         <h4 className="font-bold text-slate-300 uppercase tracking-wider flex items-center gap-2">
-                                            <FileText className="w-4 h-4 text-[#8B5CF6]" />
+                                            <FileText className="w-4 h-4 text-[#8B5CF6] shrink-0" />
                                             Rule Configuration Summary
                                         </h4>
                                         <div className="divide-y divide-[#2D333B]/50">
-                                            <div className="py-2 flex justify-between">
-                                                <span className="text-slate-400">Rule Name:</span>
-                                                <span className="font-semibold text-white">{name}</span>
+                                            <div className="py-2 flex items-start justify-between gap-3">
+                                                <span className="text-slate-400 shrink-0">Rule Name:</span>
+                                                <span className="font-semibold text-white text-right break-words min-w-0">{name}</span>
                                             </div>
-                                            <div className="py-2 flex justify-between">
-                                                <span className="text-slate-400">Automation Type:</span>
-                                                <span className="px-2 py-0.5 rounded bg-[#8B5CF6]/20 text-[#8B5CF6] font-semibold text-[11px]">
+                                            <div className="py-2 flex items-center justify-between gap-3">
+                                                <span className="text-slate-400 shrink-0">Automation Type:</span>
+                                                <span className="px-2 py-0.5 rounded bg-[#8B5CF6]/20 text-[#8B5CF6] font-semibold text-[11px] shrink-0">
                                                     {selectedType}
                                                 </span>
                                             </div>
-                                            <div className="py-2 flex justify-between">
-                                                <span className="text-slate-400">Trigger Type:</span>
-                                                <span className="font-semibold text-white">{triggerType}</span>
+                                            <div className="py-2 flex items-start justify-between gap-3">
+                                                <span className="text-slate-400 shrink-0">Trigger Type:</span>
+                                                <span className="font-semibold text-white text-right break-words min-w-0">{triggerType}</span>
                                             </div>
-                                            <div className="py-2 flex justify-between">
-                                                <span className="text-slate-400">Target Audience:</span>
-                                                <span className="font-semibold text-white">{selectedGroup} ({matchedAudience.length} contacts)</span>
+                                            <div className="py-2 flex items-start justify-between gap-3">
+                                                <span className="text-slate-400 shrink-0">Target Audience:</span>
+                                                <span className="font-semibold text-white text-right break-words min-w-0">{selectedGroup} ({matchedAudience.length} contacts)</span>
                                             </div>
-                                            <div className="py-2 flex justify-between">
-                                                <span className="text-slate-400">Approved Template:</span>
-                                                <span className="font-semibold text-[#25D366]">{activeTemplate?.name}</span>
+                                            <div className="py-2 flex items-start justify-between gap-3">
+                                                <span className="text-slate-400 shrink-0">Approved Template:</span>
+                                                <span className="font-semibold text-[#25D366] text-right break-words min-w-0">{activeTemplate?.name}</span>
                                             </div>
-                                            <div className="py-2 flex justify-between">
-                                                <span className="text-slate-400">Next Occurrence:</span>
-                                                <span className="font-semibold text-white font-mono">{calculateNextExecution()}</span>
+                                            <div className="py-2 flex items-start justify-between gap-3">
+                                                <span className="text-slate-400 shrink-0">Next Occurrence:</span>
+                                                <span className="font-semibold text-white font-mono text-right break-words min-w-0">{calculateNextExecution()}</span>
                                             </div>
                                         </div>
                                     </div>
 
-                                    <div className="bg-emerald-500/10 p-4 rounded-xl border border-emerald-500/20 text-xs text-emerald-300 space-y-1.5">
+                                    <div className="hidden sm:block bg-emerald-500/10 p-4 rounded-xl border border-emerald-500/20 text-xs text-emerald-300 space-y-1.5">
                                         <p className="font-bold flex items-center gap-1.5 text-emerald-200">
                                             <ShieldCheck className="w-4 h-4 text-emerald-400" />
                                             Idempotency &amp; Duplicate Protection Active
@@ -1013,9 +1043,9 @@ const AutomationRuleBuilderModal = () => {
                                     </div>
                                 </div>
 
-                                <div className="space-y-3">
+                                <div className="space-y-3 min-w-0">
                                     <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-2">
-                                        <Eye className="w-4 h-4 text-[#25D366]" />
+                                        <Eye className="w-4 h-4 text-[#25D366] shrink-0" />
                                         Sample Outgoing Message Preview
                                     </h4>
                                     <WhatsAppTemplatePreview
@@ -1029,25 +1059,25 @@ const AutomationRuleBuilderModal = () => {
                 </div>
 
                 {/* Footer Controls */}
-                <div className="px-6 py-4 border-t border-[#2D333B] bg-[#111318] flex items-center justify-between">
-                    <div>
-                        {currentStep > 1 && (
-                            <button
-                                type="button"
-                                onClick={handleBack}
-                                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#1C1F26] border border-[#2D333B] hover:border-slate-500 text-xs font-semibold text-slate-300 hover:text-white transition-all"
-                            >
-                                <ChevronLeft className="w-4 h-4" />
-                                Back
-                            </button>
-                        )}
-                    </div>
+                <div className="px-3.5 py-3 sm:px-6 sm:py-4 border-t border-[#2D333B] bg-[#111318] flex items-center justify-between gap-2 sm:gap-3 shrink-0">
+                    {currentStep > 1 ? (
+                        <button
+                            type="button"
+                            onClick={handleBack}
+                            className="min-h-[42px] sm:min-h-0 inline-flex items-center justify-center gap-1 sm:gap-1.5 px-2.5 sm:px-4 py-2 rounded-xl bg-[#1C1F26] border border-[#2D333B] hover:border-slate-500 text-xs font-semibold text-slate-300 hover:text-white whitespace-nowrap shrink-0 transition-all"
+                        >
+                            <ChevronLeft className="w-4 h-4 shrink-0" />
+                            <span>Back</span>
+                        </button>
+                    ) : (
+                        <div className="hidden sm:block" />
+                    )}
 
-                    <div className="flex items-center gap-3">
+                    <div className="grid grid-cols-2 sm:flex sm:items-center gap-2 sm:gap-3 flex-1 sm:flex-initial">
                         <button
                             type="button"
                             onClick={() => handleSave('Draft')}
-                            className="px-4 py-2 rounded-xl bg-[#1C1F26] border border-[#2D333B] hover:border-slate-500 text-xs font-semibold text-slate-300 hover:text-white transition-all"
+                            className="w-full sm:w-auto min-h-[42px] sm:min-h-0 px-2.5 sm:px-4 py-2 rounded-xl bg-[#1C1F26] border border-[#2D333B] hover:border-slate-500 text-xs font-semibold text-slate-300 hover:text-white whitespace-nowrap text-center flex items-center justify-center transition-all"
                         >
                             Save as Draft
                         </button>
@@ -1056,19 +1086,20 @@ const AutomationRuleBuilderModal = () => {
                             <button
                                 type="button"
                                 onClick={handleNext}
-                                className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[#8B5CF6] hover:bg-[#7C3AED] text-xs font-semibold text-white transition-all shadow-lg shadow-[#8B5CF6]/20"
+                                className="w-full sm:w-auto min-h-[42px] sm:min-h-0 inline-flex items-center justify-center gap-1 sm:gap-1.5 px-2.5 sm:px-5 py-2 rounded-xl bg-[#8B5CF6] hover:bg-[#7C3AED] text-xs font-semibold text-white whitespace-nowrap transition-all shadow-lg shadow-[#8B5CF6]/20"
                             >
-                                Next Step
-                                <ChevronRight className="w-4 h-4" />
+                                <span>Next Step</span>
+                                <ChevronRight className="w-4 h-4 shrink-0" />
                             </button>
                         ) : (
                             <button
                                 type="button"
                                 onClick={() => handleSave('Active')}
-                                className="inline-flex items-center gap-2 px-6 py-2 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-xs font-bold text-white transition-all shadow-lg shadow-[#25D366]/20"
+                                className="w-full sm:w-auto min-h-[42px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-6 py-2 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-xs font-bold text-white whitespace-nowrap transition-all shadow-lg shadow-[#25D366]/20"
                             >
-                                <Zap className="w-4 h-4" />
-                                Activate Automation Rule
+                                <Zap className="w-4 h-4 shrink-0" />
+                                <span className="sm:hidden">Activate</span>
+                                <span className="hidden sm:inline">Activate Automation Rule</span>
                             </button>
                         )}
                     </div>
