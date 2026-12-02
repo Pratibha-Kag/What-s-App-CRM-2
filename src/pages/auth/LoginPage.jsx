@@ -233,19 +233,20 @@ const LoginPage = () => {
             : 'Business Automation Platform'
 
     return (
-        <div className="glassmorphism-landing-root glassmorphism-page-bg login-page-root min-h-[100dvh] lg:h-screen flex items-center justify-center p-4 sm:p-6 relative overflow-x-hidden overflow-y-auto lg:overflow-hidden text-[#182B36] font-sans selection:bg-[#0085F5]/20">
-            <Link
-                to="/"
-                aria-label="Back to landing page"
-                className="fixed top-4 left-4 sm:top-6 sm:left-6 z-20 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/75 hover:bg-white border border-white/90 text-[#182B36] hover:text-[#0085F5] text-xs font-bold backdrop-blur-md shadow-sm transition-all"
-            >
-                <ArrowLeft size={16} />
-                <span className="hidden sm:inline">Back to Home</span>
-            </Link>
-            <div className="w-full max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr,400px] gap-8 lg:gap-16 items-center relative z-10">
-                {/* Left Side: Branding */}
-                <div className="space-y-8">
-                    <div className="space-y-6 hidden lg:block">
+        <div className="glassmorphism-landing-root glassmorphism-page-bg login-page-root min-h-[100dvh] lg:h-screen flex flex-col lg:flex-row items-center justify-center p-4 sm:p-6 relative overflow-x-hidden overflow-y-auto lg:overflow-hidden text-[#182B36] font-sans selection:bg-[#0085F5]/20">
+            <div className="w-full max-w-md lg:max-w-5xl mx-auto flex flex-col lg:block relative z-10">
+                <Link
+                    to="/"
+                    aria-label="Back to landing page"
+                    className="self-start mb-3 lg:mb-0 lg:fixed lg:top-6 lg:left-6 z-20 inline-flex items-center gap-2 px-3.5 py-2 min-h-[40px] rounded-xl bg-white/75 hover:bg-white border border-white/90 text-[#182B36] hover:text-[#0085F5] text-xs font-bold backdrop-blur-md shadow-sm transition-all"
+                >
+                    <ArrowLeft size={16} />
+                    <span className="hidden sm:inline">Back to Home</span>
+                </Link>
+                <div className="w-full grid grid-cols-1 lg:grid-cols-[1fr,400px] gap-0 lg:gap-16 items-center">
+                    {/* Left Side: Branding */}
+                    <div className="hidden lg:block space-y-8">
+                        <div className="space-y-6">
                         <div className="flex items-center gap-3">
                             {activeBranding.logoDataUrl && (
                                 <img
@@ -284,11 +285,11 @@ const LoginPage = () => {
                 <motion.div
                     initial={{ opacity: 0, x: 20 }}
                     animate={{ opacity: 1, x: 0 }}
-                    className="glass-card rounded-[2rem] p-5 md:p-6 shadow-[0_10px_30px_rgba(35,115,185,0.08)] border border-white/80 flex flex-col gap-5 relative z-10 w-full"
+                    className="glass-card rounded-[2rem] p-5 md:p-6 shadow-[0_10px_30px_rgba(35,115,185,0.08)] border border-white/80 flex flex-col gap-4 md:gap-5 relative z-10 w-full"
                 >
-                    <div className="text-center md:text-left flex flex-col gap-1">
+                    <div className="text-center md:text-left flex flex-col gap-1.5 md:gap-1">
                         {/* Mobile Logo & Brand (visible only on mobile/tablet) */}
-                        <div className="flex flex-col items-center gap-1 lg:hidden mb-4">
+                        <div className="flex flex-col items-center gap-1 lg:hidden mb-3">
                             {activeBranding.logoDataUrl && (
                                 <img
                                     src={activeBranding.logoDataUrl}
@@ -301,7 +302,7 @@ const LoginPage = () => {
                                     {activeBranding.appName || 'WhatsApp CRM'}
                                 </h1>
                                 <p
-                                    className="text-[8px] font-bold text-[#0085F5] uppercase tracking-widest mt-1"
+                                    className="text-[11px] font-bold text-[#0085F5] uppercase tracking-wider mt-1.5"
                                     style={isCustomAccent ? { color: brandAccent } : undefined}
                                 >
                                     {subtitleText}
@@ -312,7 +313,7 @@ const LoginPage = () => {
                         <h2 className="login-card-title text-lg md:text-xl font-black text-[#182B36] uppercase tracking-tight">
                             Establish Session
                         </h2>
-                        <p className="login-card-subtitle text-[8px] md:text-[9px] font-black text-[#627D98] uppercase tracking-widest">
+                        <p className="login-card-subtitle text-[11px] md:text-[9px] font-bold md:font-black text-[#486581] md:text-[#627D98] uppercase tracking-wider md:tracking-widest">
                             Enter credentials to initialize access
                         </p>
                     </div>
@@ -336,18 +337,18 @@ const LoginPage = () => {
                         )}
                     </AnimatePresence>
 
-                    <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
+                    <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4 md:gap-5">
                         <div className="flex flex-col gap-3">
                             <div className="flex flex-col gap-1.5">
                                 <label
                                     htmlFor="login-email"
-                                    className="login-field-label text-[8px] font-black text-[#627D98] uppercase tracking-[0.2em] px-2 text-left"
+                                    className="login-field-label text-[11px] md:text-[8px] font-black text-[#486581] md:text-[#627D98] uppercase tracking-[0.14em] md:tracking-[0.2em] px-1 md:px-2 text-left"
                                 >
                                     Access Credentials
                                 </label>
                                 <div className="relative group">
                                     <Mail
-                                        className="login-input-icon absolute left-4 top-1/2 -translate-y-1/2 text-[#0085F5] pointer-events-none transition-colors"
+                                        className="login-input-icon absolute left-3.5 md:left-4 top-1/2 -translate-y-1/2 text-[#0085F5] pointer-events-none transition-colors"
                                         size={16}
                                     />
                                     <input
@@ -362,7 +363,7 @@ const LoginPage = () => {
                                             setFieldErrors((prev) => ({ ...prev, email: undefined }))
                                             if (feedback?.type === 'error') setFeedback(null)
                                         }}
-                                        className={`glass-input login-input w-full bg-white/90 border border-slate-200/90 rounded-xl py-3 pl-12 pr-4 text-xs font-black text-[#182B36] tracking-widest focus:ring-2 focus:ring-[#0085F5]/30 focus:border-[#0085F5] outline-none transition-all placeholder:text-[#486581] placeholder:font-bold placeholder:opacity-85 disabled:opacity-50 ${
+                                        className={`glass-input login-input w-full min-h-[44px] bg-white/90 border border-slate-200/90 rounded-xl py-3 pl-11 md:pl-12 pr-4 text-xs font-black text-[#182B36] tracking-wider md:tracking-widest focus:ring-2 focus:ring-[#0085F5]/30 focus:border-[#0085F5] outline-none transition-all placeholder:text-[#486581] placeholder:font-bold placeholder:opacity-85 disabled:opacity-50 ${
                                             fieldErrors.email ? 'border-red-400 ring-2 ring-red-400/20' : ''
                                         }`}
                                         placeholder="IDENTITY ADDRESS"
@@ -370,14 +371,14 @@ const LoginPage = () => {
                                     />
                                 </div>
                                 {fieldErrors.email && (
-                                    <p className="text-[11px] text-red-500 px-2 font-medium text-left">{fieldErrors.email}</p>
+                                    <p className="text-xs md:text-[11px] text-red-500 px-1 md:px-2 font-medium text-left">{fieldErrors.email}</p>
                                 )}
                             </div>
 
                             <div className="flex flex-col gap-1.5">
                                 <div className="relative group">
                                     <Lock
-                                        className="login-input-icon absolute left-4 top-1/2 -translate-y-1/2 text-[#0085F5] pointer-events-none transition-colors"
+                                        className="login-input-icon absolute left-3.5 md:left-4 top-1/2 -translate-y-1/2 text-[#0085F5] pointer-events-none transition-colors"
                                         size={16}
                                     />
                                     <input
@@ -391,9 +392,9 @@ const LoginPage = () => {
                                             setFieldErrors((prev) => ({ ...prev, password: undefined }))
                                             if (feedback?.type === 'error') setFeedback(null)
                                         }}
-                                        className={`glass-input login-input w-full bg-white/90 border border-slate-200/90 rounded-xl py-3 pl-12 ${
+                                        className={`glass-input login-input w-full min-h-[44px] bg-white/90 border border-slate-200/90 rounded-xl py-3 pl-11 md:pl-12 ${
                                             password ? 'pr-11' : 'pr-4'
-                                        } text-xs font-black text-[#182B36] tracking-[0.5em] focus:ring-2 focus:ring-[#0085F5]/30 focus:border-[#0085F5] outline-none transition-all placeholder:text-[#486581] placeholder:font-bold placeholder:opacity-85 disabled:opacity-50 ${
+                                        } text-xs font-black text-[#182B36] tracking-[0.35em] md:tracking-[0.5em] focus:ring-2 focus:ring-[#0085F5]/30 focus:border-[#0085F5] outline-none transition-all placeholder:text-[#486581] placeholder:font-bold placeholder:opacity-85 disabled:opacity-50 ${
                                             fieldErrors.password ? 'border-red-400 ring-2 ring-red-400/20' : ''
                                         }`}
                                         placeholder="••••••••"
@@ -411,7 +412,7 @@ const LoginPage = () => {
                                     )}
                                 </div>
                                 {fieldErrors.password && (
-                                    <p className="text-[11px] text-red-500 px-2 font-medium text-left">{fieldErrors.password}</p>
+                                    <p className="text-xs md:text-[11px] text-red-500 px-1 md:px-2 font-medium text-left">{fieldErrors.password}</p>
                                 )}
                             </div>
                         </div>
@@ -420,7 +421,7 @@ const LoginPage = () => {
                             type="submit"
                             disabled={isLoading}
                             style={isCustomPrimary ? { backgroundColor: brandPrimary, color: brandPrimaryFg } : undefined}
-                            className={`glass-button-primary w-full py-3 mt-4 rounded-xl font-black text-[10px] uppercase tracking-[0.3em] transition-all flex items-center justify-center gap-2 shadow-lg group disabled:opacity-50 disabled:cursor-not-allowed text-white active:scale-[0.98]`}
+                            className={`glass-button-primary w-full min-h-[44px] py-3 mt-1 md:mt-4 rounded-xl font-black text-xs md:text-[10px] uppercase tracking-[0.2em] md:tracking-[0.3em] transition-all flex items-center justify-center gap-2 shadow-lg group disabled:opacity-50 disabled:cursor-not-allowed text-white active:scale-[0.98]`}
                         >
                             {isLoading ? (
                                 <Loader2 className="animate-spin" size={16} />
@@ -437,25 +438,25 @@ const LoginPage = () => {
                         </button>
                     </form>
 
-                    <div className="flex flex-col gap-2 pt-3 border-t border-white/70">
-                        <h3 className="login-quick-demo-title text-[8px] font-black text-[#627D98] uppercase tracking-[0.2em] text-center">
+                    <div className="flex flex-col gap-2.5 md:gap-2 pt-3 border-t border-white/70">
+                        <h3 className="login-quick-demo-title text-[11px] md:text-[8px] font-black text-[#486581] md:text-[#627D98] uppercase tracking-[0.14em] md:tracking-[0.2em] text-center">
                             Quick Access Demo
                         </h3>
-                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <div className="grid grid-cols-3 gap-2">
                             {demoAccounts.map((account) => (
                                 <button
                                     key={account.roleKey}
                                     type="button"
                                     onClick={() => handleDemoLogin(account)}
                                     disabled={isLoading}
-                                    className={`bg-white/65 hover:bg-white border border-white/90 hover:border-[#0085F5]/40 p-2 rounded-xl backdrop-blur-md flex flex-col items-center justify-center gap-1 transition-all duration-300 group ${account.hoverColor} disabled:opacity-50 disabled:cursor-not-allowed shadow-sm`}
+                                    className={`bg-white/65 hover:bg-white border border-white/90 hover:border-[#0085F5]/40 min-h-[64px] md:min-h-0 px-1.5 py-2.5 md:p-2 rounded-xl backdrop-blur-md flex flex-col items-center justify-center gap-1.5 md:gap-1 transition-all duration-300 group ${account.hoverColor} disabled:opacity-50 disabled:cursor-not-allowed shadow-sm`}
                                 >
                                     <div
-                                        className={`p-1 rounded-md ${account.bg} border border-white/80 group-hover:bg-white transition-colors ${account.color}`}
+                                        className={`p-1.5 md:p-1 rounded-md ${account.bg} border border-white/80 group-hover:bg-white transition-colors ${account.color}`}
                                     >
-                                        <account.icon size={14} />
+                                        <account.icon size={15} className="md:w-[14px] md:h-[14px]" />
                                     </div>
-                                    <span className="login-demo-role-label text-[7px] font-black text-[#182B36] uppercase tracking-widest text-center leading-tight">
+                                    <span className="login-demo-role-label text-[10px] md:text-[7px] font-extrabold md:font-black text-[#182B36] uppercase tracking-wide md:tracking-widest text-center leading-tight">
                                         {account.role}
                                     </span>
                                 </button>
@@ -463,6 +464,7 @@ const LoginPage = () => {
                         </div>
                     </div>
                 </motion.div>
+                </div>
             </div>
         </div>
     )

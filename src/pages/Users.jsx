@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { UserCog, Mail, ShieldCheck, AlertCircle, Plus, X, Building2, Edit3, Power } from 'lucide-react';
 import useAppStore, { normalizeRoleKey } from '../store/useStore';
@@ -115,11 +116,11 @@ const Users = () => {
 
     return (
         <div className="flex-1 w-full min-w-0 overflow-x-hidden p-4 sm:p-6 md:p-8 bg-[#111318] min-h-full text-white pb-20">
-            <div className="max-w-[1600px] mx-auto space-y-6 w-full min-w-0">
-                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className={`max-w-[1600px] mx-auto ${isCustomerAdmin ? 'space-y-4 sm:space-y-6' : 'space-y-6'} w-full min-w-0`}>
+                <div className={`flex flex-col sm:flex-row sm:items-end justify-between ${isCustomerAdmin ? 'gap-3.5 sm:gap-4' : 'gap-4'}`}>
                     <div>
                         <h1 className="text-2xl font-bold text-white tracking-tight mb-1">{pageTitle}</h1>
-                        <p className="text-xs font-bold uppercase tracking-widest text-slate-400">{pageSubtitle}</p>
+                        <p className={`${isCustomerAdmin ? 'text-xs leading-snug tracking-wider sm:tracking-widest' : 'text-xs tracking-widest'} font-bold uppercase text-slate-400`}>{pageSubtitle}</p>
                     </div>
                     <button
                         type="button"
@@ -142,27 +143,34 @@ const Users = () => {
 
                 <motion.div
                     initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
-                    className="bg-[#1C1F26] rounded-3xl border border-[#2D333B] overflow-hidden w-full min-w-0"
+                    className={`bg-[#1C1F26] ${isCustomerAdmin ? 'rounded-2xl sm:rounded-3xl' : 'rounded-3xl'} border border-[#2D333B] overflow-hidden w-full min-w-0`}
                 >
-                    <div className="p-5 sm:p-6 border-b border-[#2D333B] bg-[#16181D] flex flex-wrap justify-between items-center gap-2">
+                    <div className={`${isCustomerAdmin ? 'px-4 py-3.5 sm:p-6' : 'p-5 sm:p-6'} border-b border-[#2D333B] bg-[#16181D] flex flex-wrap justify-between items-center gap-2`}>
                         <h2 className="text-sm font-black uppercase tracking-widest text-white flex items-center gap-2">
-                            <UserCog size={16} className="text-[#8B5CF6]" /> {cardHeading}
+                            <UserCog size={16} className="text-[#8B5CF6] shrink-0" /> {cardHeading}
                         </h2>
-                        <span className="text-xs text-slate-400 font-semibold">
-                            {visibleUsers.length} {isCustomerAdmin ? 'agents' : 'users'}
-                        </span>
+                        <div className="flex items-center gap-2.5">
+                            {isCustomerAdmin && visibleUsers.length > 0 && (
+                                <span className="md:hidden text-[11px] font-semibold text-slate-400">
+                                    Swipe &rarr;
+                                </span>
+                            )}
+                            <span className="text-xs text-slate-400 font-semibold">
+                                {visibleUsers.length} {isCustomerAdmin ? 'agents' : 'users'}
+                            </span>
+                        </div>
                     </div>
 
-                    <div className="overflow-x-auto">
-                        <table className="w-full text-left border-collapse whitespace-nowrap min-w-[680px]">
+                    <div className="overflow-x-auto overscroll-x-contain custom-scrollbar">
+                        <table className={`w-full text-left border-collapse whitespace-nowrap ${isCustomerAdmin ? 'min-w-[760px] sm:min-w-[680px]' : 'min-w-[680px]'}`}>
                             <thead>
                                 <tr className="bg-[#111318] border-b border-[#2D333B]">
-                                    <th className="p-4 text-[10px] font-black uppercase tracking-widest text-slate-400">User Details</th>
-                                    <th className="p-4 text-[10px] font-black uppercase tracking-widest text-slate-400">Access Level</th>
-                                    <th className="p-4 text-[10px] font-black uppercase tracking-widest text-slate-400">Workspace</th>
-                                    <th className="p-4 text-[10px] font-black uppercase tracking-widest text-slate-400">Email</th>
-                                    <th className="p-4 text-[10px] font-black uppercase tracking-widest text-slate-400 text-center">Status</th>
-                                    <th className="p-4 text-[10px] font-black uppercase tracking-widest text-slate-400 text-right">Actions</th>
+                                    <th className={`${isCustomerAdmin ? 'px-3.5 py-3 sm:p-4 text-[11px] sm:text-[10px] tracking-wider sm:tracking-widest' : 'p-4 text-[10px] tracking-widest'} font-black uppercase text-slate-400`}>User Details</th>
+                                    <th className={`${isCustomerAdmin ? 'px-3.5 py-3 sm:p-4 text-[11px] sm:text-[10px] tracking-wider sm:tracking-widest' : 'p-4 text-[10px] tracking-widest'} font-black uppercase text-slate-400`}>Access Level</th>
+                                    <th className={`${isCustomerAdmin ? 'px-3.5 py-3 sm:p-4 text-[11px] sm:text-[10px] tracking-wider sm:tracking-widest' : 'p-4 text-[10px] tracking-widest'} font-black uppercase text-slate-400`}>Workspace</th>
+                                    <th className={`${isCustomerAdmin ? 'px-3.5 py-3 sm:p-4 text-[11px] sm:text-[10px] tracking-wider sm:tracking-widest' : 'p-4 text-[10px] tracking-widest'} font-black uppercase text-slate-400`}>Email</th>
+                                    <th className={`${isCustomerAdmin ? 'px-3.5 py-3 sm:p-4 text-[11px] sm:text-[10px] tracking-wider sm:tracking-widest' : 'p-4 text-[10px] tracking-widest'} font-black uppercase text-slate-400 text-center`}>Status</th>
+                                    <th className={`${isCustomerAdmin ? 'px-3.5 py-3 sm:p-4 text-[11px] sm:text-[10px] tracking-wider sm:tracking-widest' : 'p-4 text-[10px] tracking-widest'} font-black uppercase text-slate-400 text-right`}>Actions</th>
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-[#2D333B]/60">
@@ -177,19 +185,19 @@ const Users = () => {
                                 ) : (
                                     visibleUsers.map((usr) => (
                                         <tr key={usr.id} className="hover:bg-[#111318]/80 transition-colors group">
-                                            <td className="p-4">
+                                            <td className={isCustomerAdmin ? 'px-3.5 py-3 sm:p-4' : 'p-4'}>
                                                 <div className="flex items-center gap-3">
                                                     <div className="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-300 flex items-center justify-center font-black text-sm border border-indigo-500/20 shrink-0">
                                                         {(usr?.name || 'U').charAt(0).toUpperCase()}
                                                     </div>
                                                     <div>
-                                                        <p className="text-sm font-bold text-white">{usr?.name}</p>
-                                                        <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 mt-0.5">ID: {usr?.id}</p>
+                                                        <p className="text-sm font-bold text-white leading-snug">{usr?.name}</p>
+                                                        <p className={`${isCustomerAdmin ? 'text-[11px] sm:text-[10px] tracking-wider sm:tracking-widest' : 'text-[10px] tracking-widest'} font-black uppercase text-slate-400 mt-0.5`}>ID: {usr?.id}</p>
                                                     </div>
                                                 </div>
                                             </td>
-                                            <td className="p-4">
-                                                <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[10px] font-black uppercase tracking-widest border ${
+                                            <td className={isCustomerAdmin ? 'px-3.5 py-3 sm:p-4' : 'p-4'}>
+                                                <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md ${isCustomerAdmin ? 'text-[11px] sm:text-[10px] tracking-wider sm:tracking-widest' : 'text-[10px] tracking-widest'} font-black uppercase border ${
                                                     normalizeRoleKey(usr?.role) === 'ADMIN'
                                                         ? 'bg-indigo-500/10 text-indigo-300 border-indigo-500/20'
                                                         : 'bg-sky-500/10 text-sky-400 border-sky-500/20'
@@ -197,19 +205,19 @@ const Users = () => {
                                                     {normalizeRoleKey(usr?.role) === 'ADMIN' ? 'Customer Admin' : 'Agent'}
                                                 </span>
                                             </td>
-                                            <td className="p-4">
-                                                <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300">
+                                            <td className={isCustomerAdmin ? 'px-3.5 py-3 sm:p-4' : 'p-4'}>
+                                                <div className={`inline-flex items-center gap-1.5 ${isCustomerAdmin ? 'text-[13px] sm:text-xs' : 'text-xs'} font-semibold text-slate-300`}>
                                                     <Building2 size={13} className="text-slate-400 shrink-0" />
-                                                    <span>{getWorkspaceName(usr.customerId || usr.accountId)}</span>
+                                                    <span className={isCustomerAdmin ? 'text-[13px] sm:text-xs' : undefined}>{getWorkspaceName(usr.customerId || usr.accountId)}</span>
                                                 </div>
                                             </td>
-                                            <td className="p-4">
-                                                <div className="flex items-center gap-2 text-xs font-semibold text-slate-300">
+                                            <td className={isCustomerAdmin ? 'px-3.5 py-3 sm:p-4' : 'p-4'}>
+                                                <div className={`flex items-center gap-2 ${isCustomerAdmin ? 'text-[13px] sm:text-xs' : 'text-xs'} font-semibold text-slate-300`}>
                                                     <Mail size={13} className="text-slate-500 shrink-0" /> {usr?.email}
                                                 </div>
                                             </td>
-                                            <td className="p-4 text-center">
-                                                <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[10px] font-black uppercase tracking-widest border ${
+                                            <td className={`${isCustomerAdmin ? 'px-3.5 py-3 sm:p-4' : 'p-4'} text-center`}>
+                                                <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md ${isCustomerAdmin ? 'text-[11px] sm:text-[10px] tracking-wider sm:tracking-widest' : 'text-[10px] tracking-widest'} font-black uppercase border ${
                                                     usr?.status === 'Active'
                                                         ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
                                                         : 'bg-rose-500/10 text-rose-400 border-rose-500/20'
@@ -218,8 +226,8 @@ const Users = () => {
                                                     {usr?.status || 'Unknown'}
                                                 </span>
                                             </td>
-                                            <td className="p-4 text-right">
-                                                <div className="inline-flex items-center justify-end gap-1.5">
+                                            <td className={`${isCustomerAdmin ? 'px-3.5 py-3 sm:p-4' : 'p-4'} text-right`}>
+                                                <div className={`inline-flex items-center justify-end ${isCustomerAdmin ? 'gap-2 sm:gap-1.5' : 'gap-1.5'}`}>
                                                     <button
                                                         type="button"
                                                         onClick={() => {
@@ -234,10 +242,10 @@ const Users = () => {
                                                             setIsAddModalOpen(true);
                                                         }}
                                                         aria-label={`Edit ${usr.name}`}
-                                                        className="p-2 rounded-lg bg-[#111318] border border-[#2D333B] text-slate-300 hover:text-white hover:border-[#8B5CF6] transition-all"
+                                                        className={`${isCustomerAdmin ? 'min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 p-2.5 sm:p-2 rounded-xl sm:rounded-lg inline-flex items-center justify-center' : 'p-2 rounded-lg'} bg-[#111318] border border-[#2D333B] text-slate-300 hover:text-white hover:border-[#8B5CF6] transition-all`}
                                                         title="Edit User"
                                                     >
-                                                        <Edit3 size={14} />
+                                                        <Edit3 size={isCustomerAdmin ? 16 : 14} className={isCustomerAdmin ? 'sm:w-[14px] sm:h-[14px]' : undefined} />
                                                     </button>
                                                     <button
                                                         type="button"
@@ -246,14 +254,14 @@ const Users = () => {
                                                             toast.info(`${usr.name} status updated.`);
                                                         }}
                                                         aria-label={`Toggle status for ${usr.name}`}
-                                                        className={`p-2 rounded-lg border transition-all ${
+                                                        className={`${isCustomerAdmin ? 'min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 p-2.5 sm:p-2 rounded-xl sm:rounded-lg inline-flex items-center justify-center' : 'p-2 rounded-lg'} border transition-all ${
                                                             usr.status === 'Active'
                                                                 ? 'bg-amber-500/10 border-amber-500/30 text-amber-300 hover:bg-amber-500/20'
                                                                 : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/20'
                                                         }`}
                                                         title={usr.status === 'Active' ? 'Deactivate' : 'Activate'}
                                                     >
-                                                        <Power size={14} />
+                                                        <Power size={isCustomerAdmin ? 16 : 14} className={isCustomerAdmin ? 'sm:w-[14px] sm:h-[14px]' : undefined} />
                                                     </button>
                                                 </div>
                                             </td>
@@ -267,108 +275,214 @@ const Users = () => {
             </div>
 
             {/* Add User / Agent Modal */}
-            <AnimatePresence>
-                {isAddModalOpen && (
-                    <div
-                        className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm overflow-y-auto"
-                        onClick={() => setIsAddModalOpen(false)}
-                    >
-                        <motion.div
-                            initial={{ opacity: 0, scale: 0.95 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            exit={{ opacity: 0, scale: 0.95 }}
-                            onClick={(e) => e.stopPropagation()}
-                            className="bg-[#1C1F26] border border-[#2D333B] rounded-3xl w-full max-w-md max-h-[92vh] overflow-y-auto shadow-2xl my-auto"
-                        >
-                            <div className="p-6 border-b border-[#2D333B] flex justify-between items-center bg-[#16181D]">
-                                <h3 className="text-sm font-black uppercase tracking-widest text-white">
-                                    {editingUser ? 'Edit Workspace User' : isCustomerAdmin ? 'Add Workspace Agent' : 'Add Workspace User'}
-                                </h3>
-                                <button
-                                    type="button"
-                                    onClick={() => setIsAddModalOpen(false)}
-                                    aria-label="Close add user modal"
-                                    className="text-slate-400 hover:text-white transition-colors"
+            {isCustomerAdmin ? (
+                createPortal(
+                    <AnimatePresence>
+                        {isAddModalOpen && (
+                            <div
+                                className="glassmorphism-admin-root fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-[#0F2A4A]/40 backdrop-blur-md overflow-y-auto"
+                                onClick={() => {
+                                    setIsAddModalOpen(false);
+                                    setEditingUser(null);
+                                }}
+                            >
+                                <motion.div
+                                    role="dialog"
+                                    aria-modal="true"
+                                    aria-labelledby="add-user-modal-title"
+                                    initial={{ opacity: 0, scale: 0.95 }}
+                                    animate={{ opacity: 1, scale: 1 }}
+                                    exit={{ opacity: 0, scale: 0.95 }}
+                                    onClick={(e) => e.stopPropagation()}
+                                    style={{ background: 'linear-gradient(180deg, #FFFFFF 0%, #EDF5FD 100%)' }}
+                                    className="glass-modal-dialog bg-white border border-sky-200/90 rounded-2xl sm:rounded-3xl w-full max-w-md max-h-[88dvh] sm:max-h-[92vh] flex flex-col overflow-hidden shadow-2xl my-auto"
                                 >
-                                    <X size={20} />
-                                </button>
+                                    <div className="px-4 py-3.5 sm:p-6 border-b border-sky-100 flex justify-between items-center bg-[#F0F7FF] shrink-0">
+                                        <h3
+                                            id="add-user-modal-title"
+                                            className="text-sm font-black uppercase tracking-widest text-[#182B36]"
+                                        >
+                                            {editingUser ? 'Edit Workspace User' : 'Add Workspace Agent'}
+                                        </h3>
+                                        <button
+                                            type="button"
+                                            onClick={() => {
+                                                setIsAddModalOpen(false);
+                                                setEditingUser(null);
+                                            }}
+                                            aria-label="Close modal"
+                                            className="min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 -mr-2 sm:mr-0 inline-flex items-center justify-center rounded-xl text-[#486581] hover:text-[#182B36] hover:bg-sky-100/70 sm:hover:bg-transparent transition-colors"
+                                        >
+                                            <X size={20} />
+                                        </button>
+                                    </div>
+                                    <form
+                                        onSubmit={handleAddSubmit}
+                                        className="p-4 sm:p-6 space-y-3.5 sm:space-y-4 overflow-y-auto"
+                                    >
+                                        <div>
+                                            <label className="text-xs sm:text-[10px] font-black uppercase tracking-wider sm:tracking-widest text-[#486581] block mb-1.5 sm:mb-2">Full Name</label>
+                                            <input
+                                                type="text"
+                                                required
+                                                value={formData.name}
+                                                onChange={e => setFormData({...formData, name: e.target.value})}
+                                                className="w-full min-h-[44px] sm:min-h-[42px] bg-white border border-sky-200 rounded-xl px-3.5 sm:px-4 py-2.5 text-sm font-semibold text-[#182B36] focus:border-[#0085F5] outline-none transition-all"
+                                            />
+                                        </div>
+                                        <div>
+                                            <label className="text-xs sm:text-[10px] font-black uppercase tracking-wider sm:tracking-widest text-[#486581] block mb-1.5 sm:mb-2">Email Address</label>
+                                            <input
+                                                type="email"
+                                                required
+                                                value={formData.email}
+                                                onChange={e => setFormData({...formData, email: e.target.value})}
+                                                className="w-full min-h-[44px] sm:min-h-[42px] bg-white border border-sky-200 rounded-xl px-3.5 sm:px-4 py-2.5 text-sm font-semibold text-[#182B36] focus:border-[#0085F5] outline-none transition-all"
+                                            />
+                                        </div>
+                                        {!editingUser && (
+                                            <div>
+                                                <label className="text-xs sm:text-[10px] font-black uppercase tracking-wider sm:tracking-widest text-[#486581] block mb-1.5 sm:mb-2">Initial Password (Demo)</label>
+                                                <input
+                                                    type="password"
+                                                    required
+                                                    minLength={6}
+                                                    value={formData.password}
+                                                    onChange={e => setFormData({...formData, password: e.target.value})}
+                                                    className="w-full min-h-[44px] sm:min-h-[42px] bg-white border border-sky-200 rounded-xl px-3.5 sm:px-4 py-2.5 text-sm font-semibold text-[#182B36] focus:border-[#0085F5] outline-none transition-all"
+                                                />
+                                            </div>
+                                        )}
+                                        <div>
+                                            <label className="text-xs sm:text-[10px] font-black uppercase tracking-wider sm:tracking-widest text-[#486581] block mb-1.5 sm:mb-2">Role</label>
+                                            <select
+                                                value="AGENT"
+                                                onChange={e => setFormData({...formData, role: e.target.value})}
+                                                disabled
+                                                className="w-full min-h-[44px] sm:min-h-[42px] bg-[#F4F9FF] border border-sky-200 rounded-xl px-3.5 sm:px-4 py-2.5 text-sm font-semibold text-[#182B36] focus:border-[#0085F5] outline-none transition-all cursor-not-allowed disabled:opacity-100"
+                                            >
+                                                <option value="AGENT">Agent</option>
+                                            </select>
+                                        </div>
+                                        <div className="pt-3.5 sm:pt-4 mt-3.5 sm:mt-4 border-t border-sky-100">
+                                            <button
+                                                type="submit"
+                                                disabled={isSubmitting}
+                                                className="w-full min-h-[44px] bg-[#8B5CF6] hover:bg-[#7C3AED] text-white rounded-xl py-3 text-xs font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+                                            >
+                                                {isSubmitting ? 'Saving...' : editingUser ? 'Save Changes' : 'Create Agent'}
+                                            </button>
+                                        </div>
+                                    </form>
+                                </motion.div>
                             </div>
-                            <form onSubmit={handleAddSubmit} className="p-6 space-y-4">
-                                <div>
-                                    <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 block mb-2">Full Name</label>
-                                    <input
-                                        type="text"
-                                        required
-                                        value={formData.name}
-                                        onChange={e => setFormData({...formData, name: e.target.value})}
-                                        className="w-full min-h-[42px] bg-[#111318] border border-[#2D333B] rounded-xl px-4 py-2.5 text-sm font-semibold text-white focus:border-[#8B5CF6] outline-none transition-all"
-                                    />
+                        )}
+                    </AnimatePresence>,
+                    document.body
+                )
+            ) : (
+                <AnimatePresence>
+                    {isAddModalOpen && (
+                        <div
+                            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm overflow-y-auto"
+                            onClick={() => setIsAddModalOpen(false)}
+                        >
+                            <motion.div
+                                initial={{ opacity: 0, scale: 0.95 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                                exit={{ opacity: 0, scale: 0.95 }}
+                                onClick={(e) => e.stopPropagation()}
+                                className="bg-[#1C1F26] border border-[#2D333B] rounded-3xl w-full max-w-md max-h-[92vh] overflow-y-auto shadow-2xl my-auto"
+                            >
+                                <div className="p-6 border-b border-[#2D333B] flex justify-between items-center bg-[#16181D]">
+                                    <h3 className="text-sm font-black uppercase tracking-widest text-white">
+                                        {editingUser ? 'Edit Workspace User' : 'Add Workspace User'}
+                                    </h3>
+                                    <button
+                                        type="button"
+                                        onClick={() => setIsAddModalOpen(false)}
+                                        aria-label="Close add user modal"
+                                        className="text-slate-400 hover:text-white transition-colors"
+                                    >
+                                        <X size={20} />
+                                    </button>
                                 </div>
-                                <div>
-                                    <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 block mb-2">Email Address</label>
-                                    <input
-                                        type="email"
-                                        required
-                                        value={formData.email}
-                                        onChange={e => setFormData({...formData, email: e.target.value})}
-                                        className="w-full min-h-[42px] bg-[#111318] border border-[#2D333B] rounded-xl px-4 py-2.5 text-sm font-semibold text-white focus:border-[#8B5CF6] outline-none transition-all"
-                                    />
-                                </div>
-                                {!editingUser && (
+                                <form onSubmit={handleAddSubmit} className="p-6 space-y-4">
                                     <div>
-                                        <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 block mb-2">Initial Password (Demo)</label>
+                                        <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 block mb-2">Full Name</label>
                                         <input
-                                            type="password"
+                                            type="text"
                                             required
-                                            minLength={6}
-                                            value={formData.password}
-                                            onChange={e => setFormData({...formData, password: e.target.value})}
+                                            value={formData.name}
+                                            onChange={e => setFormData({...formData, name: e.target.value})}
                                             className="w-full min-h-[42px] bg-[#111318] border border-[#2D333B] rounded-xl px-4 py-2.5 text-sm font-semibold text-white focus:border-[#8B5CF6] outline-none transition-all"
                                         />
                                     </div>
-                                )}
-                                {isSuperAdmin && (
                                     <div>
-                                        <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 block mb-2">Customer Workspace</label>
+                                        <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 block mb-2">Email Address</label>
+                                        <input
+                                            type="email"
+                                            required
+                                            value={formData.email}
+                                            onChange={e => setFormData({...formData, email: e.target.value})}
+                                            className="w-full min-h-[42px] bg-[#111318] border border-[#2D333B] rounded-xl px-4 py-2.5 text-sm font-semibold text-white focus:border-[#8B5CF6] outline-none transition-all"
+                                        />
+                                    </div>
+                                    {!editingUser && (
+                                        <div>
+                                            <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 block mb-2">Initial Password (Demo)</label>
+                                            <input
+                                                type="password"
+                                                required
+                                                minLength={6}
+                                                value={formData.password}
+                                                onChange={e => setFormData({...formData, password: e.target.value})}
+                                                className="w-full min-h-[42px] bg-[#111318] border border-[#2D333B] rounded-xl px-4 py-2.5 text-sm font-semibold text-white focus:border-[#8B5CF6] outline-none transition-all"
+                                            />
+                                        </div>
+                                    )}
+                                    {isSuperAdmin && (
+                                        <div>
+                                            <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 block mb-2">Customer Workspace</label>
+                                            <select
+                                                value={formData.customerId}
+                                                onChange={e => setFormData({...formData, customerId: e.target.value})}
+                                                className="w-full min-h-[42px] bg-[#111318] border border-[#2D333B] rounded-xl px-4 py-2.5 text-sm font-semibold text-white focus:border-[#8B5CF6] outline-none transition-all cursor-pointer"
+                                            >
+                                                {(customers || []).map((c) => (
+                                                    <option key={c.id} value={c.id}>
+                                                        {c.companyName} ({c.workspaceCode})
+                                                    </option>
+                                                ))}
+                                            </select>
+                                        </div>
+                                    )}
+                                    <div>
+                                        <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 block mb-2">Role</label>
                                         <select
-                                            value={formData.customerId}
-                                            onChange={e => setFormData({...formData, customerId: e.target.value})}
+                                            value={formData.role}
+                                            onChange={e => setFormData({...formData, role: e.target.value})}
                                             className="w-full min-h-[42px] bg-[#111318] border border-[#2D333B] rounded-xl px-4 py-2.5 text-sm font-semibold text-white focus:border-[#8B5CF6] outline-none transition-all cursor-pointer"
                                         >
-                                            {(customers || []).map((c) => (
-                                                <option key={c.id} value={c.id}>
-                                                    {c.companyName} ({c.workspaceCode})
-                                                </option>
-                                            ))}
+                                            <option value="ADMIN">Customer Admin</option>
+                                            <option value="AGENT">Agent</option>
                                         </select>
                                     </div>
-                                )}
-                                <div>
-                                    <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 block mb-2">Role</label>
-                                    <select
-                                        value={isCustomerAdmin ? 'AGENT' : formData.role}
-                                        onChange={e => setFormData({...formData, role: e.target.value})}
-                                        disabled={isCustomerAdmin}
-                                        className="w-full min-h-[42px] bg-[#111318] border border-[#2D333B] rounded-xl px-4 py-2.5 text-sm font-semibold text-white focus:border-[#8B5CF6] outline-none transition-all cursor-pointer disabled:opacity-80"
-                                    >
-                                        {!isCustomerAdmin && <option value="ADMIN">Customer Admin</option>}
-                                        <option value="AGENT">Agent</option>
-                                    </select>
-                                </div>
-                                <div className="pt-4 mt-4 border-t border-[#2D333B]">
-                                    <button
-                                        type="submit"
-                                        disabled={isSubmitting}
-                                        className="w-full min-h-[44px] bg-[#8B5CF6] hover:bg-[#7C3AED] text-white rounded-xl py-3 text-xs font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2 disabled:opacity-50"
-                                    >
-                                        {isSubmitting ? 'Saving...' : editingUser ? 'Save Changes' : isCustomerAdmin ? 'Create Agent' : 'Create User'}
-                                    </button>
-                                </div>
-                            </form>
-                        </motion.div>
-                    </div>
-                )}
-            </AnimatePresence>
+                                    <div className="pt-4 mt-4 border-t border-[#2D333B]">
+                                        <button
+                                            type="submit"
+                                            disabled={isSubmitting}
+                                            className="w-full min-h-[44px] bg-[#8B5CF6] hover:bg-[#7C3AED] text-white rounded-xl py-3 text-xs font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+                                        >
+                                            {isSubmitting ? 'Saving...' : editingUser ? 'Save Changes' : 'Create User'}
+                                        </button>
+                                    </div>
+                                </form>
+                            </motion.div>
+                        </div>
+                    )}
+                </AnimatePresence>
+            )}
         </div>
     );
 };

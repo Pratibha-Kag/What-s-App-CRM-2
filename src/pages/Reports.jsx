@@ -108,21 +108,21 @@ const Reports = () => {
                         {isAgent
                             ? `My Personal Performance • ${selectedAccount?.companyName || 'Workspace'}`
                             : isSuperAdmin
-                            ? 'Platform Agent Activity & Live Metrics'
-                            : `${selectedAccount?.companyName || 'Workspace'} • Live Agent Activity`}
+                                ? 'Platform Agent Activity & Live Metrics'
+                                : `${selectedAccount?.companyName || 'Workspace'} • Live Agent Activity`}
                     </p>
                 </div>
-                
+
                 <div className="flex flex-col sm:flex-row sm:flex-nowrap items-stretch sm:items-center gap-2.5 sm:gap-3 w-full md:w-auto min-w-0">
                     <div className="relative w-full sm:w-48 min-w-0">
                         <CalendarIcon size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#486581] pointer-events-none" />
-                        <input 
+                        <input
                             type="date"
                             aria-label="Filter report by date"
                             value={selectedDate}
                             onChange={(e) => setSelectedDate(e.target.value)}
                             max={todayStr}
-                            className="w-full min-h-[40px] pl-10 pr-3 py-2 glass-input rounded-xl text-xs sm:text-sm font-bold text-[#182B36] focus:outline-none transition-all cursor-pointer"
+                            className="block w-full max-w-full min-w-0 min-h-[44px] sm:min-h-[40px] pl-10 pr-3 py-2 glass-input rounded-xl text-sm font-bold text-[#182B36] focus:outline-none transition-all cursor-pointer"
                         />
                     </div>
                     {selectedDate && (
@@ -135,7 +135,7 @@ const Reports = () => {
                         </button>
                     )}
                     {!isAgent && (
-                        <button 
+                        <button
                             type="button"
                             onClick={exportToCSV}
                             disabled={!reportData || reportData.length === 0}
@@ -155,9 +155,9 @@ const Reports = () => {
                     { label: "Follow-ups Done", value: totals.followups, icon: <TrendingUp size={18} className="sm:w-5 sm:h-5" />, color: "text-emerald-600", bg: "bg-emerald-500/12", border: "border-emerald-500/25" },
                     { label: "Conversions", value: totals.conversions, icon: <Target size={18} className="sm:w-5 sm:h-5" />, color: "text-purple-600", bg: "bg-purple-500/12", border: "border-purple-500/25" }
                 ].map((stat, i) => (
-                    <motion.div 
+                    <motion.div
                         initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.1 }}
-                        key={i} 
+                        key={i}
                         className="glass-card p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl relative overflow-hidden group min-w-0"
                     >
                         <div className="flex justify-between items-center gap-2 mb-2 sm:mb-3 relative z-10">
@@ -167,7 +167,7 @@ const Reports = () => {
                             <h3 className="text-2xl sm:text-3xl font-black text-[#182B36] tracking-tighter leading-none">{isLoading ? '-' : stat.value}</h3>
                         </div>
                         <p className="text-[10px] sm:text-[11px] font-black uppercase tracking-wider sm:tracking-widest text-[#486581] relative z-10 leading-snug">{stat.label}</p>
-                        
+
                         {/* Decorative Background Glow */}
                         <div className={`absolute -right-8 -bottom-8 w-32 h-32 ${stat.bg} rounded-full blur-3xl opacity-50 group-hover:opacity-100 transition-opacity duration-500`} />
                     </motion.div>
@@ -175,7 +175,7 @@ const Reports = () => {
             </div>
 
             {/* Main Report Table */}
-            <motion.div 
+            <motion.div
                 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}
                 className="glass-card rounded-2xl sm:rounded-3xl overflow-hidden"
             >

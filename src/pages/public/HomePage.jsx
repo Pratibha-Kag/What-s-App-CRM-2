@@ -46,7 +46,7 @@ const HomePage = () => {
     return (
         <div className="w-full text-[#182B36] overflow-hidden font-sans selection:bg-[#0085F5]/20">
             {/* --- HERO SECTION --- */}
-            <section className="relative min-h-0 xl:min-h-[820px] pt-6 sm:pt-10 md:pt-14 xl:pt-16 pb-4 md:pb-10 lg:pb-12 flex items-start xl:items-center justify-center overflow-hidden">
+            <section className="relative min-h-0 pt-6 sm:pt-10 md:pt-12 xl:pt-14 pb-4 md:pb-12 lg:pb-14 flex items-start xl:items-center justify-center overflow-hidden">
                 <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
                     <div className="grid grid-cols-1 xl:grid-cols-2 gap-12 items-center">
                         
@@ -58,7 +58,7 @@ const HomePage = () => {
                             {/* Floating New Lead Glass Pill */}
                             <motion.div 
                                 animate={{ y: [-5, 5, -5] }} transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-                                className="absolute -top-10 right-16 glass-pill px-3.5 py-1.5 rounded-2xl hidden md:flex items-center gap-2.5 z-20"
+                                className="absolute -top-9 right-12 glass-pill px-3.5 py-1.5 rounded-2xl hidden md:flex items-center gap-2.5 z-20"
                             >
                                 <div className="w-7 h-7 rounded-full bg-gradient-to-br from-[#0085F5] to-[#61C1F5] p-[1.5px]">
                                     <div className="w-full h-full bg-white rounded-full flex items-center justify-center">
@@ -129,10 +129,10 @@ const HomePage = () => {
                         {/* RIGHT COLUMN: Frosted Glass Dashboard Mockup matching Client Reference */}
                         <motion.div 
                             initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, delay: 0.15 }}
-                            className="relative w-full h-[540px] hidden xl:block"
+                            className="relative w-full h-[510px] hidden xl:block"
                         >
                             {/* Main Frosted Glass Window */}
-                            <div className="absolute right-0 top-4 w-[95%] h-[450px] glass-card rounded-[28px] flex flex-col overflow-hidden z-10">
+                            <div className="absolute right-0 top-14 w-[95%] h-[420px] glass-card rounded-[28px] flex flex-col overflow-hidden z-10">
                                 {/* Top Search and Control Bar */}
                                 <div className="h-12 border-b border-white/70 flex items-center px-5 justify-between bg-white/45">
                                     <div className="flex items-center gap-2">
@@ -144,12 +144,7 @@ const HomePage = () => {
                                         <Search size={13} className="text-[#486581]"/>
                                         <span className="text-[11px] font-semibold text-[#486581]">Search contacts, leads, campaigns...</span>
                                     </div>
-                                    <div className="flex items-center gap-2">
-                                        <span className="text-[11px] font-bold text-[#182B36]">Admin Portal</span>
-                                        <div className="w-6 h-6 rounded-full bg-[#0085F5]/10 border border-[#0085F5]/20 flex items-center justify-center text-[#0085F5]">
-                                            <Users size={11}/>
-                                        </div>
-                                    </div>
+                                    <div className="w-12" aria-hidden="true" />
                                 </div>
 
                                 {/* Content Grid Area */}
@@ -178,12 +173,14 @@ const HomePage = () => {
                                     <div className="col-span-2 flex flex-col gap-3">
                                         <div className="grid grid-cols-2 gap-3 h-20">
                                             <div className="glass-card-ice rounded-xl p-3 flex flex-col justify-center">
-                                                <span className="text-[10px] text-[#0085F5] font-bold uppercase tracking-wider">Total Leads</span>
-                                                <span className="text-xl font-bold text-[#182B36]">12,459</span>
+                                                <span className="text-[10px] text-[#0085F5] font-bold uppercase tracking-wider leading-tight">Lead Automation</span>
+                                                <span className="text-[15px] font-bold text-[#182B36] leading-snug mt-0.5">Multi-Channel</span>
+                                                <span className="text-[10px] text-[#486581] font-semibold leading-tight mt-0.5">Unified Lead Capture</span>
                                             </div>
                                             <div className="bg-[#EAF8F1]/85 border border-white/90 rounded-xl p-3 flex flex-col justify-center">
-                                                <span className="text-[10px] text-[#059669] font-bold uppercase tracking-wider">Conversion</span>
-                                                <span className="text-xl font-bold text-[#182B36]">24.8%</span>
+                                                <span className="text-[10px] text-[#059669] font-bold uppercase tracking-wider leading-tight">AI Automation</span>
+                                                <span className="text-[15px] font-bold text-[#182B36] leading-snug mt-0.5">Smart Workflows</span>
+                                                <span className="text-[10px] text-[#486581] font-semibold leading-tight mt-0.5">Automated Follow-ups</span>
                                             </div>
                                         </div>
 
@@ -194,8 +191,8 @@ const HomePage = () => {
                                                     <span className="text-[11px] font-bold text-[#182B36] block">Performance Trend</span>
                                                     <span className="text-[10px] text-[#486581] font-semibold">Weekly Inquiry Volume</span>
                                                 </div>
-                                                <span className="text-[10px] font-bold text-[#059669] bg-[#EAF8F1] px-2.5 py-0.5 rounded-full border border-[#10B981]/25 flex items-center gap-1">
-                                                    <TrendingUp size={11} /> +14.8%
+                                                <span className="text-[10px] font-bold text-[#0085F5] bg-[#EAF5FE] px-2.5 py-0.5 rounded-full border border-[#0085F5]/20 flex items-center gap-1 shrink-0">
+                                                    Illustrative Preview
                                                 </span>
                                             </div>
                                             
@@ -250,7 +247,7 @@ const HomePage = () => {
                             {/* Overlapping Floating Notification Pill */}
                             <motion.div 
                                 animate={{ y: [-5, 5, -5] }} transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                                className="absolute -top-3 left-4 glass-card rounded-2xl p-3.5 z-20 w-60 flex items-start gap-3"
+                                className="absolute -top-5 right-4 glass-card rounded-2xl p-3.5 z-20 w-60 flex items-start gap-3"
                             >
                                 <div className="w-8 h-8 rounded-xl bg-[#EAF5FE] flex items-center justify-center text-[#0085F5] flex-shrink-0">
                                     <Bell size={15} />
@@ -262,21 +259,20 @@ const HomePage = () => {
                                 </div>
                             </motion.div>
 
-                            {/* Floating Analytics Ring Pill */}
+                            {/* Floating Smart Automation Pill */}
                             <motion.div 
                                 animate={{ y: [5, -5, 5] }} transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-                                className="absolute bottom-6 -left-4 glass-card rounded-2xl p-3 z-30 w-52 flex items-center gap-3"
+                                className="absolute bottom-1 -left-3 glass-card rounded-2xl p-3 z-30 w-52 flex items-center gap-3"
                             >
-                                <div className="relative">
-                                    <svg className="w-10 h-10 transform -rotate-90">
-                                        <circle cx="20" cy="20" r="16" stroke="#EAF5FE" strokeWidth="3.5" fill="transparent" />
-                                        <circle cx="20" cy="20" r="16" stroke="#0085F5" strokeWidth="3.5" fill="transparent" strokeDasharray={100.5} strokeDashoffset={100.5 * 0.15} strokeLinecap="round" />
-                                    </svg>
-                                    <div className="absolute inset-0 flex items-center justify-center text-[10px] font-bold text-[#182B36]">85%</div>
+                                <div className="w-10 h-10 rounded-xl bg-[#EAF5FE] border border-[#0085F5]/20 flex items-center justify-center text-[#0085F5] flex-shrink-0">
+                                    <Zap size={18} />
                                 </div>
-                                <div>
-                                    <p className="text-[9px] font-bold text-[#486581] uppercase tracking-wider">Success Rate</p>
-                                    <p className="text-xs font-bold text-[#059669] flex items-center gap-1">+12.4% <TrendingUp size={11} /></p>
+                                <div className="min-w-0">
+                                    <p className="text-[10px] font-bold text-[#486581] uppercase tracking-wider leading-tight">Smart Automation</p>
+                                    <p className="text-xs font-bold text-[#059669] flex items-center gap-1 mt-0.5">
+                                        <CheckCircle2 size={12} className="shrink-0" />
+                                        <span>Workflow Enabled</span>
+                                    </p>
                                 </div>
                             </motion.div>
                         </motion.div>
@@ -305,9 +301,9 @@ const HomePage = () => {
 
             {/* --- PIPELINE WORKFLOW SECTION --- */}
             {/* 100% visible guaranteed across all viewports and devices with 4-column layout */}
-            <section className="pt-5 pb-8 md:py-20 relative overflow-hidden">
+            <section className="pt-5 pb-8 md:pt-14 md:pb-16 relative overflow-hidden">
                 <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                    <div className="text-center mb-6 md:mb-14 max-w-2xl mx-auto">
+                    <div className="text-center mb-6 md:mb-12 max-w-2xl mx-auto">
                         <div className="inline-block px-3 py-1 glass-pill text-[#0085F5] text-xs font-semibold uppercase tracking-wider mb-3">
                             End-to-End System
                         </div>
@@ -330,7 +326,7 @@ const HomePage = () => {
                             <motion.div 
                                 key={i}
                                 whileHover={{ y: -4, transition: { duration: 0.2 } }}
-                                className="glass-card rounded-2xl p-6 transition-all duration-300 relative overflow-hidden group flex flex-col justify-between"
+                                className="glass-card rounded-2xl p-6 transition-all duration-300 relative overflow-hidden group flex flex-col h-full"
                             >
                                 <div>
                                     <div className="flex items-center justify-between mb-5">
@@ -342,10 +338,12 @@ const HomePage = () => {
                                     <h3 className="text-base font-bold text-[#182B36] mb-2">{item.title}</h3>
                                     <p className="text-xs text-[#334E68] font-normal leading-relaxed">{item.desc}</p>
                                 </div>
+                                {/* Non-functional Learn more footer commented out per cleanup:
                                 <div className="pt-4 mt-4 border-t border-white/60 flex items-center justify-between text-[11px] font-semibold text-[#0085F5]">
                                     <span>Learn more</span>
                                     <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
                                 </div>
+                                */}
                             </motion.div>
                         ))}
                     </div>
@@ -353,7 +351,7 @@ const HomePage = () => {
             </section>
 
             {/* --- FEATURES GRID --- */}
-            <section className="py-8 md:py-20 relative border-t border-white/70">
+            <section className="py-8 md:py-16 relative border-t border-white/70">
                 <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-12 items-center">
                         <div className="space-y-4 md:space-y-6">
@@ -488,9 +486,9 @@ const HomePage = () => {
             */}
 
             {/* --- FAQ SECTION --- */}
-            <section className="py-8 md:py-20 relative border-t border-white/70">
+            <section className="py-8 md:pt-16 md:pb-10 relative border-t border-white/70">
                 <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                    <div className="text-center mb-6 md:mb-12">
+                    <div className="text-center mb-6 md:mb-10">
                         <h2 className="section-title font-bold text-[#182B36] tracking-tight mb-2 no-shadow">
                             Frequently Asked <span className="text-[#0085F5]">Questions</span>
                         </h2>
@@ -520,7 +518,7 @@ const HomePage = () => {
             </section>
 
             {/* --- FINAL CTA SECTION --- */}
-            <section className="py-8 md:py-16 relative overflow-hidden border-t border-white/70">
+            <section className="py-8 md:pt-10 md:pb-16 relative overflow-hidden border-t border-white/70">
                 <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
                     <div className="glass-card rounded-[28px] p-8 md:p-12 relative overflow-hidden">
                         <div className="w-12 h-12 bg-[#0085F5] rounded-xl mx-auto flex items-center justify-center mb-5 text-white">

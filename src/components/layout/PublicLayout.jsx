@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Outlet, Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Bot, X, Send, Menu, MapPin } from 'lucide-react';
-import AIChatWidget from '../AIChatWidget';
+// import AIChatWidget from '../AIChatWidget';
 import useAppStore from '../../store/useStore';
 import { DEFAULT_BRANDING } from '../../lib/brandingUtils';
 import '../../styles/glassmorphismLanding.css';
@@ -114,7 +114,7 @@ const PublicLayout = () => {
             </main>
 
             {/* Footer - Translucent Frosted Glass */}
-            <footer className="bg-white/55 backdrop-blur-xl text-[#334E68] pt-8 pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))] sm:py-14 border-t border-white/80 mt-auto relative z-10">
+            <footer className="bg-white/55 backdrop-blur-xl text-[#334E68] pt-8 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] sm:py-14 border-t border-white/80 mt-auto relative z-10">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="grid grid-cols-1 md:grid-cols-4 gap-6 md:gap-10 mb-6 md:mb-10 border-b border-white/70 pb-6 md:pb-10">
                         <div className="col-span-1 md:col-span-2">
@@ -166,8 +166,8 @@ const PublicLayout = () => {
                 </div>
             </footer>
 
-            {/* Floating AI Chat Widget */}
-            <AIChatWidget />
+            {/* Floating AI Chat Widget (commented out — not explicitly required on public pages; source preserved in ../AIChatWidget) */}
+            {/* <AIChatWidget /> */}
         </div>
     );
 };
