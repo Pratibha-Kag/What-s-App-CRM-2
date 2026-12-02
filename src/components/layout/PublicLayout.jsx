@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Outlet, Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Bot, X, Send, Menu } from 'lucide-react';
+import { Bot, X, Send, Menu, MapPin } from 'lucide-react';
 import AIChatWidget from '../AIChatWidget';
 import useAppStore from '../../store/useStore';
 import { DEFAULT_BRANDING } from '../../lib/brandingUtils';
@@ -19,7 +19,7 @@ const PublicLayout = () => {
     ];
 
     return (
-        <div className="glassmorphism-landing-root glassmorphism-page-bg text-[#182B36] font-sans flex flex-col selection:bg-[#0085F5]/20 relative overflow-x-hidden min-h-[100dvh] pt-safe pb-safe">
+        <div className="glassmorphism-landing-root glassmorphism-page-bg text-[#182B36] font-sans flex flex-col selection:bg-[#0085F5]/20 relative overflow-x-hidden min-h-[100dvh] pt-safe">
             {/* Navigation Bar - Refined Pure Frosted Glass */}
             <header className="fixed top-0 left-0 right-0 glass-nav z-50 transition-all duration-300">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -114,11 +114,11 @@ const PublicLayout = () => {
             </main>
 
             {/* Footer - Translucent Frosted Glass */}
-            <footer className="bg-white/55 backdrop-blur-xl text-[#334E68] pt-12 pb-20 sm:py-14 border-t border-white/80 mt-auto relative z-10">
+            <footer className="bg-white/55 backdrop-blur-xl text-[#334E68] pt-8 pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))] sm:py-14 border-t border-white/80 mt-auto relative z-10">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-10 border-b border-white/70 pb-10">
+                    <div className="grid grid-cols-1 md:grid-cols-4 gap-6 md:gap-10 mb-6 md:mb-10 border-b border-white/70 pb-6 md:pb-10">
                         <div className="col-span-1 md:col-span-2">
-                            <div className="mb-5 flex items-center gap-3">
+                            <div className="mb-3 md:mb-5 flex items-center gap-3">
                                 {activeBranding.logoDataUrl && (
                                     <img
                                         src={activeBranding.logoDataUrl}
@@ -128,39 +128,39 @@ const PublicLayout = () => {
                                 )}
                                 <span className="text-xl font-bold text-[#182B36] tracking-tight">{activeBranding.appName || 'WhatsApp CRM'}</span>
                             </div>
-                            <p className="text-sm font-medium leading-relaxed max-w-sm mb-6 text-[#334E68]">
+                            <p className="text-sm font-medium leading-relaxed max-w-sm mb-0 md:mb-6 text-[#334E68]">
                                 Empowering modern enterprises through intelligent omnichannel software. We streamline customer engagement, campaigns, and automations for businesses worldwide.
                             </p>
                         </div>
                         
                         <div>
-                            <h4 className="text-[#182B36] font-bold uppercase tracking-wider text-[11px] mb-5">Platform &amp; Legal</h4>
-                            <ul className="space-y-2.5 text-xs font-semibold">
-                                <li><Link to="/" className="text-[#486581] hover:text-[#0085F5] transition-colors">Product Overview</Link></li>
-                                <li><Link to="/contact" className="text-[#486581] hover:text-[#0085F5] transition-colors">Apply &amp; Contact</Link></li>
-                                <li><Link to="/privacy-policy" className="text-[#486581] hover:text-[#0085F5] transition-colors">Privacy Policy</Link></li>
-                                <li><Link to="/terms-and-conditions" className="text-[#486581] hover:text-[#0085F5] transition-colors">Terms &amp; Conditions</Link></li>
-                                <li><Link to="/refund-policy" className="text-[#486581] hover:text-[#0085F5] transition-colors">Refund Policy</Link></li>
-                                <li><Link to="/business-info" className="text-[#486581] hover:text-[#0085F5] transition-colors">Business Info</Link></li>
+                            <h4 className="text-[#182B36] font-bold uppercase tracking-wider text-[11px] mb-3 md:mb-5">Platform &amp; Legal</h4>
+                            <ul className="grid grid-cols-2 md:block gap-x-4 gap-y-2.5 md:space-y-2.5 text-xs font-semibold">
+                                <li><Link to="/" className="text-[13px] md:text-xs whitespace-nowrap text-[#486581] hover:text-[#0085F5] transition-colors">Product Overview</Link></li>
+                                <li><Link to="/contact" className="text-[13px] md:text-xs whitespace-nowrap text-[#486581] hover:text-[#0085F5] transition-colors">Apply &amp; Contact</Link></li>
+                                <li><Link to="/privacy-policy" className="text-[13px] md:text-xs whitespace-nowrap text-[#486581] hover:text-[#0085F5] transition-colors">Privacy Policy</Link></li>
+                                <li><Link to="/terms-and-conditions" className="text-[13px] md:text-xs whitespace-nowrap text-[#486581] hover:text-[#0085F5] transition-colors">Terms &amp; Conditions</Link></li>
+                                <li><Link to="/refund-policy" className="text-[13px] md:text-xs whitespace-nowrap text-[#486581] hover:text-[#0085F5] transition-colors">Refund Policy</Link></li>
+                                <li><Link to="/business-info" className="text-[13px] md:text-xs whitespace-nowrap text-[#486581] hover:text-[#0085F5] transition-colors">Business Info</Link></li>
                             </ul>
                         </div>
                         
                         <div>
-                            <h4 className="text-[#182B36] font-bold uppercase tracking-wider text-[11px] mb-5">Contact</h4>
-                            <ul className="space-y-3 text-xs font-semibold">
-                                <li className="flex items-center gap-2 text-[#486581] hover:text-[#0085F5] transition-colors"><Bot size={14} className="text-[#0085F5]" /> support@whatsappcrm.com</li>
-                                <li className="flex items-center gap-2 text-[#486581] hover:text-[#0085F5] transition-colors"><Send size={14} className="text-[#0085F5]" /> +1 (555) 123-4567</li>
-                                <li className="flex items-center gap-2 text-[#486581] hover:text-[#0085F5] transition-colors">Global Headquarters</li>
+                            <h4 className="text-[#182B36] font-bold uppercase tracking-wider text-[11px] mb-3 md:mb-5">Contact</h4>
+                            <ul className="space-y-2.5 text-[13px] md:text-xs font-semibold">
+                                <li className="flex items-center gap-2.5 text-[#486581] hover:text-[#0085F5] transition-colors"><Bot size={14} className="text-[#0085F5] shrink-0" /> support@whatsappcrm.com</li>
+                                <li className="flex items-center gap-2.5 text-[#486581] hover:text-[#0085F5] transition-colors"><Send size={14} className="text-[#0085F5] shrink-0" /> +1 (555) 123-4567</li>
+                                <li className="flex items-center gap-2.5 text-[#486581] hover:text-[#0085F5] transition-colors"><MapPin size={14} className="text-[#0085F5] shrink-0" /> Global Headquarters</li>
                             </ul>
                         </div>
                     </div>
-                    <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-semibold text-[#486581]">
-                        <p>&copy; {new Date().getFullYear()} WhatsApp CRM. All rights reserved.</p>
-                        <div className="flex flex-wrap gap-4 sm:gap-6 justify-center">
-                            <Link to="/privacy-policy" className="text-[#486581] hover:text-[#0085F5] transition-colors">Privacy Policy</Link>
-                            <Link to="/terms-and-conditions" className="text-[#486581] hover:text-[#0085F5] transition-colors">Terms of Service</Link>
-                            <Link to="/refund-policy" className="text-[#486581] hover:text-[#0085F5] transition-colors">Refund Policy</Link>
-                            <Link to="/business-info" className="text-[#486581] hover:text-[#0085F5] transition-colors">Business Information</Link>
+                    <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 text-xs font-semibold text-[#486581]">
+                        <p className="text-[13px] md:text-xs">&copy; {new Date().getFullYear()} WhatsApp CRM. All rights reserved.</p>
+                        <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-x-4 gap-y-2.5 sm:gap-6 w-full sm:w-auto text-left sm:justify-center">
+                            <Link to="/privacy-policy" className="text-[13px] md:text-xs whitespace-nowrap text-[#486581] hover:text-[#0085F5] transition-colors">Privacy Policy</Link>
+                            <Link to="/terms-and-conditions" className="text-[13px] md:text-xs whitespace-nowrap text-[#486581] hover:text-[#0085F5] transition-colors">Terms of Service</Link>
+                            <Link to="/refund-policy" className="text-[13px] md:text-xs whitespace-nowrap text-[#486581] hover:text-[#0085F5] transition-colors">Refund Policy</Link>
+                            <Link to="/business-info" className="text-[13px] md:text-xs whitespace-nowrap text-[#486581] hover:text-[#0085F5] transition-colors">Business Information</Link>
                         </div>
                     </div>
                 </div>

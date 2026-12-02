@@ -60,7 +60,7 @@ const AIChatWidget = () => {
     };
 
     return (
-        <div className="fixed bottom-3 sm:bottom-6 right-3 sm:right-6 z-50 flex flex-col items-end pointer-events-auto max-w-[calc(100vw-24px)] sm:max-w-[calc(100vw-32px)]">
+        <div className="fixed bottom-[calc(0.875rem+env(safe-area-inset-bottom,0px))] right-[calc(0.875rem+env(safe-area-inset-right,0px))] sm:bottom-6 sm:right-6 z-40 flex flex-col items-end pointer-events-none max-w-[calc(100vw-1.75rem)] sm:max-w-[calc(100vw-3rem)]">
             <AnimatePresence>
                 {isOpen && (
                     <motion.div 
@@ -68,7 +68,7 @@ const AIChatWidget = () => {
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 20, scale: 0.95 }}
                         transition={{ duration: 0.2 }}
-                        className="glass-card rounded-[24px] border border-white/95 w-[calc(100vw-32px)] sm:w-[380px] max-w-[380px] h-[480px] sm:h-[540px] max-h-[75vh] mb-3 flex flex-col overflow-hidden"
+                        className="pointer-events-auto glass-card rounded-[24px] border border-white/95 w-[calc(100vw-1.75rem)] sm:w-[380px] max-w-[380px] h-[min(460px,calc(100dvh-7.5rem-env(safe-area-inset-bottom,0px)))] sm:h-[540px] max-h-[75dvh] mb-3 flex flex-col overflow-hidden"
                     >
                         {/* Header */}
                         <div className="bg-gradient-to-r from-[#0085F5] to-[#2BA6FF] p-4 flex items-center justify-between relative z-10 border-b border-white/20">
@@ -153,13 +153,13 @@ const AIChatWidget = () => {
             </AnimatePresence>
 
             {/* Toggle Button & Tooltip */}
-            <div className="relative flex items-center">
+            <div className="relative flex items-center pointer-events-auto">
                 {!isOpen && (
                     <motion.div 
                         initial={{ opacity: 0, x: 10 }}
                         animate={{ opacity: 1, x: 0 }}
                         exit={{ opacity: 0, x: 10 }}
-                        className="mr-3 glass-pill px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#182B36] whitespace-nowrap cursor-pointer hover:bg-white transition-all flex items-center gap-2 hidden sm:flex"
+                        className="mr-3 glass-pill px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#182B36] whitespace-nowrap cursor-pointer hover:bg-white transition-all hidden sm:flex items-center gap-2"
                         onClick={() => setIsOpen(true)}
                     >
                         <span className="w-2 h-2 rounded-full bg-[#0085F5] animate-pulse" />
