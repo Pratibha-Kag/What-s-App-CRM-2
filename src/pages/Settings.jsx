@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { motion } from 'framer-motion';
 import {
     AlertCircle,
@@ -267,30 +268,30 @@ const Settings = () => {
         brandingDraft.accentColor !== branding?.accentColor;
 
     return (
-        <div className="flex-1 p-4 sm:p-6 md:p-8 bg-[#111318] min-h-full pb-20 text-white">
-            <div className="mb-8">
-                <h1 className="text-[28px] font-bold text-white tracking-tight mb-1">System Configuration</h1>
-                <p className="text-[13px] font-bold uppercase tracking-widest text-slate-400">
+        <div className="flex-1 w-full min-w-0 p-3 sm:p-6 md:p-8 bg-[#111318] min-h-full pb-20 text-white">
+            <div className="mb-5 sm:mb-8">
+                <h1 className="text-[22px] sm:text-[28px] font-bold text-white tracking-tight mb-1 leading-tight">System Configuration</h1>
+                <p className="text-[11px] sm:text-[13px] font-bold uppercase tracking-wider sm:tracking-widest text-slate-400">
                     Global Infrastructure & Preferences
                 </p>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
                 {/* My Profile Section */}
                 <motion.form
                     onSubmit={handleSaveProfile}
                     noValidate
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="bg-[#1C1F26] p-5 sm:p-6 rounded-3xl border border-[#2D333B] lg:col-span-2"
+                    className="bg-[#1C1F26] p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-[#2D333B] lg:col-span-2 min-w-0"
                 >
-                    <div className="flex items-center gap-4 mb-6">
-                        <div className="w-12 h-12 bg-[#8B5CF6]/10 text-[#8B5CF6] rounded-2xl flex items-center justify-center border border-[#8B5CF6]/20 shrink-0">
-                            <User size={24} />
+                    <div className="flex items-center gap-3 sm:gap-4 mb-4 sm:mb-6">
+                        <div className="w-10 h-10 sm:w-12 sm:h-12 bg-[#8B5CF6]/10 text-[#8B5CF6] rounded-xl sm:rounded-2xl flex items-center justify-center border border-[#8B5CF6]/20 shrink-0">
+                            <User size={20} className="sm:w-6 sm:h-6" />
                         </div>
-                        <div>
-                            <h2 className="text-[16px] font-black text-white uppercase tracking-widest">My Profile</h2>
-                            <p className="text-[11px] font-bold text-slate-400 uppercase tracking-widest mt-0.5">
+                        <div className="min-w-0">
+                            <h2 className="text-sm sm:text-[16px] font-black text-white uppercase tracking-wider sm:tracking-widest">My Profile</h2>
+                            <p className="text-[10px] sm:text-[11px] font-bold text-slate-400 uppercase tracking-wider sm:tracking-widest mt-0.5">
                                 Personal Account Settings
                             </p>
                         </div>
@@ -299,24 +300,24 @@ const Settings = () => {
                     {profileFeedback && (
                         <div
                             role="alert"
-                            className={`mb-5 p-3.5 rounded-2xl border flex items-center gap-2.5 text-xs font-semibold ${
+                            className={`mb-4 p-3 sm:p-3.5 rounded-xl sm:rounded-2xl border flex items-start sm:items-center gap-2.5 text-xs font-semibold ${
                                 profileFeedback.type === 'success'
                                     ? 'bg-emerald-500/10 border-emerald-500/40 text-emerald-300'
                                     : 'bg-rose-500/10 border-rose-500/40 text-rose-300'
                             }`}
                         >
                             {profileFeedback.type === 'success' ? (
-                                <CheckCircle2 size={16} className="shrink-0" />
+                                <CheckCircle2 size={16} className="shrink-0 mt-0.5 sm:mt-0" />
                             ) : (
-                                <AlertCircle size={16} className="shrink-0" />
+                                <AlertCircle size={16} className="shrink-0 mt-0.5 sm:mt-0" />
                             )}
-                            <span>{profileFeedback.message}</span>
+                            <span className="break-words">{profileFeedback.message}</span>
                         </div>
                     )}
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div className="p-4 sm:p-5 bg-[#111318] rounded-2xl border border-[#2D333B]">
-                            <label htmlFor="profile-name" className="text-[11px] font-black uppercase tracking-widest text-slate-400 block mb-3">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
+                        <div className="p-3 sm:p-4 bg-[#111318] rounded-xl sm:rounded-2xl border border-[#2D333B] min-w-0">
+                            <label htmlFor="profile-name" className="text-[11px] font-black uppercase tracking-widest text-slate-400 block mb-2">
                                 Full Name
                             </label>
                             <div className="relative">
@@ -329,16 +330,16 @@ const Settings = () => {
                                         setProfileData({ ...profileData, name: e.target.value });
                                         setProfileErrors((prev) => ({ ...prev, name: undefined }));
                                     }}
-                                    className="w-full min-h-[44px] bg-[#16181D] border border-[#2D333B] rounded-xl pl-10 pr-4 py-3 text-[14px] font-medium text-white outline-none focus:ring-2 focus:ring-[#8B5CF6]/40 focus:border-[#8B5CF6] transition-all"
+                                    className="w-full min-h-[42px] bg-[#16181D] border border-[#2D333B] rounded-xl pl-10 pr-3.5 py-2.5 text-sm font-medium text-white outline-none focus:ring-2 focus:ring-[#8B5CF6]/40 focus:border-[#8B5CF6] transition-all"
                                 />
                             </div>
                             {profileErrors.name && (
-                                <p className="text-xs text-rose-400 mt-2 font-medium">{profileErrors.name}</p>
+                                <p className="text-xs text-rose-400 mt-1.5 font-medium">{profileErrors.name}</p>
                             )}
                         </div>
 
-                        <div className="p-4 sm:p-5 bg-[#111318] rounded-2xl border border-[#2D333B]">
-                            <label htmlFor="profile-email" className="text-[11px] font-black uppercase tracking-widest text-slate-400 block mb-3">
+                        <div className="p-3 sm:p-4 bg-[#111318] rounded-xl sm:rounded-2xl border border-[#2D333B] min-w-0">
+                            <label htmlFor="profile-email" className="text-[11px] font-black uppercase tracking-widest text-slate-400 block mb-2">
                                 Email Address
                             </label>
                             <div className="relative">
@@ -351,18 +352,18 @@ const Settings = () => {
                                         setProfileData({ ...profileData, email: e.target.value });
                                         setProfileErrors((prev) => ({ ...prev, email: undefined }));
                                     }}
-                                    className="w-full min-h-[44px] bg-[#16181D] border border-[#2D333B] rounded-xl pl-10 pr-4 py-3 text-[14px] font-medium text-white outline-none focus:ring-2 focus:ring-[#8B5CF6]/40 focus:border-[#8B5CF6] transition-all"
+                                    className="w-full min-h-[42px] bg-[#16181D] border border-[#2D333B] rounded-xl pl-10 pr-3.5 py-2.5 text-sm font-medium text-white outline-none focus:ring-2 focus:ring-[#8B5CF6]/40 focus:border-[#8B5CF6] transition-all"
                                 />
                             </div>
                             {profileErrors.email && (
-                                <p className="text-xs text-rose-400 mt-2 font-medium">{profileErrors.email}</p>
+                                <p className="text-xs text-rose-400 mt-1.5 font-medium">{profileErrors.email}</p>
                             )}
                         </div>
 
-                        <div className="p-4 sm:p-5 bg-[#111318] rounded-2xl border border-[#2D333B] md:col-span-2 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
-                            <div>
-                                <h3 className="text-[14px] font-bold text-white">Account Password</h3>
-                                <p className="text-[11px] font-black uppercase tracking-widest text-slate-500 mt-1">
+                        <div className="p-3 sm:p-4 bg-[#111318] rounded-xl sm:rounded-2xl border border-[#2D333B] md:col-span-2 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
+                            <div className="min-w-0">
+                                <h3 className="text-sm font-bold text-white">Account Password</h3>
+                                <p className="text-[10px] sm:text-[11px] font-black uppercase tracking-wider sm:tracking-widest text-slate-500 mt-0.5 leading-snug">
                                     Change your login password (demo simulation)
                                 </p>
                             </div>
@@ -373,16 +374,16 @@ const Settings = () => {
                                     setPasswordErrors({});
                                     setShowPasswordModal(true);
                                 }}
-                                className="flex items-center justify-center gap-2 min-h-[44px] bg-[#1C1F26] border border-[#2D333B] hover:border-[#4B5563] text-white px-5 py-2.5 rounded-xl text-[12px] font-black uppercase tracking-widest transition-colors w-full sm:w-auto"
+                                className="flex items-center justify-center gap-2 min-h-[42px] bg-[#1C1F26] border border-[#2D333B] hover:border-[#4B5563] text-white px-5 py-2 rounded-xl text-xs font-black uppercase tracking-widest transition-colors w-full sm:w-auto shrink-0"
                             >
                                 <Lock size={14} /> Update
                             </button>
                         </div>
                     </div>
-                    <div className="mt-6 flex justify-end">
+                    <div className="mt-4 sm:mt-6 flex justify-end">
                         <button
                             type="submit"
-                            className="w-full sm:w-auto min-h-[44px] bg-[#8B5CF6] hover:bg-[#7C3AED] text-white px-8 py-3 rounded-xl text-[12px] font-black uppercase tracking-widest transition-all shadow-[0_0_20px_rgba(139,92,246,0.3)]"
+                            className="w-full sm:w-auto min-h-[42px] bg-[#8B5CF6] hover:bg-[#7C3AED] text-white px-8 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all shadow-[0_0_20px_rgba(139,92,246,0.3)]"
                         >
                             Save Changes
                         </button>
@@ -716,13 +717,13 @@ const Settings = () => {
             </div>
 
             {/* Simulated Password Update Modal */}
-            {showPasswordModal && (
+            {showPasswordModal && createPortal(
                 <div
-                    className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4"
+                    className="glassmorphism-admin-root fixed inset-0 z-[9999] bg-[#0F2A4A]/18 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-hidden"
                     onClick={() => setShowPasswordModal(false)}
                 >
                     <div
-                        className="w-full max-w-md bg-[#1C1F26] border border-[#2D333B] rounded-3xl p-6 shadow-2xl space-y-5 max-h-[90dvh] overflow-y-auto"
+                        className="glass-modal-dialog w-full max-w-md bg-[#1C1F26] border border-[#2D333B] rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-2xl space-y-4 sm:space-y-5 max-h-[90dvh] overflow-y-auto"
                         onClick={(e) => e.stopPropagation()}
                     >
                         <div className="flex items-center justify-between">
@@ -809,24 +810,25 @@ const Settings = () => {
                                 </div>
                             ))}
 
-                            <div className="flex gap-3 pt-2">
+                            <div className="flex flex-col-reverse sm:flex-row gap-2.5 sm:gap-3 pt-2">
                                 <button
                                     type="button"
                                     onClick={() => setShowPasswordModal(false)}
-                                    className="flex-1 min-h-[44px] rounded-xl border border-[#2D333B] text-xs font-bold uppercase tracking-wider text-slate-300 hover:bg-[#111318]"
+                                    className="w-full sm:flex-1 min-h-[42px] rounded-xl border border-[#2D333B] text-xs font-bold uppercase tracking-wider text-slate-300 hover:bg-[#111318]"
                                 >
                                     Cancel
                                 </button>
                                 <button
                                     type="submit"
-                                    className="flex-1 min-h-[44px] rounded-xl bg-[#8B5CF6] hover:bg-[#7C3AED] text-white text-xs font-black uppercase tracking-wider"
+                                    className="w-full sm:flex-1 min-h-[42px] rounded-xl bg-[#8B5CF6] hover:bg-[#7C3AED] text-white text-xs font-black uppercase tracking-wider"
                                 >
                                     Simulate Update
                                 </button>
                             </div>
                         </form>
                     </div>
-                </div>
+                </div>,
+                document.body
             )}
         </div>
     );

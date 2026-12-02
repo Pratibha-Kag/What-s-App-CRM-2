@@ -276,7 +276,7 @@ const SuperAdminBilling = () => {
 
             <div className="relative z-10 space-y-6">
                 {/* Header & Tabs */}
-                <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                     <div className="min-w-0">
                         <h1 className="text-[24px] sm:text-[28px] font-bold text-[#182B36] tracking-tight mb-1">
                             Super Admin Wallet & Billing
@@ -286,7 +286,7 @@ const SuperAdminBilling = () => {
                         </p>
                     </div>
 
-                    <div className="inline-flex flex-wrap sm:flex-nowrap shrink-0 glass-card p-1 rounded-xl border border-white/80 gap-1 shadow-sm">
+                    <div className="flex flex-col sm:inline-flex sm:flex-row w-full sm:w-auto shrink-0 glass-card p-1.5 rounded-xl border border-white/80 gap-1.5 shadow-sm">
                         {[
                             { id: 'wallets', label: 'Customer Wallets' },
                             { id: 'pricing', label: 'Pricing Configuration' },
@@ -296,10 +296,10 @@ const SuperAdminBilling = () => {
                                 key={tab.id}
                                 type="button"
                                 onClick={() => setActiveTab(tab.id)}
-                                className={`px-3 py-2 rounded-lg text-xs font-bold whitespace-nowrap transition-all ${
+                                className={`w-full sm:w-auto px-3.5 py-2 rounded-lg text-xs font-bold whitespace-nowrap text-center transition-all ${
                                     activeTab === tab.id
                                         ? 'glass-button-primary text-white shadow-sm'
-                                        : 'text-[#486581] hover:text-[#182B36]'
+                                        : 'text-[#486581] hover:text-[#182B36] hover:bg-white/60'
                                 }`}
                             >
                                 {tab.label}

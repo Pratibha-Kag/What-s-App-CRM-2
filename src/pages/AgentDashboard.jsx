@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
     MessageSquare,
@@ -179,64 +180,68 @@ const AgentDashboard = () => {
     ];
 
     return (
-        <div className="p-4 sm:p-6 md:p-8 space-y-6 max-w-[1600px] mx-auto pb-20 text-[#182B36] min-w-0">
+        <div className="p-3 sm:p-6 md:p-8 space-y-4 sm:space-y-6 max-w-[1600px] mx-auto pb-20 text-[#182B36] w-full min-w-0">
             {/* Header */}
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4">
                 <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-2 mb-2">
+                    <div className="flex flex-wrap items-center gap-2 mb-2.5">
                         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl glass-card border border-white/90 text-xs font-bold text-[#0085F5] shadow-sm">
-                            <UserCheck size={13} />
-                            AGENT PORTAL
+                            <UserCheck size={13} className="shrink-0" />
+                            <span>AGENT PORTAL</span>
                         </span>
-                        <span className="px-3 py-1 rounded-xl bg-sky-100/70 border border-sky-200/80 text-[11px] font-black uppercase tracking-widest text-[#0072D6] shadow-sm">
+                        <span className="px-3 py-1 rounded-xl bg-sky-100/70 border border-sky-200/80 text-[11px] font-black uppercase tracking-wider sm:tracking-widest text-[#0072D6] shadow-sm break-words">
                             Operator: {currentAgentName}
                         </span>
                     </div>
-                    <h1 className="text-[26px] sm:text-[30px] font-extrabold text-[#182B36] tracking-tight truncate">
+                    <h1 className="text-[22px] sm:text-[28px] md:text-[30px] font-extrabold text-[#182B36] tracking-tight leading-tight break-words">
                         Agent Operations Dashboard
                     </h1>
-                    <p className="text-xs sm:text-[13px] font-bold text-[#486581] uppercase tracking-wider mt-0.5">
+                    <p className="text-xs sm:text-[13px] font-bold text-[#486581] uppercase tracking-wider mt-1.5 leading-relaxed">
                         Assigned Lead Handling • Customer Communication & Follow-up Triage
                     </p>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2 sm:gap-2.5 w-full md:w-auto shrink-0">
                     <Link
                         to="/agent/inbox"
-                        className="glass-button-primary inline-flex items-center justify-center gap-2 min-h-[42px] px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all shadow-md text-white"
+                        className="glass-button-primary inline-flex items-center justify-center gap-2 min-h-[42px] w-full sm:w-auto px-4 sm:px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all shadow-md text-white"
                     >
-                        <MessageSquare size={15} />
+                        <MessageSquare size={15} className="shrink-0" />
                         <span>Open Shared Inbox</span>
                     </Link>
                     <Link
                         to="/agent/leads"
-                        className="glass-card border border-white/90 hover:border-[#0085F5]/40 inline-flex items-center justify-center gap-2 min-h-[42px] px-5 py-2.5 rounded-xl text-xs font-bold text-[#182B36] hover:text-[#0085F5] uppercase tracking-wider transition-all shadow-sm"
+                        className="glass-card border border-white/90 hover:border-[#0085F5]/40 inline-flex items-center justify-center gap-2 min-h-[42px] w-full sm:w-auto px-4 sm:px-5 py-2.5 rounded-xl text-xs font-bold text-[#182B36] hover:text-[#0085F5] uppercase tracking-wider transition-all shadow-sm"
                     >
                         <span>All Leads</span>
-                        <ChevronRight size={15} />
+                        <ChevronRight size={15} className="shrink-0" />
                     </Link>
                 </div>
             </div>
 
-            {/* KPI Cards — Restored Approved Glassmorphism Surfaces */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {/* KPI Cards — Equal-Height Compact Mobile + Approved Glassmorphism Surfaces */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 auto-rows-fr gap-3 sm:gap-4 items-stretch">
                 {kpiCards.map((card, i) => (
                     <div
                         key={i}
-                        className="glass-card rounded-[20px] p-5 sm:p-6 border border-white/80 hover:border-sky-300 shadow-[0_4px_20px_rgba(35,115,185,0.06)] transition-all min-w-0 relative overflow-hidden group"
+                        className="h-full flex flex-col justify-between glass-card rounded-2xl sm:rounded-[20px] p-3.5 sm:p-5 border border-white/80 hover:border-sky-300 shadow-[0_4px_20px_rgba(35,115,185,0.06)] transition-all min-w-0 relative overflow-hidden group"
                     >
-                        <div
-                            className={`h-11 w-11 rounded-2xl ${card.iconBg} ${card.iconColor} ${card.borderColor} border flex items-center justify-center mb-4 transition-transform group-hover:scale-105 shadow-sm`}
-                        >
-                            <card.icon size={22} />
+                        <div className="flex items-center justify-between gap-2 mb-2.5 sm:mb-3">
+                            <div
+                                className={`h-9 w-9 sm:h-11 sm:w-11 rounded-xl sm:rounded-2xl ${card.iconBg} ${card.iconColor} ${card.borderColor} border flex items-center justify-center shrink-0 transition-transform group-hover:scale-105 shadow-sm`}
+                            >
+                                <card.icon size={18} className="sm:w-[22px] sm:h-[22px]" />
+                            </div>
+                            <div className="text-[24px] sm:text-[30px] font-black text-[#182B36] tracking-tighter leading-none">
+                                {card.value}
+                            </div>
                         </div>
-                        <h3 className="text-[11px] font-black uppercase tracking-widest text-[#486581] mb-1">
-                            {card.title}
-                        </h3>
-                        <div className="text-[28px] sm:text-[32px] font-black text-[#182B36] tracking-tighter mb-1">
-                            {card.value}
+                        <div>
+                            <h3 className="text-[11px] font-black uppercase tracking-wider sm:tracking-widest text-[#334E68] mb-1 leading-snug">
+                                {card.title}
+                            </h3>
+                            <p className="text-xs font-semibold text-[#486581] leading-relaxed">{card.subtitle}</p>
                         </div>
-                        <p className="text-xs font-semibold text-[#627D98] truncate">{card.subtitle}</p>
                     </div>
                 ))}
             </div>
@@ -245,30 +250,30 @@ const AgentDashboard = () => {
             <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
                 <div className="xl:col-span-8 glass-card rounded-[20px] border border-white/80 shadow-[0_4px_20px_rgba(35,115,185,0.06)] min-w-0 overflow-hidden flex flex-col">
                     {/* Header Bar: Tabs & Search */}
-                    <div className="p-5 border-b border-sky-100/70 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <div className="inline-flex flex-wrap max-w-full p-1 rounded-xl bg-sky-100/80 border border-white/90 shadow-inner">
+                    <div className="p-3.5 sm:p-5 border-b border-sky-100/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+                        <div className="grid grid-cols-1 sm:inline-flex sm:flex-row w-full sm:w-auto max-w-full p-1 rounded-xl bg-sky-100/80 border border-white/90 shadow-inner gap-1">
                             <button
                                 type="button"
                                 onClick={() => setActiveTab('assigned')}
-                                className={`px-4 py-2 rounded-lg text-xs font-black transition-all flex items-center gap-2 ${
+                                className={`w-full sm:w-auto px-3 sm:px-4 py-2 min-h-[38px] rounded-lg text-xs font-black transition-all flex items-center justify-center sm:justify-start gap-2 ${
                                     activeTab === 'assigned'
                                         ? 'bg-[#0085F5] text-white shadow-[0_4px_14px_rgba(0,133,245,0.35)]'
                                         : 'text-[#182B36] hover:text-[#0085F5] hover:bg-white/70'
                                 }`}
                             >
-                                <Target size={14} className={activeTab === 'assigned' ? 'text-white' : 'text-[#0085F5]'} />
+                                <Target size={14} className={`shrink-0 ${activeTab === 'assigned' ? 'text-white' : 'text-[#0085F5]'}`} />
                                 <span>Assigned Leads ({assignedLeads.length})</span>
                             </button>
                             <button
                                 type="button"
                                 onClick={() => setActiveTab('triage')}
-                                className={`px-4 py-2 rounded-lg text-xs font-black transition-all flex items-center gap-2 ${
+                                className={`w-full sm:w-auto px-3 sm:px-4 py-2 min-h-[38px] rounded-lg text-xs font-black transition-all flex items-center justify-center sm:justify-start gap-2 ${
                                     activeTab === 'triage'
                                         ? 'bg-[#0085F5] text-white shadow-[0_4px_14px_rgba(0,133,245,0.35)]'
                                         : 'text-[#182B36] hover:text-[#0085F5] hover:bg-white/70'
                                 }`}
                             >
-                                <Users size={14} className={activeTab === 'triage' ? 'text-white' : 'text-[#0085F5]'} />
+                                <Users size={14} className={`shrink-0 ${activeTab === 'triage' ? 'text-white' : 'text-[#0085F5]'}`} />
                                 <span>Incoming Triage Queue ({triageLeads.length})</span>
                             </button>
                         </div>
@@ -283,13 +288,110 @@ const AgentDashboard = () => {
                                 placeholder="Search leads by name/phone..."
                                 value={searchTerm}
                                 onChange={(e) => setSearchTerm(e.target.value)}
-                                className="w-full pl-9 pr-3 py-2 bg-white/90 border border-sky-200/80 rounded-xl text-xs font-bold text-[#182B36] focus:border-[#0085F5] outline-none transition-all placeholder:text-[#627D98] shadow-sm"
+                                className="w-full min-h-[38px] pl-9 pr-3 py-2 bg-white/90 border border-sky-200/80 rounded-xl text-xs font-bold text-[#182B36] focus:border-[#0085F5] outline-none transition-all placeholder:text-[#627D98] shadow-sm"
                             />
                         </div>
                     </div>
 
-                    {/* Leads Table */}
-                    <div className="overflow-x-auto min-w-0 flex-1">
+                    {/* Mobile Card View (< md) */}
+                    <div className="md:hidden divide-y divide-sky-100/70">
+                        {activeTab === 'assigned' ? (
+                            displayedAssigned.length === 0 ? (
+                                <div className="p-6 text-center text-sm font-semibold text-[#627D98]">
+                                    No leads currently assigned in this workspace. Check the Triage Queue to claim leads!
+                                </div>
+                            ) : (
+                                displayedAssigned.map((lead) => (
+                                    <div key={lead.id} className="p-3.5 space-y-2.5 hover:bg-white/60 transition-colors">
+                                        <div className="flex items-start justify-between gap-2">
+                                            <div className="min-w-0">
+                                                <p className="text-sm font-bold text-[#182B36] break-words">{lead.name}</p>
+                                                <p className="text-xs font-mono font-semibold text-[#334E68] break-all">{lead.phone}</p>
+                                            </div>
+                                            <select
+                                                aria-label={`Stage for ${lead.name}`}
+                                                value={lead.stage || 'New'}
+                                                onChange={(e) => handleQuickStageChange(lead.id, e.target.value)}
+                                                className="min-h-[34px] text-[11px] font-bold bg-white/90 border border-sky-200 rounded-lg px-2.5 py-1 text-[#182B36] cursor-pointer outline-none focus:border-[#0085F5] shadow-sm shrink-0"
+                                            >
+                                                <option value="New">New</option>
+                                                <option value="Follow-up">Follow-up</option>
+                                                <option value="Qualified">Qualified</option>
+                                                <option value="Converted">Converted</option>
+                                            </select>
+                                        </div>
+
+                                        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 text-xs font-semibold text-[#486581]">
+                                            <span className="whitespace-nowrap">
+                                                Follow-up:{' '}
+                                                <strong className="text-[#182B36]">
+                                                    {lead.next_followup_date
+                                                        ? new Date(lead.next_followup_date).toLocaleDateString()
+                                                        : 'Immediate'}
+                                                </strong>
+                                            </span>
+                                            <span className="whitespace-nowrap">Source: <strong className="text-[#182B36]">{lead.source || 'WhatsApp'}</strong></span>
+                                        </div>
+
+                                        <div className="grid grid-cols-2 gap-2.5 pt-1">
+                                            <button
+                                                type="button"
+                                                onClick={() => handleOpenChat(lead)}
+                                                className="w-full min-h-[40px] px-3 py-2 rounded-xl bg-[#0085F5]/10 hover:bg-[#0085F5] text-[#0085F5] hover:text-white border border-[#0085F5]/20 text-xs font-bold transition-all flex items-center justify-center gap-1.5 shadow-sm"
+                                            >
+                                                <MessageSquare size={14} className="shrink-0" />
+                                                <span>Chat</span>
+                                            </button>
+                                            <button
+                                                type="button"
+                                                onClick={() => {
+                                                    setNoteModalLead(lead);
+                                                    setNoteText(lead.internal_notes || '');
+                                                }}
+                                                className="w-full min-h-[40px] px-3 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-[#182B36] border border-sky-200 text-xs font-bold transition-all flex items-center justify-center gap-1.5 shadow-sm"
+                                            >
+                                                <Edit3 size={14} className="shrink-0" />
+                                                <span>Note</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                ))
+                            )
+                        ) : displayedTriage.length === 0 ? (
+                            <div className="p-6 text-center text-sm font-semibold text-[#627D98]">
+                                Triage queue is clear! No unassigned leads waiting.
+                            </div>
+                        ) : (
+                            displayedTriage.map((lead) => (
+                                <div key={lead.id} className="p-3.5 space-y-2.5 hover:bg-white/60 transition-colors">
+                                    <div className="flex items-start justify-between gap-2">
+                                        <div className="min-w-0">
+                                            <p className="text-sm font-bold text-[#182B36] break-words">{lead.name}</p>
+                                            <p className="text-xs font-mono font-semibold text-[#334E68] break-all">{lead.phone}</p>
+                                        </div>
+                                        <span className="inline-block px-2.5 py-1 rounded-md text-[10px] font-black uppercase tracking-widest bg-amber-500/10 text-amber-700 border border-amber-500/25 shrink-0">
+                                            {lead.stage || 'New'}
+                                        </span>
+                                    </div>
+                                    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 text-xs font-semibold text-[#486581]">
+                                        <span className="whitespace-nowrap">Source: <strong className="text-[#182B36]">{lead.source || 'WhatsApp'}</strong></span>
+                                        <span className="whitespace-nowrap">Created: <strong className="text-[#182B36]">{lead.created_at ? new Date(lead.created_at).toLocaleDateString() : 'Today'}</strong></span>
+                                    </div>
+                                    <button
+                                        type="button"
+                                        onClick={() => handleClaimLead(lead.id)}
+                                        className="w-full min-h-[40px] px-3.5 py-2 rounded-xl bg-[#0085F5] hover:bg-[#0072D6] text-white text-xs font-black uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 shadow-sm"
+                                    >
+                                        <UserCheck size={14} />
+                                        <span>Claim Lead</span>
+                                    </button>
+                                </div>
+                            ))
+                        )}
+                    </div>
+
+                    {/* Desktop & Tablet Leads Table (>= md) */}
+                    <div className="hidden md:block overflow-x-auto min-w-0 flex-1">
                         {activeTab === 'assigned' ? (
                             <table className="w-full text-left border-collapse whitespace-nowrap min-w-[620px]">
                                 <thead className="bg-[#EEF7FE]/80 border-b border-sky-100">
@@ -437,25 +539,25 @@ const AgentDashboard = () => {
                 </div>
 
                 {/* Right Column: AI Sessions & Operator Tools */}
-                <div className="xl:col-span-4 space-y-6 min-w-0">
+                <div className="xl:col-span-4 space-y-4 sm:space-y-6 min-w-0">
                     {/* Active AI Sessions Overview — Restored Approved Glassmorphism Surface */}
-                    <div className="glass-card rounded-[20px] p-5 sm:p-6 border border-white/80 shadow-[0_4px_20px_rgba(35,115,185,0.06)] min-w-0">
-                        <div className="flex items-center justify-between gap-3 mb-4">
-                            <div className="flex items-center gap-2.5">
-                                <div className="h-9 w-9 rounded-xl bg-purple-500/10 text-purple-600 flex items-center justify-center border border-purple-500/20 shadow-sm">
+                    <div className="glass-card rounded-2xl sm:rounded-[20px] p-4 sm:p-5 border border-white/80 shadow-[0_4px_20px_rgba(35,115,185,0.06)] min-w-0">
+                        <div className="flex flex-wrap items-center justify-between gap-2.5 mb-3.5 sm:mb-4">
+                            <div className="flex items-center gap-2.5 min-w-0">
+                                <div className="h-9 w-9 rounded-xl bg-purple-500/10 text-purple-600 flex items-center justify-center border border-purple-500/20 shadow-sm shrink-0">
                                     <Bot size={18} />
                                 </div>
-                                <div>
-                                    <h2 className="text-[15px] font-extrabold text-[#182B36]">AI Auto-Reply Telemetry</h2>
+                                <div className="min-w-0">
+                                    <h2 className="text-sm sm:text-[15px] font-extrabold text-[#182B36] leading-tight">AI Auto-Reply Telemetry</h2>
                                     <p className="text-[11px] font-semibold text-[#627D98]">Real-time chatbot qualification</p>
                                 </div>
                             </div>
-                            <span className="px-2.5 py-0.5 rounded-lg bg-emerald-500/10 text-emerald-700 border border-emerald-500/25 text-[10px] font-black uppercase tracking-widest">
+                            <span className="px-2.5 py-0.5 rounded-lg bg-emerald-500/10 text-emerald-700 border border-emerald-500/25 text-[10px] font-black uppercase tracking-widest shrink-0">
                                 Online
                             </span>
                         </div>
 
-                        <div className="space-y-3">
+                        <div className="space-y-2.5 sm:space-y-3">
                             {[
                                 {
                                     name: 'Priya Sharma',
@@ -479,17 +581,17 @@ const AgentDashboard = () => {
                                     time: '12m ago',
                                 },
                             ].map((session, idx) => (
-                                <div key={idx} className="glass-card-subtle p-3.5 rounded-xl border border-white/80 space-y-2 shadow-sm">
-                                    <div className="flex justify-between items-start">
-                                        <p className="text-xs font-bold text-[#182B36]">{session.name}</p>
-                                        <span className="text-[10px] font-extrabold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                                <div key={idx} className="glass-card-subtle p-3 sm:p-3.5 rounded-xl border border-white/80 space-y-1.5 shadow-sm">
+                                    <div className="flex flex-wrap justify-between items-center gap-1.5">
+                                        <p className="text-xs font-bold text-[#182B36] break-words">{session.name}</p>
+                                        <span className="text-[10px] font-extrabold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 shrink-0">
                                             {session.status} • {session.score}%
                                         </span>
                                     </div>
-                                    <p className="text-[11px] font-semibold text-[#334E68]">{session.inquiry}</p>
-                                    <div className="flex justify-between items-center text-[10px] font-bold text-[#627D98] pt-1">
+                                    <p className="text-[11px] font-semibold text-[#334E68] break-words">{session.inquiry}</p>
+                                    <div className="flex justify-between items-center gap-2 text-[10px] font-bold text-[#627D98] pt-0.5">
                                         <span>AI Confidence: {session.score}%</span>
-                                        <span>{session.time}</span>
+                                        <span className="shrink-0">{session.time}</span>
                                     </div>
                                 </div>
                             ))}
@@ -497,42 +599,42 @@ const AgentDashboard = () => {
                     </div>
 
                     {/* Quick Operator Shortcuts — Restored Glass Card Surface */}
-                    <div className="glass-card rounded-[20px] p-5 sm:p-6 border border-white/80 shadow-[0_4px_20px_rgba(35,115,185,0.06)] min-w-0">
+                    <div className="glass-card rounded-2xl sm:rounded-[20px] p-4 sm:p-5 border border-white/80 shadow-[0_4px_20px_rgba(35,115,185,0.06)] min-w-0">
                         <h3 className="text-xs font-bold uppercase tracking-wider text-[#486581] mb-3">
                             Operator Communication Shortcuts
                         </h3>
                         <div className="space-y-2">
                             <Link
                                 to="/agent/inbox"
-                                className="w-full flex items-center justify-between p-3.5 rounded-xl bg-white/80 hover:bg-white border border-white/90 hover:border-[#0085F5]/40 transition-all text-xs font-bold text-[#182B36] group shadow-sm"
+                                className="w-full min-h-[44px] flex items-center justify-between gap-2.5 p-3 sm:p-3.5 rounded-xl bg-white/80 hover:bg-white border border-white/90 hover:border-[#0085F5]/40 transition-all text-xs font-bold text-[#182B36] group shadow-sm"
                             >
-                                <span className="flex items-center gap-2">
-                                    <MessageSquare size={16} className="text-[#0085F5]" />
-                                    Launch Shared Inbox
+                                <span className="flex items-center gap-2.5 min-w-0">
+                                    <MessageSquare size={16} className="text-[#0085F5] shrink-0" />
+                                    <span className="truncate">Launch Shared Inbox</span>
                                 </span>
-                                <ChevronRight size={14} className="text-[#627D98] group-hover:translate-x-0.5 transition-transform" />
+                                <ChevronRight size={14} className="text-[#627D98] shrink-0 group-hover:translate-x-0.5 transition-transform" />
                             </Link>
 
                             <Link
                                 to="/agent/contacts"
-                                className="w-full flex items-center justify-between p-3.5 rounded-xl bg-white/80 hover:bg-white border border-white/90 hover:border-[#0085F5]/40 transition-all text-xs font-bold text-[#182B36] group shadow-sm"
+                                className="w-full min-h-[44px] flex items-center justify-between gap-2.5 p-3 sm:p-3.5 rounded-xl bg-white/80 hover:bg-white border border-white/90 hover:border-[#0085F5]/40 transition-all text-xs font-bold text-[#182B36] group shadow-sm"
                             >
-                                <span className="flex items-center gap-2">
-                                    <Users size={16} className="text-[#0085F5]" />
-                                    Workspace Contacts Directory
+                                <span className="flex items-center gap-2.5 min-w-0">
+                                    <Users size={16} className="text-[#0085F5] shrink-0" />
+                                    <span className="truncate">Workspace Contacts Directory</span>
                                 </span>
-                                <ChevronRight size={14} className="text-[#627D98] group-hover:translate-x-0.5 transition-transform" />
+                                <ChevronRight size={14} className="text-[#627D98] shrink-0 group-hover:translate-x-0.5 transition-transform" />
                             </Link>
 
                             <Link
                                 to="/agent/leads"
-                                className="w-full flex items-center justify-between p-3.5 rounded-xl bg-white/80 hover:bg-white border border-white/90 hover:border-[#0085F5]/40 transition-all text-xs font-bold text-[#182B36] group shadow-sm"
+                                className="w-full min-h-[44px] flex items-center justify-between gap-2.5 p-3 sm:p-3.5 rounded-xl bg-white/80 hover:bg-white border border-white/90 hover:border-[#0085F5]/40 transition-all text-xs font-bold text-[#182B36] group shadow-sm"
                             >
-                                <span className="flex items-center gap-2">
-                                    <Target size={16} className="text-[#0085F5]" />
-                                    Full Leads Registry
+                                <span className="flex items-center gap-2.5 min-w-0">
+                                    <Target size={16} className="text-[#0085F5] shrink-0" />
+                                    <span className="truncate">Full Leads Registry</span>
                                 </span>
-                                <ChevronRight size={14} className="text-[#627D98] group-hover:translate-x-0.5 transition-transform" />
+                                <ChevronRight size={14} className="text-[#627D98] shrink-0 group-hover:translate-x-0.5 transition-transform" />
                             </Link>
                         </div>
                     </div>
@@ -540,13 +642,13 @@ const AgentDashboard = () => {
             </div>
 
             {/* Agent Operational Note Modal */}
-            <AnimatePresence>
-                {noteModalLead && (
+            {noteModalLead && createPortal(
+                <AnimatePresence>
                     <motion.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
-                        className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4"
+                        className="glassmorphism-admin-root fixed inset-0 z-[9999] bg-[#0F2A4A]/20 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-hidden"
                         onClick={(e) => {
                             if (e.target === e.currentTarget) setNoteModalLead(null);
                         }}
@@ -555,7 +657,7 @@ const AgentDashboard = () => {
                             initial={{ scale: 0.95, opacity: 0 }}
                             animate={{ scale: 1, opacity: 1 }}
                             exit={{ scale: 0.95, opacity: 0 }}
-                            className="bg-white rounded-3xl p-6 md:p-8 max-w-lg w-full border border-sky-100 shadow-2xl space-y-5 text-[#182B36]"
+                            className="glass-modal-dialog bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 md:p-8 max-w-lg w-full max-h-[90dvh] overflow-y-auto border border-sky-100 shadow-2xl space-y-5 text-[#182B36]"
                         >
                             <div className="flex items-center justify-between border-b border-sky-100 pb-4">
                                 <div>
@@ -606,8 +708,9 @@ const AgentDashboard = () => {
                             </div>
                         </motion.div>
                     </motion.div>
-                )}
-            </AnimatePresence>
+                </AnimatePresence>,
+                document.body
+            )}
         </div>
     );
 };

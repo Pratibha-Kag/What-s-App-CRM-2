@@ -1,4 +1,5 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
     Search,
@@ -92,6 +93,77 @@ const renderSourceBadge = (source) => {
     );
 };
 
+const ModalSelectDropdown = ({ id, label, value, options, onChange }) => {
+    const [open, setOpen] = useState(false);
+    const ref = useRef(null);
+
+    useEffect(() => {
+        if (!open) return undefined;
+        const handleOutside = (e) => {
+            if (ref.current && !ref.current.contains(e.target)) setOpen(false);
+        };
+        const handleKey = (e) => {
+            if (e.key === 'Escape') setOpen(false);
+        };
+        document.addEventListener('mousedown', handleOutside);
+        document.addEventListener('touchstart', handleOutside);
+        document.addEventListener('keydown', handleKey);
+        return () => {
+            document.removeEventListener('mousedown', handleOutside);
+            document.removeEventListener('touchstart', handleOutside);
+            document.removeEventListener('keydown', handleKey);
+        };
+    }, [open]);
+
+    const current = options.find((o) => o.value === value) || options[0];
+
+    return (
+        <div ref={ref} className="relative w-full min-w-0">
+            <button
+                id={id}
+                type="button"
+                aria-label={label}
+                aria-expanded={open}
+                onClick={() => setOpen((v) => !v)}
+                className="w-full min-h-[42px] px-3.5 py-2.5 bg-[#111318] border border-[#2D333B] rounded-xl text-xs sm:text-sm font-medium text-white flex items-center justify-between gap-2 text-left focus:outline-none focus:border-[#8B5CF6] transition-all cursor-pointer"
+            >
+                <span className="truncate">{current?.label}</span>
+                <ChevronDown size={14} className={`shrink-0 opacity-70 transition-transform duration-150 ${open ? 'rotate-180' : ''}`} />
+            </button>
+
+            {open && (
+                <div
+                    role="listbox"
+                    className="absolute left-0 right-0 top-full mt-1.5 w-full max-w-full bg-white/95 backdrop-blur-md border border-slate-200/90 rounded-xl shadow-[0_12px_30px_rgba(15,42,74,0.16)] p-1 z-50 max-h-56 overflow-y-auto"
+                >
+                    {options.map((opt) => {
+                        const active = opt.value === value;
+                        return (
+                            <button
+                                key={opt.value}
+                                type="button"
+                                role="option"
+                                aria-selected={active}
+                                onClick={() => {
+                                    onChange(opt.value);
+                                    setOpen(false);
+                                }}
+                                className={`w-full text-left px-3 py-2 rounded-lg text-xs font-semibold whitespace-normal break-words leading-snug transition-colors ${
+                                    active
+                                        ? 'bg-[#0085F5] text-white'
+                                        : 'text-[#182B36] hover:bg-sky-50/90'
+                                }`}
+                            >
+                                {opt.label}
+                            </button>
+                        );
+                    })}
+                </div>
+            )}
+        </div>
+    );
+};
+
 const AdvancedLeadModal = ({
     lead,
     customers = [],
@@ -131,13 +203,13 @@ const AdvancedLeadModal = ({
         onSave(formData);
     };
 
-    return (
+    return createPortal(
         <AnimatePresence>
             <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4"
+                className="glassmorphism-admin-root fixed inset-0 z-[9999] bg-[#0F2A4A]/18 backdrop-blur-md flex items-center justify-center p-2.5 sm:p-6 overflow-hidden"
             >
                 <motion.div
                     initial={{ scale: 0.95, opacity: 0 }}
@@ -146,15 +218,15 @@ const AdvancedLeadModal = ({
                     role="dialog"
                     aria-modal="true"
                     aria-label={lead?.id ? 'Edit Lead Profile' : 'Create New Lead'}
-                    className="bg-[#1C1F26] border border-[#2D333B] rounded-3xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-hidden flex flex-col text-white"
+                    className="glass-modal-dialog bg-[#1C1F26] border border-[#2D333B] rounded-2xl sm:rounded-3xl shadow-2xl w-full max-w-4xl max-h-[92dvh] overflow-hidden flex flex-col text-white"
                 >
-                    <div className="flex justify-between items-center p-6 bg-[#16181D] border-b border-[#2D333B]">
-                        <div className="flex items-center gap-4">
-                            <div className="h-12 w-12 rounded-2xl bg-[#8B5CF6]/15 text-[#8B5CF6] flex items-center justify-center font-black text-xl border border-[#8B5CF6]/25">
+                    <div className="flex justify-between items-center p-4 sm:p-6 bg-[#16181D] border-b border-[#2D333B] gap-3 shrink-0">
+                        <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+                            <div className="h-10 w-10 sm:h-12 sm:w-12 rounded-xl sm:rounded-2xl bg-[#8B5CF6]/15 text-[#8B5CF6] flex items-center justify-center font-black text-lg sm:text-xl border border-[#8B5CF6]/25 shrink-0">
                                 {(lead?.name || 'N').charAt(0).toUpperCase()}
                             </div>
-                            <div>
-                                <h2 className="text-xl font-black text-white tracking-tight">
+                            <div className="min-w-0">
+                                <h2 className="text-lg sm:text-xl font-black text-white tracking-tight truncate">
                                     {lead?.id ? lead.name : 'New Lead'}
                                 </h2>
                                 <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
@@ -166,16 +238,16 @@ const AdvancedLeadModal = ({
                             type="button"
                             onClick={onClose}
                             aria-label="Close lead modal"
-                            className="h-10 w-10 rounded-full flex items-center justify-center text-slate-400 hover:bg-[#2D333B] hover:text-white transition-colors"
+                            className="h-9 w-9 sm:h-10 sm:w-10 rounded-full flex items-center justify-center text-slate-400 hover:bg-[#2D333B] hover:text-white transition-colors shrink-0"
                         >
                             <X size={20} />
                         </button>
                     </div>
 
-                    <div className="flex-1 overflow-y-auto p-6 sm:p-8 bg-[#111318]">
-                        <form id="lead-form" onSubmit={handleSubmit} noValidate className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div className="flex-1 overflow-y-auto p-3.5 sm:p-6 md:p-8 bg-[#111318]">
+                        <form id="lead-form" onSubmit={handleSubmit} noValidate className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
                             {/* Basic Info */}
-                            <div className="space-y-4 bg-[#1C1F26] p-6 rounded-3xl border border-[#2D333B]">
+                            <div className="space-y-4 bg-[#1C1F26] p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-[#2D333B] min-w-0">
                                 <div className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-indigo-400 mb-2">
                                     <UserPlus size={14} /> Basic Details
                                 </div>
@@ -213,19 +285,13 @@ const AdvancedLeadModal = ({
                                         <label htmlFor="lead-source-select" className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5 ml-1">
                                             Lead Source
                                         </label>
-                                        <select
+                                        <ModalSelectDropdown
                                             id="lead-source-select"
-                                            name="source"
+                                            label="Lead Source"
                                             value={formData.source}
-                                            onChange={handleChange}
-                                            className="w-full px-3.5 py-2.5 bg-[#111318] border border-[#2D333B] rounded-xl text-xs font-bold text-white focus:outline-none focus:border-[#8B5CF6]"
-                                        >
-                                            {LEAD_SOURCE_OPTIONS.map((src) => (
-                                                <option key={src} value={src}>
-                                                    {src}
-                                                </option>
-                                            ))}
-                                        </select>
+                                            onChange={(val) => setFormData((prev) => ({ ...prev, source: val }))}
+                                            options={LEAD_SOURCE_OPTIONS.map((src) => ({ value: src, label: src }))}
+                                        />
                                     </div>
 
                                     {isSuperAdmin && (
@@ -233,26 +299,20 @@ const AdvancedLeadModal = ({
                                             <label htmlFor="lead-customer-select" className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5 ml-1">
                                                 Customer Account
                                             </label>
-                                            <select
+                                            <ModalSelectDropdown
                                                 id="lead-customer-select"
-                                                name="customerId"
+                                                label="Customer Account"
                                                 value={formData.customerId}
-                                                onChange={handleChange}
-                                                className="w-full px-3.5 py-2.5 bg-[#111318] border border-[#2D333B] rounded-xl text-xs font-bold text-white focus:outline-none focus:border-[#8B5CF6]"
-                                            >
-                                                {customers.map((c) => (
-                                                    <option key={c.id} value={c.id}>
-                                                        {c.companyName}
-                                                    </option>
-                                                ))}
-                                            </select>
+                                                onChange={(val) => setFormData((prev) => ({ ...prev, customerId: val }))}
+                                                options={customers.map((c) => ({ value: c.id, label: c.companyName }))}
+                                            />
                                         </div>
                                     )}
                                 </div>
                             </div>
 
                             {/* Organization, Region & Consent */}
-                            <div className="space-y-4 bg-[#1C1F26] p-6 rounded-3xl border border-[#2D333B]">
+                            <div className="space-y-4 bg-[#1C1F26] p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-[#2D333B] min-w-0">
                                 <div className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-emerald-400 mb-2">
                                     <Building2 size={14} /> Organization & Consent Status
                                 </div>
@@ -300,17 +360,17 @@ const AdvancedLeadModal = ({
                                     <label htmlFor="lead-consentStatus" className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5 ml-1">
                                         WhatsApp / Messaging Consent Status
                                     </label>
-                                    <select
+                                    <ModalSelectDropdown
                                         id="lead-consentStatus"
-                                        name="consentStatus"
+                                        label="WhatsApp / Messaging Consent Status"
                                         value={formData.consentStatus}
-                                        onChange={handleChange}
-                                        className="w-full px-4 py-2.5 bg-[#111318] border border-[#2D333B] rounded-xl text-sm font-medium text-white focus:outline-none focus:border-emerald-500 transition-all"
-                                    >
-                                        <option value="Opted In">Opted In (Verified WhatsApp Consent)</option>
-                                        <option value="Consent Pending">Consent Pending (Double Opt-In Sent)</option>
-                                        <option value="Opted Out">Opted Out (STOP Received / Do Not Contact)</option>
-                                    </select>
+                                        onChange={(val) => setFormData((prev) => ({ ...prev, consentStatus: val }))}
+                                        options={[
+                                            { value: 'Opted In', label: 'Opted In (Verified WhatsApp Consent)' },
+                                            { value: 'Consent Pending', label: 'Consent Pending (Double Opt-In Sent)' },
+                                            { value: 'Opted Out', label: 'Opted Out (STOP Received / Do Not Contact)' },
+                                        ]}
+                                    />
                                 </div>
                                 <div>
                                     <label htmlFor="lead-followup" className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5 ml-1">
@@ -329,25 +389,26 @@ const AdvancedLeadModal = ({
                         </form>
                     </div>
 
-                    <div className="p-4 sm:p-6 border-t border-[#2D333B] bg-[#16181D] flex flex-wrap justify-end gap-3 shrink-0">
+                    <div className="p-3.5 sm:p-6 border-t border-[#2D333B] bg-[#16181D] flex flex-wrap justify-end gap-2.5 sm:gap-3 shrink-0">
                         <button
                             type="button"
                             onClick={onClose}
-                            className="px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest text-slate-300 hover:bg-[#2D333B] transition-colors"
+                            className="px-5 sm:px-6 py-2.5 min-h-[40px] rounded-xl text-xs font-black uppercase tracking-widest text-slate-300 hover:bg-[#2D333B] transition-colors"
                         >
                             Cancel
                         </button>
                         <button
                             form="lead-form"
                             type="submit"
-                            className="px-8 py-2.5 bg-[#8B5CF6] hover:bg-[#7C3AED] text-white rounded-xl text-xs font-black uppercase tracking-widest shadow-lg transition-colors"
+                            className="px-6 sm:px-8 py-2.5 min-h-[40px] bg-[#8B5CF6] hover:bg-[#7C3AED] text-white rounded-xl text-xs font-black uppercase tracking-widest shadow-lg transition-colors"
                         >
                             Save Profile
                         </button>
                     </div>
                 </motion.div>
             </motion.div>
-        </AnimatePresence>
+        </AnimatePresence>,
+        document.body
     );
 };
 
@@ -727,9 +788,168 @@ const SimpleLeads = () => {
                 </div>
             </div>
 
-            {/* Data Table */}
+            {/* Data Table (Desktop/Tablet) & Card List (Mobile) */}
             <div className="bg-[#1C1F26] rounded-[20px] border border-[#2D333B] overflow-hidden w-full min-w-0">
-                <div className="w-full max-w-full overflow-x-auto touch-pan-x" style={{ WebkitOverflowScrolling: 'touch' }}>
+                {/* Mobile Card View (< md) */}
+                <div className="md:hidden divide-y divide-[#2D333B]/60">
+                    {filteredLeads.length === 0 ? (
+                        <div className="p-8 text-center text-sm text-slate-400">
+                            No leads match the current search or filters.
+                        </div>
+                    ) : (
+                        filteredLeads.map((lead) => (
+                            <div key={lead.id} className="p-3.5 space-y-3 hover:bg-[#111318] transition-colors">
+                                {/* Top Row: Avatar + Name + Source + Stage */}
+                                <div className="flex items-start justify-between gap-2.5">
+                                    <div className="flex items-center gap-2.5 min-w-0">
+                                        <div className="h-10 w-10 rounded-xl bg-[#111318] border border-[#2D333B] flex flex-col items-center justify-center shrink-0">
+                                            <span className="text-[8px] font-bold text-slate-500">#{lead.id}</span>
+                                            <span className="font-black text-[#8B5CF6] text-xs">
+                                                {(lead.name || 'U').charAt(0).toUpperCase()}
+                                            </span>
+                                        </div>
+                                        <div className="min-w-0">
+                                            <p className="text-sm font-bold text-white break-words">{lead.name || 'Unknown'}</p>
+                                            <div className="flex flex-wrap items-center gap-1.5 mt-1">
+                                                {renderSourceBadge(lead.source)}
+                                                {lead.created_at && (
+                                                    <span className="text-[10px] text-slate-500">
+                                                        {new Date(lead.created_at).toLocaleDateString()}
+                                                    </span>
+                                                )}
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div className="relative shrink-0">
+                                        <select
+                                            aria-label={`Mobile stage for ${lead.name}`}
+                                            value={lead.stage || 'New'}
+                                            onChange={(e) => handleStageChange(lead.id, e.target.value)}
+                                            className={`appearance-none min-h-[34px] text-[10px] font-black uppercase tracking-wider border rounded-lg py-1.5 pl-2.5 pr-7 outline-none cursor-pointer transition-all ${
+                                                lead.stage === 'Converted'
+                                                    ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/25'
+                                                    : lead.stage === 'New'
+                                                    ? 'bg-blue-500/15 text-blue-300 border-blue-500/25'
+                                                    : lead.stage === 'Lost'
+                                                    ? 'bg-rose-500/15 text-rose-300 border-rose-500/25'
+                                                    : 'bg-amber-500/15 text-amber-300 border-amber-500/25'
+                                            }`}
+                                        >
+                                            <option value="New" className="bg-[#111318] text-white">NEW</option>
+                                            <option value="Follow-up" className="bg-[#111318] text-white">FOLLOW-UP</option>
+                                            <option value="Qualified" className="bg-[#111318] text-white">QUALIFIED</option>
+                                            <option value="Converted" className="bg-[#111318] text-white">CONVERTED</option>
+                                            <option value="Lost" className="bg-[#111318] text-white">LOST</option>
+                                        </select>
+                                        <ChevronDown size={12} className="absolute right-2 top-1/2 -translate-y-1/2 opacity-70 pointer-events-none" />
+                                    </div>
+                                </div>
+
+                                {/* Contact & Org Details */}
+                                <div className="space-y-1 text-xs">
+                                    <div className="flex items-center gap-2 font-semibold text-slate-200 break-all">
+                                        <Phone size={12} className="text-slate-500 shrink-0" />
+                                        <span>{lead.phone || 'Not provided'}</span>
+                                    </div>
+                                    {lead.email && (
+                                        <div className="flex items-center gap-2 text-slate-400 break-all">
+                                            <Mail size={12} className="text-slate-500 shrink-0" />
+                                            <span>{lead.email}</span>
+                                        </div>
+                                    )}
+                                    <div className="flex flex-wrap items-center gap-2 pt-0.5 text-[11px] text-slate-400">
+                                        <span className="inline-flex items-center gap-1 text-indigo-300 font-semibold">
+                                            <Building2 size={11} className="shrink-0" />
+                                            <span>{lead.companyName || 'Apex Digital Solutions'}</span>
+                                        </span>
+                                        <span>•</span>
+                                        <span>{lead.country || 'Global'}</span>
+                                        <span className={`inline-flex items-center gap-1 text-[10px] font-bold px-1.5 py-0.5 rounded ${
+                                            lead.consentStatus === 'Opted Out'
+                                                ? 'bg-rose-500/10 text-rose-400 border border-rose-500/20'
+                                                : lead.consentStatus === 'Consent Pending'
+                                                ? 'bg-amber-500/10 text-amber-400 border border-amber-500/20'
+                                                : 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
+                                        }`}>
+                                            {lead.consentStatus || 'Opted In'}
+                                        </span>
+                                    </div>
+                                    {lead.next_followup_date && (
+                                        <div className="flex items-center gap-1.5 text-[11px] font-bold text-amber-300 pt-0.5">
+                                            <Calendar size={11} className="shrink-0" />
+                                            <span>Follow-up: {new Date(lead.next_followup_date).toLocaleDateString()}</span>
+                                        </div>
+                                    )}
+                                </div>
+
+                                {/* Assigned Agent & Actions */}
+                                <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                                    <div className="min-w-0 flex-1">
+                                        {canAssign ? (
+                                            <div className="relative max-w-[190px]">
+                                                <select
+                                                    aria-label={`Mobile assign ${lead.name}`}
+                                                    value={lead.assigned_to || ''}
+                                                    onChange={(e) => handleAssignmentChange(lead.id, e.target.value)}
+                                                    className="appearance-none w-full min-h-[36px] text-xs font-bold text-white bg-[#111318] border border-[#2D333B] hover:border-[#8B5CF6] rounded-lg py-1.5 pl-2.5 pr-7 outline-none cursor-pointer truncate"
+                                                >
+                                                    <option value="">System Handled</option>
+                                                    {workspaceAgents.map((c) => (
+                                                        <option key={c.id} value={c.id}>
+                                                            {c.name}
+                                                        </option>
+                                                    ))}
+                                                </select>
+                                                <ChevronDown size={13} className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                                            </div>
+                                        ) : (
+                                            <div className="text-xs font-semibold text-slate-200 flex items-center gap-1.5">
+                                                <div className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
+                                                <span className="truncate">{lead.assigned_name || 'System Handled'}</span>
+                                            </div>
+                                        )}
+                                    </div>
+
+                                    <div className="flex items-center gap-1.5 shrink-0">
+                                        {isAgent && (!lead.assigned_to || lead.assigned_name === 'System Handled') && (
+                                            <button
+                                                type="button"
+                                                onClick={() => handleClaimLead(lead)}
+                                                className="min-h-[36px] px-2.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold inline-flex items-center gap-1 transition-all"
+                                            >
+                                                <UserCheck size={13} /> Claim
+                                            </button>
+                                        )}
+                                        <button
+                                            type="button"
+                                            onClick={() => handleOpenLeadChat(lead)}
+                                            aria-label={`Mobile chat with ${lead.name}`}
+                                            className="h-9 w-9 inline-flex items-center justify-center text-sky-400 hover:text-white hover:bg-sky-500/20 border border-transparent hover:border-sky-500/30 rounded-xl transition-all"
+                                            title="Open Shared Inbox Chat"
+                                        >
+                                            <MessageSquare size={15} />
+                                        </button>
+                                        {(!isAgent || lead.assigned_to === user?.id) && (
+                                            <button
+                                                type="button"
+                                                onClick={() => setEditingLead(lead)}
+                                                aria-label={`Mobile edit ${lead.name}`}
+                                                className="h-9 w-9 inline-flex items-center justify-center text-slate-400 hover:text-white hover:bg-[#111318] border border-transparent hover:border-[#2D333B] rounded-xl transition-all"
+                                                title="Edit Lead"
+                                            >
+                                                <FileEdit size={16} />
+                                            </button>
+                                        )}
+                                    </div>
+                                </div>
+                            </div>
+                        ))
+                    )}
+                </div>
+
+                {/* Desktop & Tablet Table View (>= md) */}
+                <div className="hidden md:block w-full max-w-full overflow-x-auto touch-pan-x" style={{ WebkitOverflowScrolling: 'touch' }}>
                     <table className="w-full text-left border-collapse whitespace-nowrap min-w-[900px]">
                         <thead className="bg-[#16181D] border-b border-[#2D333B]">
                             <tr>

@@ -99,12 +99,12 @@ const Reports = () => {
     }
 
     return (
-        <div className="flex-1 w-full min-w-0 overflow-x-hidden p-4 sm:p-6 md:p-8 bg-transparent min-h-screen">
+        <div className="flex-1 w-full min-w-0 overflow-x-hidden p-3 sm:p-6 md:p-8 bg-transparent min-h-screen">
             {/* Header Area */}
-            <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 mb-8">
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-3 sm:gap-4 mb-5 sm:mb-8">
                 <div className="min-w-0">
-                    <h1 className="text-2xl font-black text-[#182B36] tracking-tight mb-1">Performance Reports</h1>
-                    <p className="text-xs font-bold uppercase tracking-widest text-[#486581]">
+                    <h1 className="text-xl sm:text-2xl font-black text-[#182B36] tracking-tight mb-1">Performance Reports</h1>
+                    <p className="text-[11px] sm:text-xs font-bold uppercase tracking-wider sm:tracking-widest text-[#486581] leading-relaxed">
                         {isAgent
                             ? `My Personal Performance • ${selectedAccount?.companyName || 'Workspace'}`
                             : isSuperAdmin
@@ -113,8 +113,8 @@ const Reports = () => {
                     </p>
                 </div>
                 
-                <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 w-full md:w-auto min-w-0">
-                    <div className="relative flex-1 min-w-[160px] md:flex-none">
+                <div className="flex flex-col sm:flex-row sm:flex-nowrap items-stretch sm:items-center gap-2.5 sm:gap-3 w-full md:w-auto min-w-0">
+                    <div className="relative w-full sm:w-48 min-w-0">
                         <CalendarIcon size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#486581] pointer-events-none" />
                         <input 
                             type="date"
@@ -122,14 +122,14 @@ const Reports = () => {
                             value={selectedDate}
                             onChange={(e) => setSelectedDate(e.target.value)}
                             max={todayStr}
-                            className="w-full md:w-48 pl-10 pr-4 py-2.5 glass-input rounded-xl text-sm font-bold text-[#182B36] focus:outline-none transition-all cursor-pointer"
+                            className="w-full min-h-[40px] pl-10 pr-3 py-2 glass-input rounded-xl text-xs sm:text-sm font-bold text-[#182B36] focus:outline-none transition-all cursor-pointer"
                         />
                     </div>
                     {selectedDate && (
                         <button
                             type="button"
                             onClick={() => setSelectedDate('')}
-                            className="px-3 py-2 glass-btn-secondary rounded-xl text-xs font-bold text-[#182B36] shrink-0"
+                            className="w-full sm:w-auto min-h-[40px] px-3 py-2 glass-btn-secondary rounded-xl text-xs font-bold text-[#182B36] shrink-0"
                         >
                             All Dates
                         </button>
@@ -139,7 +139,7 @@ const Reports = () => {
                             type="button"
                             onClick={exportToCSV}
                             disabled={!reportData || reportData.length === 0}
-                            className="w-full sm:w-auto justify-center px-5 py-2.5 glass-btn-primary text-white rounded-xl text-sm font-black uppercase tracking-widest transition-all flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed shrink-0"
+                            className="w-full sm:w-auto min-h-[40px] justify-center px-5 py-2 glass-btn-primary text-white rounded-xl text-xs sm:text-sm font-black uppercase tracking-widest transition-all flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed shrink-0"
                         >
                             <Download size={16} /> Export CSV
                         </button>
@@ -148,25 +148,25 @@ const Reports = () => {
             </div>
 
             {/* KPI Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <div className="grid grid-cols-1 min-[360px]:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 mb-5 sm:mb-8">
                 {[
-                    { label: "Assigned Leads", value: totals.leads, icon: <Users size={20} />, color: "text-[#0085F5]", bg: "bg-[#0085F5]/12", border: "border-[#0085F5]/25" },
-                    { label: "Messages Sent", value: totals.messages, icon: <MessageSquare size={20} />, color: "text-indigo-600", bg: "bg-indigo-500/12", border: "border-indigo-500/25" },
-                    { label: "Follow-ups Done", value: totals.followups, icon: <TrendingUp size={20} />, color: "text-emerald-600", bg: "bg-emerald-500/12", border: "border-emerald-500/25" },
-                    { label: "Conversions", value: totals.conversions, icon: <Target size={20} />, color: "text-purple-600", bg: "bg-purple-500/12", border: "border-purple-500/25" }
+                    { label: "Assigned Leads", value: totals.leads, icon: <Users size={18} className="sm:w-5 sm:h-5" />, color: "text-[#0085F5]", bg: "bg-[#0085F5]/12", border: "border-[#0085F5]/25" },
+                    { label: "Messages Sent", value: totals.messages, icon: <MessageSquare size={18} className="sm:w-5 sm:h-5" />, color: "text-indigo-600", bg: "bg-indigo-500/12", border: "border-indigo-500/25" },
+                    { label: "Follow-ups Done", value: totals.followups, icon: <TrendingUp size={18} className="sm:w-5 sm:h-5" />, color: "text-emerald-600", bg: "bg-emerald-500/12", border: "border-emerald-500/25" },
+                    { label: "Conversions", value: totals.conversions, icon: <Target size={18} className="sm:w-5 sm:h-5" />, color: "text-purple-600", bg: "bg-purple-500/12", border: "border-purple-500/25" }
                 ].map((stat, i) => (
                     <motion.div 
                         initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.1 }}
                         key={i} 
-                        className="glass-card p-6 rounded-3xl relative overflow-hidden group"
+                        className="glass-card p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl relative overflow-hidden group min-w-0"
                     >
-                        <div className="flex justify-between items-start mb-4 relative z-10">
-                            <div className={`w-12 h-12 rounded-2xl ${stat.bg} ${stat.color} border ${stat.border} flex items-center justify-center shadow-sm`}>
+                        <div className="flex justify-between items-center gap-2 mb-2 sm:mb-3 relative z-10">
+                            <div className={`w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl ${stat.bg} ${stat.color} border ${stat.border} flex items-center justify-center shadow-sm shrink-0`}>
                                 {stat.icon}
                             </div>
+                            <h3 className="text-2xl sm:text-3xl font-black text-[#182B36] tracking-tighter leading-none">{isLoading ? '-' : stat.value}</h3>
                         </div>
-                        <h3 className="text-3xl font-black text-[#182B36] tracking-tighter mb-1 relative z-10">{isLoading ? '-' : stat.value}</h3>
-                        <p className="text-[10px] font-black uppercase tracking-widest text-[#486581] relative z-10">{stat.label}</p>
+                        <p className="text-[10px] sm:text-[11px] font-black uppercase tracking-wider sm:tracking-widest text-[#486581] relative z-10 leading-snug">{stat.label}</p>
                         
                         {/* Decorative Background Glow */}
                         <div className={`absolute -right-8 -bottom-8 w-32 h-32 ${stat.bg} rounded-full blur-3xl opacity-50 group-hover:opacity-100 transition-opacity duration-500`} />
@@ -177,9 +177,9 @@ const Reports = () => {
             {/* Main Report Table */}
             <motion.div 
                 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}
-                className="glass-card rounded-3xl overflow-hidden"
+                className="glass-card rounded-2xl sm:rounded-3xl overflow-hidden"
             >
-                <div className="p-6 border-b border-white/60 flex justify-between items-center bg-white/25 backdrop-blur-md">
+                <div className="p-4 sm:p-6 border-b border-white/60 flex justify-between items-center bg-white/25 backdrop-blur-md">
                     <h2 className="text-sm font-black uppercase tracking-widest text-[#182B36]">Agent Performance Board</h2>
                 </div>
 

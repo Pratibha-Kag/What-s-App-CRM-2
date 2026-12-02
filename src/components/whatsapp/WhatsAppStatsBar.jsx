@@ -15,40 +15,40 @@ const WhatsAppStatsBar = () => {
     return (
         <div className="bg-[#16181D] border-b border-[#1E232B] shrink-0 transition-all duration-200 w-full min-w-0">
             {/* Compact Mobile Collapsible Telemetry Bar (< md) */}
-            <div className="md:hidden px-3 py-1.5">
+            <div className="md:hidden px-3 py-2.5">
                 {!mobileExpanded ? (
                     <div className="flex items-center justify-between gap-2 text-xs text-slate-400">
-                        <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
-                            <span className="font-bold text-white flex items-center gap-1 shrink-0">
-                                <BarChart3 size={13} className="text-[#8B5CF6]" />
-                                <span className="text-[11px]">Telemetry</span>
+                        <div className="flex flex-wrap items-center gap-2 min-w-0">
+                            <span className="font-bold text-white flex items-center gap-1.5 shrink-0">
+                                <BarChart3 size={14} className="text-[#8B5CF6]" />
+                                <span className="text-xs">Telemetry</span>
                             </span>
-                            <span className="text-[11px] bg-[#1C1F26] px-2 py-0.5 rounded border border-[#2D333B] text-slate-300 shrink-0">
+                            <span className="text-xs bg-[#1C1F26] px-2 py-0.5 rounded-md border border-[#2D333B] text-slate-300 shrink-0">
                                 Total: <strong className="text-white">{stats.total}</strong>
                             </span>
-                            <span className="text-[11px] text-cyan-400 shrink-0">
+                            <span className="text-xs text-cyan-400 shrink-0">
                                 Read: <strong>{stats.read}</strong>
                             </span>
                             {stats.failed > 0 && (
-                                <span className="text-[11px] text-rose-400 font-bold flex items-center gap-0.5 shrink-0">
-                                    <AlertCircle size={11} /> {stats.failed}
+                                <span className="text-xs text-rose-400 font-bold flex items-center gap-1 shrink-0">
+                                    <AlertCircle size={12} /> {stats.failed}
                                 </span>
                             )}
                         </div>
                         <button
                             type="button"
                             onClick={() => setMobileExpanded(true)}
-                            className="flex items-center gap-1 text-[11px] font-semibold text-[#8B5CF6] hover:text-[#A855F7] transition-colors shrink-0 pl-1"
+                            className="flex items-center gap-1 min-h-[32px] text-xs font-semibold text-[#8B5CF6] hover:text-[#A855F7] transition-colors shrink-0 pl-1"
                         >
                             <span>Metrics</span>
                             <ChevronDown size={14} />
                         </button>
                     </div>
                 ) : (
-                    <div className="space-y-2 py-1">
+                    <div className="space-y-2.5 py-0.5">
                         <div className="flex items-center justify-between gap-2">
-                            <div className="flex items-center gap-2">
-                                <div className="flex items-center gap-1">
+                            <div className="flex flex-wrap items-center gap-2">
+                                <div className="flex items-center gap-1.5">
                                     <BarChart3 size={14} className="text-[#8B5CF6]" />
                                     <span className="text-xs font-bold text-white">Delivery Telemetry</span>
                                 </div>
@@ -56,7 +56,7 @@ const WhatsAppStatsBar = () => {
                                     <button
                                         type="button"
                                         onClick={() => setScope('all')}
-                                        className={`px-2 py-0.5 text-[10px] font-bold rounded-md transition-all ${
+                                        className={`px-2.5 py-1 text-[11px] font-bold rounded-md transition-all ${
                                             scope === 'all' ? 'bg-[#8B5CF6] text-white shadow-sm' : 'text-slate-400 hover:text-white'
                                         }`}
                                     >
@@ -66,7 +66,7 @@ const WhatsAppStatsBar = () => {
                                         type="button"
                                         onClick={() => setScope('current')}
                                         disabled={!selectedConvId}
-                                        className={`px-2 py-0.5 text-[10px] font-bold rounded-md transition-all ${
+                                        className={`px-2.5 py-1 text-[11px] font-bold rounded-md transition-all ${
                                             scope === 'current' ? 'bg-[#8B5CF6] text-white shadow-sm' : 'text-slate-400 hover:text-white disabled:opacity-40'
                                         }`}
                                     >
@@ -77,42 +77,42 @@ const WhatsAppStatsBar = () => {
                             <button
                                 type="button"
                                 onClick={() => setMobileExpanded(false)}
-                                className="text-slate-400 hover:text-white p-1 rounded-md hover:bg-[#1C1F26] transition-colors shrink-0"
+                                className="text-slate-400 hover:text-white p-1.5 rounded-md hover:bg-[#1C1F26] transition-colors shrink-0"
                                 title="Collapse metrics bar"
                             >
-                                <ChevronUp size={14} />
+                                <ChevronUp size={15} />
                             </button>
                         </div>
-                        <div className="grid grid-cols-2 min-[380px]:grid-cols-4 gap-1.5">
-                            <div className="flex items-center justify-between bg-[#1C1F26] border border-[#2D333B] px-2 py-1 rounded-lg">
-                                <span className="text-[10px] font-bold text-slate-400 uppercase">Total</span>
-                                <span className="text-xs font-black text-white">{stats.total}</span>
+                        <div className="grid grid-cols-2 gap-2">
+                            <div className="col-span-2 flex items-center justify-between bg-[#1C1F26] border border-[#2D333B] px-3 py-2 rounded-xl">
+                                <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Total Messages</span>
+                                <span className="text-sm font-black text-white">{stats.total}</span>
                             </div>
-                            <div className="flex items-center justify-between bg-[#1C1F26] border border-[#2D333B] px-2 py-1 rounded-lg">
-                                <span className="text-[10px] font-bold text-slate-400 uppercase">In</span>
-                                <span className="text-xs font-black text-emerald-400">{stats.incoming}</span>
+                            <div className="flex items-center justify-between bg-[#1C1F26] border border-[#2D333B] px-3 py-2 rounded-xl">
+                                <span className="text-[11px] font-bold text-slate-400 uppercase">Incoming</span>
+                                <span className="text-sm font-black text-emerald-400">{stats.incoming}</span>
                             </div>
-                            <div className="flex items-center justify-between bg-[#1C1F26] border border-[#2D333B] px-2 py-1 rounded-lg">
-                                <span className="text-[10px] font-bold text-slate-400 uppercase">Out</span>
-                                <span className="text-xs font-black text-purple-400">{stats.outgoing}</span>
+                            <div className="flex items-center justify-between bg-[#1C1F26] border border-[#2D333B] px-3 py-2 rounded-xl">
+                                <span className="text-[11px] font-bold text-slate-400 uppercase">Outgoing</span>
+                                <span className="text-sm font-black text-purple-400">{stats.outgoing}</span>
                             </div>
-                            <div className="flex items-center justify-between bg-[#1C1F26] border border-[#2D333B] px-2 py-1 rounded-lg">
-                                <span className="text-[10px] font-bold text-slate-400 uppercase">Sent</span>
-                                <span className="text-xs font-black text-slate-200">{stats.sent}</span>
+                            <div className="flex items-center justify-between bg-[#1C1F26] border border-[#2D333B] px-3 py-2 rounded-xl">
+                                <span className="text-[11px] font-bold text-slate-400 uppercase">Sent</span>
+                                <span className="text-sm font-black text-slate-200">{stats.sent}</span>
                             </div>
-                            <div className="flex items-center justify-between bg-[#1C1F26] border border-[#2D333B] px-2 py-1 rounded-lg">
-                                <span className="text-[10px] font-bold text-slate-400 uppercase">Deliv</span>
-                                <span className="text-xs font-black text-slate-200">{stats.delivered}</span>
+                            <div className="flex items-center justify-between bg-[#1C1F26] border border-[#2D333B] px-3 py-2 rounded-xl">
+                                <span className="text-[11px] font-bold text-slate-400 uppercase">Delivered</span>
+                                <span className="text-sm font-black text-slate-200">{stats.delivered}</span>
                             </div>
-                            <div className="flex items-center justify-between bg-[#1C1F26] border border-[#2D333B] px-2 py-1 rounded-lg">
-                                <span className="text-[10px] font-bold text-cyan-400 uppercase">Read</span>
-                                <span className="text-xs font-black text-cyan-400">{stats.read}</span>
+                            <div className="flex items-center justify-between bg-[#1C1F26] border border-[#2D333B] px-3 py-2 rounded-xl">
+                                <span className="text-[11px] font-bold text-cyan-400 uppercase">Read</span>
+                                <span className="text-sm font-black text-cyan-400">{stats.read}</span>
                             </div>
-                            <div className={`flex items-center justify-between border px-2 py-1 rounded-lg ${
+                            <div className={`flex items-center justify-between border px-3 py-2 rounded-xl ${
                                 stats.failed > 0 ? 'bg-rose-500/10 border-rose-500/40 text-rose-400' : 'bg-[#1C1F26] border-[#2D333B] text-slate-500'
                             }`}>
-                                <span className="text-[10px] font-bold uppercase">Failed</span>
-                                <span className="text-xs font-black">{stats.failed}</span>
+                                <span className="text-[11px] font-bold uppercase">Failed</span>
+                                <span className="text-sm font-black">{stats.failed}</span>
                             </div>
                         </div>
                     </div>

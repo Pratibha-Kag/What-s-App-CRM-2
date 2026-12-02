@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
     Building2,
     Users,
@@ -8,6 +8,7 @@ import {
     Package,
     Activity,
     Search,
+    ChevronDown,
     ChevronRight,
     ArrowUpRight,
     Filter,
@@ -31,6 +32,76 @@ const STATUS_STYLES = {
     Active: 'bg-emerald-50 text-emerald-700 border-emerald-200',
     Inactive: 'bg-slate-100 text-slate-700 border-slate-200',
     Suspended: 'bg-rose-50 text-rose-700 border-rose-200',
+};
+
+const FilterDropdown = ({ label, value, options, onChange, align = 'left', className = '' }) => {
+    const [open, setOpen] = useState(false);
+    const ref = useRef(null);
+
+    useEffect(() => {
+        if (!open) return undefined;
+        const handleOutside = (e) => {
+            if (ref.current && !ref.current.contains(e.target)) setOpen(false);
+        };
+        const handleKey = (e) => {
+            if (e.key === 'Escape') setOpen(false);
+        };
+        document.addEventListener('mousedown', handleOutside);
+        document.addEventListener('touchstart', handleOutside);
+        document.addEventListener('keydown', handleKey);
+        return () => {
+            document.removeEventListener('mousedown', handleOutside);
+            document.removeEventListener('touchstart', handleOutside);
+            document.removeEventListener('keydown', handleKey);
+        };
+    }, [open]);
+
+    const current = options.find((o) => o.value === value) || options[0];
+
+    return (
+        <div ref={ref} className={`relative ${className}`}>
+            <button
+                type="button"
+                aria-label={label}
+                aria-expanded={open}
+                onClick={() => setOpen((v) => !v)}
+                className="w-full min-h-[40px] bg-white/90 hover:bg-white border border-slate-200/90 rounded-xl px-3 py-2 text-xs text-[#182B36] font-bold flex items-center justify-between gap-2 focus:outline-none focus:border-[#0085F5] focus:ring-2 focus:ring-[#0085F5]/20 cursor-pointer shadow-sm transition-colors"
+            >
+                <span className="truncate">{current?.label}</span>
+                <ChevronDown size={14} className={`shrink-0 text-[#486581] transition-transform duration-150 ${open ? 'rotate-180' : ''}`} />
+            </button>
+
+            {open && (
+                <div
+                    role="listbox"
+                    className={`absolute top-full mt-1.5 ${align === 'right' ? 'right-0' : 'left-0'} w-56 sm:w-60 max-w-[calc(100vw-2.5rem)] bg-white/95 backdrop-blur-md border border-slate-200/90 rounded-xl shadow-[0_12px_30px_rgba(15,42,74,0.14)] p-1 z-40`}
+                >
+                    {options.map((opt) => {
+                        const active = opt.value === value;
+                        return (
+                            <button
+                                key={opt.value}
+                                type="button"
+                                role="option"
+                                aria-selected={active}
+                                onClick={() => {
+                                    onChange(opt.value);
+                                    setOpen(false);
+                                }}
+                                className={`w-full text-left px-3 py-2 rounded-lg text-xs font-semibold whitespace-normal break-words transition-colors ${
+                                    active
+                                        ? 'bg-[#0085F5] text-white'
+                                        : 'text-[#182B36] hover:bg-sky-50/90'
+                                }`}
+                            >
+                                {opt.label}
+                            </button>
+                        );
+                    })}
+                </div>
+            )}
+        </div>
+    );
 };
 
 const SuperAdminDashboard = () => {
@@ -318,30 +389,31 @@ const SuperAdminDashboard = () => {
                                         className="w-full min-h-[40px] bg-white/90 border border-slate-200/90 rounded-xl pl-9 pr-3 py-2 text-xs text-[#182B36] font-medium placeholder:text-[#627D98] placeholder:font-bold focus:outline-none focus:border-[#0085F5] focus:ring-2 focus:ring-[#0085F5]/20 shadow-sm"
                                     />
                                 </div>
-                                <div className="flex flex-wrap sm:flex-nowrap gap-2 w-full sm:w-auto">
-                                    <select
-                                        aria-label="Filter by customer status"
+                                <div className="grid grid-cols-2 sm:flex sm:flex-nowrap gap-2 w-full sm:w-auto">
+                                    <FilterDropdown
+                                        label="Filter by customer status"
                                         value={statusFilter}
-                                        onChange={(e) => setStatusFilter(e.target.value)}
-                                        className="flex-1 sm:flex-initial min-w-0 max-w-full min-h-[40px] bg-white/90 border border-slate-200/90 rounded-xl px-3 py-2 text-xs text-[#182B36] font-bold focus:outline-none focus:border-[#0085F5] focus:ring-2 focus:ring-[#0085F5]/20 cursor-pointer shadow-sm"
-                                    >
-                                        <option value="All">All Status</option>
-                                        <option value="Active">Active</option>
-                                        <option value="Inactive">Inactive</option>
-                                        <option value="Suspended">Suspended</option>
-                                    </select>
-                                    <select
-                                        aria-label="Filter by software product"
+                                        onChange={setStatusFilter}
+                                        align="left"
+                                        className="min-w-0 sm:min-w-[125px]"
+                                        options={[
+                                            { value: 'All', label: 'All Status' },
+                                            { value: 'Active', label: 'Active' },
+                                            { value: 'Inactive', label: 'Inactive' },
+                                            { value: 'Suspended', label: 'Suspended' },
+                                        ]}
+                                    />
+                                    <FilterDropdown
+                                        label="Filter by software product"
                                         value={softwareFilter}
-                                        onChange={(e) => setSoftwareFilter(e.target.value)}
-                                        className="flex-1 sm:flex-initial min-w-0 max-w-full sm:max-w-[190px] min-h-[40px] bg-white/90 border border-slate-200/90 rounded-xl px-3 py-2 text-xs text-[#182B36] font-bold focus:outline-none focus:border-[#0085F5] focus:ring-2 focus:ring-[#0085F5]/20 cursor-pointer shadow-sm"
-                                    >
-                                        {softwareOptions.map((sw) => (
-                                            <option key={sw} value={sw}>
-                                                {sw === 'All' ? 'All Software' : sw}
-                                            </option>
-                                        ))}
-                                    </select>
+                                        onChange={setSoftwareFilter}
+                                        align="right"
+                                        className="min-w-0 sm:max-w-[200px]"
+                                        options={softwareOptions.map((sw) => ({
+                                            value: sw,
+                                            label: sw === 'All' ? 'All Software' : sw,
+                                        }))}
+                                    />
                                 </div>
                             </div>
                         </div>

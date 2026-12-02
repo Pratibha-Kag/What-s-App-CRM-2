@@ -300,9 +300,9 @@ const SimpleInbox = () => {
             {activeModule === 'inbox' && (
                 <>
                     {/* 1. TOP ACCOUNT & CONNECTION BANNER */}
-                    <div className="bg-[#16181D] border-b border-[#1E232B] px-2.5 sm:px-4 py-1.5 sm:py-2 flex flex-wrap items-center justify-between gap-1.5 sm:gap-3 shrink-0 w-full min-w-0">
+                    <div className="bg-[#16181D] border-b border-[#1E232B] px-3 sm:px-4 py-2.5 sm:py-2 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 shrink-0 w-full min-w-0">
                 {/* Account Status Info */}
-                <div className="flex items-center gap-2 sm:gap-3 min-w-[160px] flex-1 sm:flex-none">
+                <div className="flex items-center gap-2 sm:gap-3 w-full sm:w-auto min-w-0 sm:flex-none">
                     <div className="flex items-center gap-2 min-w-0">
                         <div className="relative shrink-0">
                             <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-[#25D366]/10 border border-[#25D366]/20 flex items-center justify-center text-[#25D366]">
@@ -316,16 +316,16 @@ const SimpleInbox = () => {
                             }`} />
                         </div>
                         <div className="min-w-0">
-                            <div className="flex items-center gap-1.5 flex-wrap">
-                                <span className="max-sm:!text-xs text-xs font-bold text-white tracking-tight truncate">{account.businessName}</span>
+                            <div className="flex items-center gap-2 flex-wrap">
+                                <span className="text-xs sm:text-sm font-bold text-white tracking-tight truncate">{account.businessName}</span>
                                 {account.connected && (
-                                    <span className="max-sm:!text-[10px] text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-1.5 py-0.5 rounded-md shrink-0 leading-none">
+                                    <span className="text-[11px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2 py-0.5 rounded-md shrink-0 leading-none">
                                         Verified
                                     </span>
                                 )}
                             </div>
-                            <p className="max-sm:!text-[11px] text-[11px] text-slate-400 font-mono truncate">
-                                {account.phone} • <span className={account.connected ? 'text-emerald-400 max-sm:!text-[11px]' : 'text-rose-400 max-sm:!text-[11px]'}>{account.connected ? 'Live Sync Active' : 'Disconnected'}</span>
+                            <p className="text-xs text-slate-400 font-mono truncate mt-0.5">
+                                {account.phone} • <span className={account.connected ? 'text-emerald-400' : 'text-rose-400'}>{account.connected ? 'Live Sync Active' : 'Disconnected'}</span>
                             </p>
                         </div>
                     </div>
@@ -360,7 +360,7 @@ const SimpleInbox = () => {
                 </div>
 
                 {/* Connection Controls & Sandbox Notice */}
-                <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 shrink-0">
+                <div className="flex flex-wrap items-center justify-between sm:justify-end gap-1.5 sm:gap-2 w-full sm:w-auto shrink-0">
                     <span className="inline-flex text-[10px] font-bold text-slate-400 bg-[#111318] border border-[#2D333B] px-2.5 py-1 rounded-lg">
                         Simulated Cloud API v20.0
                     </span>
@@ -396,21 +396,21 @@ const SimpleInbox = () => {
             <WhatsAppStatsBar />
 
             {/* 3. CATEGORY TABS & FILTER BAR */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#1E232B] px-2.5 sm:px-4 pt-1 sm:pt-2 gap-1 sm:gap-2 shrink-0 bg-[#111318] w-full min-w-0">
-                <div className="flex items-center gap-1.5 sm:gap-2 w-full sm:w-auto overflow-x-auto pb-1.5 sm:pb-0 touch-pan-x custom-scrollbar" style={{ WebkitOverflowScrolling: 'touch' }}>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#1E232B] px-3 sm:px-4 py-2.5 sm:pt-2 sm:pb-0 gap-2.5 sm:gap-2 shrink-0 bg-[#111318] w-full min-w-0">
+                <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full sm:w-auto sm:overflow-x-auto sm:pb-0 touch-pan-x custom-scrollbar" style={{ WebkitOverflowScrolling: 'touch' }}>
                     {categoryTabs.map(tab => (
                         <button 
                             key={tab.id}
                             onClick={() => setCategoryTab(tab.id)}
-                            className={`shrink-0 py-1 sm:py-2 px-2.5 sm:px-3 sm:mb-2 flex items-center gap-1.5 sm:gap-2 whitespace-nowrap transition-colors relative max-sm:!text-xs ${
+                            className={`shrink-0 min-h-[34px] py-1.5 sm:py-2 px-2.5 sm:px-3 sm:mb-2 flex items-center gap-1.5 sm:gap-2 whitespace-nowrap transition-colors relative text-xs ${
                                 categoryTab === tab.id 
                                     ? 'text-[#A855F7] font-bold bg-[#A855F7]/10 sm:bg-transparent rounded-lg sm:rounded-none' 
                                     : 'border border-[#2D333B] rounded-lg text-slate-300 hover:bg-[#1C1F26] font-medium'
                             }`}
                         >
                             <tab.icon size={14} className={categoryTab === tab.id ? 'text-[#A855F7]' : 'text-slate-400'} />
-                            <span className="max-sm:!text-xs text-[13px]">{tab.id}</span>
-                            <span className={`max-sm:!text-[10px] text-[11px] px-1.5 py-0.5 rounded-md font-bold ${
+                            <span className="text-xs sm:text-[13px]">{tab.id}</span>
+                            <span className={`text-[11px] px-1.5 py-0.5 rounded-md font-bold ${
                                 categoryTab === tab.id ? 'bg-[#A855F7]/20 text-[#A855F7]' : 'bg-[#1C1F26] text-slate-400 border border-slate-800'
                             }`}>
                                 {tab.count}
@@ -423,14 +423,14 @@ const SimpleInbox = () => {
                 </div>
 
                 {/* Status Read/Unread Filters */}
-                <div className="flex items-center justify-between sm:justify-end gap-1.5 sm:pl-2 shrink-0 pb-1.5 sm:pb-0 sm:mb-2 w-full sm:w-auto">
-                    <span className="max-sm:!text-[11px] text-[11px] font-semibold text-slate-400 sm:hidden">Filter:</span>
-                    <div className="flex items-center bg-[#16181D] p-0.5 rounded-lg border border-[#2D333B]">
+                <div className="flex items-center justify-between sm:justify-end gap-2 sm:pl-2 shrink-0 sm:pb-0 sm:mb-2 w-full sm:w-auto">
+                    <span className="text-xs font-semibold text-slate-400 sm:hidden">Filter:</span>
+                    <div className="flex items-center bg-[#16181D] p-1 rounded-xl border border-[#2D333B] gap-0.5">
                         {['all', 'unread', 'read'].map((filter) => (
                             <button
                                 key={filter}
                                 onClick={() => setFilterTab(filter)}
-                                className={`px-2.5 py-0.5 sm:py-1 max-sm:!text-[11px] text-[11px] font-bold rounded-md capitalize transition-all ${
+                                className={`min-h-[30px] px-3 py-1 text-xs font-bold rounded-lg capitalize transition-all ${
                                     filterTab === filter
                                         ? 'bg-[#8B5CF6] text-white shadow-sm'
                                         : 'text-slate-400 hover:text-white'
@@ -450,21 +450,21 @@ const SimpleInbox = () => {
                     mobileView === 'chat' ? 'hidden lg:flex' : 'flex'
                 }`}>
                     {/* Search & Status Indicator */}
-                    <div className="p-3 flex items-center gap-2 border-b border-[#1E232B] shrink-0">
-                        <div className="relative flex-1">
+                    <div className="p-2.5 sm:p-3 flex items-center gap-2 border-b border-[#1E232B] shrink-0">
+                        <div className="relative flex-1 min-w-0">
                             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500" />
                             <input
                                 type="text"
                                 placeholder="Search by name or phone..."
                                 value={searchTerm}
                                 onChange={(e) => setSearchTerm(e.target.value)}
-                                className="w-full pl-9 pr-4 py-2 bg-transparent border border-[#2D333B] rounded-lg text-sm text-white focus:outline-none focus:border-[#8B5CF6] transition-colors placeholder:text-slate-500"
+                                className="w-full min-h-[38px] pl-9 pr-3 py-2 bg-transparent border border-[#2D333B] rounded-lg text-xs sm:text-sm text-white focus:outline-none focus:border-[#8B5CF6] transition-colors placeholder:text-slate-500"
                             />
                         </div>
                     </div>
 
                     {/* Chat Conversation List */}
-                    <div className="flex-1 overflow-y-auto [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-slate-800 [&::-webkit-scrollbar-thumb]:rounded-full px-2 py-2 space-y-1">
+                    <div className="flex-1 overflow-y-auto [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-slate-800 [&::-webkit-scrollbar-thumb]:rounded-full px-2 py-2 space-y-1.5">
                         {filteredConvs.length === 0 ? (
                             <div className="text-center text-slate-500 py-12 px-4 space-y-2">
                                 <MessageSquareOff size={32} className="mx-auto text-slate-600" />
@@ -481,19 +481,19 @@ const SimpleInbox = () => {
                                             setSelectedConvId(conv.id);
                                             setMobileView('chat');
                                         }}
-                                        className={`p-3 rounded-xl cursor-pointer transition-all border ${
+                                        className={`p-2.5 sm:p-3 rounded-xl cursor-pointer transition-all border ${
                                             isSelected 
                                                 ? 'bg-[#1C1F26] border-[#8B5CF6]/40 shadow-sm' 
                                                 : 'border-transparent hover:bg-[#1C1F26]/50 hover:border-slate-800/50'
                                         }`}
                                     >
-                                        <div className="flex gap-3">
+                                        <div className="flex items-start gap-2.5 sm:gap-3">
                                             {/* Avatar with Channel Badge */}
-                                            <div className="relative shrink-0">
+                                            <div className="relative shrink-0 mt-0.5">
                                                 <img 
                                                     src={conv.avatar || `https://i.pravatar.cc/150?u=${conv.id}`} 
                                                     alt={conv.lead_name} 
-                                                    className="h-10 w-10 rounded-full object-cover border border-slate-700"
+                                                    className="h-9 w-9 sm:h-10 sm:w-10 rounded-full object-cover border border-slate-700"
                                                 />
                                                 <div className="absolute -bottom-1 -right-1 bg-[#25D366] text-white rounded-full p-0.5 shadow-sm">
                                                     <svg viewBox="0 0 24 24" width="11" height="11" stroke="currentColor" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round">
@@ -504,11 +504,11 @@ const SimpleInbox = () => {
 
                                             {/* Conversation Details */}
                                             <div className="flex-1 min-w-0">
-                                                <div className="flex justify-between items-start mb-0.5">
-                                                    <h3 className={`text-sm font-bold truncate ${isSelected ? 'text-white' : 'text-slate-200'}`}>
+                                                <div className="flex justify-between items-center gap-2 mb-0.5">
+                                                    <h3 className={`text-xs sm:text-sm font-bold truncate ${isSelected ? 'text-white' : 'text-slate-200'}`}>
                                                         {conv.lead_name || 'Contact'}
                                                     </h3>
-                                                    <span className="text-[11px] text-slate-400 font-medium shrink-0 pl-1">
+                                                    <span className="text-[10px] sm:text-[11px] text-slate-400 font-medium shrink-0">
                                                         {conv.last_message_time ? new Date(conv.last_message_time).toLocaleDateString([], { month: 'short', day: 'numeric' }) : ''}
                                                     </span>
                                                 </div>
@@ -518,8 +518,8 @@ const SimpleInbox = () => {
                                                 </p>
 
                                                 {/* Last Message with Delivery Tick */}
-                                                <div className="flex items-center justify-between gap-1">
-                                                    <div className="flex items-center gap-1.5 truncate text-[12px] text-slate-300">
+                                                <div className="flex items-center justify-between gap-1.5 min-w-0">
+                                                    <div className="flex items-center gap-1.5 min-w-0 flex-1 text-[11px] sm:text-[12px] text-slate-300">
                                                         {conv.last_message_status === 'read' && (
                                                             <CheckCheck size={14} className="text-cyan-400 shrink-0" title="Read" />
                                                         )}

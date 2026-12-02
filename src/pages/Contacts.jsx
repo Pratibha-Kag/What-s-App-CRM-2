@@ -346,9 +346,78 @@ const Contacts = () => {
                     )}
                 </div>
 
-                {/* Table */}
+                {/* Contacts Table (Desktop/Tablet) & Card List (Mobile) */}
                 <div className="glass-panel rounded-2xl overflow-hidden mb-4 sm:mb-5 w-full min-w-0">
-                    <div className="w-full max-w-full overflow-x-auto touch-pan-x" style={{ WebkitOverflowScrolling: 'touch' }}>
+                    {/* Mobile Card View (< md) */}
+                    <div className="md:hidden divide-y divide-sky-100/70">
+                        {paginatedContacts.length === 0 ? (
+                            <div className="px-4 py-10 text-center text-sm font-medium text-[#627D98]">
+                                No contacts match the current search or filters.
+                            </div>
+                        ) : (
+                            paginatedContacts.map((contact) => {
+                                const badge = CHANNEL_BADGES[contact.channel] || {
+                                    bg: 'bg-indigo-500/12 text-indigo-700 border-indigo-500/25',
+                                    short: (contact.channel || 'C').charAt(0).toUpperCase(),
+                                };
+                                return (
+                                    <div key={contact.id} className="p-3.5 space-y-2.5 hover:bg-white/60 transition-colors">
+                                        <div className="flex items-start justify-between gap-2.5">
+                                            <div className="flex items-center gap-2.5 min-w-0">
+                                                <div className="w-9 h-9 rounded-full bg-sky-100 border border-white/90 flex items-center justify-center text-xs font-black text-[#0085F5] shadow-sm shrink-0">
+                                                    {(contact.name || 'C').charAt(0).toUpperCase()}
+                                                </div>
+                                                <div className="min-w-0">
+                                                    <p className="text-sm font-bold text-[#182B36] truncate">{contact.name}</p>
+                                                    {isSuperAdmin && contact.companyName && (
+                                                        <p className="text-[11px] font-semibold text-[#486581] truncate">{contact.companyName}</p>
+                                                    )}
+                                                </div>
+                                            </div>
+                                            {visibleCols.channels && (
+                                                <span className={`inline-flex items-center justify-center px-2.5 py-0.5 rounded-full text-[11px] font-bold border shrink-0 ${badge.bg}`}>
+                                                    {contact.channel}
+                                                </span>
+                                            )}
+                                        </div>
+
+                                        {visibleCols.contactDetails && (
+                                            <div className="pl-11 space-y-0.5">
+                                                <p className="text-xs font-semibold text-[#182B36] break-all">{contact.phone || 'Not available'}</p>
+                                                <p className="text-[11px] text-[#627D98] break-all">{contact.email || 'Not available'}</p>
+                                            </div>
+                                        )}
+
+                                        <div className="pl-11 flex flex-wrap items-center justify-between gap-2 pt-1">
+                                            <div className="flex flex-wrap items-center gap-2 min-w-0">
+                                                {visibleCols.label && (
+                                                    <span className="px-2.5 py-1 rounded-lg text-[11px] font-bold glass-pill text-[#182B36]">
+                                                        {contact.label || 'Not available'}
+                                                    </span>
+                                                )}
+                                                {visibleCols.lastContacted && (
+                                                    <span className="text-[11px] font-medium text-[#486581]">{contact.lastContacted}</span>
+                                                )}
+                                            </div>
+                                            <button
+                                                type="button"
+                                                onClick={() => {
+                                                    setSelectedContact(contact);
+                                                    setActiveTab('Profile');
+                                                }}
+                                                className="glass-btn-secondary px-3 py-1.5 rounded-xl text-xs font-bold transition-all inline-flex items-center gap-1.5 shadow-sm shrink-0"
+                                            >
+                                                <Eye size={14} /> <span>View</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                );
+                            })
+                        )}
+                    </div>
+
+                    {/* Desktop & Tablet Table View (>= md) */}
+                    <div className="hidden md:block w-full max-w-full overflow-x-auto touch-pan-x" style={{ WebkitOverflowScrolling: 'touch' }}>
                         <table className="w-full min-w-[760px] text-left text-sm whitespace-nowrap">
                             <thead className="bg-[#EEF7FE]/90 text-[#486581] font-bold border-b border-sky-100 sticky top-0 z-10">
                                 <tr>
