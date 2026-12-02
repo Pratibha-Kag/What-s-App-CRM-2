@@ -566,44 +566,52 @@ const SimpleInbox = () => {
                     {selectedConv ? (
                         <>
                             {/* Chat Header */}
-                            <div className="min-h-[58px] sm:min-h-[72px] py-2 bg-[#1C1F26] border-b border-[#1E232B] px-3 sm:px-4 md:px-6 flex flex-wrap 2xl:flex-nowrap items-center justify-between gap-2 shrink-0 z-10 w-full min-w-0">
-                                <div className="flex items-center gap-2 sm:gap-3 min-w-[200px] flex-1">
+                            <div className="sm:min-h-[72px] py-2 bg-[#1C1F26] border-b border-[#1E232B] px-2.5 sm:px-4 md:px-6 flex flex-col sm:flex-row sm:flex-wrap 2xl:flex-nowrap sm:items-center justify-between gap-1.5 sm:gap-2 shrink-0 z-10 w-full min-w-0">
+                                <div className="flex items-center gap-2 sm:gap-3 min-w-0 sm:min-w-[200px] flex-1">
                                     {/* Mobile Back Button */}
                                     <button
                                         type="button"
                                         onClick={() => setMobileView('list')}
                                         aria-label="Back to conversation list"
-                                        className="lg:hidden min-w-[38px] min-h-[38px] p-2 rounded-xl bg-white/80 border border-[#BAE3FF] text-[#182B36] hover:text-[#0085F5] inline-flex items-center justify-center transition-colors shrink-0"
+                                        className="lg:hidden w-8 h-8 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-white/80 border border-[#BAE3FF] text-[#182B36] hover:text-[#0085F5] inline-flex items-center justify-center transition-colors shrink-0"
                                         title="Back to conversation list"
                                     >
-                                        <ArrowLeft size={18} />
+                                        <ArrowLeft size={16} className="sm:w-[18px] sm:h-[18px]" />
                                     </button>
 
                                     <div className="relative shrink-0">
                                         <img 
                                             src={selectedConv.avatar || `https://i.pravatar.cc/150?u=${selectedConv.id}`}
                                             alt={selectedConv.lead_name}
-                                            className="h-9 w-9 sm:h-10 sm:w-10 rounded-full object-cover border border-slate-700"
+                                            className="h-8 w-8 sm:h-10 sm:w-10 rounded-full object-cover border border-slate-700"
                                         />
-                                        <div className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-500 rounded-full border-2 border-[#1C1F26]" />
+                                        <div className="absolute bottom-0 right-0 w-2 h-2 sm:w-2.5 sm:h-2.5 bg-emerald-500 rounded-full border-2 border-[#1C1F26]" />
                                     </div>
 
                                     <div className="min-w-0 flex-1">
-                                        <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-                                            <h2 className="text-sm font-bold text-white tracking-tight truncate max-w-[140px] sm:max-w-none">{selectedConv.lead_name}</h2>
-                                            <span className="inline-block text-[10px] font-bold bg-[#8B5CF6]/15 text-[#A855F7] px-2 py-0.5 rounded-md border border-[#8B5CF6]/30 truncate max-w-[140px]">
+                                        <div className="flex items-center gap-1.5 sm:gap-2 flex-nowrap sm:flex-wrap min-w-0">
+                                            <h2 className="text-[13px] sm:text-sm font-bold text-white tracking-tight truncate">{selectedConv.lead_name}</h2>
+                                            <span className="inline-block text-[10px] font-bold bg-[#8B5CF6]/15 text-[#A855F7] px-1.5 sm:px-2 py-0.5 rounded-md border border-[#8B5CF6]/30 truncate max-w-[115px] sm:max-w-[140px] shrink-0">
                                                 {selectedConv.tag || 'Lead'}
                                             </span>
-                                            {/* Dynamic 24-hour Customer Window Countdown Timer Badge */}
-                                            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-300 border border-amber-500/25 whitespace-nowrap">
+                                            {/* Dynamic 24-hour Customer Window Countdown Timer Badge (Desktop) */}
+                                            <div className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-300 border border-amber-500/25 whitespace-nowrap">
                                                 <Clock size={11} className="text-amber-400" />
                                                 <span>{getWindowRemainingLabel(selectedConv)}</span>
                                             </div>
                                         </div>
-                                        <div className="text-xs text-slate-400 font-mono flex items-center gap-2 flex-wrap mt-0.5">
+                                        <div className="text-[11px] sm:text-xs text-slate-400 font-mono flex items-center gap-1.5 sm:gap-2 sm:flex-wrap mt-0.5 min-w-0">
                                             <span className="truncate">{selectedConv.lead_phone}</span>
-                                            <span>•</span>
-                                            <span className="text-emerald-400 font-medium">{selectedConv.channel || 'WhatsApp'} Online</span>
+                                            <span className="shrink-0">•</span>
+                                            <span className="text-emerald-400 font-medium shrink-0">
+                                                <span className="sm:hidden">Online</span>
+                                                <span className="hidden sm:inline">{selectedConv.channel || 'WhatsApp'} Online</span>
+                                            </span>
+                                            {/* Mobile Compact 24h Window Pill */}
+                                            <div className="sm:hidden inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[10px] font-sans font-bold bg-amber-500/10 text-amber-700 border border-amber-500/25 whitespace-nowrap shrink-0 ml-auto">
+                                                <Clock size={10} className="text-amber-500 shrink-0" />
+                                                <span>{getWindowRemainingLabel(selectedConv).replace('24h Window: ', '')}</span>
+                                            </div>
                                             {!isAgent && (
                                                 <select
                                                     aria-label="Assign conversation to agent"
@@ -614,7 +622,7 @@ const SimpleInbox = () => {
                                                         if (selectedConv.lead_id) assignCrmLead(selectedConv.lead_id, aid);
                                                         toast.success('Conversation assigned to agent.');
                                                     }}
-                                                    className="bg-[#111318] border border-[#2D333B] text-[11px] font-sans font-bold text-slate-200 rounded-lg px-2 py-0.5 outline-none focus:border-[#8B5CF6]"
+                                                    className="hidden sm:inline-block bg-[#111318] border border-[#2D333B] text-[11px] font-sans font-bold text-slate-200 rounded-lg px-2 py-0.5 outline-none focus:border-[#8B5CF6]"
                                                 >
                                                     <option value="">Unassigned</option>
                                                     {workspaceAgents.map((a) => (
@@ -627,12 +635,31 @@ const SimpleInbox = () => {
                                 </div>
 
                                 {/* Header Demo Action Controls */}
-                                <div className="flex flex-wrap xl:flex-nowrap items-center justify-end gap-1.5 sm:gap-2 max-w-full w-full sm:w-auto">
+                                <div className="flex items-center justify-between sm:justify-end gap-1.5 sm:gap-2 max-w-full w-full sm:w-auto pt-1 sm:pt-0 border-t border-sky-100/70 sm:border-t-0">
+                                    {!isAgent && (
+                                        <select
+                                            aria-label="Assign conversation to agent"
+                                            value={selectedConv.assigned_to || ''}
+                                            onChange={(e) => {
+                                                const aid = e.target.value;
+                                                assignConversation(selectedConv.id, aid);
+                                                if (selectedConv.lead_id) assignCrmLead(selectedConv.lead_id, aid);
+                                                toast.success('Conversation assigned to agent.');
+                                            }}
+                                            className="sm:hidden max-w-[130px] h-8 bg-[#111318] border border-[#2D333B] text-[11px] font-sans font-bold text-slate-200 rounded-lg px-2 py-0.5 outline-none focus:border-[#8B5CF6] truncate"
+                                        >
+                                            <option value="">Unassigned</option>
+                                            {workspaceAgents.map((a) => (
+                                                <option key={a.id} value={a.id}>{a.name}</option>
+                                            ))}
+                                        </select>
+                                    )}
+                                    <div className="flex items-center justify-end gap-1 sm:gap-2 ml-auto sm:ml-0 flex-nowrap xl:flex-nowrap shrink-0">
                                     {/* Internal Notes Toggle */}
                                     <button
                                         type="button"
                                         onClick={() => setInboxViewMode(inboxViewMode === 'notes' ? 'chat' : 'notes')}
-                                        className={`px-2 sm:px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 active:scale-95 shadow-sm border ${
+                                        className={`w-8 h-8 sm:w-auto sm:h-auto justify-center sm:px-3 sm:py-1.5 rounded-lg sm:rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 active:scale-95 shadow-sm border ${
                                             inboxViewMode === 'notes'
                                                 ? 'bg-amber-400 text-slate-900 border-amber-300 font-black'
                                                 : 'bg-[#111318] border-[#2D333B] text-slate-200 hover:text-white'
@@ -651,7 +678,7 @@ const SimpleInbox = () => {
                                             toggleAiHandover(selectedConv.id, nextPaused);
                                             toast.info(nextPaused ? 'Human takeover active — AI auto-reply paused.' : 'Released back to AI Sales Agent.');
                                         }}
-                                        className={`px-2 sm:px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1 border ${
+                                        className={`w-8 h-8 sm:w-auto sm:h-auto justify-center sm:px-2.5 sm:py-1.5 rounded-lg sm:rounded-xl text-xs font-bold transition-all flex items-center gap-1 border ${
                                             selectedConv.aiPaused
                                                 ? 'bg-indigo-500/20 border-indigo-400 text-indigo-200'
                                                 : 'bg-[#111318] border-[#2D333B] text-slate-300 hover:text-white'
@@ -677,7 +704,7 @@ const SimpleInbox = () => {
                                             });
                                             toast[nextOptOut ? 'info' : 'success'](nextOptOut ? 'Customer sent STOP. Opt-out synced to CRM.' : 'Opt-out cleared and synced to CRM.');
                                         }}
-                                        className={`px-2 sm:px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1 active:scale-95 shadow-sm border ${
+                                        className={`w-8 h-8 sm:w-auto sm:h-auto justify-center sm:px-2.5 sm:py-1.5 rounded-lg sm:rounded-xl text-xs font-bold transition-all flex items-center gap-1 active:scale-95 shadow-sm border ${
                                             selectedConv.optedOut
                                                 ? 'bg-rose-500/20 border-rose-500 text-rose-300'
                                                 : 'bg-[#111318] border-[#2D333B] text-slate-400 hover:text-white'
@@ -693,7 +720,7 @@ const SimpleInbox = () => {
                                             simulateCustomerReply(selectedConv.id);
                                             toast.success('Simulated customer reply received!');
                                         }}
-                                        className="bg-[#111318] border border-[#2D333B] hover:border-[#8B5CF6] text-xs font-bold text-slate-200 hover:text-white px-2 sm:px-3 py-1.5 rounded-xl transition-all flex items-center gap-1.5 active:scale-95 shadow-sm"
+                                        className="w-8 h-8 sm:w-auto sm:h-auto justify-center bg-[#111318] border border-[#2D333B] hover:border-[#8B5CF6] text-xs font-bold text-slate-200 hover:text-white sm:px-3 sm:py-1.5 rounded-lg sm:rounded-xl transition-all flex items-center gap-1.5 active:scale-95 shadow-sm"
                                         title="Simulate an incoming response from this customer"
                                     >
                                         <Bot size={14} className="text-[#8B5CF6]" />
@@ -702,13 +729,14 @@ const SimpleInbox = () => {
 
                                     <button
                                         onClick={handleSendTestFailed}
-                                        className="bg-[#111318] border border-[#2D333B] hover:border-rose-500/50 text-xs font-bold text-rose-300 px-2 sm:px-3 py-1.5 rounded-xl transition-all flex items-center gap-1.5 active:scale-95"
+                                        className="w-8 h-8 sm:w-auto sm:h-auto justify-center bg-[#111318] border border-[#2D333B] hover:border-rose-500/50 text-xs font-bold text-rose-300 sm:px-3 sm:py-1.5 rounded-lg sm:rounded-xl transition-all flex items-center gap-1.5 active:scale-95"
                                         title="Trigger an outgoing failed message to test retry"
                                         aria-label="Test Failed Msg"
                                     >
                                         <AlertCircle size={14} className="text-rose-400" />
                                         <span className="hidden sm:inline">Test Failed Msg</span>
                                     </button>
+                                    </div>
                                 </div>
                             </div>
 

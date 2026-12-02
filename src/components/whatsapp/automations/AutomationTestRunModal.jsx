@@ -59,25 +59,25 @@ const AutomationTestRunModal = () => {
         <div className="glassmorphism-admin-root fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-6 bg-[#0F2A4A]/18 backdrop-blur-md overflow-hidden">
             <div className="glass-modal-dialog bg-[#16181D] border border-[#2D333B] rounded-2xl w-full max-w-2xl shadow-2xl flex flex-col max-h-[90dvh] overflow-y-auto text-white">
                 {/* Header */}
-                <div className="px-6 py-4 border-b border-[#2D333B] bg-[#111318] flex items-center justify-between">
-                    <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-lg bg-[#8B5CF6]/20 border border-[#8B5CF6]/30 text-[#8B5CF6] flex items-center justify-center font-bold">
+                <div className="px-4 py-3.5 sm:px-6 sm:py-4 border-b border-[#2D333B] bg-[#111318] flex items-start sm:items-center justify-between gap-2.5">
+                    <div className="flex items-start sm:items-center gap-2.5 min-w-0 flex-1">
+                        <div className="w-8 h-8 rounded-lg bg-[#8B5CF6]/20 border border-[#8B5CF6]/30 text-[#8B5CF6] flex items-center justify-center font-bold shrink-0">
                             <Play className="w-4 h-4" />
                         </div>
-                        <div>
-                            <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                                Test Automation Run
-                                <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-500/15 text-blue-400 border border-blue-500/30">
+                        <div className="min-w-0 flex-1">
+                            <h3 className="text-sm font-bold text-white flex flex-wrap items-center gap-1.5 sm:gap-2">
+                                <span>Test Automation Run</span>
+                                <span className="inline-flex items-center justify-center text-center whitespace-nowrap px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-blue-500/15 text-blue-400 border border-blue-500/30 shrink-0">
                                     Simulated Sandbox
                                 </span>
                             </h3>
-                            <p className="text-xs text-slate-400">{automationForTest.name}</p>
+                            <p className="text-xs text-slate-400 mt-0.5">{automationForTest.name}</p>
                         </div>
                     </div>
                     <button
                         type="button"
                         onClick={closeTestModal}
-                        className="w-8 h-8 rounded-lg bg-[#1C1F26] border border-[#2D333B] flex items-center justify-center text-slate-400 hover:text-white transition-colors"
+                        className="w-8 h-8 rounded-lg bg-[#1C1F26] border border-[#2D333B] flex items-center justify-center text-slate-400 hover:text-white transition-colors shrink-0"
                     >
                         <X className="w-4 h-4" />
                     </button>
