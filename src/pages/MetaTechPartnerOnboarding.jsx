@@ -158,19 +158,19 @@ const MetaTechPartnerOnboarding = () => {
     return (
         <div className="p-3.5 sm:p-6 md:p-8 space-y-4 sm:space-y-6 text-white pb-16 max-w-[1500px] mx-auto w-full min-w-0">
             {/* Page Header */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4 border-b border-sky-100 pb-3.5 sm:pb-5">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4 border-b border-sky-100/80 pb-3.5 sm:pb-4">
                 <div className="min-w-0">
-                    <div className="flex items-center gap-2 text-xs font-medium text-[#486581] mb-1.5 sm:mb-1">
+                    <div className="flex items-center gap-1.5 text-xs font-medium text-[#486581] mb-2">
                         <span>Settings</span>
                         <span>/</span>
-                        <span className="text-[#0085F5] font-semibold sm:font-medium">Meta Tech Partner</span>
+                        <span className="text-[#0085F5] font-semibold">Meta Tech Partner</span>
                     </div>
-                    <div className="flex items-start sm:items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-purple-600 flex items-center justify-center shadow-lg shadow-indigo-500/20 shrink-0 mt-0.5 sm:mt-0">
+                    <div className="flex items-start gap-3">
+                        <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-purple-600 flex items-center justify-center shadow-lg shadow-indigo-500/20 shrink-0 mt-0.5">
                             <Award className="w-5 h-5 text-white" />
                         </div>
-                        <div className="min-w-0">
-                            <h1 className="text-[20px] sm:text-2xl font-bold tracking-tight leading-snug text-[#182B36] flex items-center gap-2 flex-wrap">
+                        <div className="min-w-0 flex-1">
+                            <h1 className="text-lg sm:text-2xl font-bold tracking-tight leading-snug text-[#182B36] break-words">
                                 Meta Tech Partner Onboarding
                                 {/* Internal task badge hidden per client scope cleanup:
                                 <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
@@ -178,19 +178,19 @@ const MetaTechPartnerOnboarding = () => {
                                 </span>
                                 */}
                             </h1>
-                            <p className="text-[13px] sm:text-sm text-[#334E68] sm:text-[#486581] leading-relaxed mt-1 sm:mt-0.5">
+                            <p className="text-xs sm:text-sm text-[#486581] leading-relaxed mt-1">
                                 Super Admin interface for Meta Business Solution Provider verification, KYC documents, and Cloud API compliance.
                             </p>
                         </div>
                     </div>
                 </div>
 
-                <div className="flex items-center gap-2 flex-wrap">
-                    <span className="px-3 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-800 text-xs font-bold flex items-center gap-1.5 shadow-sm">
+                <div className="flex items-center gap-2 flex-wrap shrink-0">
+                    <span className="h-8 px-2.5 rounded-xl bg-indigo-50/90 border border-indigo-200/90 text-indigo-800 text-[11px] font-bold inline-flex items-center gap-1.5 shadow-sm">
                         <Shield className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
                         <span>Super Admin Access Only</span>
                     </span>
-                    <span className="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold flex items-center gap-1.5 shadow-sm">
+                    <span className="h-8 px-2.5 rounded-xl bg-emerald-50/90 border border-emerald-200/90 text-emerald-800 text-[11px] font-bold inline-flex items-center gap-1.5 shadow-sm">
                         <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                         <span>Interactive Lifecycle Demo</span>
                     </span>
@@ -198,60 +198,60 @@ const MetaTechPartnerOnboarding = () => {
             </div>
 
             {/* MANDATORY SIMULATED DISCLAIMER BANNER */}
-            <div className="bg-amber-50/95 border border-amber-300 rounded-2xl p-3.5 sm:p-5 flex items-start gap-3 sm:gap-3.5 shadow-sm">
-                <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
-                <div className="text-xs sm:text-sm text-amber-950 leading-relaxed font-medium min-w-0">
-                    <strong className="text-amber-900 block mb-1 sm:mb-0.5 font-black uppercase tracking-wider text-xs sm:text-[11px]">
+            <div className="bg-amber-50/75 border border-amber-200/90 rounded-2xl p-3.5 sm:p-4 flex items-start gap-2.5 sm:gap-3 shadow-sm">
+                <AlertTriangle className="w-4 h-4 sm:w-5 sm:h-5 text-amber-600 shrink-0 mt-0.5" />
+                <div className="text-xs text-amber-900/90 leading-relaxed min-w-0">
+                    <strong className="text-amber-800 block mb-1 font-bold uppercase tracking-wider text-[11px]">
                         Simulated Partner Onboarding Notice — Demonstration Only
                     </strong>
-                    All verification checklists, KYC documents, API permissions, and approval lifecycles shown in this interface are <strong className="text-amber-950 font-bold">simulated demonstrations</strong> using local state. This module does not perform real network requests to Meta Business Manager, submit actual legal documents, or constitute official Meta Partner accreditation.
+                    All verification checklists, KYC documents, API permissions, and approval lifecycles shown in this interface are <strong className="text-amber-950 font-semibold">simulated demonstrations</strong> using local state. This module does not perform real network requests to Meta Business Manager, submit actual legal documents, or constitute official Meta Partner accreditation.
                 </div>
             </div>
 
             {/* SECTION 1: Status & Application Progress Header Card */}
-            <div className="glass-card rounded-2xl p-4 sm:p-5 shadow-xl space-y-3.5 sm:space-y-4 border border-white/80">
-                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 sm:gap-4 border-b border-sky-100 pb-3.5 sm:pb-4">
-                    <div className="min-w-0">
-                        <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
-                            <span className="text-xs font-mono text-[#334E68] sm:text-[#486581]">
+            <div className="glass-card rounded-2xl p-3.5 sm:p-5 shadow-xl space-y-3.5 border border-white/80">
+                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 border-b border-sky-100/80 pb-3.5">
+                    <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-2 flex-wrap">
+                            <span className="text-xs font-mono text-[#486581]">
                                 App ID: <strong className="text-[#182B36]">{onboarding.applicationId || 'META-TP-2026-9812'}</strong>
                             </span>
-                            <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border ${currentStatusConfig.color}`}>
-                                <span className={`w-2 h-2 rounded-full ${currentStatusConfig.badge}`} />
+                            <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${currentStatusConfig.color}`}>
+                                <span className={`w-1.5 h-1.5 rounded-full ${currentStatusConfig.badge}`} />
                                 {currentStatusConfig.label}
                             </span>
                         </div>
-                        <h2 className="text-base sm:text-lg font-bold text-[#182B36] mt-1.5 leading-snug break-words">
+                        <h2 className="text-[15px] sm:text-lg font-bold text-[#182B36] mt-1.5 leading-snug break-words">
                             {businessInfo.legalName || 'WhatsApp CRM Technologies Private Limited'}
                         </h2>
-                        <span className="text-xs text-[#0085F5] font-semibold block mt-0.5">
+                        <span className="text-xs text-[#0085F5] font-semibold block mt-1 break-words">
                             Track: {onboarding.track || 'Technology Provider / Solution Partner'}
                         </span>
                     </div>
 
                     {/* Simulation Controls Toolbar */}
-                    <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full lg:w-auto shrink-0">
+                    <div className="grid grid-cols-1 min-[340px]:grid-cols-2 sm:flex sm:flex-wrap items-stretch sm:items-center gap-2 w-full lg:w-auto shrink-0">
                         <button
                             onClick={handleSaveDraft}
-                            className="min-h-[40px] sm:min-h-0 px-3 py-2 rounded-xl text-xs font-bold bg-white/90 hover:bg-white text-[#182B36] hover:text-[#0085F5] border border-[#BAE3FF] shadow-sm transition text-center justify-center flex items-center"
+                            className="h-10 px-3 rounded-xl text-xs font-bold bg-white/90 hover:bg-white text-[#182B36] hover:text-[#0085F5] border border-[#BAE3FF] shadow-sm transition text-center justify-center flex items-center whitespace-nowrap"
                         >
                             Save Draft
                         </button>
                         <button
                             onClick={handleSimulateSubmit}
-                            className="min-h-[40px] sm:min-h-0 px-3 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white shadow-md shadow-blue-600/25 transition text-center justify-center flex items-center"
+                            className="h-10 px-3 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white shadow-md shadow-blue-600/25 transition text-center justify-center flex items-center whitespace-nowrap"
                         >
                             Simulate Submit
                         </button>
                         <button
                             onClick={handleSimulateApproval}
-                            className="min-h-[40px] sm:min-h-0 px-3 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-md shadow-emerald-600/25 transition text-center justify-center flex items-center"
+                            className="h-10 px-3 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-md shadow-emerald-600/25 transition text-center justify-center flex items-center whitespace-nowrap"
                         >
                             Simulate Approval
                         </button>
                         <button
                             onClick={handleSimulateRejection}
-                            className="min-h-[40px] sm:min-h-0 px-3 py-2 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-500 text-white shadow-md shadow-rose-600/25 transition text-center justify-center flex items-center"
+                            className="h-10 px-3 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-500 text-white shadow-md shadow-rose-600/25 transition text-center justify-center flex items-center whitespace-nowrap"
                         >
                             Simulate Rejection
                         </button>
@@ -287,10 +287,10 @@ const MetaTechPartnerOnboarding = () => {
                 )}
 
                 {/* Progress Bar */}
-                <div className="space-y-1.5">
-                    <div className="flex items-center justify-between text-xs">
-                        <span className="font-medium text-[#486581] sm:text-gray-400">Onboarding Completion Progress</span>
-                        <span className="font-mono font-bold text-[#182B36] sm:text-white">{onboarding.progressPercentage || 75}%</span>
+                <div className="space-y-1.5 pt-0.5">
+                    <div className="flex items-center justify-between gap-2 text-xs">
+                        <span className="font-semibold text-[#486581] sm:text-gray-400">Onboarding Completion Progress</span>
+                        <span className="font-mono font-bold text-[#182B36] sm:text-white shrink-0">{onboarding.progressPercentage || 75}%</span>
                     </div>
                     <div className="w-full h-2 rounded-full bg-[#111318] overflow-hidden">
                         <div
@@ -302,10 +302,10 @@ const MetaTechPartnerOnboarding = () => {
             </div>
 
             {/* SECTION 2: Navigation Tabs */}
-            <div className="flex items-center gap-2 border-b border-[#2D333B] pb-3 overflow-x-auto overscroll-x-contain">
+            <div className="flex flex-wrap items-center gap-2 border-b border-[#2D333B]/60 pb-3">
                 <button
                     onClick={() => setActiveTab('overview')}
-                    className={`min-h-[40px] sm:min-h-0 px-3.5 py-2 sm:py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
+                    className={`min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-semibold leading-snug text-center transition ${
                         activeTab === 'overview'
                             ? 'bg-blue-600 text-white shadow-md shadow-blue-500/20'
                             : 'bg-[#1C1F26] text-gray-400 hover:text-white border border-[#2D333B]'
@@ -315,7 +315,7 @@ const MetaTechPartnerOnboarding = () => {
                 </button>
                 <button
                     onClick={() => setActiveTab('businessInfo')}
-                    className={`min-h-[40px] sm:min-h-0 px-3.5 py-2 sm:py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
+                    className={`min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-semibold leading-snug text-center transition ${
                         activeTab === 'businessInfo'
                             ? 'bg-blue-600 text-white shadow-md shadow-blue-500/20'
                             : 'bg-[#1C1F26] text-gray-400 hover:text-white border border-[#2D333B]'
@@ -325,7 +325,7 @@ const MetaTechPartnerOnboarding = () => {
                 </button>
                 <button
                     onClick={() => setActiveTab('documents')}
-                    className={`min-h-[40px] sm:min-h-0 px-3.5 py-2 sm:py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
+                    className={`min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-semibold leading-snug text-center transition ${
                         activeTab === 'documents'
                             ? 'bg-blue-600 text-white shadow-md shadow-blue-500/20'
                             : 'bg-[#1C1F26] text-gray-400 hover:text-white border border-[#2D333B]'
@@ -335,7 +335,7 @@ const MetaTechPartnerOnboarding = () => {
                 </button>
                 <button
                     onClick={() => setActiveTab('permissions')}
-                    className={`min-h-[40px] sm:min-h-0 px-3.5 py-2 sm:py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
+                    className={`min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-semibold leading-snug text-center transition ${
                         activeTab === 'permissions'
                             ? 'bg-blue-600 text-white shadow-md shadow-blue-500/20'
                             : 'bg-[#1C1F26] text-gray-400 hover:text-white border border-[#2D333B]'
@@ -345,7 +345,7 @@ const MetaTechPartnerOnboarding = () => {
                 </button>
                 <button
                     onClick={() => setActiveTab('history')}
-                    className={`min-h-[40px] sm:min-h-0 px-3.5 py-2 sm:py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
+                    className={`min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-semibold leading-snug text-center transition ${
                         activeTab === 'history'
                             ? 'bg-blue-600 text-white shadow-md shadow-blue-500/20'
                             : 'bg-[#1C1F26] text-gray-400 hover:text-white border border-[#2D333B]'
@@ -355,7 +355,7 @@ const MetaTechPartnerOnboarding = () => {
                 </button>
                 <button
                     onClick={() => setActiveTab('providers')}
-                    className={`min-h-[40px] sm:min-h-0 px-3.5 py-2 sm:py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
+                    className={`min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-semibold leading-snug text-center transition ${
                         activeTab === 'providers'
                             ? 'bg-blue-600 text-white shadow-md shadow-blue-500/20'
                             : 'bg-[#1C1F26] text-gray-400 hover:text-white border border-[#2D333B]'
@@ -796,44 +796,44 @@ const MetaTechPartnerOnboarding = () => {
 
             {/* TAB 4: API Permissions Checklist */}
             {activeTab === 'permissions' && (
-                <div className="bg-[#1C1F26] border border-[#2D333B] rounded-2xl p-4 sm:p-5 shadow-xl space-y-3.5 sm:space-y-4">
-                    <div className="border-b border-[#2D333B]/60 pb-3 flex items-center justify-between">
+                <div className="bg-[#1C1F26] border border-[#2D333B] rounded-2xl p-3.5 sm:p-5 shadow-xl space-y-3">
+                    <div className="border-b border-[#2D333B]/50 pb-2.5 flex items-center justify-between">
                         <div className="min-w-0">
-                            <h3 className="text-[15px] sm:text-base font-bold text-white">Meta Cloud API Scopes & Permissions</h3>
+                            <h3 className="text-[15px] sm:text-base font-bold text-white leading-snug">Meta Cloud API Scopes & Permissions</h3>
                             <p className="text-xs text-[#486581] sm:text-gray-400 leading-relaxed mt-0.5">
                                 Required Graph API scopes requested during Tech Partner app review.
                             </p>
                         </div>
                     </div>
 
-                    <div className="space-y-3">
+                    <div className="space-y-2.5">
                         {onboarding.permissions?.map((perm) => (
                             <div
                                 key={perm.id}
-                                className="p-3.5 sm:p-4 rounded-xl bg-[#111318] border border-[#2D333B] flex flex-col sm:flex-row sm:items-start justify-between gap-3 sm:gap-4 text-xs"
+                                className="p-3 sm:p-3.5 rounded-xl bg-[#111318] border border-[#2D333B]/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4 text-xs"
                             >
-                                <div className="space-y-1.5 min-w-0">
-                                    <div className="flex flex-wrap items-center gap-2">
-                                        <code className="text-indigo-700 sm:text-indigo-400 font-mono font-bold text-xs bg-indigo-500/10 px-2 py-0.5 rounded border border-indigo-500/20 break-all">
+                                <div className="space-y-1.5 min-w-0 flex-1">
+                                    <div className="flex flex-wrap items-center gap-2 min-w-0">
+                                        <code className="text-indigo-700 sm:text-indigo-400 font-mono font-bold text-xs bg-indigo-500/10 px-2.5 py-0.5 rounded-lg border border-indigo-500/20 break-words [overflow-wrap:anywhere] max-w-full">
                                             {perm.scope}
                                         </code>
                                         {perm.approved ? (
-                                            <span className="text-[11px] sm:text-[10px] font-semibold text-emerald-700 sm:text-emerald-400 bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 rounded-full">
+                                            <span className="hidden sm:inline-flex items-center text-[10px] font-semibold text-emerald-700 sm:text-emerald-400 bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 rounded-full shrink-0">
                                                 Approved Scope
                                             </span>
                                         ) : (
-                                            <span className="text-[11px] sm:text-[10px] font-semibold text-[#486581] sm:text-gray-400 bg-gray-500/15 border border-gray-500/30 px-2 py-0.5 rounded-full">
+                                            <span className="hidden sm:inline-flex items-center text-[10px] font-semibold text-[#486581] sm:text-gray-400 bg-gray-500/15 border border-gray-500/30 px-2 py-0.5 rounded-full shrink-0">
                                                 Review Pending
                                             </span>
                                         )}
                                     </div>
-                                    <p className="text-[#334E68] sm:text-gray-300 text-xs leading-relaxed">{perm.description}</p>
+                                    <p className="text-[#334E68] sm:text-gray-300 text-xs leading-relaxed break-words">{perm.description}</p>
                                 </div>
 
                                 <button
                                     type="button"
                                     onClick={() => toggleMetaPermission(perm.id)}
-                                    className={`min-h-[40px] sm:min-h-0 px-3.5 py-2 sm:px-3 sm:py-1.5 rounded-xl text-xs font-bold transition shrink-0 self-start sm:self-auto ${
+                                    className={`h-9 px-3.5 rounded-xl text-xs font-bold transition shrink-0 w-full sm:w-auto flex items-center justify-center gap-1.5 ${
                                         perm.approved
                                             ? 'bg-emerald-50 text-emerald-700 border border-emerald-300 hover:bg-emerald-100 shadow-sm'
                                             : 'bg-white/90 text-[#486581] border border-[#BAE3FF] hover:text-[#182B36] hover:bg-white shadow-sm'

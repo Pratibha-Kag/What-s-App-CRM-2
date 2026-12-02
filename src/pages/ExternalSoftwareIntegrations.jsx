@@ -932,15 +932,15 @@ const ExternalSoftwareIntegrations = () => {
 
                 {/* Activity & Error Logs with Retry */}
                 <div className="xl:col-span-7 bg-[#1C1F26] rounded-2xl sm:rounded-[20px] border border-[#2D333B] overflow-hidden flex flex-col min-w-0">
-                    <div className="p-3.5 sm:p-5 border-b border-[#2D333B] bg-[#16181D] space-y-3">
-                        <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="p-3.5 sm:p-5 border-b border-[#2D333B]/70 bg-[#16181D] space-y-3">
+                        <div className="flex items-start justify-between gap-2.5">
                             <div className="min-w-0 flex-1">
-                                <h2 className="text-[15px] sm:text-[16px] font-bold text-white">Integration Activity &amp; Error Logs</h2>
+                                <h2 className="text-[15px] sm:text-[16px] font-bold text-white leading-snug">Integration Activity &amp; Error Logs</h2>
                                 <p className="text-xs text-slate-400 mt-0.5 leading-relaxed break-words">
                                     Filter sync history or retry failed batches for {activeCustomer?.companyName}
                                 </p>
                             </div>
-                            <span className="text-xs font-bold text-slate-300 bg-[#111318] border border-[#2D333B] px-3 py-1 rounded-xl shrink-0">
+                            <span className="inline-flex items-center h-7 px-2.5 rounded-full text-[11px] font-bold text-slate-300 bg-[#111318] border border-[#2D333B] shrink-0">
                                 {filteredLogs.length} logs
                             </span>
                         </div>
@@ -954,20 +954,20 @@ const ExternalSoftwareIntegrations = () => {
                                     value={logSearch}
                                     onChange={(e) => setLogSearch(e.target.value)}
                                     placeholder="Search log ID, software, note..."
-                                    className="w-full min-h-[38px] bg-[#111318] border border-[#2D333B] rounded-xl pl-8 pr-3 py-1.5 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-[#8B5CF6]"
+                                    className="w-full h-10 bg-[#111318] border border-[#2D333B] rounded-xl pl-8 pr-3 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-[#8B5CF6]"
                                 />
                             </div>
                             <select
                                 aria-label="Filter logs by status"
                                 value={logStatusFilter}
                                 onChange={(e) => setLogStatusFilter(e.target.value)}
-                                className="sm:col-span-3 min-h-[38px] bg-[#111318] border border-[#2D333B] rounded-xl px-3 py-1.5 text-xs text-white"
+                                className="sm:col-span-3 h-10 bg-[#111318] border border-[#2D333B] rounded-xl px-3 text-xs text-white"
                             >
                                 <option value="All">All Status</option>
                                 <option value="Success">Success</option>
                                 <option value="Failed">Failed</option>
                             </select>
-                            <div className="sm:col-span-4 grid grid-cols-1 min-[380px]:grid-cols-2 gap-1.5 min-w-0">
+                            <div className="sm:col-span-4 grid grid-cols-1 min-[340px]:grid-cols-2 gap-2 min-w-0">
                                 <ResponsiveDatePicker
                                     ariaLabel="Logs from date"
                                     value={logDateFrom}
@@ -983,29 +983,37 @@ const ExternalSoftwareIntegrations = () => {
                     </div>
 
                     {/* Mobile Activity Cards (< md) */}
-                    <div className="md:hidden divide-y divide-[#2D333B]/60">
+                    <div className="md:hidden p-3 space-y-3">
                         {filteredLogs.length === 0 ? (
-                            <div className="py-10 px-4 text-center text-xs text-slate-400">
+                            <div className="py-8 px-4 rounded-2xl bg-[#111318] border border-[#2D333B]/70 text-center text-xs text-slate-400">
                                 No integration logs match the current search or filters.
                             </div>
                         ) : (
                             filteredLogs.map((log) => (
-                                <div key={log.id} className="p-3.5 space-y-2 text-xs">
-                                    <div className="flex flex-wrap items-start justify-between gap-2">
+                                <div
+                                    key={log.id}
+                                    className="p-3.5 rounded-2xl bg-[#111318] border border-[#2D333B]/80 shadow-sm space-y-2.5 text-xs"
+                                >
+                                    {/* Card Header: Log ID + Timestamp + Status Badge */}
+                                    <div className="flex items-start justify-between gap-2.5">
                                         <div className="min-w-0 flex-1">
-                                            <p className="text-xs font-mono font-bold text-white break-words">{log.id}</p>
-                                            <p className="text-[11px] text-slate-400">{log.timestamp}</p>
+                                            <p className="text-xs font-mono font-bold text-white leading-tight break-words">{log.id}</p>
+                                            <p className="text-[11px] text-slate-400 mt-0.5">{log.timestamp}</p>
                                         </div>
-                                        <span className={`inline-block px-2.5 py-0.5 rounded-md text-[10px] font-black uppercase tracking-widest border shrink-0 ${LOG_STATUS_STYLES[log.status] || LOG_STATUS_STYLES.Success}`}>
+                                        <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider border shrink-0 ${LOG_STATUS_STYLES[log.status] || LOG_STATUS_STYLES.Success}`}>
                                             {log.status}
                                         </span>
                                     </div>
-                                    <div className="min-w-0">
-                                        <p className="text-xs font-bold text-indigo-300 break-words">{log.softwareName}</p>
-                                        <p className="text-[11px] text-slate-300 leading-relaxed break-words mt-0.5">{log.message}</p>
+
+                                    {/* Software Name & Message Box */}
+                                    <div className="rounded-xl bg-[#1C1F26] border border-[#2D333B]/50 p-2.5 space-y-1 min-w-0">
+                                        <p className="text-xs font-bold text-indigo-300 leading-snug break-words">{log.softwareName}</p>
+                                        <p className="text-[11px] text-slate-300 leading-relaxed break-words">{log.message}</p>
                                     </div>
-                                    <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                                        <div className="text-xs">
+
+                                    {/* Footer: Success/Fail Count + Retry / OK Action */}
+                                    <div className="pt-2 border-t border-[#2D333B]/50 flex items-center justify-between gap-2.5">
+                                        <div className="text-[11px] font-medium">
                                             <span className="text-emerald-400 font-bold">{log.successRecords}</span>
                                             <span className="text-slate-500 mx-1">/</span>
                                             <span className={log.failedRecords > 0 ? 'text-rose-400 font-bold' : 'text-slate-400'}>
@@ -1016,14 +1024,14 @@ const ExternalSoftwareIntegrations = () => {
                                             <button
                                                 type="button"
                                                 onClick={() => handleRetry(log.id)}
-                                                className="inline-flex items-center gap-1 min-h-[36px] px-3 py-1.5 rounded-lg bg-rose-500/15 border border-rose-500/30 hover:bg-rose-500 text-xs font-bold text-rose-200 hover:text-white transition-colors"
+                                                className="inline-flex items-center justify-center gap-1.5 h-8 px-3 rounded-lg bg-rose-500/15 border border-rose-500/30 hover:bg-rose-500 text-xs font-bold text-rose-200 hover:text-white transition-colors shrink-0"
                                             >
-                                                <RotateCcw size={12} />
+                                                <RotateCcw size={12} className="shrink-0" />
                                                 <span>Retry</span>
                                             </button>
                                         ) : (
-                                            <span className="inline-flex items-center gap-1 text-[11px] text-emerald-400 font-semibold">
-                                                <CheckCircle2 size={12} /> OK
+                                            <span className="inline-flex items-center justify-center gap-1 h-8 px-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-[11px] text-emerald-400 font-semibold shrink-0">
+                                                <CheckCircle2 size={12} className="shrink-0" /> OK
                                             </span>
                                         )}
                                     </div>

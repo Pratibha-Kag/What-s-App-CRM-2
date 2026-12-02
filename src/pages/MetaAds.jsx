@@ -303,7 +303,7 @@ const MetaAds = () => {
 
             {/* Campaign Table with Spend Caps and Controls */}
             <div className="bg-[#1C1F26] border border-[#2D333B] rounded-2xl overflow-hidden shadow-sm">
-                <div className="p-3.5 sm:p-4 border-b border-[#2D333B] flex items-center justify-between">
+                <div className="px-4 py-3.5 border-b border-[#2D333B]/70 flex items-center justify-between">
                     <div className="min-w-0">
                         <h2 className="text-sm font-bold text-white">Active Campaigns &amp; Budget Controls</h2>
                         <p className="text-xs text-slate-400 mt-0.5 leading-relaxed">Pause, resume, or adjust daily budgets with spend cap confirmation.</p>
@@ -311,79 +311,86 @@ const MetaAds = () => {
                 </div>
 
                 {/* Mobile Campaign Cards (< md) */}
-                <div className="md:hidden divide-y divide-[#2D333B]/60">
+                <div className="md:hidden p-3 space-y-3">
                     {campaigns.map((c) => {
                         const PlatformIcon = c.platformIcon;
                         return (
-                            <div key={c.id} className="p-3.5 space-y-3 text-xs">
-                                <div className="flex items-start justify-between gap-2.5">
+                            <div
+                                key={c.id}
+                                className="p-3.5 rounded-2xl bg-[#111318] border border-[#2D333B]/80 shadow-sm space-y-3 text-xs"
+                            >
+                                {/* Card Header: Status Dot + Campaign Name + Platform Badge */}
+                                <div className="flex flex-wrap items-start justify-between gap-2">
                                     <div className="flex items-start gap-2 min-w-0 flex-1">
                                         <span className={`w-2 h-2 rounded-full shrink-0 mt-1.5 ${c.status === 'Active' ? 'bg-emerald-400' : 'bg-slate-500'}`} />
                                         <span className="font-bold text-[13px] text-white leading-snug break-words">{c.name}</span>
                                     </div>
-                                    <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[#111318] border border-[#2D333B] text-[11px] font-semibold text-slate-300 shrink-0">
-                                        <PlatformIcon size={12} />
-                                        {c.platform}
+                                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#1C1F26] border border-[#2D333B] text-[11px] font-semibold text-slate-300 shrink-0">
+                                        <PlatformIcon size={12} className="shrink-0" />
+                                        <span>{c.platform}</span>
                                     </span>
                                 </div>
 
-                                <div className="grid grid-cols-2 min-[380px]:grid-cols-3 gap-2 bg-[#111318] rounded-xl p-2.5 border border-[#2D333B]/60 text-[11px]">
+                                {/* Balanced Statistics Grid */}
+                                <div className="grid grid-cols-2 min-[360px]:grid-cols-3 gap-x-3 gap-y-2.5 bg-[#1C1F26] rounded-xl p-3 border border-[#2D333B]/60 text-[11px]">
                                     <div className="min-w-0">
-                                        <span className="text-[10px] text-slate-500 uppercase font-semibold block">Budget / Cap</span>
-                                        <span className="font-mono font-semibold text-slate-200 block">${c.dailyBudget}/d</span>
-                                        <span className="text-[10px] text-slate-500">Cap: ${c.spendCap}</span>
+                                        <span className="text-[10px] text-slate-500 uppercase tracking-wide font-semibold block mb-0.5">Budget / Cap</span>
+                                        <span className="font-mono font-bold text-[13px] text-slate-200 leading-tight block">${c.dailyBudget}/d</span>
+                                        <span className="text-[10px] text-slate-400 mt-0.5 block">Cap: ${c.spendCap}</span>
                                     </div>
                                     <div className="min-w-0">
-                                        <span className="text-[10px] text-slate-500 uppercase font-semibold block">Spent</span>
-                                        <span className="font-mono font-semibold text-slate-200">${c.spent.toFixed(2)}</span>
+                                        <span className="text-[10px] text-slate-500 uppercase tracking-wide font-semibold block mb-0.5">Spent</span>
+                                        <span className="font-mono font-bold text-[13px] text-slate-200 leading-tight block">${c.spent.toFixed(2)}</span>
                                     </div>
                                     <div className="min-w-0">
-                                        <span className="text-[10px] text-slate-500 uppercase font-semibold block">Leads</span>
-                                        <span className="font-bold text-blue-400">{c.leads}</span>
+                                        <span className="text-[10px] text-slate-500 uppercase tracking-wide font-semibold block mb-0.5">Leads</span>
+                                        <span className="font-bold text-[13px] text-blue-400 leading-tight block">{c.leads}</span>
                                     </div>
                                     <div className="min-w-0">
-                                        <span className="text-[10px] text-slate-500 uppercase font-semibold block">CPL</span>
-                                        <span className="font-mono text-amber-400">${c.cpl.toFixed(2)}</span>
+                                        <span className="text-[10px] text-slate-500 uppercase tracking-wide font-semibold block mb-0.5">CPL</span>
+                                        <span className="font-mono font-bold text-[13px] text-amber-400 leading-tight block">${c.cpl.toFixed(2)}</span>
                                     </div>
                                     <div className="min-w-0">
-                                        <span className="text-[10px] text-slate-500 uppercase font-semibold block">Replies</span>
-                                        <span className="text-purple-400 font-semibold">{c.replies}</span>
+                                        <span className="text-[10px] text-slate-500 uppercase tracking-wide font-semibold block mb-0.5">Replies</span>
+                                        <span className="font-bold text-[13px] text-purple-400 leading-tight block">{c.replies}</span>
                                     </div>
                                     <div className="min-w-0">
-                                        <span className="text-[10px] text-slate-500 uppercase font-semibold block">Bookings</span>
-                                        <span className="font-bold text-emerald-400">{c.bookings}</span>
+                                        <span className="text-[10px] text-slate-500 uppercase tracking-wide font-semibold block mb-0.5">Bookings</span>
+                                        <span className="font-bold text-[13px] text-emerald-400 leading-tight block">{c.bookings}</span>
                                     </div>
                                 </div>
 
-                                <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-                                    <span className="text-slate-500 font-semibold">Auto-Template:</span>
-                                    <code className="text-[10px] text-indigo-300 bg-indigo-500/10 px-2 py-0.5 rounded border border-indigo-500/20 break-all">
+                                {/* Auto-Template Row */}
+                                <div className="flex flex-wrap items-center gap-2 text-[11px] min-w-0">
+                                    <span className="text-slate-400 font-semibold shrink-0">Auto-Template:</span>
+                                    <code className="text-[11px] text-indigo-300 bg-indigo-500/10 px-2.5 py-0.5 rounded-lg border border-indigo-500/20 break-words [overflow-wrap:anywhere] max-w-full">
                                         {c.template}
                                     </code>
                                 </div>
 
-                                <div className="flex items-center gap-2 pt-0.5">
+                                {/* Action Controls */}
+                                <div className="pt-2.5 border-t border-[#2D333B]/50 flex items-center gap-2.5">
                                     <button
                                         type="button"
                                         onClick={() => toggleCampaignStatus(c.id)}
-                                        className={`flex-1 min-h-[40px] px-3 py-2 rounded-xl border transition text-xs font-bold flex items-center justify-center gap-1.5 ${
+                                        className={`flex-1 h-10 px-3.5 rounded-xl border transition text-xs font-bold flex items-center justify-center gap-1.5 ${
                                             c.status === 'Active'
                                                 ? 'bg-amber-500/10 border-amber-500/30 text-amber-300 hover:bg-amber-500/20'
                                                 : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/20'
                                         }`}
                                         title={c.status === 'Active' ? 'Pause Campaign' : 'Resume Campaign'}
                                     >
-                                        {c.status === 'Active' ? <Pause size={13} /> : <Play size={13} />}
+                                        {c.status === 'Active' ? <Pause size={14} className="shrink-0" /> : <Play size={14} className="shrink-0" />}
                                         <span>{c.status === 'Active' ? 'Pause' : 'Resume'}</span>
                                     </button>
                                     <button
                                         type="button"
                                         onClick={() => handleOpenBudgetModal(c)}
-                                        className="min-h-[40px] min-w-[44px] px-3 py-2 rounded-xl bg-[#111318] border border-[#2D333B] hover:border-[#8B5CF6] text-xs font-bold text-slate-200 transition flex items-center justify-center"
+                                        className="h-10 w-11 shrink-0 rounded-xl bg-[#1C1F26] border border-[#2D333B] hover:border-[#8B5CF6] text-xs font-bold text-slate-200 transition flex items-center justify-center"
                                         title="Adjust Budget"
                                         aria-label="Adjust Budget"
                                     >
-                                        <Sliders size={14} />
+                                        <Sliders size={15} />
                                     </button>
                                 </div>
                             </div>

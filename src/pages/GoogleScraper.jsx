@@ -1227,10 +1227,10 @@ const GoogleScraper = () => {
                     </div>
 
                     {/* Mobile Extracted Businesses Cards (< md) */}
-                    <div className="md:hidden rounded-xl border border-slate-200/90 bg-white/70 shadow-sm overflow-hidden">
+                    <div className="md:hidden space-y-3">
                         {paginatedBusinesses.length > 0 && (
-                            <div className="px-3.5 py-2.5 bg-slate-50/90 border-b border-slate-200/90 flex items-center justify-between text-xs">
-                                <label className="inline-flex items-center gap-2 font-semibold text-[#486581] cursor-pointer">
+                            <div className="px-4 py-3 rounded-xl border border-slate-200/90 bg-white/85 shadow-sm flex items-center justify-between text-xs">
+                                <label className="inline-flex items-center gap-2.5 font-semibold text-[#182B36] cursor-pointer">
                                     <input
                                         type="checkbox"
                                         checked={isAllSelected}
@@ -1239,108 +1239,125 @@ const GoogleScraper = () => {
                                     />
                                     <span>Select All ({paginatedBusinesses.length})</span>
                                 </label>
-                                <span className="text-[11px] text-[#486581]">Page {currentPage}/{totalPages}</span>
+                                <span className="text-[11px] font-medium text-[#486581]">Page {currentPage} of {totalPages}</span>
                             </div>
                         )}
-                        <div className="divide-y divide-slate-200/80">
-                            {paginatedBusinesses.length === 0 ? (
-                                <div className="p-6 text-center text-xs text-[#486581] leading-relaxed">
-                                    No business records match your current filters. Click "Start Extraction" above to scrape new businesses.
-                                </div>
-                            ) : (
-                                paginatedBusinesses.map((biz) => {
+                        {paginatedBusinesses.length === 0 ? (
+                            <div className="p-6 rounded-2xl border border-slate-200/90 bg-white/85 shadow-sm text-center text-xs text-[#486581] leading-relaxed">
+                                No business records match your current filters. Click "Start Extraction" above to scrape new businesses.
+                            </div>
+                        ) : (
+                            <div className="space-y-3">
+                                {paginatedBusinesses.map((biz) => {
                                     const isSelected = selectedBusinessIds.has(biz.id);
                                     return (
-                                        <div key={biz.id} className={`p-3.5 space-y-2.5 text-xs ${isSelected ? 'bg-sky-50/70' : ''}`}>
-                                            <div className="flex items-start justify-between gap-2.5">
+                                        <div
+                                            key={biz.id}
+                                            className={`p-4 rounded-2xl border shadow-sm space-y-3 text-xs transition-colors ${
+                                                isSelected
+                                                    ? 'bg-sky-50/85 border-sky-300 ring-1 ring-sky-200/70'
+                                                    : 'bg-white/85 border-slate-200/90'
+                                            }`}
+                                        >
+                                            {/* Card Header: Checkbox, Business Name + Category, Status Badge */}
+                                            <div className="flex items-start justify-between gap-3">
                                                 <div className="flex items-start gap-2.5 min-w-0 flex-1">
                                                     <input
                                                         type="checkbox"
                                                         checked={isSelected}
                                                         onChange={() => handleToggleSelectOne(biz.id)}
                                                         aria-label={`Select ${biz.name}`}
-                                                        className="rounded border-slate-300 text-[#0085F5] focus:ring-0 bg-white h-4 w-4 mt-0.5 shrink-0"
+                                                        className="rounded border-slate-300 text-[#0085F5] focus:ring-0 bg-white h-4 w-4 mt-1 shrink-0"
                                                     />
                                                     <div className="min-w-0 flex-1">
-                                                        <p className="font-semibold text-[13px] text-[#182B36] leading-snug break-words">{biz.name}</p>
-                                                        <span className="text-[11px] text-[#486581] block mt-0.5 break-words">{biz.category}</span>
+                                                        <h4 className="font-bold text-[14px] text-[#182B36] leading-snug break-words">
+                                                            {biz.name}
+                                                        </h4>
+                                                        <p className="text-[11px] font-medium text-[#486581] mt-0.5 break-words">
+                                                            {biz.category}
+                                                        </p>
                                                     </div>
                                                 </div>
                                                 {biz.status === 'Imported' ? (
-                                                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80 shrink-0">
-                                                        <Check className="w-2.5 h-2.5" />
+                                                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80 shrink-0 mt-0.5">
+                                                        <Check className="w-3 h-3 shrink-0" />
                                                         Imported to CRM
                                                     </span>
                                                 ) : (
-                                                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sky-50 text-sky-700 border border-sky-200/80 shrink-0">
+                                                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-sky-50 text-sky-700 border border-sky-200/80 shrink-0 mt-0.5">
                                                         Extracted
                                                     </span>
                                                 )}
                                             </div>
 
-                                            <div className="space-y-1.5 pl-6 text-[11px] text-[#182B36]">
-                                                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                                                    <span className="inline-flex items-center gap-1 font-medium">
-                                                        <Phone className="w-3 h-3 text-emerald-600 shrink-0" />
-                                                        <span>{biz.phone || 'No phone'}</span>
-                                                    </span>
-                                                    <span className="inline-flex items-center gap-1 font-semibold text-amber-500">
-                                                        <Star className="w-3 h-3 fill-amber-400 shrink-0" />
-                                                        <span>{biz.rating}</span>
-                                                        <span className="text-[#486581] font-normal">({biz.reviewCount} reviews)</span>
-                                                    </span>
-                                                </div>
+                                            {/* Key Metrics Strip: Phone & Rating/Reviews */}
+                                            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 rounded-xl bg-slate-50/90 border border-slate-200/70 px-3 py-2 text-[11px]">
+                                                <span className="inline-flex items-center gap-1.5 font-semibold text-[#182B36] min-w-0">
+                                                    <Phone className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                                                    <span className="truncate">{biz.phone || 'No phone'}</span>
+                                                </span>
+                                                <span className="inline-flex items-center gap-1 font-bold text-amber-600 shrink-0">
+                                                    <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-500 shrink-0" />
+                                                    <span>{biz.rating}</span>
+                                                    <span className="text-[#486581] font-normal">({biz.reviewCount} reviews)</span>
+                                                </span>
+                                            </div>
 
+                                            {/* Contact, Location & Website Rows */}
+                                            <div className="space-y-2 text-[11px] leading-relaxed">
                                                 {biz.email && (
-                                                    <div className="flex items-center gap-1.5 text-[#486581] min-w-0">
-                                                        <Mail className="w-3 h-3 text-[#0085F5] shrink-0" />
-                                                        <span className="break-words [overflow-wrap:anywhere]">{biz.email}</span>
+                                                    <div className="flex items-start gap-2 text-[#486581] min-w-0">
+                                                        <Mail className="w-3.5 h-3.5 text-[#0085F5] shrink-0 mt-0.5" />
+                                                        <span className="min-w-0 flex-1 break-words [overflow-wrap:anywhere]">{biz.email}</span>
                                                     </div>
                                                 )}
 
-                                                <div className="flex items-start gap-1.5 text-[#182B36] min-w-0">
-                                                    <MapPin className="w-3 h-3 text-rose-500 shrink-0 mt-0.5" />
-                                                    <span className="break-words leading-snug">{biz.address}</span>
+                                                <div className="flex items-start gap-2 text-[#182B36] min-w-0">
+                                                    <MapPin className="w-3.5 h-3.5 text-rose-500 shrink-0 mt-0.5" />
+                                                    <span className="min-w-0 flex-1 break-words">{biz.address}</span>
                                                 </div>
 
                                                 {biz.website && (
-                                                    <a
-                                                        href={biz.website}
-                                                        target="_blank"
-                                                        rel="noreferrer"
-                                                        className="inline-flex items-center gap-1 text-[#0085F5] hover:underline break-all"
-                                                    >
-                                                        <Globe className="w-3 h-3 text-[#0085F5] shrink-0" />
-                                                        <span>{biz.website.replace('https://', '')}</span>
-                                                        <ExternalLink className="w-2.5 h-2.5 shrink-0" />
-                                                    </a>
+                                                    <div className="flex items-start gap-2 min-w-0">
+                                                        <Globe className="w-3.5 h-3.5 text-[#0085F5] shrink-0 mt-0.5" />
+                                                        <a
+                                                            href={biz.website}
+                                                            target="_blank"
+                                                            rel="noreferrer"
+                                                            className="min-w-0 inline-flex items-center gap-1 text-[#0085F5] font-medium hover:underline break-words [overflow-wrap:anywhere]"
+                                                        >
+                                                            <span>{biz.website.replace('https://', '')}</span>
+                                                            <ExternalLink className="w-3 h-3 shrink-0" />
+                                                        </a>
+                                                    </div>
                                                 )}
                                             </div>
 
-                                            <div className="flex items-center gap-2 pl-6 pt-1">
+                                            {/* Card Footer Actions */}
+                                            <div className="pt-3 border-t border-slate-200/80 flex items-center gap-2.5">
                                                 <button
                                                     type="button"
                                                     onClick={() => setPreviewBusiness(biz)}
-                                                    className="flex-1 min-h-[38px] px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-[#0085F5] border border-sky-200/80 transition shadow-sm flex items-center justify-center gap-1.5 text-xs font-semibold"
+                                                    className="flex-1 h-10 px-4 rounded-xl bg-sky-50 hover:bg-sky-100 text-[#0085F5] border border-sky-200/80 transition shadow-sm flex items-center justify-center gap-1.5 text-xs font-semibold"
                                                 >
-                                                    <Eye className="w-3.5 h-3.5" />
+                                                    <Eye className="w-3.5 h-3.5 shrink-0" />
                                                     <span>View Details</span>
                                                 </button>
                                                 <button
                                                     type="button"
                                                     onClick={() => deleteExtractedBusiness(activeCustomerId, biz.id)}
-                                                    className="min-h-[38px] min-w-[42px] px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200/80 transition shadow-sm flex items-center justify-center"
+                                                    className="h-10 w-10 shrink-0 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200/80 transition shadow-sm flex items-center justify-center"
                                                     title="Delete"
                                                     aria-label={`Delete ${biz.name}`}
                                                 >
-                                                    <Trash2 className="w-3.5 h-3.5" />
+                                                    <Trash2 className="w-4 h-4" />
                                                 </button>
                                             </div>
                                         </div>
                                     );
-                                })
-                            )}
-                        </div>
+                                })}
+                            </div>
+                        )}
                     </div>
 
                     {/* Extracted Businesses Table (>= md) */}
